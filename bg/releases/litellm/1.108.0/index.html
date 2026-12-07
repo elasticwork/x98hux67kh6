@@ -1,0 +1,891 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.108.0 — STAGS NextStack</title><meta name="description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/litellm/1.108.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.108.0 — STAGS NextStack"><meta property="og:description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta property="og:url" content="https://www.stags.cn/bg/releases/litellm/1.108.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/litellm/1.108.0/#article","headline":"litellm v1.108.0 release notes","datePublished":"2026-11-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/litellm/1.108.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.108.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.108.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.108.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.108.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.108.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.108.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.108.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.108.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.108.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.108.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.108.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.108.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.108.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.108.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.108.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.108.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.108.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.108.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.108.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.108.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.108.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.108.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.108.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.108.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.108.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.108.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.108.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.108.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.108.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.108.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.108.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.108.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.108.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.108.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/litellm">litellm</a> </nav> <h1 class="detail-title"> <span class="p">litellm</span> v1.108.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>13497 думи · 62 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--minor">второстепенен</span> <span><span class="k">Публикувано</span>Nov 4, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span class="k">Източник</span>BerriAI/litellm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/litellm/1.108.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/litellm/1.108.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>litellm v1.108.0</h1>
+<blockquote>
+<p>[!СЪВЕТ]
+Тагът на изображението <code>lts</code> винаги сочи към най-новата версия на LTS. Издърпайте <code>ghcr.io/berriai/litellm:lts</code>, за да останете на най-новия LTS пластир</p>
+</blockquote>
+<h2>Проверете тази версия</h2>
+<pre><code class="language-bash">cosign verify \
+  --key https://raw.githubusercontent.com/BerriAI/litellm/e82a3c646908ba0a6ee0beddc4310d7a6cac4065/cosign.pub \
+  ghcr.io/berriai/litellm:v1.108.0
+</code></pre>
+<p>Същата команда за изображенията <code>litellm-database</code>, <code>litellm-non_root</code> и <code>docker.io/litellm/*</code></p>
+<h2>Какво се промени</h2>
+<ul>
+<li>fix(a2a): нормализира обвивката на protocolBinding на картата на агента преди съвпадение на транспорт от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37917</li>
+<li>fix(interactions): проследяване на разходите и разходите за Google Interactions API заявки от @mateo-berri в https://github.com/BerriAI/litellm/pull/33310</li>
+<li>fix(bedrock): спрете да излъчвате празен асистент делта след парчето finish_reason от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36806</li>
+<li>fix(anthropic): съгласуване на enum с деклариран тип в схема на output_format от @dkindlund в https://github.com/BerriAI/litellm/pull/37882</li>
+<li>feat(azure_ai): поддръжка на entra id / oauth auth на всеки azure ai леярски маршрут от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35415</li>
+<li>fix(ui): стартирайте изображението на потребителския интерфейс като произволен uid чрез закотвяне на nginx пише под /tmp от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37982</li>
+<li>fix(proxy): анализира кодирани във форма тела за редактиране/разширение на видео след удостоверяване от @Souravrajvi0 в https://github.com/BerriAI/litellm/pull/36513</li>
+<li>fix(anthropic): запазване на наследеното мислене budget_tokens на Claude 4.6 модели на /v1/messages от @mateo-berri в https://github.com/BerriAI/litellm/pull/38108</li>
+<li>fix(utils): накарайте prompt_token_calculator да брои моделите на claude отново от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38130</li>
+<li>fix(proxy): запазва всяка стойност на повторен ключ на формуляр и пропуска тестовете, които са го скрили от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/37908</li>
+<li>fix(health): приложете model_info.health_check_params към сонди за проверка на здравето от @mateo-berri в https://github.com/BerriAI/litellm/pull/38101</li>
+<li>fix(runwayml): маршрутизирайте всяка крайна точка на поколение и коригирайте проследяването на разходите за видео от @mateo-berri в https://github.com/BerriAI/litellm/pull/38115</li>
+<li>fix(passthrough): атрибут изразходване и освобождаване на бюджетна резервация на рутер-модел /vllm и /azure маршрути от @mateo-berri в https://github.com/BerriAI/litellm/pull/38111</li>
+<li>поправка: съответства на OpenAI SDK кабелен формат на изображения/видео маршрути от @mateo-berri в https://github.com/BerriAI/litellm/pull/38104</li>
+<li>fix(ci): дайте на три единични шарда краен срок за работа, който надхвърля бюджета им за pytest от @tin-berri в https://github.com/BerriAI/litellm/pull/38139</li>
+<li>feat(ui): добавете автоматичен рутер на семейството на Gemini, предварително зададен от @tin-berri в https://github.com/BerriAI/litellm/pull/38138</li>
+<li>fix(logging_worker): пренасяйте поставени на опашка задачи през промяна на цикъла на събития, вместо да ги изпускате от @mateo-berri в https://github.com/BerriAI/litellm/pull/38144</li>
+<li>feat(proxy): наложете контроли за сигурност при качване на векторни магазини на /v1/rag/ingest от @mateo-berri в https://github.com/BerriAI/litellm/pull/38135</li>
+<li>test(e2e): фиксирайте принудителното изпълнение на require_managed_files зад фаза на стек с ограничен маркер от @mateo-berri в https://github.com/BerriAI/litellm/pull/38117</li>
+<li>refactor(ui): преместете таблото за управление върху class-variance-authority от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38125</li>
+<li>refactor(utils)!: изтрийте prompt_token_calculator от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38132</li>
+<li>fix(auto-router): избройте конфигурираните автоматични рутери в инструмента за избор на използване, преди да имат трафик от @tin-berri в https://github.com/BerriAI/litellm/pull/38129</li>
+<li>refactor(ui): инсталирайте примитивното поле shadcn от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38126</li>
+<li>fix(complexity_router): запазвайте двата края на clipped контекст на класификатора, обърнат от @tin-berri в https://github.com/BerriAI/litellm/pull/38141</li>
+<li>fix(ci): игнориране на списък с рекурсивни полета за формуляри в recursive_detector от @mateo-berri в https://github.com/BerriAI/litellm/pull/38149</li>
+<li>fix(passthrough): спиране на изтичането на виртуалния ключ на повикващия при преминаване на Vertex без идентификационни данни от @mateo-berri в https://github.com/BerriAI/litellm/pull/38114</li>
+<li>fix(router): спрете копирането на препратените идентификационни данни в навигационните пътеки за повторен опит от @mateo-berri в https://github.com/BerriAI/litellm/pull/38133</li>
+<li>feat(e2e): запис и повторно възпроизвеждане на поточно предавани отговори част за част от @mateo-berri в https://github.com/BerriAI/litellm/pull/38136</li>
+<li>поправка: толериране на парчета поток без ключ за избор в stream_chunk_builder от @AkshaySasi в https://github.com/BerriAI/litellm/pull/34382</li>
+<li>fix(files): декодиране на x-litellm-model кодиран file_id в чат + отговори от @hclsys в https://github.com/BerriAI/litellm/pull/29832</li>
+<li>fix(videos): препратете качения изходен файл на /v1/videos/edits към доставчика от @mateo-berri в https://github.com/BerriAI/litellm/pull/38155</li>
+<li>fix(s3_v2): процентно кодирани обектни ключове, веднъж подписани и изпратени URL адреси съответстват от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38005</li>
+<li>feat(ui): добавете разбивка на код за грешка за неуспешни заявки на страница за кеширане от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38156</li>
+<li>feat(search): добавете Grounding с Bing Search (bing_grounding) като доставчик на търсене от @mateo-berri в https://github.com/BerriAI/litellm/pull/38119</li>
+<li>ci: забрана на DML за пренаписване на редове от призма миграции от @yucheng-berri в https://github.com/BerriAI/litellm/pull/37899</li>
+<li>fix(langsmith): поддържа самосъгласувани идентификационни номера на root-run, така че партидното поглъщане спира да отхвърля заявки, маркирани със заглавка от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38116</li>
+<li>ci(e2e): записвайте пакета e2e всяка седмица и го възпроизвеждайте през делничните дни с нулев изход от @mateo-berri в https://github.com/BerriAI/litellm/pull/38163</li>
+<li>chore(codeowners): unown ui контейнер водопровод и генерирани файлове от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38124</li>
+<li>поправка (регистриране): пропускане на анализиране на редактирани аргументи за извикване на инструмент от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38169</li>
+<li>feat(complexity_router): обвързва контекстния блок на класификатора, а не всеки ход в него от @tin-berri в https://github.com/BerriAI/litellm/pull/38145</li>
+<li>fix(http_handler): изхвърляне на aiohttp сесия, когато AsyncHTTPHandler е финализиран без работещ цикъл от @anmolg1997 в https://github.com/BerriAI/litellm/pull/36670</li>
+<li>fix(proxy): нулиране на бюджета на блокиран член на екипа от @yassin-berriai в https://github.com/BerriAI/litellm/pull/37971</li>
+<li>fix(anthropic/bedrock): изискване на обобщено адаптивно мислене за reasoning_effort и използване на броя маркери за мислене на доставчика от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37979</li>
+<li>fix(completion_extras): напред reasoning_effort=max през моста Responses API от @mateo-berri в https://github.com/BerriAI/litellm/pull/38222</li>
+<li>feat(vertex_ai): добавете естествени Vertex AI взаимодействия API поддръжка от @mateo-berri в https://github.com/BerriAI/litellm/pull/38229</li>
+<li>test(mcp): източване на работника за регистриране след всеки тест, така че обратните извиквания на опашката да не могат да изтекат в следващия тест от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38228</li>
+<li>fix(ui): препращане на OAuth издател/авторизация/токен/регистрационни URL адреси от формата за редактиране на MCP сървъра от @yassin-berriai в https://github.com/BerriAI/litellm/pull/38154</li>
+<li>fix(together_ai): крайни точки по подразбиране към api.together.ai вместо api.together.xyz от @mateo-berri в https://github.com/BerriAI/litellm/pull/38233</li>
+<li>fix(bedrock_mantle): регистрирайте конфигурация за преминаване на Bedrock по време на изпълнение, така че /bedrock/model/&lt;deployment&gt;/invoke работи от @mateo-berri в https://github.com/BerriAI/litellm/pull/38231</li>
+<li>fix(router): разрешаване на доставчик от api_base при валидиране на внедряване и завършване от @mateo-berri в https://github.com/BerriAI/litellm/pull/38235</li>
+<li>fix(model_prices): повишаване на bedrock_mantle gpt-5.6 max_input_tokens до наложените 1050000 на Mantle от @mateo-berri в https://github.com/BerriAI/litellm/pull/38225</li>
+<li>fix(bedrock_mantle): нормализиране на типовете входни елементи на Codex Mantle отхвърля от @mateo-berri в https://github.com/BerriAI/litellm/pull/38227</li>
+<li>fix(proxy): съхранява действително избрания модел в журналите за разходи за Azure Model Router от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37770</li>
+<li>feat(router): поддържани усилия за разсъждение за всяка група с максимално ниво от @tin-berri в https://github.com/BerriAI/litellm/pull/37897</li>
+<li>fix(proxy): спиране на очакваните 4xx отговори от насищане на работния процесор при регистриране на грешки от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38102</li>
+<li>поправка (кеширане): използвайте upstream RedisCluster на redis-py с възстановяване на връзка от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38171</li>
+<li>perf(auth): премахване на гарантирано пропускане на вътрешния кеш Redis, прочетено от търсене на екипен обект от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38073</li>
+<li>fix(together_ai): насочвайте завършванията на чат през специален TogetherAIChatConfig от @mateo-berri в https://github.com/BerriAI/litellm/pull/38248</li>
+<li>fix(ui): четене на логически токени от отговори API output_tokens_details от @yassin-berriai в https://github.com/BerriAI/litellm/pull/37952</li>
+<li>поправка (табло за управление): не показвайте остарял чип за промпт-кеш на доставчик при удар на кеш за отговор от @yassin-berriai в https://github.com/BerriAI/litellm/pull/37951</li>
+<li>fix(ui): изобразете базиран на тагове предпазен режим, вместо да срива страницата с предпазни парапети от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37493</li>
+<li>fix(scim): връщане на user_id като членове на групата[].value при трансформирани групови отговори от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38161</li>
+<li>fix(scim): запазване на съществуващите членства в екип, когато приемането на POST /Users не носи групи от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38166</li>
+<li>fix(router): поддържа резервен резервен поток в средата на маршрута за anthropic_messages от @yassin-berriai в https://github.com/BerriAI/litellm/pull/38153</li>
+<li>fix(auth): поддържа префикси с заместващи знаци в jwt team_allowed_routes от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37756</li>
+<li>feat(models): добавете липсващите Together AI без сървърни модели към картата на разходите от @mateo-berri в https://github.com/BerriAI/litellm/pull/38230</li>
+<li>fix(cerebras)!: добавете max_retries и extra_headers към get_supported_openai_params от @deepanshululla в https://github.com/BerriAI/litellm/pull/36601</li>
+<li>fix(anthropic): превежда блокове от документи tool_result в /v1/messages bridge от @mateo-berri в https://github.com/BerriAI/litellm/pull/38251</li>
+<li>fix(team): сериализиране на member_add, member_delete и изтриване под препоръчителното заключване на екипа от @yassin-berriai в https://github.com/BerriAI/litellm/pull/37969</li>
+<li>документи (pr-шаблон): разделяне на куршумите за предупреждения на нива на сериозност и призив за обикновен инженерен език от @mateo-berri в https://github.com/BerriAI/litellm/pull/38252</li>
+<li>fix(anthropic): пренасяне на блокове от документи tool_result през /v1/messages мост за отговори от @mateo-berri в https://github.com/BerriAI/litellm/pull/38261</li>
+<li>fix(together_ai): предаване на инструменти за модели, липсващи в регистъра от @mateo-berri в https://github.com/BerriAI/litellm/pull/38265</li>
+<li>fix(anthropic): пренасяне на документни блокове с потребителско съдържание през /v1/messages мост за отговори от @mateo-berri в https://github.com/BerriAI/litellm/pull/38267</li>
+<li>fix(rerank): излъчва заглавия за забавяне и разходи на /rerank от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35419</li>
+<li>perf(стрийминг): добавете споделен JSONFragmentAccumulator за Vertex и Anthropic от @deepanshululla в https://github.com/BerriAI/litellm/pull/36610</li>
+<li>fix(together_ai): премахване на вътрешни полета за мислене от изходящи съобщения, запазване на reasoning_content от @mateo-berri в https://github.com/BerriAI/litellm/pull/38275</li>
+<li>fix(router): запазване на Tryd_fallbacks и original_model_group в метаданните на дневниците за разходи от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38107</li>
+<li>поправка (регистриране): редактиране на аргументите за извикване на инструмента към валиден JSON и запазване на нулево съдържание от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38182</li>
+<li>fix(ui): инструмент за създаване на поток от правила за стек под изскачащия слой, така че опциите за парапети да се рендират от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38273</li>
+<li>тест: портирайте тестовото дърво на B003, така че тестът да не може да размени os.environ за обикновен dict от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38274</li>
+<li>рефактор (хранилища): въведете достъп до призма таблица с един общ протокол от @mateo-berri в https://github.com/BerriAI/litellm/pull/38205</li>
+<li>fix(anthropic): буферни поточно предавани отговори, носещи изпълнени от сървъра инструменти, така че извикванията на инструмента за извличане никога не достигат до client от @mateo-berri в https://github.com/BerriAI/litellm/pull/36245</li>
+<li>test(together_ai): пакет за регресия в чат, отговори и повърхности на съобщения от @mateo-berri в https://github.com/BerriAI/litellm/pull/38283</li>
+<li>feat(logging): добавете async_post_call_failure_deployment_hook от @deepanshululla в https://github.com/BerriAI/litellm/pull/36657</li>
+<li>скучна работа: bump litellm-enterprise 0.1.59 -&gt; 0.1.60, litellm 1.99.0 -&gt; 1.100.0 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38243</li>
+<li>тест (e2e): покриване на разсъжденията на Together AI, извиквания на инструменти, шаблони kwargs и разходи чрез прокси на живо от @mateo-berri в https://github.com/BerriAI/litellm/pull/38286</li>
+<li>корекция (регистриране): запазване на проследяване за 4xx грешки, произтичащи от доставчика от @mateo-berri в https://github.com/BerriAI/litellm/pull/38296</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38293</li>
+<li>refactor(ui): инсталирайте примитива shadcn alert от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38300</li>
+<li>refactor(ui): повторно изтегляне на етикет, текстово поле, разделител и скелет от регистъра от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38302</li>
+<li>feat(prometheus): конфигурирайте самоличността на повикващия при внедряване от @mphilippnv в https://github.com/BerriAI/litellm/pull/38221</li>
+<li>тест(e2e): нека казусът Together replayed-reasoning оцелее след пропуск на един доставчик от @mateo-berri в https://github.com/BerriAI/litellm/pull/38314</li>
+<li>fix(otel): map /v1/messages доставчик на грешки преди регистриране на грешки от @mateo-berri в https://github.com/BerriAI/litellm/pull/38310</li>
+<li>fix(exceptions): картографиране на кодове за състояние нагоре по веригата за доставчици без клон на изключение_тип от @mateo-berri в https://github.com/BerriAI/litellm/pull/38318</li>
+<li>fix(passthrough): запис на собственост върху поточно предавани отговори под управлявани идентификатори от @mateo-berri в https://github.com/BerriAI/litellm/pull/38320</li>
+<li>fix(proxy): криптиране на идентификатори на поточно предавани отговори на /openai/v1/responses и /responses псевдоними от @mateo-berri в https://github.com/BerriAI/litellm/pull/38325</li>
+<li>test(cost-calc): закачете резервните проценти в ниво на ценообразуване на нива от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38327</li>
+<li>тест (e2e): обхваща клиентите на клетките с функции на доставчика на Bedrock, управлявани от @mateo-berri в https://github.com/BerriAI/litellm/pull/38232</li>
+<li>fix(together_ai): неуспешно отваряне на response_format, вместо да го пуснете за нерегистрирани модели от @mateo-berri в https://github.com/BerriAI/litellm/pull/38269</li>
+<li>fix(proxy): спазвайте DATABASE_DISABLE_PREPARED_STATEMENTS в компонентизирани входни точки от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38363</li>
+<li>fix(anthropic-responses): запазване на стриктността на структурирания изход от @eugene-yao-zocdoc в https://github.com/BerriAI/litellm/pull/38211</li>
+<li>скучна работа (написване): събиране на ежедневните почиствания на технологични дългове от 20 август до 26 август от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37922</li>
+<li>fix(router): разрешаване на скрити псевдоними за явно търсене от @daniel-meismer-zocdoc в https://github.com/BerriAI/litellm/pull/38272</li>
+<li>fix(ui): запазване на фокуса във въвеждането на публично име на модел за добавяне, докато пишете от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38366</li>
+<li>fix(model_prices): цена 1-часов кеш пише на claude-3-haiku и claude-3-opus при 2x въвеждане от @mateo-berri в https://github.com/BerriAI/litellm/pull/38371</li>
+<li>fix(proxy): запазване на токена на Google на повикващия при преминаване на Vertex без идентификационни данни под персонализирано удостоверяване от @mateo-berri в https://github.com/BerriAI/litellm/pull/38299</li>
+<li>fix(mcp): запазване на живота на токена за достъп на доставчика от @daniel-meismer-zocdoc в https://github.com/BerriAI/litellm/pull/38271</li>
+<li>chore(ui): премахнете остарелите значки „Нови“ от таблото за управление от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38374</li>
+<li>тест (оценка на разходите): закачете цените и общите суми за периода /цената/прогнозната възвръщаемост от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38315</li>
+<li>fix(ci): оставете работния процес за мутация да намери покрити линии, така че да генерира мутанти от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38305</li>
+<li>fix(model_prices): повишаване на bedrock_mantle gpt-5.5 и gpt-5.4 max_input_tokens до наложените 1050000 на Mantle от @mateo-berri в https://github.com/BerriAI/litellm/pull/38368</li>
+<li>поправка (azure/реално време): удостоверяване на websocket в реално време с Azure AD токен, когато няма api-ключ от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/34658</li>
+<li>fix(bedrock): картографирайте reasoning_effort към reasoning.effort за OpenAI GPT-5.x на Converse от @6matt в https://github.com/BerriAI/litellm/pull/38279</li>
+<li>тест (prometheus): покрийте случаите на неуспешна конфигурация на самоличността на повикващия от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38380</li>
+<li>поправка (redis): поддържайте доставчици на идентификационни данни в clients от @eugene-yao-zocdoc в https://github.com/BerriAI/litellm/pull/38094</li>
+<li>fix(health): поддръжка на <code>mode: image_edit</code> при проверки на здравето от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38291</li>
+<li>fix(cost-map): добавете увеличение на данните за пребиваване в САЩ към записи на claude-sonnet-4-6 и mythos от @mateo-berri в https://github.com/BerriAI/litellm/pull/38369</li>
+<li>fix(anthropic): повдига грешка при липсващи идентификационни данни при преминаване на /v1/messages от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38240</li>
+<li>fix(mcp): завършете DCR bridge OAuth предизвикателства от @daniel-meismer-zocdoc в https://github.com/BerriAI/litellm/pull/37384</li>
+<li>test(proxy): закачете договорите за валидиране на заявка в proxy/_types.py от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38307</li>
+<li>документи (CLAUDE.md): добавете правило за изтегляне преди работа от @mateo-berri в https://github.com/BerriAI/litellm/pull/38386</li>
+<li>fix(anthropic): мащабирайте разходите за кеш чрез бърз режим и trust обслужвана скорост от @mateo-berri в https://github.com/BerriAI/litellm/pull/38378</li>
+<li>поправка (ценообразуване): добавете скорости на запис на azure gpt-5.6 в кеша и коригирайте приоритета на зоната за данни от @mateo-berri в https://github.com/BerriAI/litellm/pull/38370</li>
+<li>документи: затегнете правилото за издърпване преди работа в CLAUDE.md от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38389</li>
+<li>fix(health): премахване на полета за идентификационни данни от GET /health изход от @Siraj637909 в https://github.com/BerriAI/litellm/pull/37090</li>
+<li>fix(minimax): прикачете MINIMAX_API_KEY към заявки за антропни съобщения от @mateo-berri в https://github.com/BerriAI/litellm/pull/38393</li>
+<li>refactor(ui): заменете ръчно подбрани стойности на z-индекс с една именувана скала и я линтирайте от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38282</li>
+<li>fix(health): изследвайте пътя в реално време на Azure GA за модели само за транскрипция от @mateo-berri в https://github.com/BerriAI/litellm/pull/38390</li>
+<li>fix(bedrock): разбор на cacheDetails за Converse 1h/5m кеш разходи за запис, разделени от @danielva-понеделник в https://github.com/BerriAI/litellm/pull/36762</li>
+<li>поправка (кеширане): промиване на асинхронни записи в кеша, анулирани при изключване на цикъл на събитие от @mateo-berri в https://github.com/BerriAI/litellm/pull/38385</li>
+<li>fix(router): разрешаване на model_group_alias преди изпращане на стратегия за предварително маршрутизиране от @tin-berri в https://github.com/BerriAI/litellm/pull/38382</li>
+<li>feat(proxy): налагане на rpm/tpm на модел добавяне + коригиране на заглавието на грешка при валидиране в потребителския интерфейс от @kunal2002 в https://github.com/BerriAI/litellm/pull/36518</li>
+<li>refactor(ui): преместете заглавката на всяка страница върху споделения PageHeader от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38306</li>
+<li>fix(proxy): спиране на грешки при изваждане на кеша от неуспешно /key/update от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38308</li>
+<li>fix(aiohttp): уважение към глобалния ssl_verify на пътя на манипулатора aiohttp_openai от @mateo-berri в https://github.com/BerriAI/litellm/pull/38400</li>
+<li>fix(logging_worker): спасяване на деактивирани задачи за регистриране, загубени при цикъл на събитието, затваряне от @mateo-berri в https://github.com/BerriAI/litellm/pull/38394</li>
+<li>поправка (кеширане): изискване на разделителя на пространството от имена при проверка на ключове redis с вече пространство от имена от @mateo-berri в https://github.com/BerriAI/litellm/pull/38403</li>
+<li>fix(prompts): отхвърлете въведените prompt_data с prompt_id и попълнете версията на подкана от @mateo-berri в https://github.com/BerriAI/litellm/pull/38404</li>
+<li>fix(cost_calculator): разрешаване на ключа за реални разходи, когато псевдонимът на model_name съдържа '/' от @ksk2023 в https://github.com/BerriAI/litellm/pull/38344</li>
+<li>fix(cost-map): коригирайте prompt_cache_min_tokens за Claude Fable 5 и запълнете записи за реекспорт на Anthropic от @mateo-berri в https://github.com/BerriAI/litellm/pull/38405</li>
+<li>тест (azure-ai): закачете повторния опит 422, който изпуска полето, отхвърлено от доставчика от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38309</li>
+<li>refactor(ui): прочетете нивото на автоматичния рутер, зададено чрез списък с един ред от @tin-berri в https://github.com/BerriAI/litellm/pull/38408</li>
+<li>fix(proxy): спрете празните DB списъци router_settings от затриване на yaml резервни варианти от @mateo-berri в https://github.com/BerriAI/litellm/pull/38406</li>
+<li>fix(team): разрешаване на бюджети по подразбиране без нулиране за членове на екипа от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37708</li>
+<li>поправка: препращане на списъци със съдържание на изображения към модели на DeepSeek vision от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38397</li>
+<li>fix(fireworks_ai): спрете да използвате идентификатора на проследяване като ключ за афинитет на сесията от @Hamjaster в https://github.com/BerriAI/litellm/pull/35754</li>
+<li>fix(gemini-realtime): запазване на гласа на client на Vertex AI native-audio на живо от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38395</li>
+<li>fix(vertex_ai): заземяване на Gemini за уникална заявка за търсене в мрежата от @ousamabenyounes в https://github.com/BerriAI/litellm/pull/36397</li>
+<li>fix(health): направете пробата за здравословно състояние image_edit безопасна за модериране от @mateo-berri в https://github.com/BerriAI/litellm/pull/38417</li>
+<li>тест: портирайте тестовото дърво на петнадесет твърдения и правила за обработка, които то вече удовлетворява от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38361</li>
+<li>fix(proxy): key lazy openapi изключва регистрираните функции, а не sys.modules от @mateo-berri в https://github.com/BerriAI/litellm/pull/38416</li>
+<li>fix(proxy): извлечете здравето на автоматичния рутер от основните му модели от @tin-berri в https://github.com/BerriAI/litellm/pull/38174</li>
+<li>fix(responses): оставете инжектирането на кеш контрол да достигне до системния ред от инструкции от @tin-berri в https://github.com/BerriAI/litellm/pull/38120</li>
+<li>fix(gemini): таксувайте заземяването на Google Maps като собствен SKU от @mateo-berri в https://github.com/BerriAI/litellm/pull/38418</li>
+<li>fix(speech): запазване на прокси метаданни и разходи за завършване чрез моста за завършване на TTS от @mateo-berri в https://github.com/BerriAI/litellm/pull/38414</li>
+<li>поправка: съпоставяне на типа трафик на Gemini ON_DEMAND_FLEX към нивото на гъвкава услуга от @bisma-nawaz в https://github.com/BerriAI/litellm/pull/37724</li>
+<li>feat(langfuse): поддържа langfuse_environment като параметър за динамично обратно извикване за всеки ключ от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38264</li>
+<li>feat(proxy): скрийте нездравословните модели от списъците с модели, включете се от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38313</li>
+<li>fix(mcp): зачитане на въведените от администратора OAuth URL адреси при оторизиране след добив на издателя от @mateo-berri в https://github.com/BerriAI/litellm/pull/38379</li>
+<li>fix(model_prices): правилно gemini-3.5-flash-lite flex cache-read ценообразуване от @mateo-berri в https://github.com/BerriAI/litellm/pull/38422</li>
+<li>fix(cost): цена gemini-live-2.5-flash-native-audio сесии в реално време от @mateo-berri в https://github.com/BerriAI/litellm/pull/38419</li>
+<li>fix(cost-map): правилни скорости на Gemini TTS и естествено аудио от @mateo-berri в https://github.com/BerriAI/litellm/pull/38412</li>
+<li>fix(prompts): разпространете PATCHed шаблони за подкана към всеки работник и под от @mateo-berri в https://github.com/BerriAI/litellm/pull/38411</li>
+<li>fix(model_prices): bill gemini -последният/преглед на кеша на псевдонима се чете на 10% от входа от @mateo-berri в https://github.com/BerriAI/litellm/pull/38423</li>
+<li>fix(proxy): синхронизирайте инструментите за търсене в рутера при записи за управление от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38392</li>
+<li>feat(guardrails): проследявайте използването и разходите на Azure Prompt Shield с изолация на разходите от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38387</li>
+<li>fix(prompts): приложете шаблони за подкана преди маршрутизиране на /v1/responses и спазвайте ignore_prompt_manager_model от @mateo-berri в https://github.com/BerriAI/litellm/pull/38407</li>
+<li>fix(cost): накарайте заглавките за разбивка на разходите да зачитат нивото на услугата от @mateo-berri в https://github.com/BerriAI/litellm/pull/38424</li>
+<li>fix(mcp): добавете litellm[mcp] допълнителна и приложима грешка, когато streamable_http_client липсва от @mateo-berri в https://github.com/BerriAI/litellm/pull/38399</li>
+<li>revert(proxy): премахване на router_model_name от телата на автоматично маршрутизиран отговор от @tin-berri в https://github.com/BerriAI/litellm/pull/38429</li>
+<li>fix(google_genai): генериране на поточно генериране на цена с доставчика, който го е обслужвал от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36055</li>
+<li>fix(logging): спиране на фактурирането и отговорът на регистриране се чете като LLM повиквания от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36890</li>
+<li>fix(budget): сериализирайте model_max_budget преди /budget/update, написан от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38430</li>
+<li>fix(ui): блокирайте подаването на автоматичен рутер на липсващ модел на класификатор и осиротяло правило за ключова дума от @tin-berri в https://github.com/BerriAI/litellm/pull/38427</li>
+<li>feat(complexity_router): верижно свързване на първи евристичен класификатор от @tin-berri в https://github.com/BerriAI/litellm/pull/38428</li>
+<li>тест(e2e): отменете пропускането на случая за актуализация на бюджета за модел от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38437</li>
+<li>fix(cost): спрете двойно таксуване кеширани токени, които припокриват модалност от @Srivatsa03 в https://github.com/BerriAI/litellm/pull/37407</li>
+<li>feat(ui): добавете CSV експорт на списък с екипи с бюджети, безвъзмездни средства за модели и лимити за проценти от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38436</li>
+<li>fix(mcp): приемете необработен x-litellm-api-key при поточно HTTP допускане от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38364</li>
+<li>поправка: броят на обвързаните редове на GET /spend/logs за спиране на неограничени LiteLLM_SpendLogs сканирания от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38420</li>
+<li>fix(scim): прилага default_team_params (вкл. модели) към екипи, създадени от SCIM от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38433</li>
+<li>fix(prompts): разпространение на подкани за изтриване на всеки работник и под от @mateo-berri в https://github.com/BerriAI/litellm/pull/38434</li>
+<li>fix(anthropic_adapter): пренасяне на разходите за уеб търсене в /v1/messages заглавки за разбивка от @mateo-berri в https://github.com/BerriAI/litellm/pull/38439</li>
+<li>fix(ui): показва персонализирани технически ключови думи на всеки рутер, чийто резултат се изпълнява от @tin-berri в https://github.com/BerriAI/litellm/pull/38451</li>
+<li>fix(e2e): преместете пакета за върхове в реално време от пенсионирания модел за визуализация на живо от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38454</li>
+<li>feat(newrelic): показатели за цена и използване на екип чрез обратни извиквания на екип от @yucheng-berri в https://github.com/BerriAI/litellm/pull/37610</li>
+<li>fix(ui): пренася litellm_params на предварителна настройка за ниво през предварителното попълване от @tin-berri в https://github.com/BerriAI/litellm/pull/38453</li>
+<li>fix(e2e): оразмерете префикса на системния кеш в средата на разговора над минимума детерминистично от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38468</li>
+<li>fix(e2e): деактивирайте мисленето при теста за разходи за чат на близнаци, вместо да надпреварвате бюджета му от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38469</li>
+<li>feat(ui): поставете героя за спестяване на автоматичен рутер на релса за разход и ред с четири плочки от @tin-berri в https://github.com/BerriAI/litellm/pull/38470</li>
+<li>feat(ui): превключване на видимостта на вътрешна проверка на здравето в регистрационните файлове на заявки от @mateo-berri в https://github.com/BerriAI/litellm/pull/38391</li>
+<li>fix(mcp): канонизирайте схемата на носителя на излизане от мост от @daniel-meismer-zocdoc в https://github.com/BerriAI/litellm/pull/38398</li>
+<li>преработване: изчистване на нов технологичен дълг от прозореца 2026-08-27 от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38484</li>
+<li>fix(exception_mapping_utils): карта на некартирани изключения, когато моделът и доставчикът не са зададени от @mateo-berri в https://github.com/BerriAI/litellm/pull/38496</li>
+<li>fix(ui_sso): разрешаване на ролята на приложение Entra с най-висока привилегия, а не първа в заявката от @imranismail в https://github.com/BerriAI/litellm/pull/36728</li>
+<li>fix(proxy): регенерирайте мързелива моментна снимка на OpenAPI и я пазете в CI от @mateo-berri в https://github.com/BerriAI/litellm/pull/38410</li>
+<li>feat(ui): добавете филтър за попадение/пропускане на кеша към журналите за заявки от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38432</li>
+<li>fix(bedrock): подписвайте заявки за прекласиране със споделения SigV4 помощник с филтриран хедър (вътрешно копие на #36462) от @mateo-berri в https://github.com/BerriAI/litellm/pull/38093</li>
+<li>fix(bedrock): подписвайте заявки за прекласиране със споделения помощник SigV4 с филтриран хедър от @noahnistler в https://github.com/BerriAI/litellm/pull/36462</li>
+<li>fix(ui): подредете таблицата с автоматични рутери първо най-новата, така че нов рутер да се приземи на страница първа от @tin-berri в https://github.com/BerriAI/litellm/pull/38545</li>
+<li>feat(ui): стартирайте нивото на разсъждение на предварително зададеното Anthropic Family на Opus 5 при високо мислене от @tin-berri в https://github.com/BerriAI/litellm/pull/38490</li>
+<li>build(ui): прехвърляне на nginx към 1.31-alpine от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38541</li>
+<li>feat(otel): поддръжка за отбор/за ключ service.name за OTel v2 дестинации от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38532</li>
+<li>test(e2e): дефлейкирайте четенето на кеша на заглавната стойност и резервния контрол на рутера от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38435</li>
+<li>feat(gemini): поддръжка на ден 0 за gemini-3.5-transcribe и транскрибиране на живо от @mateo-berri в https://github.com/BerriAI/litellm/pull/38540</li>
+<li>feat(health): списък с разрешени групи за модели за включване за фонови проверки на здравето и маршрутизиране на проверка на здравето от @mateo-berri в https://github.com/BerriAI/litellm/pull/38539</li>
+<li>fix(mcp): запазване на OAuth оторизация нагоре, когато jwt signer hook инжектира такъв на инструменти/обаждане от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38555</li>
+<li>корекция: потискане на подвеждащи предупреждения за неразрешени разходи за register_model за записи без персонализирано ценообразуване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38542</li>
+<li>feat(proxy): прехвърляне на бюджета за включване, пренасяне на излишъка в следващия прозорец от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38514</li>
+<li>fix(auth): пропуснете търсенето на екип с гарантирано пропускане за litellm-dashboard sentinel от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38471</li>
+<li>fix(key_management): позволява на /key/update да запази или свие MCP сървъра предоставя ключа, който вече се държи от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38463</li>
+<li>поправка: не позволява съгласуването на схемата да се бори с разделени LiteLLM_SpendLogs от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38452</li>
+<li>fix(ui): отваряне на изскачащи прозорци за избор под тригера вместо над него от @tin-berri в https://github.com/BerriAI/litellm/pull/38554</li>
+<li>поправка (в реално време): аудио в края на сметката, когато сесия на живо за транскрибиране на Gemini се затваря от @mateo-berri в https://github.com/BerriAI/litellm/pull/38563</li>
+<li>тест(e2e): генериране на ключ на капака и актуализиране на пътя на потребителския интерфейс на администратора от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38448</li>
+<li>скучна работа: bump litellm-enterprise 0.1.60 -&gt; 0.1.61, litellm-proxy-extras 0.4.89 -&gt; 0.4.90 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38566</li>
+<li>fix(ui): оставете пагинираното търсене да запази това, което потребителят въвежда от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38475</li>
+<li>fix(otel): закрепете обхвата на извикване на MCP инструмента към собствената трасировка на шлюза, свържете контекста на client от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38317</li>
+<li>поправка: събиране на корекциите за отворено дефлейкване за опашката за регистриране на MCP, събиране на PTU, порта за лиценз и изолация на теста за ценообразуване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37833</li>
+<li>fix(model_prices): текущ одит на регистъра - проверени модели и тарифи за Novita, DeepInfra, W&amp;B, Bedrock Sol, Gemini, Fireworks, Azure gpt-5.6, Mistral, Together от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38207</li>
+<li>test(together_ai): потвърдете поддържани параметри при отказ при отваряне за липсващи в регистъра модели от @mateo-berri в https://github.com/BerriAI/litellm/pull/38487</li>
+<li>test(e2e): нека съвместните тестове на инструмента приемат паралелни повиквания от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38567</li>
+<li>feat(mcp): позволете на разрешен OAuth токен да се насочи към персонализиран горен хедър от @tin-berri в https://github.com/BerriAI/litellm/pull/38456</li>
+<li>feat(together_ai): картографирайте reasoning_effort за клас на модел от @mateo-berri в https://github.com/BerriAI/litellm/pull/38263</li>
+<li>feat(dashscope): поддържа qwen-image-3.0 и qwen-image-3.0-pro генериране на изображения от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38449</li>
+<li>fix(cost): приложете ценообразуването за четене на кеша на AI Together и цените на регистъра за модел от @mateo-berri в https://github.com/BerriAI/litellm/pull/38280</li>
+<li>fix(guardrails): препращане на aws_external_id, когато предпазната ограда на основата поеме роля от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38376</li>
+<li>поправка (транскрипция): синтезирайте srt/vtt изход за адаптери без собствени формати на субтитри от @mateo-berri в https://github.com/BerriAI/litellm/pull/38561</li>
+<li>fix(streaming): запазване на метаданните на нивото на услугата на доставчика, така че Vertex flex потоците да таксуват при гъвкави тарифи от @mateo-berri в https://github.com/BerriAI/litellm/pull/38458</li>
+<li>поправка (в реално време): фактуриране на Gemini Live оригинални аудио изходни жетони при аудио скорост от @mateo-berri в https://github.com/BerriAI/litellm/pull/38457</li>
+<li>fix(anthropic): пренасяне на резултатите от инструмента tool_reference през двупосочния превод на парапета от @mateo-berri в https://github.com/BerriAI/litellm/pull/38465</li>
+<li>fix(anthropic-adapter): предаване на родни за доставчика инструменти и инструменти във формат OpenAI през /v1/messages от @mateo-berri в https://github.com/BerriAI/litellm/pull/38431</li>
+<li>тест(e2e): сервирайте визуалното изображение от нашето собствено приспособление от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38575</li>
+<li>feat(together_ai): добавете zai-org/GLM-5.3-Flash към регистъра на модела от @mateo-berri в https://github.com/BerriAI/litellm/pull/38486</li>
+<li>fix(ui): спиране на търсените от сървъра комбинирани полета от забиващи избори и заявки от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38574</li>
+<li>feat(model_prices): нека запис в картата да декларира точните си нива на reasoning_effort от @tin-berri в https://github.com/BerriAI/litellm/pull/38481</li>
+<li>fix(anthropic): пренасяне на нивото на адаптивно усилие към всяка мостова цел на Claude от @tin-berri в https://github.com/BerriAI/litellm/pull/38533</li>
+<li>feat(alerting): добавете собствена дестинация за известяване на Microsoft Teams от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38367</li>
+<li>скучна работа (прокси): повторно синхронизиране на генерираните API артефакти с текущите модели от @tin-berri в https://github.com/BerriAI/litellm/pull/38587</li>
+<li>fix(router): отхвърлете настройките на сложност-рутер, написани извън complexity_router_config от @tin-berri в https://github.com/BerriAI/litellm/pull/38570</li>
+<li>feat(ui): наблюдение на кеша на ниво сесия в регистрационните файлове на заявки от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38442</li>
+<li>fix(ui): свързване на подсказка за виртуални ключове през мигрирания /ui маршрут от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38596</li>
+<li>fix(anthropic): пренасяне на нивото на усилието само там, където целта декларира reasoning_effort от @tin-berri в https://github.com/BerriAI/litellm/pull/38592</li>
+<li>fix(presidio): разделяне на прекалено голям текст преди /анализ, така че големите блокове със съдържание да не се провалят от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38483</li>
+<li>fix(logging): спре базираните на поток колектори на журнали, класифициращи INFO регистрационните файлове като грешки от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38476</li>
+<li>feat(ui): стартирайте на сухо конфигурация на автоматичен рутер срещу бекенда, преди да я запазите от @tin-berri в https://github.com/BerriAI/litellm/pull/38595</li>
+<li>fix(guardrails): добавете режим на отваряне при отказ към предпазния парапет на CrowdStrike AIDR от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38568</li>
+<li>fix(router): копиране вместо мутиране на метаданните на обаждащия се при пречистване на резервни ключове за печат от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38586</li>
+<li>feat(proxy): включване enforce_fallback_model_access разрешава резервни настройки на рутера срещу ключа за повикване от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38572</li>
+<li>fix(langfuse): предупреждава и премахва невалиден LANGFUSE_TRACING_ENVIRONMENT вместо неуспешни заявки от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38582</li>
+<li>fix(tencent): маршрутизиране на мисленето чрез extra_body в завършвания на чат от @FelipeRodriguesGare в https://github.com/BerriAI/litellm/pull/38100</li>
+<li>test-check-commits от @nickhac в https://github.com/BerriAI/litellm/pull/36344</li>
+<li>feat(proxy): сухо изпълнение на истинско тяло на заявка на /auto_router/test_routing от @tin-berri в https://github.com/BerriAI/litellm/pull/38590</li>
+<li>fix(shadow_eval): откажете съдийски модел, който също обслужва една от ръцете, които оценява от @tin-berri в https://github.com/BerriAI/litellm/pull/38589</li>
+<li>fix(anthropic): разрешаване на /v1/messages нива на усилие чрез собственика на възможността от @tin-berri в https://github.com/BerriAI/litellm/pull/38492</li>
+<li>fix(router): падане на повдигнати грешки в средата на потока в /v1/messages потоци от @mateo-berri в https://github.com/BerriAI/litellm/pull/38606</li>
+<li>feat(models): добавете ежедневен скрипт за синхронизиране на регистъра на модела Together AI и работен процес от @mateo-berri в https://github.com/BerriAI/litellm/pull/38257</li>
+<li>feat(ui): моделът и кабелният слой за дефинирани от оператора набори от нива на автоматичен рутер от @tin-berri в https://github.com/BerriAI/litellm/pull/38602</li>
+<li>fix(moonshot, together_ai): изпратете усилието за мотивиране, което Kimi K3 приема от @tin-berri в https://github.com/BerriAI/litellm/pull/38611</li>
+<li>fix(ui): превключване на една click тема и съвпадащ стил на документи/блог в горната лента от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38601</li>
+<li>feat(proxy): флагове за включване за изискване на rpm/tpm на модел и проект, създаден от @ansh-agrawal в https://github.com/BerriAI/litellm/pull/36514</li>
+<li>корекция (изключения): запазване на отказана връзка APIConnectionError от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38624</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38616</li>
+<li>fix(anthropic): премахване и самолечение на празни мисловни блокове на /v1/messages от @tin-berri в https://github.com/BerriAI/litellm/pull/38625</li>
+<li>fix(anthropic): обработка на флагове reasoning_effort на ниво без supports_reasoning от @tin-berri в https://github.com/BerriAI/litellm/pull/38618</li>
+<li>fix(complexity_router): насочвайте client обажданията на домакинството към най-евтиното ниво от @tin-berri в https://github.com/BerriAI/litellm/pull/38598</li>
+<li>тест: поправете етапни CI регресии от #38182, #38144, #38265, #37962 и #37969 от @mateo-berri в https://github.com/BerriAI/litellm/pull/38304</li>
+<li>feat(spend): докладвайте спестяванията от бързо кеширане като общи и шлюзови, приписани от @tin-berri в https://github.com/BerriAI/litellm/pull/38134</li>
+<li>fix(proxy): нека виртуалните ключове llm_api четат /model_group/info от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38662</li>
+<li>feat(ui): редактирайте набора от нива на автоматичен рутер с персонализирани нива, дефинирани от класификатора от @tin-berri в https://github.com/BerriAI/litellm/pull/38603</li>
+<li>fix(proxy): инструменти за преброяване, система и антропни изображения и блокове на документи в резервния вариант count_tokens (вътрешно копие на #36671) от @mateo-berri в https://github.com/BerriAI/litellm/pull/38657</li>
+<li>тест: обновете пакетите, които се отклониха от langfuse и пенсионираните асистенти на OpenAI API от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38637</li>
+<li>test(e2e): премахнете пропускането на четири теста, чиито блокери вече не се поддържат от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38640</li>
+<li>feat(proxy): добавете пагиниран GET /public/v1/model_hub от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38636</li>
+<li>refactor(ui): въведете параметри на инструмента за търсене от генерираната схема от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38633</li>
+<li>feat(a2a): семантично търсене в регистъра на агентите чрез GET /v1/agents?query и MCP инструмент за agent_search от @mateo-berri в https://github.com/BerriAI/litellm/pull/38609</li>
+<li>fix(model_prices): добавете нива на bedrock_mantle gpt-5.5/5.4 272K, подравнете сол с AWS фактура от @mateo-berri в https://github.com/BerriAI/litellm/pull/38615</li>
+<li>fix(ui): запазвайте филтъра за използване видим, когато обхватът на повикващия е празен от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38581</li>
+<li>fix(registry): добавете Gemini Omni 1.1 Flash, xAI grok-imagine image models, Mistral cache-read cening, GLM 5.3 Flash + Kimi K2.7 Кодови записи от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38560</li>
+<li>поправка (регистриране): запазване на нулев краен потребител при обратни извиквания от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38642</li>
+<li>тест: затворете пропуските в тестването на мутации в контейнери, умения и подобни на openai конфигурационни фабрики от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38677</li>
+<li>корекция: прилагане на MCP набори от инструменти, прикрепени към екип, организация или вътрешен потребител от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38488</li>
+<li>fix(tests): източване на глобалния работник за регистриране в RAG aquery billing tests от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38653</li>
+<li>chore(techdebt): въведете нови подписи и пуснете помия коментари от последните 24 часа от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38644</li>
+<li>feat(auto_router): напишете и визуализирайте подканата за класификатор, редактиран набор от нива, изпратен от @tin-berri в https://github.com/BerriAI/litellm/pull/38605</li>
+<li>fix(proxy): цена на /v1/messages cost header според модела на внедряване, а не псевдонима client от @mateo-berri в https://github.com/BerriAI/litellm/pull/38691</li>
+<li>поправка (стрийминг): запазва модела на доставчика за изчисляване на разходите от @aaaaaandrew в https://github.com/BerriAI/litellm/pull/38656</li>
+<li>feat(models): синхронизиране на регистъра на модела together_ai от @github-actions[bot] в https://github.com/BerriAI/litellm/pull/38694</li>
+<li>test(e2e): покриване на Together reasoning_effort=none, json_schema и цени за четене на кеша от @mateo-berri в https://github.com/BerriAI/litellm/pull/38697</li>
+<li>fix(model_info): map supports_parallel_function_calling в ModelInfo от @mateo-berri в https://github.com/BerriAI/litellm/pull/38692</li>
+<li>test(litellm_utils_tests): дайте зъби на aiohttp транспортните тестове от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38066</li>
+<li>fix(proxy): използвайте default_factory за _BudgetCascade.rollover_caps от @yassin-berriai в https://github.com/BerriAI/litellm/pull/38687</li>
+<li>feat(guardrails): добавете режим Lakera v2 за пропускане на съобщения и съвети (inject_system_message) от @deepanshululla в https://github.com/BerriAI/litellm/pull/34940</li>
+<li>fix(router): пуснете параметър на ниво, който маршрутизираната цел не може да вземе от @tin-berri в https://github.com/BerriAI/litellm/pull/38622</li>
+<li>fix(router): изчистете ключовете за резервен печат на място и ги премахнете на границата на проксито от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38690</li>
+<li>fix(shadow-eval): валидирайте пълномощията за съдия на Anthropic SDK от @tin-berri в https://github.com/BerriAI/litellm/pull/38701</li>
+<li>feat(ui): стартирайте средните и сложни нива на предварително зададената Lite според техните документирани усилия от @tin-berri в https://github.com/BerriAI/litellm/pull/38482</li>
+<li>скучна работа: пуснете бележка за работния процес на strany learnings.md от CLAUDE.md от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38704</li>
+<li>fix(spend): премахване на основната линия за спестявания на авторутер за прокси сървър от @tin-berri в https://github.com/BerriAI/litellm/pull/38700</li>
+<li>fix(router): закрепеното ниво reasoning_effort замества client носители на усилия от @tin-berri в https://github.com/BerriAI/litellm/pull/38698</li>
+<li>fix(proxy): нулиране на броячите на бюджетния прозорец на ключ при нулиране на разходите от @yassin-berriai в https://github.com/BerriAI/litellm/pull/38686</li>
+<li>feat(shadow_eval): измерва цената на двете ръце, така че заданието да докладва какво би спестил рутерът от @tin-berri в https://github.com/BerriAI/litellm/pull/38631</li>
+<li>fix(gpt-5): спрете да препращате температура и top_p към разсъждаващи модели, които ги отхвърлят от @tin-berri в https://github.com/BerriAI/litellm/pull/38593</li>
+<li>fix(streaming): докладвайте response_cost и Anthropic цитати от stream_chunk_builder от @mateo-berri в https://github.com/BerriAI/litellm/pull/38696</li>
+<li>feat(ui): направете логата на доставчика четими в тъмен режим от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38588</li>
+<li>feat(terraform): паритет на ресурса и източника на данни с доставчика на общността от @shivamrawat1 в https://github.com/BerriAI/litellm/pull/38158</li>
+<li>test(shadow_eval): конфигурирайте антропния съдия sdk в теста за семена на фуния от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38717</li>
+<li>fix(ci): връщане към github.token, когато тайната GH_TOKEN не е зададена в работния поток за синхронизиране на Together от @mateo-berri в https://github.com/BerriAI/litellm/pull/38695</li>
+<li>feat(terraform): добавете litellm_jwt_key_mapping ресурс от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38714</li>
+<li>feat(terraform): CI порта за осигуряване на покритие срещу най-новата спецификация на OpenAPI от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38710</li>
+<li>fix(terraform): опресняване на записите в разрешения списък за съпоставяне на jwt ключ сега, когато ресурсът е обединен от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38720</li>
+<li>fix(guardrails): запишете post_call сканирания на родни /v1/messages потоци от @mateo-berri в https://github.com/BerriAI/litellm/pull/38713</li>
+<li>скучна работа (deps): повдигнете етажа на RestrictedPython до 8.5 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38715</li>
+<li>fix(proxy): задейства async_pre_call_hook при POST /v1/files качени от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38607</li>
+<li>тест(отговори): адаптирайте температурните тестове към gpt-5 логическата валидация от @mateo-berri в https://github.com/BerriAI/litellm/pull/38748</li>
+<li>fix(router): фиксиране на партида, файл и идентификационни номера на задания за фина настройка към тяхната притежаваща група модел при резервен вариант от @mateo-berri в https://github.com/BerriAI/litellm/pull/38742</li>
+<li>fix(bedrock): картографиране на реалните партидни записи и пенсиониране на защитата при нулев брой от @mateo-berri в https://github.com/BerriAI/litellm/pull/38744</li>
+<li>fix(aws): пренасочване на aws_external_id в Bedrock вграждания и зареждане на идентификационни данни на SageMaker от @mateo-berri в https://github.com/BerriAI/litellm/pull/38727</li>
+<li>fix(aws): изградете всяка крайна точка на AWS и ARN от дяла на региона (aws-cn, aws-us-gov) от @mateo-berri в https://github.com/BerriAI/litellm/pull/38747</li>
+<li>рефактор(типове): заменете Any с реални типове в 178 бекенд файла от @mateo-berri в https://github.com/BerriAI/litellm/pull/38501</li>
+<li>feat(hosted_vllm): добавете vLLM-Omni видеоклипове API от @mubashir1osmani в https://github.com/BerriAI/litellm/pull/38148</li>
+<li>fix(databricks): извлечете URL адреса на OAuth токена от произхода на работното пространство от @ump45nose в https://github.com/BerriAI/litellm/pull/35940</li>
+<li>тест(e2e): добавете регистриране на e2e покритие (s3_v2, gcs_bucket, обратно извикване на екип langfuse, грешка на datadog) от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38552</li>
+<li>поправка (партиди): попълване на управлявана пакетна страница след редове, които няма да бъдат анализирани от @mateo-berri в https://github.com/BerriAI/litellm/pull/38738</li>
+<li>fix(proxy): маршрутизирането на тагове пропуска прокси обединени тагове, когато заявките за чат носят litellm_metadata от @mateo-berri в https://github.com/BerriAI/litellm/pull/38739</li>
+<li>fix(health): спазване на allow_requests_on_db_unavailable в тест за готовност от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/37640</li>
+<li>feat(mcp): поддържа асиметрично (RS256) подписване за токени за сесия на MCP шлюз от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38728</li>
+<li>fix(ui): накарайте кодовите блокове да следват темата в тъмен режим от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38771</li>
+<li>perf(rust): използвайте pythonize за сериализиране на мост от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/38764</li>
+<li>fix(policy): позволете на предлагащия AI правила да изпусне параметрите за вземане на проби, неговият модел отказва от @tin-berri в https://github.com/BerriAI/litellm/pull/38594</li>
+<li>feat(ui): свържете чипове за екип и ключови модели към страницата на моделите, филтрирана към тази група от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38626</li>
+<li>fix(ui): накарайте журналите JSON viewer да следват темата в тъмен режим от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38778</li>
+<li>скучна работа: bump litellm-enterprise 0.1.61 -&gt; 0.1.62, litellm-proxy-extras 0.4.90 -&gt; 0.4.91 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38779</li>
+<li>рефакторинг: изчистете технологичния дълг, който се появи на 2026-08-29 от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38743</li>
+<li>поправка (управлявани ресурси): позволете на ключове без user_id или team_id да четат собствените си партиди и файлове от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/34849</li>
+<li>fix(proxy): фиксирайте модела, съгласувайте четенето към записващата DB, така че /model/new не 500 под забавяне на реплика за четене от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38580</li>
+<li>fix(ui): възстановете контрола за повторно отваряне за страничната лента за проследяване на чекмеджето на журнала от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38782</li>
+<li>fix(azure): използвайте /openai/v1 маршрути за изображения за v1, визуализация и най-новите api версии от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38285</li>
+<li>fix(soniox): подравняване на синтезирани SRT/VTT сигнали към реално време на реч от @dan2k3k4 в https://github.com/BerriAI/litellm/pull/34440</li>
+<li>fix(bedrock): маршрутизирайте всички cohere.embed модели към конфигурацията за вграждане на cohere от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38670</li>
+<li>feat(mcp_gateway): добавете интроспекция на RFC 7662 за токени за сесия на шлюз от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38726</li>
+<li>fix(headroom): разрешаване на CCR извличане при поточно предаване /чат/завършвания от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35017</li>
+<li>поправка: свързано извличане на конфигурация на Hugging Face и поддържане на вграждане на тестове извън мрежата от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38752</li>
+<li>feat(vertex-ai): добавете veo 3.1 lite метаданни за модел от @emerzon в https://github.com/BerriAI/litellm/pull/30782</li>
+<li>feat(proxy): cyberark conjur тайна конфигурация на мениджъра чрез потребителски интерфейс на администратора от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38445</li>
+<li>ci: изградете средата за сравнение извън CodSpeed runner от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38426</li>
+<li>fix(proxy): дайте време на изчакване на всяко <code>requests</code> повикване, така че безшумен сървър да не може да закачи повикващия от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38234</li>
+<li>поправка (партиди): обобщени токени за разсъждение и брой преминавания/неуспехи на линия от @mubashir1osmani в https://github.com/BerriAI/litellm/pull/37208</li>
+<li>fix(ui): позволява редактиране на място на цифровите входове на класификатора от @tin-berri в https://github.com/BerriAI/litellm/pull/38803</li>
+<li>fix(anthropic): излъчва блокове за мислене само за подпис на /v1/messages bridge от @tin-berri в https://github.com/BerriAI/litellm/pull/38809</li>
+<li>fix(ui): запазване на заявка за изтрито от търсене, вместо празно поле от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38830</li>
+<li>fix(proxy): стартирайте SMTP send_email извън цикъла на събития с изчакване на връзката от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38473</li>
+<li>feat(budgets): наложете споделени бюджети на групи за достъп до модели от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38784</li>
+<li>feat(vertex_ai): поддръжка на gemini-3.5-transcribe на /v1/audio/транскрипции от @mateo-berri в https://github.com/BerriAI/litellm/pull/38740</li>
+<li>fix(anthropic_endpoints): сериализиране на dict-detail HTTPExceptions на /v1/messages като повърхности на братя от @mateo-berri в https://github.com/BerriAI/litellm/pull/38741</li>
+<li>fix(proxy): преброяване на разходите за класификатор на автоматичен рутер в спестявания и показатели от @tin-berri в https://github.com/BerriAI/litellm/pull/38835</li>
+<li>feat(proxy): добавете таблица LiteLLM_BudgetWindowSpend за бюджетни разходи за всеки прозорец от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/35854</li>
+<li>feat(policy_engine): изпълнете post_call guardrail тръбопроводи при поточни отговори от @mateo-berri в https://github.com/BerriAI/litellm/pull/38788</li>
+<li>поправка (модели): одит на регистъра: нови модели Together/Fireworks/Gemini/Mistral/xAI, преоценка на пенсионирането на xai, кеширане на bedrock grok-4.6, дати на оттегляне от @mateo-berri в https://github.com/BerriAI/litellm/pull/38804</li>
+<li>feat(proxy): поддържа редове за бюджетни разходи за всеки прозорец в писателя за разходи от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/35886</li>
+<li>perf(прокси): прочетете разходите за бюджетен прозорец от поддържаната таблица на прозореца от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/35887</li>
+<li>fix(together_ai): спрете да пишете context_length като max_output_tokens в синхронизирането без сървър от @mateo-berri в https://github.com/BerriAI/litellm/pull/38820</li>
+<li>fix(openai): изравняване на най-високо ниво anyOf/oneOf/allOf в схемите на инструменти Responses API от @mateo-berri в https://github.com/BerriAI/litellm/pull/38792</li>
+<li>fix(anthropic): ограничи бюджета за мислене на reasoning_effort под max_tokens на /v1/messages от @mateo-berri в https://github.com/BerriAI/litellm/pull/38836</li>
+<li>fix(azure): изравняване на комбинаторите на схеми на инструменти от най-високо ниво за внедрявания на семейство GPT-4 на Azure Responses от @mateo-berri в https://github.com/BerriAI/litellm/pull/38837</li>
+<li>скучна работа: изградете отново пакета Admin UI за следващото издание от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38846</li>
+<li>fix(proxy): избройте всички неекипни модели за потребители с празен списък с модели от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38249</li>
+<li>поправка (парапети): спрете режима на монитор на Lakera, препращайки демаскиран PII на Responses-API тела от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38841</li>
+<li>feat(mcp): групово импортиране на Anthropic MCP конектори чрез API и администраторски потребителски интерфейс от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38444</li>
+<li>feat(ui): задайте споделен бюджет на група за достъп до модела от таблото за управление от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38843</li>
+<li>fix(ui): пуснете бездомния текст до Close в диалоговия прозорец за тестване на връзката на модела от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38852</li>
+<li>feat(helm): направете допълнителни входни пътеки конфигурируеми в компонентната диаграма от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35700</li>
+<li>fix(otel/v2): отделете маршрутизираните идентификационни данни обхвати на наематели в тяхното собствено проследяване от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38847</li>
+<li>test(e2e): спрете резервните тестове за надеждност, които се отлепват върху бюджета за разсъждения на gpt-5.5 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38833</li>
+<li>тест (e2e): повторете грешки при насищане нагоре в драйвера claude CLI от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38850</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/38805</li>
+<li>fix(proxy): излъчване на времеви заглавки и режийни за /v1/messages и /v1/responses от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38840</li>
+<li>fix(tests): извлечете базовата линия за спестявания без кеш-четене от картата на модела от @tin-berri в https://github.com/BerriAI/litellm/pull/38863</li>
+<li>скучна работа (написване): изчистване на всички шевове в 47 файла, тавани на авторски права на базата на тресчотка -3302 от @mateo-berri в https://github.com/BerriAI/litellm/pull/37778</li>
+<li>скучна работа (въвеждане): изчистване на 1.2k basedpyright Всякакви грешки в 16 горещи файла от @mateo-berri в https://github.com/BerriAI/litellm/pull/36722</li>
+<li>feat(bedrock): почитайте конфигурацията на буфера за поточно предаване/извадка за небуферирани сканирания след повикване от @mateo-berri в https://github.com/BerriAI/litellm/pull/38722</li>
+<li>feat(cli): задайте ENABLE_TOOL_SEARCH=true за lite claude от @mateo-berri в https://github.com/BerriAI/litellm/pull/38942</li>
+<li>fix(proxy): доставя известия за бюджета само за известия за webhook и приема ALERTING_WEBHOOK_URL от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38441</li>
+<li>docs(claude.md): изискват тестове за проверка на поведението, а не структурата на кода от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38772</li>
+<li>скучна работа (newrelic): покриване на статични default_team_settings за маршрутизиране на екип от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38857</li>
+<li>корекция: актуализиране на остарели URL адреси на източници и дати на отмяна в картата на разходите на модела от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38801</li>
+<li>feat(ci): затваряне на дублирани проблеми след 3-дневен гратисен период от @mubashir1osmani в https://github.com/BerriAI/litellm/pull/38381</li>
+<li>документи (прокси): изяснете семантиката на разходите за /v2/user/info и /user/daily/activity от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38883</li>
+<li>fix(guardrails): конфигуриране на правилата за време за изчакване на файла за сигурност на Prompt от @davida-ps в https://github.com/BerriAI/litellm/pull/38083</li>
+<li>fix(bedrock): спрете дублирането на Converse config блокове в inferenceConfig от @mateo-berri в https://github.com/BerriAI/litellm/pull/38993</li>
+<li>fix(guardrails): изключете изображения от HiddenLayer v1 сканирания от @Ashton-Sidhu в https://github.com/BerriAI/litellm/pull/29210</li>
+<li>feat(spend_tracking): запазване на метаданните на рутера в журналите за разходи за вътрешни модели на рутери от @mateo-berri в https://github.com/BerriAI/litellm/pull/39001</li>
+<li>fix(vertex_ai): присадете път на върха по подразбиране, когато api_base има път само за версия от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38986</li>
+<li>fix(proxy): позволете деблокиране на клиенти чрез /customer/update от @cat0825 в https://github.com/BerriAI/litellm/pull/34696</li>
+<li>feat(openai): поддържа федерация на самоличността на работното натоварване (OIDC token exchange) от @mateo-berri в https://github.com/BerriAI/litellm/pull/38995</li>
+<li>fix(otel): броят на емитираните кеш токени на OTel v2 LLM обхваща от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38716</li>
+<li>feat(proxy): добавете /v1/responses/input_tokens крайна точка за броене на токени от @mateo-berri в https://github.com/BerriAI/litellm/pull/38997</li>
+<li>fix(docker): bump wolfi-base за glibc 2.44 и pin apk python към 3.13 от @mateo-berri в https://github.com/BerriAI/litellm/pull/38917</li>
+<li>fix(docker): bump wolfi-base за glibc 2.44 и pin apk python към 3.13 в изображение за миграции от @mateo-berri в https://github.com/BerriAI/litellm/pull/38973</li>
+<li>feat(friendli): добавете цена на модела zai-org/GLM-5.3-Flash от @Lee-Si-Yoon в https://github.com/BerriAI/litellm/pull/38880</li>
+<li>chore(techdebt): изчистете нов дълг от прозорците 2026-08-29 и 2026-08-30 от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38884</li>
+<li>fix(bedrock): повърхностни потребителски преписи на Nova Sonic, речеви събития и използване в реално време API от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38597</li>
+<li>fix(guardrails): пренасяне на Anthropic url източници на изображения до guardrails от @samtsai15 в https://github.com/BerriAI/litellm/pull/38940</li>
+<li>feat(friendli): добавете цена на модела zai-org/GLM-5.3 от @Lee-Si-Yoon в https://github.com/BerriAI/litellm/pull/38881</li>
+<li>fix(router): приложете преименувания на модел към списъка за разполагане в паметта от @yatishgoel в https://github.com/BerriAI/litellm/pull/38479</li>
+<li>тест(e2e): покриване на създаването на SCIM токен и SCIM API auth в администраторския UI пакет от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39027</li>
+<li>feat(gigachat): добавете собствени маршрути за преминаване на API с регистриране на разходите от @mateo-berri в https://github.com/BerriAI/litellm/pull/38913</li>
+<li>feat(gigachat): добавете преминаващ гигачат маршрут от @KnyazSh в https://github.com/BerriAI/litellm/pull/25886</li>
+<li>feat(complexity-router): добавете classification_mode за пропускане на класификатор при продължаващи завои от @tin-berri в https://github.com/BerriAI/litellm/pull/38861</li>
+<li>fix(proxy): запазване на колоните на таблицата на модела при ротация на главния ключ от @mateo-berri в https://github.com/BerriAI/litellm/pull/38878</li>
+<li>fix(speech): спрете да препращате response_format като параметър за чат за Gemini TTS от @mateo-berri в https://github.com/BerriAI/litellm/pull/38819</li>
+<li>fix(proxy): върне 200 от /model/block и /model/unblock вместо 500 от @mateo-berri в https://github.com/BerriAI/litellm/pull/38873</li>
+<li>feat(complexity_router): ескалиране на извънгабаритни подкани до ниво, което пасва преди изпращане от @tin-berri в https://github.com/BerriAI/litellm/pull/38844</li>
+<li>feat(shadow_eval): целеви екипи и потребители, така че JWT-auth трафикът да може да бъде оценен от @tin-berri в https://github.com/BerriAI/litellm/pull/39015</li>
+<li>fix(anthropic_messages): източване нагоре по течението в отделена помпа, така че client … от @nuernber в https://github.com/BerriAI/litellm/pull/36008</li>
+<li>рефактор (прокси): обвързва семената на прозореца на бюджета по време вместо идентификатори на заявки от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/38851</li>
+<li>fix(proxy): изпрати psycopg така, че разделеното откриване на SpendLogs всъщност се изпълнява от @yassin-berriai в https://github.com/BerriAI/litellm/pull/38994</li>
+<li>тест (e2e): заявява наблюдавано от потребителя поведение вместо DOM структура от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39016</li>
+<li>build(rust): конфигурирайте собствени профили на разширение от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39020</li>
+<li>fix(ui): запазване на litellm_credential_name от LiteLLM Params JSON, когато не са избрани идентификационни данни от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39005</li>
+<li>Възстановяване на „fix(ui): запазване на litellm_credential_name от LiteLLM Params JSON, когато не са избрани идентификационни данни“ от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39046</li>
+<li>fix(auth): тихи неправилни отхвърляния на виртуални ключове към stdout от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38838</li>
+<li>fix(proxy): свързване на обратни извиквания за регистриране на ниво екип в преминаващи крайни точки от @yucheng-berri в https://github.com/BerriAI/litellm/pull/38979</li>
+<li>feat(complexity_router): маршрутизиране на възможности, базирано на модалност, за заявки за изображения от @tin-berri в https://github.com/BerriAI/litellm/pull/39032</li>
+<li>fix(ui): нека списъкът с нива на оценяване на автоматичния рутер следва темата от @tin-berri в https://github.com/BerriAI/litellm/pull/39040</li>
+<li>feat(ui): контроли за автоматичен рутер за ескалация на контекстен прозорец от @tin-berri в https://github.com/BerriAI/litellm/pull/39054</li>
+<li>fix(redis): принуждаване на env var типове низове и коригиране на откриването на param чрез обвивки на декоратори от @koladefaj в https://github.com/BerriAI/litellm/pull/30644</li>
+<li>feat(управление на ключове): показване на използването на бюджетния прозорец на /key/info от @Thijmen в https://github.com/BerriAI/litellm/pull/37044</li>
+<li>fix(websearch): отхвърлете невалидни изрични селекции на инструменти за търсене от @georgeatparallel в https://github.com/BerriAI/litellm/pull/38113</li>
+<li>feat(shadow_eval): сравнете няколко автоматични маршрутизатора на извадков трафик на едно задание от @tin-berri в https://github.com/BerriAI/litellm/pull/39028</li>
+<li>fix(speech): почитане на pcm/wav response_format за Gemini TTS и отхвърляне на неподдържани контейнери от @mateo-berri в https://github.com/BerriAI/litellm/pull/38868</li>
+<li>fix(proxy): съответства на /v1/audio/speech content-type с върнатия аудио формат от @mateo-berri в https://github.com/BerriAI/litellm/pull/38798</li>
+<li>test(e2e): изтрийте двете mgmt клетки в регистъра, нито един споделен прокси тест не може да покрие от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39055</li>
+<li>feat(ui): един инструмент за избор на честота на класификация за автоматични маршрутизатори за сложност от @tin-berri в https://github.com/BerriAI/litellm/pull/39042</li>
+<li>test(e2e/ui): автоматизирайте 8 ръчни контролни списъка за QA от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39025</li>
+<li>fix(key_management): позволете не-администраторски key_type предварително зададени преходи на /key/update от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39051</li>
+<li>скучна работа (написване): изчистване на 1.1k basedpyright Всички грешки в 53 бекенд файла от @mateo-berri в https://github.com/BerriAI/litellm/pull/38796</li>
+<li>fix(openai): препращане на reasoning_effort за псевдоними на неизвестен модел вместо неуспешно затваряне от @mateo-berri в https://github.com/BerriAI/litellm/pull/39065</li>
+<li>test(e2e-ui): анкета за наличност на идентификационни данни преди Test Connect за дефлейкване на многоинстанционни изпълнения от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39073</li>
+<li>feat(ui): превключване на маршрутизирането на модалност в автоматичното рутер създаване и редактиране на формуляри от @tin-berri в https://github.com/BerriAI/litellm/pull/39059</li>
+<li>fix(proxy): включете litellm_model_table в GET /v2/team/list от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39045</li>
+<li>fix(bedrock): маскиране на подписани заглавки на заявки в дневника за отстраняване на грешки на парапета от @mateo-berri в https://github.com/BerriAI/litellm/pull/39044</li>
+<li>fix(bedrock): препращане на aws_external_id във файлове и партиди зареждане на идентификационни данни от @mateo-berri в https://github.com/BerriAI/litellm/pull/39066</li>
+<li>fix(mcp): продължаващ псевдоним MCP предоставя дословно вместо пренаписване на идентификатори на локален сървър от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39119</li>
+<li>поправка (отговори): json-кодира аргументи за извикване на инструмента за обекти в моста за завършвания на чат от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35417</li>
+<li>fix(cost): таксувайте страници с OCR анотации чрез annotation_cost_per_page от @mateo-berri в https://github.com/BerriAI/litellm/pull/38985</li>
+<li>fix(policy_engine): възстановяване на списъка с парапети на заявка след разрешение на тръбопровода от @mateo-berri в https://github.com/BerriAI/litellm/pull/39038</li>
+<li>fix(embeddings): пропуснете encoding_format, когато client го пропуска при OpenAI-съвместими повиквания от @mateo-berri в https://github.com/BerriAI/litellm/pull/38774</li>
+<li>тест: дефлейкирайте състоянието на регистъра на MCP, картата на разходите за спестявания и тестове за презареждане на MCP идентичност env от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38891</li>
+<li>feat(helm): добавете Argo CD PreSync кука и копчета за стратегия за разгръщане към компонентната диаграма от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39112</li>
+<li>fix(registry): veo 3.1 нива на ценообразуване + набиране на PR за отворен регистър (glm-5.2, Qwen3.8-Flash, gemma-4-31b, scribe_v2, fireworks/databricks deepseek v4) + дати на оттегляне от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38990</li>
+<li>test(ui): бюджетни DOM-структурни твърдения в тестове на таблото за управление от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39082</li>
+<li>test(ui): утвърдете поведение на DataTable вместо DOM структура от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39084</li>
+<li>test(ui): запитване към екрана вместо резултата от рендиране от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39085</li>
+<li>fix(ui): спрете разтягането на квадратчетата за отметка до пълната ширина на поле на формуляр от @yatishgoel в https://github.com/BerriAI/litellm/pull/39108</li>
+<li>скучна работа: bump litellm-enterprise 0.1.62 -&gt; 0.1.63, litellm-proxy-extras 0.4.91 -&gt; 0.4.92, litellm 1.100.0 -&gt; 1.101.0 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39140</li>
+<li>връщане: възстановяване на резервния инструмент за търсене, когато няма рутер, конфигуриран от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39146</li>
+<li>тест (уеб търсене): регистрирайте конфигуриран инструмент за търсене в тест за кука преди заявка от @mateo-berri в https://github.com/BerriAI/litellm/pull/39074</li>
+<li>feat(proxy): по подразбиране към резолвера за миграция v2, запазете v1 като отказ от @yuneng-berri в https://github.com/BerriAI/litellm/pull/31125</li>
+<li>build(deps): преместете списъка с браузъри към 4.28.8, за да изчистите osv-сканирането от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39142</li>
+<li>fix(ui): изобразете страницата с подробности за уменията с тематични токени от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39130</li>
+<li>постижение: добавете цена на Azure AI DeepSeek V4 Flash 0731 от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39023</li>
+<li>поправка (поточно предаване): поддържайте идентификатора на отговора стабилен в поточно предаваните части от @Timik232 в https://github.com/BerriAI/litellm/pull/38106</li>
+<li>test(e2e/ui): покрийте страницата с бюджети, създавайте, редактирайте и изтривайте потоци от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39052</li>
+<li>feat(dashscope): добавете псевдоними на QwenCloud и Qwen AI Platform доставчик от @mateo-berri в https://github.com/BerriAI/litellm/pull/39149</li>
+<li>fix(bedrock): препраща естествени структурирани изходи на Invoke вместо безшумно вграждане на схемата от @tin-berri в https://github.com/BerriAI/litellm/pull/39070</li>
+<li>test(e2e/ui): покриване на създаването, тестването и изтриването на парапет от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39053</li>
+<li>рефактор(типове): заменете Any с точни типове в 73 модула от @mateo-berri в https://github.com/BerriAI/litellm/pull/39104</li>
+<li>feat(models): добавете Claude Fable 5.1 в Anthropic, Bedrock, Vertex AI и Azure AI от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39148</li>
+<li>feat(guardrails): добавете Alice guardrail от @seanyasno-af в https://github.com/BerriAI/litellm/pull/38898</li>
+<li>тест(e2e/ui): покрийте филтърното чекмедже на страницата с регистрационни файлове от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39056</li>
+<li>test(e2e/ui): спрете пакета да се провали върху неща, които не са регресии от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39063</li>
+<li>тест(e2e/ui): покрийте раздела Настройки на отбора от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39058</li>
+<li>тест(e2e/ui): покрийте разделите за активност на страницата за използване от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39061</li>
+<li>fix(ui): изобразете страницата с подробности за градината на парапета с тематични токени от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39131</li>
+<li>fix(responses): ID форма на повикване на инструмент прекъсва gpt-5 -&gt; резервни разговори на claude от @mateo-berri в https://github.com/BerriAI/litellm/pull/39144</li>
+<li>fix(openai): пуснете tool_choice, когато заявката няма инструменти за завършвания на чат от @mateo-berri в https://github.com/BerriAI/litellm/pull/39147</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39141</li>
+<li>test(ui): изберете опции за избор по роля вместо по текст от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39175</li>
+<li>feat(cost): поддържа ценообразуване, базирано на времето, при изчисляване на разходите от @Srivatsa03 в https://github.com/BerriAI/litellm/pull/31725</li>
+<li>fix(openai): изглаждане на комбинаторите на схемата на инструмента от най-високо ниво при завършвания на чат от @mateo-berri в https://github.com/BerriAI/litellm/pull/38839</li>
+<li>fix(s3): обвързани s3 обектни ключове и имена на файлове за изтегляне за дълги отговори API ids от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39164</li>
+<li>връщане: по подразбиране проксито се връща към резолвера за миграция v1 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39178</li>
+<li>поправка (prometheus): обвързана кардиналност на етикета на requested_model на пътеки за повреда на client от @mateo-berri в https://github.com/BerriAI/litellm/pull/39136</li>
+<li>feat(ui): добавете търсене към раздела Agent Hub и таблицата с администраторски агенти от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39155</li>
+<li>fix(anthropic): коригиране на response_format за claude-fable-5-1 на Vertex AI и Bedrock от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39184</li>
+<li>поправка: запазване на litellm_credential_name от LiteLLM Params JSON и запаметени идентификационни данни на портала се прикачват към прокси администратори от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39047</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39186</li>
+<li>тест: освободете тестовете за вграждане на форма на заявка на MockTransport от повторение на VCR от @mateo-berri в https://github.com/BerriAI/litellm/pull/39185</li>
+<li>fix(ui): изобразете панела с инструменти за регистрационни файлове с тематични жетони от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39129</li>
+<li>fix(proxy): по подразбиране max_idle_connection_lifetime до 60s на DB URL адреси от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39134</li>
+<li>fix(mcp): следвайте пагинацията на инструменти/списъци от сървъри нагоре по веригата от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39172</li>
+<li>fix(proxy): разрешаване на псевдоними на модел на рутер в /utils/supported_openai_params от @mateo-berri в https://github.com/BerriAI/litellm/pull/39000</li>
+<li>fix(azure): изравняване на комбинаторите на схеми на инструменти от най-високо ниво при завършвания на чат в Azure от @mateo-berri в https://github.com/BerriAI/litellm/pull/38870</li>
+<li>fix(bedrock): насочване на поточно предавани отговори-API изход през унифицираната мантинела от @mateo-berri в https://github.com/BerriAI/litellm/pull/38734</li>
+<li>fix(ui): скриване на възможностите за запис на модел от администраторски сесии само за преглед от @mateo-berri в https://github.com/BerriAI/litellm/pull/38872</li>
+<li>fix(cli): цитирайте кода на Claude apiKeyHelper за cmd.exe в Windows от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39174</li>
+<li>fix(logging): гарантира освобождаване на max_parallel_requests слот, когато стрийминг регистрирането е неуспешно от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39093</li>
+<li>feat(alerting): предупреждения за отслабване за прагове на дневни/месечни разходи на потребител и откриване на аномалии в разходите от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38438</li>
+<li>поправка (docker): добавете публично репо за apk на Wolfi към изображение по време на изпълнение от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39033</li>
+<li>fix(router): запазване на резервната поръчка на заявеното ниво на поръчка от @emerzon в https://github.com/BerriAI/litellm/pull/38969</li>
+<li>test(e2e): обхваща повторното изчакване при изчакване и резервния контекстен прозорец от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39197</li>
+<li>fix(budget): отхвърлете известни оценки над оставащия бюджет под fail_closed_budget_enforcement от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39214</li>
+<li>поправка: спрете изчистено екипно поле да блокира създаването на личен ключ от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39206</li>
+<li>тест: запишете местоположението на източника на всеки e2e тест в отчета на JUnit от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39209</li>
+<li>feat(router): отказ от антропна защита на /v1/messages от @tin-berri в https://github.com/BerriAI/litellm/pull/39157</li>
+<li>fix(proxy): докладвайте за поискания модел на Anthropic стрийминг message_start от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35816</li>
+<li>fix(helm): повторно използване на генерирания главен ключ Secret при надграждане на helm от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39219</li>
+<li>fix(mcp): докладвайте резултатите за всеки сървър в обобщени REST инструменти/списък от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39232</li>
+<li>fix(cost-map): повторете преходни грешки при извличане на зареждане и възстановете внедряванията на конфигурация, отпаднали от остаряла карта на разходите от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39230</li>
+<li>perf(scim): разрешаване на членове на група с една потребителска таблица, прочетена на член от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39228</li>
+<li>поправка (docker): инсталирайте bedrock-realtime extra в монолитни прокси изображения от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39223</li>
+<li>fix(aiohttp_transport): съпоставяне на транспортна вътрешна CancelledError към повторно опитваща се ConnectError от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39240</li>
+<li>fix(bedrock): gate Converse cachePoint emission on model prompt caching support by @tin-berri in https://github.com/BerriAI/litellm/pull/39210</li>
+<li>fix(datadog_llm_obs): изпращане на извиквания на инструменти, резултати от инструменти и кеш токени в собствените полета на DD от @tin-berri в https://github.com/BerriAI/litellm/pull/39222</li>
+<li>feat(prometheus): изложете позволените и използвани измервателни уреди за ключ и за отбор от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39236</li>
+<li>feat(scim): добавете списък със запазени места и обединете, така че засенчен акаунт да може да бъде излекуван от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39231</li>
+<li>поправка: нормализиране на специфични за доставчика полета за кеш маркери в използването на OTel v2 от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39202</li>
+<li>поправка: спиране на внедряването по подразбиране API ключови ограничения, изтичащи в заявки на доставчик от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39211</li>
+<li>fix(proxy): запазване на метаданни за регистриране на преминаване и dicts за model_info, когато обратните извиквания на екипа са свързани от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39216</li>
+<li>fix(guardrails): доставя блок modify_response като валиден SSE при поточно предаване на чат и отговори от @mateo-berri в https://github.com/BerriAI/litellm/pull/39036</li>
+<li>поправка (търсене): препращане на параметри на инструмента за търсене през рутера, пълно картографиране на паралелни параметри AI v1 от @jliounis в https://github.com/BerriAI/litellm/pull/37883</li>
+<li>fix(bedrock): спрете Converse да се срива при удостоверяване на токен на носител без идентификационни данни за SigV4 от @mateo-berri в https://github.com/BerriAI/litellm/pull/39166</li>
+<li>fix(policy_engine): прилагане на пренаписване на текст на конвейера post_call върху потоци от @mateo-berri в https://github.com/BerriAI/litellm/pull/39233</li>
+<li>поправка (docker): инсталирайте saml extra в litellm-backend изображение от @ojensen-berri в https://github.com/BerriAI/litellm/pull/39291</li>
+<li>fix(guardrails): стартирайте доставчиците само apply_guardrail в режим logging_only от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39297</li>
+<li>feat(gemini): цена за ден 0 за gemini-3.8-flash от @mateo-berri в https://github.com/BerriAI/litellm/pull/39340</li>
+<li>fix(vertex): избягвайте дублирането на пространството от имена на модел DeepSeek OCR от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39194</li>
+<li>feat(стрийминг): по подразбиране носи цена на окончателния отговор при поточно използване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39069</li>
+<li>fix(rerank): картографиране на грешки на доставчика с разрешения доставчик на синхронизиращи и асинхронни пътища от @mateo-berri в https://github.com/BerriAI/litellm/pull/39176</li>
+<li>test(e2e): прочетете свойствата на JUnit от реално събрания pytest елемент от @mateo-berri в https://github.com/BerriAI/litellm/pull/39246</li>
+<li>feat(proxy): конфигурируемо display_name за Anthropic-shaped /v1/модели, списък от @mateo-berri в https://github.com/BerriAI/litellm/pull/39238</li>
+<li>fix(helm): мащабирайте HPA на класическата диаграма при документираните 60 процента CPU от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35975</li>
+<li>fix(gemini): връща активирано съдържание за мислене по подразбиране от @mateo-berri в https://github.com/BerriAI/litellm/pull/39160</li>
+<li>поправка: изпълнете АКТУАЛИЗАЦИИ за синхронизиране на ключ на групата за достъп на записващото устройство, а не репликата за четене от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39128</li>
+<li>поправка (модели): одит на регистъра 2026-09-01: нива на openai в реално време и дълъг контекст, псевдоними на mistral, voyage, xai, fireworks, together, scaleway, azure ai, govcloud, azure gov, cloudflare whisper, дати на оттегляне от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39170</li>
+<li>поправка: приложете optional_pre_call_checks и отхвърлете неподдържаните настройки на рутера на /config/update от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39249</li>
+<li>fix(vector_stores): s3 вектори търсене на маршрутизатор байпас + rag query config drop + ui грешка поглъщане от @michelligabriele в https://github.com/BerriAI/litellm/pull/34788</li>
+<li>поправка (модели): ключ Azure DeepSeek V4 Flash 0731 от неговия Foundry каталог id от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39341</li>
+<li>fix(deps): повдигнете нивата на торнадо и pypdf за шест нови съвета от @mateo-berri в https://github.com/BerriAI/litellm/pull/39188</li>
+<li>fix(headroom): спрете повторното компресиране на извлеченото CCR съдържание в цикъла на инструмента client от @QuantumBreakz в https://github.com/BerriAI/litellm/pull/38591</li>
+<li>feat(agentcore-a2a): извличане на идентификатор на сесия по време на изпълнение от A2A message.contextId от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39371</li>
+<li>fix(proxy): споделяйте бюджетни броячи за модел в реплики чрез кеша на брояча на разходите от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39375</li>
+<li>fix(proxy-extras): дайте на Prisma migrate разгръщане на собствен бюджет за изчакване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39365</li>
+<li>fix(proxy): създаване на контейнер за маршрут и списък чрез внедрявания на model_list от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39220</li>
+<li>тест (изграждане): валидирайте договорите за колела за освобождаване от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39021</li>
+<li>рефактор (rust): извличане на домейн неутрално взаимодействие Python от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39026</li>
+<li>рефактор (rust): стандартизира основния тип грешка от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39331</li>
+<li>fix(ui): запазва пълния ARN по време на изпълнение на AgentCore във формуляр за редактиране на агент от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39382</li>
+<li>feat(ui): актуализирайте нивата на предварително зададени модели на OpenAI от @tin-berri в https://github.com/BerriAI/litellm/pull/39396</li>
+<li>fix(router): разрешаване на модела на сесията в реално време до маршрутизирано внедряване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36811</li>
+<li>поправка (сигурност): ограничаване и валидиране на качвания на файлове в /v1/files и /upload/logo от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39379</li>
+<li>feat(auth): прилагане на политика за конфигурируема парола и влизане само чрез SSO от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39381</li>
+<li>fix(agents): редактира секретни полета litellm_params от всички /v1/agents отговори от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39389</li>
+<li>fix(otel): печат Langfuse корен вход и изход от задачата за заявка от @mateo-berri в https://github.com/BerriAI/litellm/pull/39369</li>
+<li>fix(guardrails): проследяване и премахване на обратни извиквания на sibling президио при изтриване и актуализиране от @mateo-berri в https://github.com/BerriAI/litellm/pull/39271</li>
+<li>fix(spend): запазете обхвата на всяко разгръщане върху маркерите за инжектиране на кеш на шлюза от @mateo-berri в https://github.com/BerriAI/litellm/pull/39241</li>
+<li>fix(proxy/db): пазете предикатите на призмата от повдигане на TypeError под подиграван модул на призма от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39253</li>
+<li>fix(proxy): word база данни 503s според това дали грешката е преходна от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39256</li>
+<li>refactor(utils): премахване на мъртвия get_api_key доставчик-ключ резолвер от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39260</li>
+<li>feat(mcp): търсене на семантичен инструмент за родния MCP Gateway от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39404</li>
+<li>fix(logging): редактиране на параметрите на заявка за идентификационни данни от журнала за достъп на uvicorn от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39293</li>
+<li>feat(model_prices): добавете meta/muse-spark-1.3 и неговото ниво на сътрудник от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39417</li>
+<li>преработване (ядро): преместване на аудио транскрипция в ядро от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39126</li>
+<li>fix(proxy): изграждане на координация Redis от REDIS_* env vars безусловно от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39410</li>
+<li>тест: добавете интерактивна система за паритет Rust Python в https://github.com/BerriAI/litellm/pull/39419</li>
+<li>тест (прокси): проверете NO_DOCS/NO_REDOC/NO_OPENAPI ограничаване на всяка повърхност на документ от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39378</li>
+<li>test(bedrock): приемете рутера kwarg в фалшивото търсене в базата знания от @mateo-berri в https://github.com/BerriAI/litellm/pull/39420</li>
+<li>рефакторинг (python-мост): разделяне на маршрути и добавяне на споделена функция за проследяване от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39031</li>
+<li>корекция (python-мост): втвърдяване на границите на синхронизиране и асинхронно изпълнение от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39332</li>
+<li>рефактор (python-мост): деклариране на синхронизиращи и асинхронни маршрути веднъж от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39333</li>
+<li>feat(python): обединете Rust политиката за включване и свързване от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39334</li>
+<li>feat(router): добавете евристично v2 сложно маршрутизиране от @tin-berri в https://github.com/BerriAI/litellm/pull/39276</li>
+<li>fix(anthropic): надграждане на наследеното мислене до адаптивно на адаптивни само модели на Claude за чат, Bedrock Converse, Invoke, Vertex AI и Databricks от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39159</li>
+<li>fix(proxy): маркирайте бисквитки за сесия/SSO/SAML Защитете зад TLS-завършващ обратен прокси от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39391</li>
+<li>fix(bedrock): почитайте BEDROCK_MANTLE_API_BASE на bedrock/mantle съобщения и URL адреси за чат от @mateo-berri в https://github.com/BerriAI/litellm/pull/39364</li>
+<li>fix(bedrock): премахване на client_metadata от converse AdditionalModelRequestFields от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35967</li>
+<li>chore(techdebt): изчистете нов дълг от прозорците 2026-08-31 и 2026-09-01 от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39091</li>
+<li>fix(mcp): предварителен преглед на инструментите за ограничаване и тестване на връзката при изтичане на времето за изчакване и име на недостъпното нагоре по веригата от @mateo-berri в https://github.com/BerriAI/litellm/pull/38791</li>
+<li>fix(hosted_vllm): препращайте truncate_prompt_tokens при заявки за прекласиране от @mateo-berri в https://github.com/BerriAI/litellm/pull/39363</li>
+<li>fix(messages): пуснете cache_control ttl при преминаване на не-антропични /v1/messages от @mateo-berri в https://github.com/BerriAI/litellm/pull/39355</li>
+<li>fix(bedrock_mantle): пренасяне на идентификационни данни за AWS за заявка в завършвания на чат SigV4 подписване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39362</li>
+<li>feat(router): добавете хибриден класификатор, който отлага близо до границите на нива от @tin-berri в https://github.com/BerriAI/litellm/pull/39403</li>
+<li>поправка: възстановяване на резолвера за миграция v2 от блокирания при едновременно внедряване на миграция от @mateo-berri в https://github.com/BerriAI/litellm/pull/39187</li>
+<li>fix(ollama_chat): щамповане finish_reason tool_calls, когато извикванията на инструмента се предават поточно преди готовата част от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39010</li>
+<li>fix(router): насочете подагентите на Claude Code през сесийния рутер от @moe-berri в https://github.com/BerriAI/litellm/pull/39239</li>
+<li>fix(responses): запазване на инструментите за пространство на имена непокътнати, когато парапетът ги връща непроменени от @mateo-berri в https://github.com/BerriAI/litellm/pull/39366</li>
+<li>fix(vector-store): разрешаване на идентификационни данни за вграждане на заявка от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/38936</li>
+<li>test(e2e/ui): дайте на заредените потребители пароли, които преминават правилата за пароли по подразбиране от @mateo-berri в https://github.com/BerriAI/litellm/pull/39442</li>
+<li>fix(http_handler): спазва HTTP(S)_PROXY / NO_PROXY, когато force_ipv4 използва httpx транспорта от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39443</li>
+<li>fix(proxy): спрете изтичането на подробности за вътрешни изключения към clients от @yassin-berriai в https://github.com/BerriAI/litellm/pull/39380</li>
+<li>поправка (guardrails): режим на препращане и параметри за стрийминг към манипулатора на crowdstrike_aidr от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39317</li>
+<li>fix(mcp): прехвърляне на времето за свързване на OBO преди полет на разрешените сървъри на ключа от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39447</li>
+<li>fix(responses): запазване на заглавките на отговора на доставчика в обратни извиквания за поточно регистриране от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38131</li>
+<li>fix(mcp): огражда запис на изходящ токен срещу припокриващо се обезсилване от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35398</li>
+<li>feat(cli): попълнете предварително SSO кода за потвърждение в браузъра, когато проксито го позволява от @mateo-berri в https://github.com/BerriAI/litellm/pull/39428</li>
+<li>fix(ui): пагиниране на регистрационните файлове на заявките по групи сесии от страна на сървъра от @tin-berri в https://github.com/BerriAI/litellm/pull/39257</li>
+<li>feat(proxy): сервирайте каталога с предварително зададени автоматични рутери по време на изпълнение от @tin-berri в https://github.com/BerriAI/litellm/pull/39412</li>
+<li>документи: дефинирайте структурата на колана Rust Python от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39456</li>
+<li>fix(guardrails): незабавно приложете PUT /guardrails/{id} към обслужващия работник и отхвърлете невалидни конфигурации с 422 от @mateo-berri в https://github.com/BerriAI/litellm/pull/38877</li>
+<li>тест (отговори): очаквайте 404 OpenAI сега да се върне за неизвестен модел от @mateo-berri в https://github.com/BerriAI/litellm/pull/39457</li>
+<li>fix(guardrails): пропускайте стрийминг guardrail кръгове, които повторно сканират изчистения изход от @mateo-berri в https://github.com/BerriAI/litellm/pull/39386</li>
+<li>поправка: запазване на litellm за импортиране на Python 3.10 и защита на импортирането на 3.11-only при въвеждане в CI от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39448</li>
+<li>fix(proxy): синхронизирайте идентификаторите на SpendLogs и сесиите за обратно извикване, когато заявката няма такива от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39450</li>
+<li>feat(router): резервен резервен вариант за защита-отказ на генерични вериги, когато не съществува списък с правила за съдържание от @tin-berri в https://github.com/BerriAI/litellm/pull/39274</li>
+<li>feat(azure): поддържа верига от идентификационни данни за съхранение от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39229</li>
+<li>chore(crowdstrike): очаквайте дедуплираното сканиране в края на потока в теста за каданс на crowdstrike от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39467</li>
+<li>fix(model_armor): обработва антропни съобщения и потоци от отговори в post_call от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39181</li>
+<li>тест: добавете OCR python-to-rust тестова книга за паритет (WIP) в https://github.com/BerriAI/litellm/pull/39434</li>
+<li>feat(complexity_router): отмяна на модалността за включване на запазен щифт за афинитет на сесия от @tin-berri в https://github.com/BerriAI/litellm/pull/39454</li>
+<li>feat(datadog_llm_obs): размери на етикета на разходите, полета за решение на рутера, метрика на токена за разсъждение, стробиране за редактиране от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39402</li>
+<li>тест (rust-python-сбруя): свържете съществуващите e2e SDK тестове към матрицата в https://github.com/BerriAI/litellm/pull/39463</li>
+<li>fix(mcp): никога не обменяйте виртуалния ключ LiteLLM като обектен токен нагоре по веригата от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39446</li>
+<li>тест: добавете паритетно покритие на трансформация на mistral ocr в https://github.com/BerriAI/litellm/pull/39482</li>
+<li>test(vector-store): приемете embedding_executor в Bedrock KB hook fake handler от @mateo-berri в https://github.com/BerriAI/litellm/pull/39472</li>
+<li>refactor(s3_vectors): вграждане на заявки за търсене чрез изпълнителя на споделения векторен магазин от @mateo-berri в https://github.com/BerriAI/litellm/pull/39474</li>
+<li>fix(xai): таксувайте от отчетите за разходите xAI, вместо да ги преизчислите (вътрешно копие на #36281) от @mateo-berri в https://github.com/BerriAI/litellm/pull/39441</li>
+<li>feat(ui): добавете 1M контекстен автоматичен рутер, предварително зададен от @tin-berri в https://github.com/BerriAI/litellm/pull/39490</li>
+<li>fix(ui): спрете организацията и моделите за нулиране на формуляр за създаване на екип от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39476</li>
+<li>fix(ui): прочетете предварително зададения каталог по време на изпълнение в тестовете на таблото за управление от @tin-berri в https://github.com/BerriAI/litellm/pull/39478</li>
+<li>fix(sso): разрешаване на претенциите за многозначна роля към роля с най-високи привилегии от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39480</li>
+<li>fix(guardrail): hide-secrets редактиране на детската площадка и телеметрия на парапета от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39398</li>
+<li>fix(test): пуснете дублиращия се аргумент embedding_executor във фалшивия манипулатор на Bedrock KB от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39502</li>
+<li>fix(ui): запазва състоянието на списъка с виртуални ключове в URL адреса, така че да оцелее при напускане на страницата от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39481</li>
+<li>fix(proxy): 404 изтриване на идентификационни данни, което не съответства на нищо, и повдигане вместо връщане от @eeshsaxena в https://github.com/BerriAI/litellm/pull/36260</li>
+<li>fix(proxy-extras): прекарвайте само опит за мигриране-разгръщане, когато пропускът не е напреднал от @mateo-berri в https://github.com/BerriAI/litellm/pull/39506</li>
+<li>feat(cli): активирайте откриването на модел на шлюз на Claude Code по подразбиране в lite claude от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39445</li>
+<li>поправка (docker): пренасочване на времето за изпълнение на nginx към 1.31.5-alpine3.24 и пин дайджест от @rakeshrepository в https://github.com/BerriAI/litellm/pull/39561</li>
+<li>корекция: 1.99.0-rc2 партида грешка в потребителския интерфейс (празна организация при създаване на ключ, пагиниране на сесия, преименуване/изтриване на група за достъп) от @mateo-berri в https://github.com/BerriAI/litellm/pull/39436</li>
+<li>feat(автоматичен рутер): поддържане на опит за мотивиране на класификатора от @moe-berri в https://github.com/BerriAI/litellm/pull/39372</li>
+<li>fix(ui): замества въвеждането на URL с подробности за ключа, когато виртуален ключ се завърта от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39471</li>
+<li>тест (изчакване): изчакване срещу локалната фалшива крайна точка вместо api.openai.com от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39583</li>
+<li>тест (връзка): добавете паритет на OCR със стратегии за миграция от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/38765</li>
+<li>fix(databricks): премахване на thinking_blocks и reasoning_content от изходящи съобщения от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39409</li>
+<li>тест(ocr): закрепване на доставчика на записи в сбруята за миграция от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39425</li>
+<li>feat(ui): регистрационни файлове на искане за набор от страници чрез проследяване на сесия от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38794</li>
+<li>fix(proxy/db): превежда libpq sslrootcert и verify-* в строгите TLS параметри на Prisma от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39563</li>
+<li>fix(agents): запазете публикувания агент в public_agent_groups от @mateo-berri в https://github.com/BerriAI/litellm/pull/39554</li>
+<li>fix(mcp): обхват позволява всички сървъри на виртуални ключове от @tin-berri в https://github.com/BerriAI/litellm/pull/39531</li>
+<li>fix(team): генерирайте идентификатори на екипи за празен вход от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39571</li>
+<li>fix(bedrock_mantle): спрете да пускате инструмента за web_search на /v1/responses от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/35987</li>
+<li>скучна работа: bump litellm-enterprise 0.1.63 -&gt; 0.1.64, litellm-proxy-extras 0.4.92 -&gt; 0.4.93 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39595</li>
+<li>fix(images): пренасочване на поддържани от gpt-image параметри като фон към OpenAI и Azure от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39525</li>
+<li>fix(proxy): връща постоянно членство в екип от /user/new, така че първото влизане в CLI получава отбора по подразбиране от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39545</li>
+<li>fix(spend_tracking): добавете missing_session_id: пропуснете да оставите SpendLogs.session_id null без client сесия от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39458</li>
+<li>корекция: спиране на изчистено поле за организация от неуспешно създаване на ключ от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39316</li>
+<li>fix(ui): показване на MCP сървъри и агенти, наследени от групи за достъп в преглед на екип от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39215</li>
+<li>fix(proxy): изложете конфигуриран режим за модели на автоматичен рутер от @moe-berri в https://github.com/BerriAI/litellm/pull/39619</li>
+<li>fix(ui): обобщено използване на сесиен токен в таблицата с регистрационни файлове от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39598</li>
+<li>fix(cost): приложете off_peak_pricing в калкулатора на разходите на dashscope от @mateo-berri в https://github.com/BerriAI/litellm/pull/39592</li>
+<li>test(bedrock): пуснете EOL cohere.command-r-plus-v1:0 от local_testing от @mateo-berri в https://github.com/BerriAI/litellm/pull/39608</li>
+<li>fix(openai): използване на поток по подразбиране на PrivateLink и регионални api.openai.com хостове от @mateo-berri в https://github.com/BerriAI/litellm/pull/39614</li>
+<li>fix(proxy): пуснете anthropic-beta на маршрута за преброяване на жетони за преминаване на Vertex от @mateo-berri в https://github.com/BerriAI/litellm/pull/39597</li>
+<li>fix(headroom): разрешаване на извличане на CCR при стрийминг /v1/responses от @mateo-berri в https://github.com/BerriAI/litellm/pull/38808</li>
+<li>fix(openai): мост gpt-5.4+ извиквания на инструмента към /v1/responses на всеки api.openai.com хост от @mateo-berri в https://github.com/BerriAI/litellm/pull/39587</li>
+<li>fix(router): фиксирайте JWT-автентифицирани обаждащи се по потребителски идентификатор в deployment_affinity от @mateo-berri в https://github.com/BerriAI/litellm/pull/39594</li>
+<li>fix(cost): bill bedrock_mantle търсене в мрежата при $12 за 1k заявки, използвайки отчетения брой на Bedrock от @mateo-berri в https://github.com/BerriAI/litellm/pull/39610</li>
+<li>fix(azure_ai): не прекласифицирайте внедряванията на Foundry като azure доставчик от @mateo-berri в https://github.com/BerriAI/litellm/pull/38975</li>
+<li>fix(vector_stores): само векторните списъци съхраняват обаждащия се е предоставен от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39612</li>
+<li>feat(models): добавете цени и метаданни на gpt-6-astra от @mateo-berri в https://github.com/BerriAI/litellm/pull/39622</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39593</li>
+<li>feat(router): ограничавайте heuristic_v2 автоматичните маршрутизатори до един без функцията за лиценз auto_router от @tin-berri в https://github.com/BerriAI/litellm/pull/39468</li>
+<li>fix(ui): изчистване на агенти при актуализиране на разрешения за екип от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39600</li>
+<li>fix(auto_router): таксувайте вграждането на маршрута към ключа и екипа на обаждащия се от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39532</li>
+<li>test(router): покриване на get_configured_mode, така че router_code_coverage да минава през @mubashir1osmani в https://github.com/BerriAI/litellm/pull/39630</li>
+<li>поправка: третиране на имената на gpt-6 като семейството на заявки gpt-5 в OpenAI и Azure конфигурации от @mateo-berri в https://github.com/BerriAI/litellm/pull/39631</li>
+<li>fix(prompts): въведете регистъра на подканите в паметта по среда от @mateo-berri в https://github.com/BerriAI/litellm/pull/38440</li>
+<li>fix(ui): нека полето за търсене на вътрешни потребители съвпада с user_id, както и имейл от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39604</li>
+<li>тест(отговори): обвързва фоновия поток, анулирайте e2e, така че сривът нагоре по веригата прескача бързо от @mateo-berri в https://github.com/BerriAI/litellm/pull/39617</li>
+<li>fix(vertex): добавете версията API към безверсионните маршрути на проекта на Vertex passthrough от @mateo-berri в https://github.com/BerriAI/litellm/pull/39625</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39648</li>
+<li>fix(spend_tracking): ключът /v1/messages изразходва редове за msg_ id на client, получен от @mateo-berri в https://github.com/BerriAI/litellm/pull/39511</li>
+<li>ci(rust): изградете и тествайте сървърната функция на ai-gateway от @mateo-berri в https://github.com/BerriAI/litellm/pull/39493</li>
+<li>ci(ui): стартирайте проверката на изграждането на потребителския интерфейс през етапа на създаване на потребителски интерфейс на изображението от @mateo-berri в https://github.com/BerriAI/litellm/pull/39496</li>
+<li>fix(proxy): анализира цифровите полета от няколко части на /v1/images/edits обратно в числа от @mateo-berri в https://github.com/BerriAI/litellm/pull/39510</li>
+<li>fix(guardrails): премахване на картографирането на глобалния превод на модула, което изтече между тестовете от @mateo-berri в https://github.com/BerriAI/litellm/pull/39543</li>
+<li>feat(azure_ai): добавете grok-4.6 към картата на разходите на модела от @mateo-berri в https://github.com/BerriAI/litellm/pull/39426</li>
+<li>поправка: прикачете резултати от търсенето на векторно хранилище, когато парапет е регистриран от @mateo-berri в https://github.com/BerriAI/litellm/pull/38984</li>
+<li>fix(proxy): спрете да поставяте литералния низ &quot;None&quot; в полезни натоварвания за грешки от @mateo-berri в https://github.com/BerriAI/litellm/pull/39521</li>
+<li>fix(router): запазете навигационните трохи за повторен опит на заявка и извън моментната снимка на заявката от @mateo-berri в https://github.com/BerriAI/litellm/pull/39491</li>
+<li>fix(vector-stores): преживейте неуспешно търсене на векторен магазин в куката за завършване на чат от @mateo-berri в https://github.com/BerriAI/litellm/pull/39495</li>
+<li>fix(utils): редактиране на идентификационни данни kwargs от реда за заявка set_verbose от @mateo-berri в https://github.com/BerriAI/litellm/pull/39526</li>
+<li>fix(bedrock): пропуснете веригата на идентификационните данни на SigV4, когато токен на носител е конфигуриран от @mateo-berri в https://github.com/BerriAI/litellm/pull/39411</li>
+<li>fix(proxy-extras): убийте цялата група процеси Prisma, когато команда изтече от @mateo-berri в https://github.com/BerriAI/litellm/pull/39466</li>
+<li>fix(rag): препратете параметрите на управлявания векторен магазин към извикването за търсене от @mateo-berri в https://github.com/BerriAI/litellm/pull/39452</li>
+<li>fix(utils): редактиране на идентификационни данни, вложени в extra_body на подробния ред за допълнителни параметри от @mateo-berri в https://github.com/BerriAI/litellm/pull/39538</li>
+<li>корекция (контейнери): предаване на състоянието на грешката нагоре през и препращане на параметри за страниране на списък от @mateo-berri в https://github.com/BerriAI/litellm/pull/39464</li>
+<li>fix(anthropic_messages): ключови мостови редове за поточно предаване на поточно предавано msg_ id от @mateo-berri в https://github.com/BerriAI/litellm/pull/39541</li>
+<li>fix(helm): изобразете ingress-nginx съвместими типове пътища чрез ingress.controller от @mateo-berri в https://github.com/BerriAI/litellm/pull/39465</li>
+<li>поправка (кеш): използвайте синхронизирайте Redis групови четения от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39358</li>
+<li>fix(guardrails): изградете отново мантинелата на обслужващия работник на PUT, вместо да я закърпите на място от @mateo-berri в https://github.com/BerriAI/litellm/pull/39243</li>
+<li>тест (отборна надпревара): изчакайте pg_locks вместо фиксиран сън от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39611</li>
+<li>fix(agents): скриване на агенти от неадминистратори, които никога не са им били предоставени от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39636</li>
+<li>fix(team_endpoints): спира частично /team/update от изтриване на метаданните на екипа от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36328</li>
+<li>тест (рутер): покриване на търсене в конфигуриран режим от @moe-berri в https://github.com/BerriAI/litellm/pull/39634</li>
+<li>fix(responses): шифровайте идентификатора на отговора на всяко поточно събитие от @mateo-berri в https://github.com/BerriAI/litellm/pull/39534</li>
+<li>fix(mcp): разрешаване на крайни точки на OAuth брокер чрез server_id с проверки за IP достъп от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39432</li>
+<li>feat(proxy): наложете изолация на екипа за пакетни идентификатори във формат на доставчика и изходни файлове от @yuneng-berri в https://github.com/BerriAI/litellm/pull/33536</li>
+<li>fix(mcp): премахване на схемата за входящо удостоверяване без значение на малки и големи букви преди обмен на токени от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39346</li>
+<li>fix(mcp): нормализиране на схематичен authentication_token на v2 и OpenAPI статичните пътища от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39345</li>
+<li>fix(docker): съответства на USE_DDTRACE без значение за главни и малки букви и маршрут build_from_pip през prod_entrypoint.sh от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39344</li>
+<li>perf(auth): пропуснете търсенето в DB за разрешение за обект, когато няма векторни магазини, поискани от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39347</li>
+<li>поправка (кеширане): не изключвайте прекъсвача redis при кратки периоди на изчакване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38999</li>
+<li>fix(access_groups): извличане на прикачени екипи от таблицата на отбора и отхвърляне на неизвестни идентификатори на екипи от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39218</li>
+<li>тест (рутер): пуснете дубликат get_configured_mode тест неуспешен ruff F811 от @mateo-berri в https://github.com/BerriAI/litellm/pull/39659</li>
+<li>feat(cost): почитайте разсъжденията на off_peak_pricing и процентите за създаване на кеш от @mateo-berri в https://github.com/BerriAI/litellm/pull/39635</li>
+<li>fix(openai): mint токени за самоличност на натоварване за PrivateLink и регионални api.openai.com хостове от @mateo-berri в https://github.com/BerriAI/litellm/pull/39652</li>
+<li>feat(ui): намерете редове по поставен ID на ключове, агенти, памет, одит и журнали за заявки от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39661</li>
+<li>test(proxy-extras): фалшив run_prisma вместо subprocess.run в пакета за мигриране на внедряване от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39669</li>
+<li>fix(scim): резервен вариант на отбора по подразбиране при създаване и запазване на членства, когато PUT /Users няма групи от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39623</li>
+<li>fix(router): инструменти за преброяване и антропна системна подкана в контекстен прозорец за проверка преди повикване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39663</li>
+<li>test(proxy-extras): пренасочете снопа за мигриране-разгръщане към run_prisma шев от @mubashir1osmani в https://github.com/BerriAI/litellm/pull/39673</li>
+<li>perf(spend): група /spend/logs обобщение по дни в Postgres вместо на ред Prisma group_by от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39351</li>
+<li>fix(proxy): приложете местоположение по подразбиране_vertex_config, преди да създадете основния URL адрес за преминаване на Vertex от @mateo-berri в https://github.com/BerriAI/litellm/pull/39662</li>
+<li>fix(anthropic_endpoints): връща антропен тип: плик за грешки за /v1/messages грешки от @mateo-berri в https://github.com/BerriAI/litellm/pull/39037</li>
+<li>feat(ui): конфигурирайте афинитета на сесията на автоматичен рутер TTL от @tin-berri в https://github.com/BerriAI/litellm/pull/39679</li>
+<li>perf(mcp): кеш SSO удостоверение за идентичност чете по пътя ID-JAG от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39348</li>
+<li>тест(e2e): съответства на контейнера за търсене на вътрешни потребители, изпратен от #39604 от @mateo-berri в https://github.com/BerriAI/litellm/pull/39678</li>
+<li>fix(ui): превъртете редовете на администраторската таблица вътре в таблицата вместо страницата от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39684</li>
+<li>fix(router): изгонване на стари глобални записи на pattern_router при upsert/delete от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39664</li>
+<li>поправка (кеширане): поддържане на таймаут на възел от принудително повторно стартиране на топология за целия клъстер на redis-py 8.x от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39349</li>
+<li>поправка (регистриране): блокираните заявки вече не отчитат guardrail_status=успех в конфигурации с няколко парапета от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39596</li>
+<li>корекция (снежинка): нормализиране на формите на искане на Cortex Claude от @tin-berri в https://github.com/BerriAI/litellm/pull/39453</li>
+<li>feat(proxy): контрол за допускане на работник, който отхвърля излишните заявки с 503 от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39352</li>
+<li>fix(proxy): излъчва SSE keepalive на опашка, rag, azure passthrough, чат за използване и потоци за обогатяване на правила от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39273</li>
+<li>fix(azure): ограничава веригата на идентификационните данни за съхранение до самоличности за разполагане от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39637</li>
+<li>fix(model_checks): премахване на маршрути със заместващи символи като bedrock/* от /v1/models от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/31731</li>
+<li>fix(mcp): преди полет идентификационните данни на ID-JAG на транспортния ръб от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35392</li>
+<li>feat(caching): добавете semantic_cache_scope за изолиране на семантични кеш удари за краен потребител от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39590</li>
+<li>feat(ui): добавете автоматична настройка на един click от @moe-berri в https://github.com/BerriAI/litellm/pull/39693</li>
+<li>fix(ci): pin setup-uv към v10.0.1 от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39111</li>
+<li>рефактор (тестове): преструктуриране на rust python около дефинициите на стратегията от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39628</li>
+<li>test(ocr): пълен Rust модулен тест паритет от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39689</li>
+<li>постижение: страница на таблицата на публичния модел хъб от /public/v1/model_hub, запазвайки всеки филтър от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39691</li>
+<li>рефакторинг (rust): извлечете конфигурационен контейнер от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39706</li>
+<li>feat(python): преименувайте разпространението на Rust API от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39704</li>
+<li>поправка: възстановете съвместимостта на Python и тествайте 3.10 през 3.14 от @yujonglee-berri в https://github.com/BerriAI/litellm/pull/39399</li>
+<li>поправка (проследяване на разходите): запазвайте ключовете за партидни разходи, които могат да се присъединят след порта за произход v1.99 от @mateo-berri в https://github.com/BerriAI/litellm/pull/39568</li>
+<li>тест: поправете четири хронично неуспешни CI теста от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39770</li>
+<li>feat(team): отчетете разходите за потребител в рамките на екип за JWT трафик от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39771</li>
+<li>feat(router): добавете прекъсвач на класификатора от @moe-berri в https://github.com/BerriAI/litellm/pull/39701</li>
+<li>ci: докладвайте за всеки неуспешен тест в задача, вместо да спирате на първия от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39772</li>
+<li>тест (кеширане): карайте redis да избухне на часовника, а не asyncio.wait_for от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39773</li>
+<li>fix(ui): затягане на сървърно пагиниран индекс на страница DataTable, когато rowCount се свива от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39776</li>
+<li>feat(mcp): използвайте x-mcp-&lt;access_group&gt;-* заглавки като идентификационни данни по подразбиране нагоре за членовете на групата от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39717</li>
+<li>fix(ui): пагиниране на използването на потребител със споделения долен колонтитул на DataTable от страна на сървъра от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39682</li>
+<li>fix(proxy): регистрирайте грешките в средата на потока /v1/messages като грешки с частично използване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39589</li>
+<li>fix(cost): почитайте off_peak_pricing в калкулаторите на fireworks_ai и perplexity от @mateo-berri в https://github.com/BerriAI/litellm/pull/39632</li>
+<li>fix(organization): изчистване на бюджетните ограничения на организацията, когато PATCH /organization/update изпраща null от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39670</li>
+<li>fix(organization): отхвърлете отрицателни лимити и unparseable budget_duration на PATCH /v2/organization от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39793</li>
+<li>feat(organization): изложете PATCH /v2/organization/{organization_id} в схемата OpenAPI от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39794</li>
+<li>поправка (автоматичен рутер): маршрутизирайте 1M сложно ниво към GPT Sol от @tin-berri в https://github.com/BerriAI/litellm/pull/39797</li>
+<li>fix(bedrock_mantle): закрепете MANTLE_HOST_RE, така че персонализираните хостове на Mantle да се почитат от @mateo-berri в https://github.com/BerriAI/litellm/pull/39361</li>
+<li>fix(health): тествайте test_connection с идентификационните данни имената на заявката от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39801</li>
+<li>fix(router): обвързана латентност на класификатора на автоматичен рутер от @moe-berri в https://github.com/BerriAI/litellm/pull/39696</li>
+<li>fix(ui): приемете всяко име на група за маршрутизиране, което бекендът приема от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39807</li>
+<li>fix(model_prices): проверен одит на регистъра, каталог Databricks Sep-2026, ценообразуване на изображения в реално време, дати на оттегляне от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39388</li>
+<li>fix(jwt): обезсилва кеша за картографиране на JWT ключ на /key/regenerate от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39808</li>
+<li>fix(complexity_router): върнете се към жив партньор, когато избраният модел на ниво е напълно охладен от @tin-berri в https://github.com/BerriAI/litellm/pull/39675</li>
+<li>feat(guardrails): навийте Bedrock guardrail цена за използване брояч от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39196</li>
+<li>fix(auto_router): извличане на дефиниции на нива в редактиращ редактор от @tin-berri в https://github.com/BerriAI/litellm/pull/39688</li>
+<li>fix(proxy): разпознава голия хедър x-session-id на opencode за афинитет на сесията от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39802</li>
+<li>feat(cli): синхронизирайте OpenCode модели от /v1/models в олекотен отворен код от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39789</li>
+<li>поправка (проследяване на разходите): запазвайте имената на ключовете на вътрешните акаунти за услуги четими в регистрационните файлове за разходи от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39572</li>
+<li>fix(anthropic): никога не носете cache_control върху преведени мислещи блокове от @moe-berri в https://github.com/BerriAI/litellm/pull/39815</li>
+<li>fix(responses/mcp): запазване на последващите обаждания без състояние, когато store=false от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/36575</li>
+<li>fix(router): разрешаване на retry_policy чрез йерархия на изключения, добавяне на ServiceUnavailableErrorRetries и DefaultRetries от @shivamrawat1 в https://github.com/BerriAI/litellm/pull/35853</li>
+<li>fix(headroom): обвързва /v1/compress и /v1/retrieve повикванията с таймаут от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39527</li>
+<li>feat(vector_stores): добавете MongoDB доставчик на векторно хранилище за Atlas и самоуправлявани внедрявания от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39811</li>
+<li>fix(fireworks_ai): разрешаване на tool_choice и поддръжка на мотиви за кратки имена на модели от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39763</li>
+<li>fix(datadog_llm_obs): запазване на записа за одит на парапета при редактиране на съобщения от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39702</li>
+<li>fix(proxy): обезсилва брояча на разходите на крайния потребител и кеша при нулиране на бюджета (#39726) от @amasen02 в https://github.com/BerriAI/litellm/pull/39729</li>
+<li>fix(proxy): премахване на всеки квалификатор на TypedDict преди откриване на числово поле от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39780</li>
+<li>fix(bedrock): спрете да изпращате дефиниции на инструмента toolConfig към предпазните парапети при преминаване от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39281</li>
+<li>feat(shadow_eval): съдете завоите на извикване на инструменти, вместо да ги изпускате или правите грешки от @moe-berri в https://github.com/BerriAI/litellm/pull/39818</li>
+<li>feat(router): автоматично ескалиране на затруднени сложност-рутер задачи от @moe-berri в https://github.com/BerriAI/litellm/pull/39809</li>
+<li>fix(team_endpoints): нека member_delete изчисти екип, оставен в потребителския ред от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/38703</li>
+<li>feat(cost-map): добавете azure/gpt-6-astra и azure/us/gpt-6-astra Foundry ценообразуване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39827</li>
+<li>feat(complexity_router): нека класификаторът на LLM види изображения на заявка от @tin-berri в https://github.com/BerriAI/litellm/pull/39825</li>
+<li>feat(access-groups): разрешаване на имената на ресурсите при отговорите на групата за достъп от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39822</li>
+<li>fix(datadog_llm_obs): запазване на guardrail_cost_by_unit на редактирани участъци от @mateo-berri в https://github.com/BerriAI/litellm/pull/39848</li>
+<li>test(store_model_in_db): потвърдете договора 400 в теста на журнала за разходи на неизвестен модел от @mateo-berri в https://github.com/BerriAI/litellm/pull/39842</li>
+<li>feat(cli): добавете доклад за сесията <code>lite debug claude</code> и /debug-lite команда за наклонена черта от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39435</li>
+<li>тест: deflake JWT tamper, fuzzy picker, tag routing, liveliness, redis stall burst и тестове за прекъсване преди извършване от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39306</li>
+<li>feat(otel): маркирайте litellm.request.route върху обхвата на повикванията на LLM от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39698</li>
+<li>feat(shadow_eval): обхват на задание за моделиране на групи, ANDed с неговия ключ, екип и потребителски цели от @tin-berri в https://github.com/BerriAI/litellm/pull/39828</li>
+<li>тест (e2e/партиди): заявете анулиране на партида Bedrock и списък в жизнения цикъл от @mateo-berri в https://github.com/BerriAI/litellm/pull/39847</li>
+<li>рефакторинг: изчистване на нов технологичен дълг от последните 24 часа (2026-09-03, 2026-09-04) от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39518</li>
+<li>преработване (въвеждане): изрязване на 1397 всякакви грешки в 183 бекенд файла от @mateo-berri в https://github.com/BerriAI/litellm/pull/39461</li>
+<li>fix(responses): декодиране на схеми на инструменти за низове JSON преди изпращане до доставчика от @tin-berri в https://github.com/BerriAI/litellm/pull/39844</li>
+<li>feat(helm): изобразяване на nodeSelector, толеранси и афинитет върху компонентните миграции на диаграми Работа от @mateo-berri в https://github.com/BerriAI/litellm/pull/39843</li>
+<li>fix(mcp): нека config.yaml MCP сървърите пинват server_id от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39286</li>
+<li>feat(табло за управление): конфигуриране на въвеждане на визия на класификатора от @tin-berri в https://github.com/BerriAI/litellm/pull/39840</li>
+<li>fix(partches): регистрирайте собствеността за всеки път за създаване на партида от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39810</li>
+<li>fix(proxy): задайте прохода на OpenAI websocket зад изрично включване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39841</li>
+<li>fix(ui): върнете бюджета за влакна на вградения обект обратно под неговия таван от @mateo-berri в https://github.com/BerriAI/litellm/pull/39856</li>
+<li>поправка (в реално време): препредайте уебсокета нагоре по веригата близо до client, вместо да виси от @mateo-berri в https://github.com/BerriAI/litellm/pull/39851</li>
+<li>feat(router): измерване на нивото на автоматичен рутер и бързо персонализиране спрямо функцията за лиценз auto_router от @tin-berri в https://github.com/BerriAI/litellm/pull/39674</li>
+<li>fix(shadow_eval): оразмерете горната граница на изхода на съдията за съдия, който разсъждава от @moe-berri в https://github.com/BerriAI/litellm/pull/39817</li>
+<li>feat(organization): изложете PATCH /v2/organization/{organization_id} в спецификацията на OpenAPI от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39672</li>
+<li>fix(ui): направете странирането на таблицата на потребителския интерфейс на администратора да зачита избрания размер на страницата от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39680</li>
+<li>скучна работа: bump litellm-enterprise 0.1.64 -&gt; 0.1.65, litellm-proxy-extras 0.4.93 -&gt; 0.4.94 от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39912</li>
+<li>test(e2e): поправете сондата за готовност със заместващи символи и твърдението за семантичен автоматичен маршрутизатор от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39804</li>
+<li>fix(guardrails): записва информация за предпазната парапет за недекорирани персонализирани замени на apply_guardrail от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39727</li>
+<li>feat(responses): уважение към supported_endpoints /v1/responses за включване за OpenAI-съвместими внедрявания от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39725</li>
+<li>fix(router): задръжте max_parallel_requests слота, докато стрийминг отговорът бъде изчерпан или затворен от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39859</li>
+<li>fix(proxy): повторете мъртвите блокировки и пренаредете журналите за изразходване на всяка грешка при запис в DB от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39883</li>
+<li>fix(mcp): отхвърлете URL идентификационни данни за липса на удостоверяване от @tin-berri в https://github.com/BerriAI/litellm/pull/39926</li>
+<li>fix(hide-secrets): спрете редактирането на доброкачествени идентификатори от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39879</li>
+<li>perf(регистриране): сканиране на големи base64 полезни натоварвания за отрязване на журнала извън цикъла на събития от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39890</li>
+<li>fix(proxy): направете пътя на невалидния модел 403 евтин при множество отхвърляния от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39892</li>
+<li>тест(e2e): покриване на Anthropic /chat/completions поточно предаване и извиквания на инструменти от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39916</li>
+<li>fix(router): координирайте манипулаторите на async и sync error в останалите сайтове за повикване на рутер от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39887</li>
+<li>fix(cloudzero): изведете ежедневна партидна схема от всеки ред от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39871</li>
+<li>fix(cloudzero): запазване на късни тагове за ресурси от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39873</li>
+<li>feat(ui): подробности за предпазния парапет с дълбока връзка с ?guardrail= на страници за предпазни парапети от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39930</li>
+<li>тест: поправете два CI теста, повредени от умишлени промени от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39932</li>
+<li>feat(terraform/gcp): режим само на зависимости и донесете своя собствена мрежа за GKE от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39695</li>
+<li>тест(e2e): обхваща Anthropic и OpenAI бързо кеширане, вграждания на Cohere и прехвърляне на чат /openai с разходи от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39920</li>
+<li>test(e2e): нулиране на разходи за покриване на ключове, регенериране на гратисен период и предоставяне на llm_api_routes от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39917</li>
+<li>test(e2e/ui): изберете 50 реда на страница, преди да потвърдите препълването на таблиците на етикетите и моделния център от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39934</li>
+<li>feat(auto-router): отделяне на компресията между решението за маршрутизиране и извикването на модела от @moe-berri в https://github.com/BerriAI/litellm/pull/39823</li>
+<li>feat(mcp): подновете съхраненото твърдение за самоличност на SSO зад ID-JAG от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35401</li>
+<li>feat(mcp): предупреждава, когато сървър oauth2_id_jag изпревари улавянето на твърденията на доставчика на SSO от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35394</li>
+<li>Perf: lazy-load SDK символи, така че import litellm остава под 60 MB RSS от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39121</li>
+<li>test(e2e): покриване на presidio post_call, tool_permission и weave logging клетки от @yucheng-berri в https://github.com/BerriAI/litellm/pull/39279</li>
+<li>fix(ci): предоставяне на pull_requests за писане за репортер на колело за освобождаване от @cursor[bot] в https://github.com/BerriAI/litellm/pull/39922</li>
+<li>feat(guardrails): добавете неблокиращ флаг() присъда към потребителски код guardrails от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39728</li>
+<li>feat(proxy): обслужва Prometheus /метрики от отделен процес чрез --prometheus_metrics_port от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39889</li>
+<li>fix(mcp): сканиране и маскиране на аргументите за извикване на MCP инструмента в унифицирани предпазни парапети от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35142</li>
+<li>fix(proxy): отхвърлете двусмислени ключове за име или псевдоним в mcp_tool_permissions при запис от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39947</li>
+<li>тест(e2e): предаване на по-дълъг /v1/messages отговор, така че щифтът за делта-броене да има марж от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39946</li>
+<li>feat(ui): покажете единиците за използване на парапета и цената на монитора на Guardrails от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39853</li>
+<li>fix(ui): показване на индиректно предоставени и ключови MCP сървъри в матрицата на инструмента от @yassin-berriai в https://github.com/BerriAI/litellm/pull/35154</li>
+<li>тест (e2e): докажете кеширане на контекста на Vertex при първото студено повикване и в реда за изразходване от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39938</li>
+<li>feat(ocr): добавете поддръжка на Cohere Parse за cohere и azure_ai от @mateo-berri в https://github.com/BerriAI/litellm/pull/39862</li>
+<li>fix(proxy): запазете разходите за парапети в разходите за посещения в кеша от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39960</li>
+<li>тест(e2e): съдете /v1/съобщенията, които се предават по часовника, а не по делта броя на доставчика от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39953</li>
+<li>fix(ui): премахване на недостъпен диалогов прозорец на AI Hub, който поставя ключа на сесията в URL от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/39968</li>
+<li>fix(ui): четене на плочката за общи заявки за използване от броя на заявките за шлюз от @devin-ai-integration[bot] в https://github.com/BerriAI/litellm/pull/39963</li>
+<li>revert: perf: lazy-load SDK символи, така че import litellm остава под 60 MB RSS (#39121) от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39969</li>
+<li>скучна работа: изградете отново пакета Admin UI за следващото издание от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39959</li>
+<li>chore(ci): популяризиране на вътрешната сцена към main от @yuneng-berri в https://github.com/BerriAI/litellm/pull/39849</li>
+<li>fix(proxy): редактиране на ключовете на доставчика от проследяване на грешки при преминаване от @mateo-berri в https://github.com/BerriAI/litellm/pull/39964</li>
+<li>fix(file_search): емулиран обхват на file_search към векторните хранилища на заявката от @mateo-berri в https://github.com/BerriAI/litellm/pull/39972</li>
+<li>feat(cli): добавете lite pi, за да стартирате pi кодиращия агент през проксито от @ryan-crabbe-berri в https://github.com/BerriAI/litellm/pull/36841</li>
+<li>feat(ценообразуване): добавете GovCloud ценообразуване за всеки жив, но неоценен модел Bedrock от @mateo-berri в https://github.com/BerriAI/litellm/pull/39764
+<strong>Пълен Changelog</strong>: https://github.com/BerriAI/litellm/releases/tag/v1.108.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> · <code>v1.108.0</code> · 2026-11-04 · <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.0">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/litellm/1.108.1"> <span class="k">← Следваща</span> <span class="t">v1.108.1</span> </a> <a href="/releases/litellm/1.106.7"> <span class="k">Предишен →</span> <span class="t">v1.106.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span>BerriAI/litellm</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/litellm/1.110.4"> <span class="v">v1.110.4</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.109.5"> <span class="v">v1.109.5</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.110.3"> <span class="v">v1.110.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.109.4"> <span class="v">v1.109.4</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.17"> <span class="v">v1.108.17</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.16"> <span class="v">v1.108.16</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/litellm/1.108.15"> <span class="v">v1.108.15</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/litellm/1.110.2"> <span class="v">v1.110.2</span> <span class="d">26-11-20</span> </a> </li> </ul> <a href="/bg/releases/litellm" class="mono rail-all"> Вижте всички 74 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>caddy v2.8.0 — STAGS NextStack</title><meta name="description" content="Caddy 2.8 is here! With hundreds of improvements, Caddy is more scalable and capable than ever before. Featuring ACME Renewal Information (ARI) support, HTTP/3 to proxy backends, and so much more than we can list in a…"><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/caddy/2.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="caddy v2.8.0 — STAGS NextStack"><meta property="og:description" content="Caddy 2.8 is here! With hundreds of improvements, Caddy is more scalable and capable than ever before. Featuring ACME Renewal Information (ARI) support, HTTP/3 to proxy backends, and so much more than we can list in a…"><meta property="og:url" content="https://www.stags.cn/ms/releases/caddy/2.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/caddy/2.8.0/#article","headline":"caddy v2.8.0 release notes","datePublished":"2024-05-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/caddyserver/caddy"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/caddy/2.8.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/caddy/2.8.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/caddy/2.8.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/caddy/2.8.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/caddy/2.8.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/caddy/2.8.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/caddy/2.8.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/caddy/2.8.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/caddy/2.8.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/caddy/2.8.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/caddy/2.8.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/caddy/2.8.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/caddy/2.8.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/caddy/2.8.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/caddy/2.8.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/caddy/2.8.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/caddy/2.8.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/caddy/2.8.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/caddy/2.8.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/caddy/2.8.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/caddy/2.8.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/caddy/2.8.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/caddy/2.8.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/caddy/2.8.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/caddy/2.8.0/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/caddy/2.8.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/caddy/2.8.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/caddy/2.8.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/caddy/2.8.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/caddy/2.8.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/caddy/2.8.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/caddy/2.8.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/caddy/2.8.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/caddy/2.8.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/caddy">caddy</a> </nav> <h1 class="detail-title"> <span class="p">caddy</span> v2.8.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>3250 perkataan · 15 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--minor">bawah umur</span> <span><span class="k">Diterbitkan</span>May 29, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/caddyserver/caddy" target="_blank" rel="noopener"> <span class="k">Sumber</span>caddyserver/caddy </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/caddy/2.8.0/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/caddy/2.8.0/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>kedi v2.8.0</h1>
+<p>Caddy 2.8 ada di sini! Dengan beratus-ratus penambahbaikan, Caddy lebih berskala dan berkebolehan berbanding sebelum ini. Menampilkan sokongan Maklumat Pembaharuan ACME (ARI), HTTP/3 kepada hujung belakang proksi, dan banyak lagi daripada yang boleh kami senaraikan dalam ayat, kami berbesar hati untuk membawakan kepada anda salah satu kemas kini Caddy terbesar. Dokumentasi di laman web kami akan dikemas kini dalam beberapa hari akan datang.
+Kami telah melaksanakan <em>tan</em> peningkatan, pembetulan dan ciri baharu yang hebat berdasarkan maklum balas anda. Walaupun sesetengah daripada mereka tidak begitu ketara perubahannya, mereka membenarkan Caddy untuk membuat skala yang lebih baik dan lebih dipercayai dalam penggunaan yang mendesak. Kebanyakan perubahan adalah peningkatan kualiti hidup yang kami harap anda akan hargai. Kemudian terdapat penambahbaikan pada <a href="https://github.com/mholt/acmez">ACMEz</a>, <a href="https://github.com/caddyserver/certmagic">CertMagic</a> dan kebergantungan lain yang menjadikan Caddy lebih baik yang mungkin tidak muncul dalam senarai ini.
+Terdapat banyak kod yang telah didokumenkan sebagai _tidak digunakan lagi untuk masa yang lama, jadi versi ini memperkenalkan beberapa lagi perubahan penting daripada biasa; sila semak nota di bawah.
+Terima kasih kepada penaja kami dan semua orang dalam komuniti yang menyumbang -- lebih 40 daripada anda membuat sumbangan pertama anda untuk keluaran ini. Kami tidak dapat melakukannya tanpa bantuan anda. Khususnya, kami ingin mengiktiraf penaja <strong>Stripe</strong>, <strong>Framer</strong>, dan <strong>ZeroSSL</strong> atas pengaruh positif mereka yang telah meningkatkan projek ini. Caddy 2.8 telah pun digunakan dalam penggunaan pengeluaran berskala besar berbilang wilayah penaja kami.
+Ingin menyertai barisan tersebut? <a href="https://caddyserver.com/sponsor">Taja projek Caddy</a> dan manfaatkan keutamaan pembangunan, sokongan peribadi yang berdedikasi dan banyak lagi.
+Seperti mana-mana peningkatan pelayan, sila pastikan anda menguji dan mengesahkan konfigurasi anda dalam persekitaran pementasan atau ujian sebelum digunakan untuk pengeluaran. Terima kasih dan selamat hari yang hebat!
+<strong>:amaran: Perubahan pecah:</strong></p>
+<ul>
+<li>ZeroSSL (#6229) (ini adalah <em>satu</em> perubahan keseluruhan, tetapi memerlukan beberapa penjelasan):
+<ul>
+<li>Sehingga kini, Caddy menggunakan kedua-dua Let's Encrypt dan ZeroSSL secara lalai untuk mendapatkan sijil tanpa sebarang konfigurasi. Dalam 2.8, ini berubah sedikit. Disebabkan perubahan akan datang pada dasar perakaunan ZeroSSL, ZeroSSL kini memerlukan alamat e-mel anda untuk dapat mengakses titik akhir ACME percuma mereka.</li>
+<li>Oleh itu, Caddy hanya akan secara tersirat menambah pengeluar ZeroSSL pada konfigurasi anda jika anda memberikan alamat e-mel dalam Caddyfile anda menggunakan <a href="https://caddyserver.com/docs/caddyfile/options#email">pilihan global <code>email</code></a>. (Kami telah mengesyorkan ini selama bertahun-tahun.) Jika anda sudah melakukan ini, anda tidak perlu membuat sebarang perubahan dan anda masih akan mendapat Let's Encrypt dan ZeroSSL secara automatik sebagai lalai.</li>
+<li>Jika anda menggunakan JSON untuk mengkonfigurasi dasar automasi sijil, anda perlu memastikan anda menggunakan <a href="https://caddyserver.com/docs/json/apps/tls/automation/policies/issuers/acme/#email">pengeluar <code>acme</code> dengan <code>email</code> anda telah diisi</a>, dan medan <a href="https://caddyserver.com/docs/json/apps/tls/automation/policies/issuers/acme/#ca"><code>ca</code></a> ditetapkan kepada <a href="ZZPH95Z">URL pelayan ACME ZeroSSL</a>. Jika anda mahukan lebihan dengan Let's Encrypt, pastikan anda menyatakan pengeluar <code>acme</code> yang lain juga (lalai OK, tetapi kami mengesyorkan menetapkan e-mel di sana juga).</li>
+</ul>
+</li>
+<li>Modul <a href="https://caddyserver.com/docs/modules/tls.issuance.zerossl"><code>zerossl</code></a> tidak lagi berkemampuan ACME dan kini eksklusif untuk <a href="https://zerossl.com/developer/">ZeroSSL API</a>. Kunci API daripada akaun ZeroSSL anda diperlukan. (<a href="https://zerossl.com/features/acme/">Pelayan ZeroSSL ACME</a> masih boleh digunakan dengan <a href="https://caddyserver.com/docs/modules/tls.issuance.acme">modul <code>acme</code></a> menghala ke pelayan ACME ZeroSSL. Anda boleh memberikan e-mel akaun anda dan/atau EAB juga.) <strong>Jika anda menggunakan pengeluar ZeroSSL dengan API, ia mungkin mula menggunakan kekunci ZPHSSL6, ia mungkin akan mula menggunakan kunci ZPHSSL6</strong> tingkah laku yang diharapkan pula. API mempunyai beberapa kelebihan berbanding titik akhir ACME, tetapi mungkin memerlukan pembayaran:
+- Masa tindak balas yang lebih pantas
+- Sijil IP
+- Alat pengurusan dalam papan pemuka akaun ZeroSSL anda
+- Sokongan teknikal
+<ul>
+<li>Untuk menjelaskannya, Let's Encrypt masih merupakan pengeluar lalai walaupun anda tidak memberikan alamat e-mel (tetapi kami sentiasa mengesyorkan untuk berbuat demikian).</li>
+<li>Anda masih boleh menggunakan titik akhir ACME ZeroSSL dengan bukti kelayakan Pengikatan Akaun Luaran (EAB) anda sendiri.</li>
+<li>Lihat nota dalam #6229 untuk beberapa contoh dan penjelasan lanjut.</li>
+</ul>
+</li>
+<li>Mengalih keluar sokongan untuk <a href="https://github.com/caddy-dns/lego-deprecated">modul penyedia DNS <code>lego_deprecated</code></a>. Ia telah ditamatkan selama 4 tahun. Gunakan <a href="https://github.com/caddy-dns">modul <code>caddy-dns</code></a> sebaliknya; terdapat lebih 50 untuk dipilih. Mereka lebih fleksibel, menyusun lebih kurus, dan lebih mudah untuk dilaksanakan dan disokong. Jika anda tidak disokong, ia boleh dilaksanakan dengan mudah. <a href="https://caddyserver.com/sponsor">Penaja di atau di atas peringkat Perniagaan</a> boleh meminta pembekal mereka dilaksanakan secara percuma.</li>
+<li>TLS atas permintaan: Pilihan <code>ask</code> dalam JSON telah ditamatkan dan memihak kepada modul kebenaran (Caddyfile tidak berubah) (#6055), dan sokongan Caddyfile untuk modul <code>permission</code> ditambah (6a02999)</li>
+<li>Pentadbir API: <code>Etag</code> (digunakan untuk kawalan serentak) kini menjadi pengepala, bukan treler. Ini kurang cekap, tetapi masih hampir tiada clients melaksanakan sokongan treler dengan betul.</li>
+<li>Untuk ketekalan, arahan <code>basicauth</code> Caddyfile telah dinamakan semula kepada <code>basic_auth</code> (#6092) dan <code>skip_log</code> telah dinamakan semula kepada <code>log_skip</code>. Nama lama akan terus berfungsi buat masa ini, dengan amaran penamatan dalam log. (#6066).</li>
+<li>Pengendali <code>basic_auth</code> tidak lagi menyokong <code>scrypt</code> (ditamatkan selama hampir dua tahun) (#6091)</li>
+<li>Pilihan <code>forwarded</code> telah ditamatkan untuk masa yang lama dan kini telah dialih keluar daripada pemadanan <code>remote_ip</code>. Gunakan padanan <code>client_ip</code> sebaliknya. (#6085)</li>
+<li>Proksi terbalik: Tetapan <code>buffer_requests</code>, <code>buffer_responses</code> dan <code>max_buffer_size</code> telah dialih keluar selepas ditamatkan selama 14 bulan. Gunakan <code>request_buffers</code> dan <code>response_buffers</code> sebaliknya jika anda memerlukan penimbalan.</li>
+<li>Pergi API: Jika anda memanggil <code>caddy.Context.AppIfConfigured()</code>, ia kini mengembalikan ralat, sebagai sebahagian daripada pembetulan pepijat. (#6292)
+<strong>Perubahan ketara:</strong></li>
+<li>acme_server: Dasar membenarkan/menolak boleh dikonfigurasikan (#5796)</li>
+<li>acme_server: Tentukan jenis cabaran yang dibenarkan (#5794)</li>
+<li>caddyfile: Pengarang pemalam kini boleh menentukan pesanan lalai untuk arahan, menjadikan pesanan manual oleh pengguna kurang diperlukan (#5865)</li>
+<li>cmd: Bendera <code>--adapter</code> tidak diperlukan untuk fail konfigurasi yang berakhir dengan <code>.caddyfile</code> (#5919)</li>
+<li>pengekodan: Lebih banyak jenis media kini dimampatkan secara lalai (#6081)</li>
+<li>pengekodan: Ubah suai ETag apabila pengekodan untuk mematuhi bahagian RFC 9110 8.8.3 (#5849)</li>
+<li>pengekodan: Tahap mampatan boleh dikonfigurasikan untuk <code>zstd</code> (#6140)</li>
+<li>handle_errors: Pengendalian kini boleh ditapis mengikut kod status respons dengan lebih mudah (#5965)</li>
+<li>http: Arahan <code>fs</code> baharu boleh mengisytiharkan pemalam sistem fail untuk digunakan (#5057)</li>
+<li>http: Pengepala sensitif dalam log kini digantikan dengan <code>[&quot;REDACTED&quot;]</code> dan bukannya tatasusunan kosong. (#5669)</li>
+<li>http: Beberapa penambahbaikan pada pengelogan saiz, soket web, flushing, status 1xx dan QUIC. (#6173, #6175, #6202, #6150, #6164, #6168)</li>
+<li>http: Kini boleh menulis log akses untuk nama hos kepada lebih daripada satu pembalak (#6088)</li>
+<li>http: Pengendali <code>log_append</code> boleh menambah medan pada log akses (#6066)</li>
+<li>http: Tambahkan medan <code>uuid</code> untuk mengakses log apabila pemegang tempat <code>{http.request.uuid}</code> digunakan (#5859)</li>
+<li>http: Perpustakaan protokol PROXY yang diubah menambah sokongan TLV (#5915)</li>
+<li>http: Mod pengesanan baharu menulis setiap pengendali middleware individu ke log (#6313)</li>
+<li>http: Log akses menggunakan mesej yang berbeza (&quot;tidak dikendalikan&quot;) apabila permintaan HTTP adalah no-op (#5182)</li>
+<li>file_server: Ciri semak imbas kini boleh mengembalikan respons teks biasa (berguna untuk terminal) (#6093)</li>
+<li>file_server: Penyenaraian fail boleh menyahrujuk symlinks jika didayakan (#5973)</li>
+<li>file_server: Senarai direktori kini termasuk jumlah saiz fail (#6003)</li>
+<li>file_server: Boleh menggunakan ETag prakiraan daripada fail sidecar (#6222)</li>
+<li>pengganti: Pemegang tempat global <code>{file.*}</code> baharu tersedia, dengan <code>*</code> ialah laluan ke fail pada cakera yang mengandungi nilai (biasanya digunakan untuk rahsia) (#5463)</li>
+<li>reverse_proxy: HTTP/3 disokong ke hujung belakang (percubaan) (#6312)</li>
+<li>reverse_proxy: Pemeriksaan kesihatan aktif kini boleh dikonfigurasikan dengan pas berturut-turut/gagal menukar status (#6154)</li>
+<li>reverse_proxy: Proksi hadapan kini boleh ditentukan dalam konfigurasi selain daripada satu env var (#6114)</li>
+<li>reverse_proxy: CA akar trust yang boleh dikonfigurasikan kini modular (#6065)</li>
+<li>reverse_proxy: huluan SRV kini menyokong failover/tempoh tangguh dengan cache (#5832)</li>
+<li>reverse_proxy: Lengkung TLS kini boleh dikonfigurasikan (berpotensi penyediaan untuk pasca-kuantum) (#5851)</li>
+<li>akar, tulis semula: Token pemadanan <code>*</code> tidak lagi diperlukan dalam Caddyfile (#5844)</li>
+<li>tls: Kaedah pengesahan pengesahan Client kini modular/boleh pasang (#6050)</li>
+<li>tls: Pembekal CA Trusted kini modular (#5784)</li>
+<li>tls: Padanan sambungan <code>local_ip</code> baharu (#6074)</li>
+<li>tls: Penambahbaikan dan pembetulan apabila pengurus sijil dikonfigurasikan (#6229)</li>
+<li>tls: Faktorkan semula titik akhir TLS <code>ask</code> Atas Permintaan ke dalam modul <code>permission</code>, menjadikannya boleh pasang (#6055)</li>
+<li>tls: Pembersihan storan kini disegerakkan merentas kejadian yang berkongsi storan (#5940)</li>
+<li>tls: Menyokong spesifikasi draf Maklumat Pembaharuan ACME (ARI), bersama-sama dengan seumur hidup sijil dan status OCSP/pembatalan, untuk mencetuskan pembaharuan sijil</li>
+<li>uri: Kini boleh melakukan penulisan semula pertanyaan berstruktur dengan <code>uri query</code> (#6120, #6165)</li>
+</ul>
+<h2>Changelog</h2>
+<p><strong>Changelog Penuh</strong>: https://github.com/caddyserver/caddy/compare/v2.7.6...v2.8.0</p>
+<ul>
+<li>ac0ad4da Naik taraf acmeserver kepada github.com/go-chi/chi/v5 (#5913)</li>
+<li>931656bd acmeserver: tambah medan dasar untuk menentukan membenarkan/menolak peraturan (#5796)</li>
+<li>e1aa862e acmeserver: sokongan menentukan jenis cabaran yang dibenarkan (#5794)</li>
+<li>e6f46c8d acmeserver: Tambahkan <code>sign_with_root</code> untuk Caddyfile (#6345)</li>
+<li>Pentadbir 4a0492f3: Jadikan <code>Etag</code> sebagai pengepala, bukan treler (#6208)</li>
+<li>12174496 pentadbir: Gunakan xxhash untuk etag (#6207)</li>
+<li>7e2510ef build(deps): bump golangci/golangci-lint-action dari 4 hingga 5 (#6289)</li>
+<li>4f3f6e35 build(deps): bump actions/setup-go from 4 to 5 (#6012)</li>
+<li>8a50f191 build(deps): bump actions/upload-artifak dari 3 hingga 4 (#6013)</li>
+<li>1bf72db6 binaan(deps): bump golang.org/x/crypto daripada 0.16.0 ke 0.17.0 (#5994)</li>
+<li>223f3143 binaan(deps): bump peter-evans/repository-dispatch dari 2 hingga 3 (#6080)</li>
+<li>30d63648 caddyauth: Gugurkan sokongan untuk <code>scrypt</code> (#6091)</li>
+<li>f9e11158 caddyauth: Namakan semula <code>basicauth</code> kepada <code>basic_auth</code> (#6092)</li>
+<li>f4840cfe caddyconfig: Gunakan struct kosong dan bukannya bool dalam peta (tutup #6224) (#6227)</li>
+<li>f6d2c293 caddyfile: Tolak penjodoh permintaan global lebih awal (#6339)</li>
+<li>c0273f1f caddyfile: Tambahkan sokongan heredoc pada arahan <code>fmt</code> (#6056)</li>
+<li>d9aded01 caddyfile: Benarkan heredoc baris kosong (#6051)</li>
+<li>8bbf8ec6 caddyfile: Tegaskan mempunyai ruang selepas penanda heredoc untuk menyemak sahaja (#6117)</li>
+<li>c369df5c caddyfile: Tutup heredoc dengan betul apabila penanda penutup muncul serta-merta (#6062)</li>
+<li>1f60328e caddyfile: Betulkan pemegang tempat variadic positif palsu apabila token mengandungi <code>:</code> (#5883)</li>
+<li>750d0b83 caddyfile: Normalisasi &amp; ratakan semua unmarshaler (#6037)</li>
+<li>9cd472c0 caddyfile: Isi nama pemadan regexp secara lalai (#6145)</li>
+<li>b893c8c5 caddyfile: Tolak arahan di tempat alamat tapak (#6104)</li>
+<li>e7a534d0 caddyfile: Tolak penanda heredoc yang panjang (#6098)</li>
+<li>7c48b5fd caddyfile: Tukar kepada slices.Equal untuk prestasi yang lebih baik (#6061)</li>
+<li>63d597c0 caddyhttp: Terima nilai pengepala XFF dengan port, apabila menghuraikan IP client (#6183)</li>
+<li>3d7d60f7 caddyhttp: Tambahkan <code>uuid</code> untuk mengakses log apabila digunakan (#5859)</li>
+<li>45132c5b caddyhttp: Tambahkan respons teks biasa pada <code>file_server browse</code> (#6093)</li>
+<li>6d97d8d8 caddyhttp: Alamat beberapa ciri Go 1.20 (#6252)</li>
+<li>4c10a054 caddyhttp: Laraskan dokumen pemegang tempat <code>scheme</code> (#5910)</li>
+<li>97a56d86 caddyhttp: Benarkan penggantian <code>header</code> dengan rentetan kosong (#6163)</li>
+<li>83ef61de caddyhttp: Gunakan auto HTTPS redir pada semua antara muka (betulkan #6226)</li>
+<li>2fc620d3 caddyhttp: Betulkan amaran linter tentang penamatan</li>
+<li>f5344f8c caddyhttp: Betulkan panik apabila permintaan tiada ClientIPVarKey (#6040)</li>
+<li>2c48dda1 caddyhttp: Hanya cuba mendayakan dupleks penuh untuk HTTP/1.x (#6102)</li>
+<li>12778880 caddyhttp: Daftar panggilan balik selepas penutupan (#5948)</li>
+<li>7b48ce0e caddyhttp: Gantikan pengepala sensitif dengan REDACTED (tutup #5669)</li>
+<li>cc0c0cf0 caddyhttp: Peningkatan keselamatan untuk penghuraian IP client (#5805)</li>
+<li>70953e87 caddyhttp: Menyokong berbilang nama pembalak bagi setiap hos (#6088)</li>
+<li>bde46211 caddyhttp: Kes ujian untuk <code>%2F</code> dan <code>%252F</code> (#6084)</li>
+<li>c8559c44 caddyhttp: Gunakan sync.Pool untuk mengurangkan peruntukan lengthReader (#5848)</li>
+<li>ddb1d2c2 caddyhttp: tambah pemegang tempat http.request.local{,.host,.port} (#6182)</li>
+<li>924010cd caddyhttp: tutup sambungan segera apabila pelayan ditutup (#6202)</li>
+<li>e0daa39c caddyhttp: nombor rekod. bait dibaca apabila penulis respons dirampas (#6173)</li>
+<li>654a3bb0 caddyhttp: alih keluar rentetan pendua. Kira dalam pemadanan laluan (pembetulan #6233) (#6234)</li>
+<li>b568a10d caddyhttp: menyokong soket unix dalam arahan <code>caddy respond</code> (#6010)</li>
+<li>c93e3045 caddyhttp: sekat pembilasan jika respons sedang ditimbal (#6150)</li>
+<li>52822a41 caddyhttp: naik taraf kepada cel v0.20.0 (#6161)</li>
+<li>224316ea caddyhttp: Alihkan log WARN ke INFO, kurangkan kekeliruan (#6185)</li>
+<li>6dce4934 caddyhttp: Ubah mesej log apabila permintaan tidak dikendalikan (tutup #5182)</li>
+<li>4af38e5a caddyhttp: Log 4xx sebagai INFO; 5xx sebagai ERROR (tutup #6106)</li>
+<li>fb63e2e4 caddyhttp: Pengendali percubaan baharu untuk memintas respons (#6232)</li>
+<li>9ba99914 caddyhttp: Jejaki pengendali perisian tengah individu (#6313)</li>
+<li>c97292b2 caddypki: Benarkan penggunaan akar CA tanpa kunci. Pembetulan #6290 (#6298)</li>
+<li>4512be49 caddytest: Namakan semula ujian penyesuaian kepada sambungan <code>*.caddyfiletest</code> (#6119)</li>
+<li>4c90f142 caddytest: normalkan konfigurasi JSON (#6316)</li>
+<li>8d7ac184 caddytls: Keupayaan untuk melepaskan sambungan (tutup #6294)</li>
+<li>6a029990 caddytls: Tambahkan sokongan Caddyfile untuk modul kebenaran atas permintaan (tutup #6260)</li>
+<li>b24ae63e caddytls: Konteks kepada DecisionFunc (#5923)</li>
+<li>d129ae6a caddytls: Usir sijil dalaman daripada cache berdasarkan pengeluar (#6266)</li>
+<li>57c5b921 caddytls: Jadikan modular kebenaran 'minta' atas permintaan (#6055)</li>
+<li>76c4cf5a caddytls: Pilihan untuk mengkonfigurasi sepanjang hayat sijil (#6253)</li>
+<li>3609a4af caddytls: Alih keluar kod shim yang menyokong lego-dns yang telah ditamatkan (#6231)</li>
+<li>dc9dd2e4 caddytls: Modul kebenaran peruntukan masih jika ditanya dinyatakan</li>
+<li>4a09cf0d caddytls: Segerakkan pembersihan storan teragih (#5940)</li>
+<li>81413cae caddytls: Naik taraf ACMEz kepada v2; menyokong ZeroSSL API; pelbagai pembetulan (#6229)</li>
+<li>3ae07a73 caddytls: clientauth: pengesah daun: jadikan sumber sijil daun trusted boleh pasang (#6050)</li>
+<li>03f703a0 caddytls: pengesah: caddyfile: tambah semula sokongan Caddyfile (#6127)</li>
+<li>db3e19b7 caddytls: betulkan keperluan kebenaran dengan AutomationPolicy (#6328)</li>
+<li>1fc151fa caddytls: alih keluar ClientHelloSNICtxKey (#6326)</li>
+<li>e66040a6 caddytls: tetapkan nama pelayan dalam konteks (#6324)</li>
+<li>b359ca56 ci/cd: gunakan teg binaan <code>nobadger</code> untuk mengecualikan badgerdb (#6031)</li>
+<li>24b0ecc3 cmd: Tambahkan aksara baris baharu pada rentetan versi dalam output CLI (#5895)</li>
+<li>e473ae68 cmd: Laraskan log beban/ralat konfigurasi (#6032)</li>
+<li>185ed6fe cmd: Andaikan Caddyfile berdasarkan nama fail awalan dan akhiran (#5919)</li>
+<li>e1f4b83f cmd: Betulkan panik yang berkaitan dengan nama fail konfigurasi (betulkan #5919)</li>
+<li>8f87c5d9 cmd: Hanya sahkan konfigurasi adalah JSON yang betul jika kepingan konfigurasi mempunyai data (#6250)</li>
+<li>56c6b3f6 cmd: Kekalkan tarikh LastModified semasa mengeksport storan (#5968)</li>
+<li>de4959fe cmd: betulkan output bahagian <code>Usage</code> (#6138)</li>
+<li>54823f52 cmd: reverseproxy: log: gunakan caddy logger (#6042)</li>
+<li>d70608b6 cmd: naik taraf: selesaikan symlink bagi executable (#5891)</li>
+<li>d54dcf15 cmd: gunakan automaxprocs untuk perf yang lebih baik dalam bekas (#5711)</li>
+<li>teras e1b9a9d7: Tambahkan <code>ctx.Slogger()</code> yang mengembalikan pengelog <code>slog</code> (#5945)</li>
+<li>teras cbbd1df9: Sentiasa buat AppDataDir untuk InstanceID (#5976)</li>
+<li>Teras 174c19a9: Guna SO_REUSEPORT pada soket UDP (#5725)</li>
+<li>Teras 46c5db92: Cangkuk OnExit (#6128)</li>
+<li>teras a7479302: Sokong NO_COLOR env var untuk melumpuhkan pewarnaan log (#6078)</li>
+<li>Teras 7c82e265: pendengar pantas akan menguruskan soket asas dengan sendirinya (#5749)</li>
+<li>teras a6a45ff6: AppIfConfigured mengembalikan ralat; pertimbangkan modul yang belum disediakan (#6292)</li>
+<li>Teras 2ce5c652: Betulkan pepijat dalam AppIfConfigured (betulkan #6336)</li>
+<li>03e0a010 pengekodan: Tahap mampatan boleh dikonfigurasikan untuk zstd (#6140)</li>
+<li>Pengekodan 3067074d: Tingkatkan pengendalian Etag (pembetulan #5849)</li>
+<li>9ab09433 pengekodan: Pembetulan sedikit untuk komit sebelumnya</li>
+<li>e698ec51 encode: tulis status dengan segera apabila kod status adalah bermaklumat (#6164)</li>
+<li>peristiwa ba581146: Tambah log nyahpepijat</li>
+<li>Pelayan fail 7e52db82: Tambahkan .m4v untuk menyemak imbas ikon templat</li>
+<li>Pelayan fail 8f9ffc58: Tambahkan jumlah saiz fail pada penyenaraian direktori (#6003)</li>
+<li>pelayan fail feb07a7b: Semak imbas boleh menunjukkan sasaran symlink jika didayakan (#5973)</li>
+<li>pelayan fail b16aba5c: Dayakan pemampatan untuk arahan secara lalai (#5855)</li>
+<li>5d8b45c9 pelayan fail: Melarikan diri # dan ? dalam img src (betulkan #6237)</li>
+<li>pelayan fail f3e849e4: Laksanakan antara muka caddyfile.Unmarshaler (#5850)</li>
+<li>pelayan fail d00824f4: Tingkatkan pengendalian Variasi (#5849)</li>
+<li>Pelayan fail 362f33da: Baharu --bendera pramampat (#5880)</li>
+<li>Pelayan fail 5a4374be: Kekalkan pertanyaan semasa ubah hala kanonik (#6109)</li>
+<li>pelayan fail cabb5d71: Tetapkan pengepala &quot;Vary: Accept-Encoding&quot; (lihat #5849)</li>
+<li>Pelayan fail 567d96c6: baca etags daripada fail prakiraan (#6222)</li>
+<li>Sistem fail c839a98f: Sistem fail yang diisytiharkan secara global, arahan <code>fs</code> (#5833)</li>
+<li>60abd72c fix: tambah kembali teks/*</li>
+<li>b8f729b8 fix: tambahkan lebih banyak jenis media pada senarai dimampatkan secara lalai</li>
+<li>a4a64a6f gitignore: Tambahkan peraturan untuk caddyfile.go (#6225)</li>
+<li>9fc55a97 go.mod: CVE-2023-45142 Kemas Kini opentelemetry (#5908)</li>
+<li>fe2a02bf go.mod: Naik taraf quic-go kepada v0.39.1</li>
+<li>b49ec051 go.mod: Dikemas kini quic-go ke v0.40.1 (#5983)</li>
+<li>ee358550 go.mod: kemas kini versi quic-go kepada v0.40.0 (#5922)</li>
+<li>a46ff50a go.mod: Naik taraf kepada quic-go v0.43.0</li>
+<li>b5227106 go.mod: Naik taraf kepada quic-go v0.43.1</li>
+<li>dd203ad4 go.mod: CertMagic v0.21.0</li>
+<li>d79c0f0d go.mod: Tingkatkan kebergantungan</li>
+<li>abdf1ae1 go.mod: pergi 1.22.3</li>
+<li>258d9061 httpcaddyfile: Tambah fungsi <code>RegisterDirectiveOrder</code> untuk pengarang pemalam (#5865)</li>
+<li>4181c79a httpcaddyfile: Tambahkan hujah kod status pilihan pada arahan <code>handle_errors</code> (#5965)</li>
+<li>2a78c9c5 httpcaddyfile: Benarkan trengkas pemegang tempat regexp tanpa nama (#6113)</li>
+<li>7984e6f6 httpcaddyfile: Betulkan dasar automasi TLS yang digabungkan dengan get_certificate (#5896)</li>
+<li>f976c84d httpcaddyfile: Betulkan penyahkodan fail sijil untuk memuatkan berbilang PEM dalam satu fail (#5997)</li>
+<li>c2d889f8 httpcaddyfile: Betulkan redir &lt;to&gt; html (#6001)</li>
+<li>c27425ef httpcaddyfile: Simpan <code>skip_log</code> yang ditamatkan dalam susunan arahan (#6153)</li>
+<li>ac1f20b9 httpcaddyfile: Alih keluar port daripada nama logger (#5881)</li>
+<li>5e2f1b5c httpcaddyfile: Tulis semula penghuraian <code>root</code> dan <code>rewrite</code> untuk membenarkan pengalihan pemadan (#5844)</li>
+<li>3efda6fb httpcaddyfile: Langkau pemuat automatik jika disable_certs ditentukan (betulkan #6148)</li>
+<li>da7d8cb2 httpcaddyfile: Isih skip_hosts untuk JSON yang menentukan (#5990)</li>
+<li>cb86319b httpcaddyfile: Sokong pengesah pengesahan client (#6022)</li>
+<li>feeb6af4 httpcaddyfile: Betulkan pintasan pemadan ungkapan dalam coretan (#6288)</li>
+<li>583c585c httpcaddyfile: Tetapkan port cabaran apabila http_port atau https_port digunakan</li>
+<li>96f638ea httpredirectlistener: Hanya tetapkan had baca apabila permintaan adalah HTTP (#5917)</li>
+<li>Pengelogan 3248e4c8: Tambahkan sokongan <code>zap.Option</code> (#5944)</li>
+<li>Pengelogan b9c40e71: lalai <code>wrap</code> automatik untuk pengekod <code>filter</code> (#5980)</li>
+<li>Pengelogan 726a9a8f: Betulkan pengelog akses lalai (#6251)</li>
+<li>Pengelogan 01d5568b: Laksanakan pengekod <code>append</code>, benarkan konfigurasi penapis yang lebih rata (#6069)</li>
+<li>Pengelogan 0d44e3ec: Laksanakan pengendali <code>log_append</code> (#6066)</li>
+<li>Pengelogan 91ec7544: Sintaks Inline Caddyfile untuk penapis <code>ip_mask</code> (#6094)</li>
+<li>0c015470 pengelogan: menyokong format tempoh <code>ms</code> dan tambah dokumen (#6187)</li>
+<li>Pengelogan 4356635d: Tambahkan sokongan untuk penapis logger tambahan selain nama hos (#6082)</li>
+<li>8c2a72ad caddyhttp: Gugurkan pilihan <code>forwarded</code> daripada penjodoh <code>remote_ip</code> (#6085)</li>
+<li>ed7e3c90 caddyhttp: <code>query</code> padanan sekarang DAN berbilang kunci (#6054)</li>
+<li>Metrik 387545a8: Rekod metrik permintaan pada ralat HTTP (#5979)</li>
+<li>modul e0bf179c: betulkan beberapa kesilapan dalam komen (#6206)</li>
+<li>dc12bd97 proxyprotocol: gunakan github.com/pires/go-proxyproto (#5915)</li>
+<li>dba556fe refactor: gerakkan automaxprocs init dalam caddycmd.Main()</li>
+<li>Pengganti 80acf1bf: Betulkan pendakap penutup yang terlepas (#5995)</li>
+<li>Pengganti 79797394: Laksanakan penggantian global <code>file.*</code> (#5463)</li>
+<li>Pengganti e7336cc3: gunakan RWMutex untuk melindungi pembekal statik (#6184)</li>
+<li>868af6a0 reverseproxy: Tambahkan grace_period untuk huluan SRV pada Caddyfile (#6264)</li>
+<li>613d544a reverseproxy: Terima EOF apabila menimbal</li>
+<li>f658fd05 reverseproxy: Tambahkan pilihan <code>tls_curves</code> pada pengangkutan HTTP (#5851)</li>
+<li>a9768d2f reverseproxy: URL proksi hadapan boleh dikonfigurasikan (#6114)</li>
+<li>0b381eb7 reverseproxy: Laksanakan penyedia CA modular untuk pengangkutan TLS (#6065)</li>
+<li>d9ff7b18 reverseproxy: Hanya tukar Content-Length apabila permintaan penuh ditimbal (#5830)</li>
+<li>9f97df22 reverseproxy: Alih keluar sifat penimbalan yang telah lama tidak digunakan</li>
+<li>d93e027e reverseproxy: Guna semula badan permintaan penimbal walaupun separa disalirkan</li>
+<li>72ce78d9 reverseproxy: failover huluan dinamik SRV (#5832)</li>
+<li>74949fb0 reverseproxy: Gunakan xxhash bukannya fnv32 untuk LB (#6203)</li>
+<li>b40cacf5 reverseproxy: Tunggu kedua-dua hujung soket web ditutup (#6175)</li>
+<li>e65b97f5 reverseproxy: pas_kesihatan aktif boleh dikonfigurasikan dan gagal_kesihatan (#6154)</li>
+<li>da6a569e reverseproxy: cookie harus Selamat dan SameSite=Tiada apabila TLS (#6115)</li>
+<li>1b9042bc reverseproxy: mengendalikan data buffer semasa rampasan (#6274)</li>
+<li>53f70352 reverseproxy: gunakan context.WithoutCancel (#6116)</li>
+<li>d05d715a reverseproxy: Pengangkutan HTTP: betulkan permulaan protokol PROXY (#6301)</li>
+<li>b2b29dcd reverseproxy: Laksanakan health_follow_redirects (#6302)</li>
+<li>e60148ec reverseproxy: Penunjuk kepada struktur semasa memuatkan modul; alih keluar LazyCertPool (#6307)</li>
+<li>5f6758da reverseproxy: Sokong pengangkutan HTTP/3 ke hujung belakang (#6312)</li>
+<li>Tulis semula 69290d23: Laksanakan operasi <code>uri query</code> (#6120)</li>
+<li>Tulis semula 29f57faa: operasi ganti <code>uri query</code> (#6165)</li>
+<li>c6673ad4 staticresp: Gunakan badan tindak balas yang dinilai untuk menghidu jenis kandungan JSON (#6249)</li>
+<li>Templat 0900844c: Jelaskan dokumen args <code>include</code>, tambah <code>.ClientIP</code> (#5898)</li>
+<li>Templat 4e8245df: Padamkan pengepala pada <code>httpError</code> untuk menetapkan semula kepada membersihkan batu tulis (#5905)</li>
+<li>Templat 18f34290: Buat templat secara rasmi boleh dilanjutkan (#5939)</li>
+<li>templat f98f449f: Tambah fungsi templat <code>pathEscape</code> dan gunakannya dalam penyemak imbas fail (#6278)</li>
+<li>4173e2c7 tls: terima ruang letak dalam nilai rentetan pemuat sijil (#5963)</li>
+<li>ed41c924 tls: tambah reuse_private_keys (#6025)</li>
+<li>e965b111 tls: memodulatkan penyedia CA trusted (#5784)</li>
+<li>Pengesanan 0b5720fa: tambah trace_id var (pemegang tempat <code>http.vars.trace_id</code>) (#6308)</li>
+<li>5ed86896 vars: Benarkan menggantikan <code>http.auth.user.id</code> sebagai pengganti sebagai kes khas (#6108)</li>
+<li>d1325842 vars: Jadikan nilai nil bertindak sebagai rentetan kosong dan bukannya <code>&quot;&lt;nil&gt;&quot;</code> (#6174)</li>
+</ul>
+<h2>Penyumbang Baharu</h2>
+<ul>
+<li>@perhapsmaple membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5848</li>
+<li>@ddl-ebrown membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5908</li>
+<li>@dlorenc membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5949</li>
+<li>@ankon membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5923</li>
+<li>@bmarwell membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5971</li>
+<li>@armadi1809 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5976</li>
+<li>@jum membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5968</li>
+<li>@ddemoss222 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5880</li>
+<li>@tgeoghegan membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5979</li>
+<li>@steffenbusch membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6003</li>
+<li>@networkException membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6010</li>
+<li>@insom membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6021</li>
+<li>@rithvikvibhu membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6025</li>
+<li>@zachgalvin membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6022</li>
+<li>@subnut membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6001</li>
+<li>@elee1766 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5833</li>
+<li>@nebez membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5805</li>
+<li>@bbaa-bbaa membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6056</li>
+<li>@AnomalRoil membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5961</li>
+<li>@jcchavezs membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6103</li>
+<li>@ottenhoff membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6115</li>
+<li>@thirdkeyword membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6151</li>
+<li>@jbrown-stripe membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6161</li>
+<li>@ImpostorKeanu membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6114</li>
+<li>@sellskin membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6193</li>
+<li>@jadidbourbaki membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6203</li>
+<li>@reallylowest membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6206</li>
+<li>@kylosus membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6093</li>
+<li>@hassanila membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6223</li>
+<li>@epelc membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6225</li>
+<li>@danish-mehmood membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6227</li>
+<li>@omalk98 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/5919</li>
+<li>@dev-polymer membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6140</li>
+<li>@coderwander membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6243</li>
+<li>@clauverjat membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6253</li>
+<li>@apollo13 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6298</li>
+<li>@aliasgar55 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6302</li>
+<li>@szepeviktor membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6311</li>
+<li>@DenebTM membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6278</li>
+<li>@Ranveer777 membuat sumbangan pertama mereka dalam https://github.com/caddyserver/caddy/pull/6345</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/caddyserver/caddy">caddyserver/caddy</a> · <code>v2.8.0</code> · 2024-05-29 · <a href="https://github.com/caddyserver/caddy/releases/tag/v2.8.0">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/caddy/2.8.1"> <span class="k">← Se</span> <span class="t">v2.8.1</span> </a> <a href="/releases/caddy/2.7.6"> <span class="k">Sebelumnya →</span> <span class="t">v2.7.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/caddyserver/caddy/releases/tag/v2.8.0" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/caddyserver/caddy" target="_blank" rel="noopener"> <span>caddyserver/caddy</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/caddy/2.11.9"> <span class="v">v2.11.9</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/caddy/2.11.8"> <span class="v">v2.11.8</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/caddy/2.11.7"> <span class="v">v2.11.7</span> <span class="d">26-10-03</span> </a> </li><li> <a href="/releases/caddy/2.11.6"> <span class="v">v2.11.6</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/caddy/2.11.4"> <span class="v">v2.11.4</span> <span class="d">26-06-03</span> </a> </li><li> <a href="/releases/caddy/2.11.3"> <span class="v">v2.11.3</span> <span class="d">26-05-12</span> </a> </li><li> <a href="/releases/caddy/2.11.2"> <span class="v">v2.11.2</span> <span class="d">26-03-06</span> </a> </li><li> <a href="/releases/caddy/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-02-23</span> </a> </li> </ul> <a href="/ms/releases/caddy" class="mono rail-all"> Lihat semua 33 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

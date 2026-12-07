@@ -1,0 +1,893 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.108.0 — STAGS NextStack</title><meta name="description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/litellm/1.108.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.108.0 — STAGS NextStack"><meta property="og:description" content="Same command for litellm-database, litellm-non_root and the docker.io/litellm/ images"><meta property="og:url" content="https://www.stags.cn/ms/releases/litellm/1.108.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/litellm/1.108.0/#article","headline":"litellm v1.108.0 release notes","datePublished":"2026-11-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/litellm/1.108.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.108.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.108.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.108.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.108.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.108.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.108.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.108.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.108.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.108.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.108.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.108.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.108.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.108.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.108.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.108.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.108.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.108.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.108.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.108.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.108.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.108.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.108.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.108.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.108.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.108.0/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.108.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.108.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.108.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.108.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.108.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.108.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.108.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.108.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.108.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/litellm">litellm</a> </nav> <h1 class="detail-title"> <span class="p">litellm</span> v1.108.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>12004 perkataan · 55 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--minor">bawah umur</span> <span><span class="k">Diterbitkan</span>Nov 4, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span class="k">Sumber</span>BerriAI/litellm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/litellm/1.108.0/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/litellm/1.108.0/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>litellm v1.108.0</h1>
+<blockquote>
+<p>[!PETUA]
+Teg imej <code>lts</code> sentiasa menunjuk kepada keluaran LTS terkini. Tarik <code>ghcr.io/berriai/litellm:lts</code> untuk kekal pada tampung LTS terbaharu</p>
+</blockquote>
+<h2>Sahkan keluaran ini</h2>
+<pre><code class="language-bash">cosign verify \
+  --key https://raw.githubusercontent.com/BerriAI/litellm/e82a3c646908ba0a6ee0beddc4310d7a6cac4065/cosign.pub \
+  ghcr.io/berriai/litellm:v1.108.0
+</code></pre>
+<p>Perintah yang sama untuk imej <code>litellm-database</code>, <code>litellm-non_root</code> dan <code>docker.io/litellm/*</code></p>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>betulkan(a2a): normalkan protokol kad ejenSarung pengikat sebelum padanan pengangkutan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37917</li>
+<li>betulkan(interaksi): jejak kos dan perbelanjaan untuk Interaksi Google permintaan API oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/33310</li>
+<li>fix(batuan dasar): berhenti memancarkan delta pembantu kosong selepas bahagian finish_reason oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36806</li>
+<li>fix(anthropic): selaraskan enum dengan jenis yang diisytiharkan dalam skema output_format oleh @dkindlund dalam https://github.com/BerriAI/litellm/pull/37882</li>
+<li>feat(azure_ai): menyokong entra id / oauth auth pada setiap laluan faundri azure ai oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35415</li>
+<li>fix(ui): but imej UI sebagai uid sewenang-wenangnya dengan menambat nginx menulis di bawah /tmp oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37982</li>
+<li>betulkan(proksi): menghuraikan badan pengeditan/sambungan video berkod borang selepas pengesahan oleh @Souravrajvi0 dalam https://github.com/BerriAI/litellm/pull/36513</li>
+<li>betulkan(antropik): kekalkan token belanjawan pemikiran warisan pada model Claude 4.6 pada /v1/mesej oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38108</li>
+<li>fix(utils): buat prompt_token_calculator mengira model claude sekali lagi oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38130</li>
+<li>fix(proxy): simpan setiap nilai kekunci borang yang berulang, dan masukkan ujian yang menyembunyikannya oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/37908</li>
+<li>betulkan(kesihatan): gunakan model_info.health_check_params pada probe pemeriksaan kesihatan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38101</li>
+<li>fix(runwayml): halakan setiap titik akhir generasi dan betulkan penjejakan kos video oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38115</li>
+<li>fix(passthrough): atribut perbelanjaan dan keluarkan tempahan belanjawan pada laluan model penghala /vllm dan /azure oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38111</li>
+<li>betulkan: padankan format wayar OpenAI SDK pada laluan imej/video oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38104</li>
+<li>fix(ci): berikan tiga serpihan unit tarikh akhir kerja yang melebihi bajet pytest mereka oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38139</li>
+<li>feat(ui): tambah Gemini Family auto-router pratetap oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38138</li>
+<li>fix(logging_worker): menjalankan tugas beratur merentasi perubahan gelung acara dan bukannya menjatuhkannya oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38144</li>
+<li>feat(proxy): menguatkuasakan kawalan keselamatan muat naik kedai vektor pada /v1/rag/ingest oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38135</li>
+<li>ujian(e2e): penguatkuasaan pin require_managed_files di sebalik fasa tindanan berpagar penanda oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38117</li>
+<li>refactor(ui): alihkan papan pemuka ke kelas-variance-authority oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38125</li>
+<li>refactor(utils)!: padam prompt_token_calculator oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38132</li>
+<li>fix(auto-router): senaraikan auto-router yang dikonfigurasikan dalam pemilih penggunaan sebelum mereka mempunyai trafik oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38129</li>
+<li>refactor(ui): pasang medan shadcn primitif oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38126</li>
+<li>fix(complexity_router): kekalkan kedua-dua hujung konteks pengelas clipped bertukar mengikut @tin-berri dalam https://github.com/BerriAI/litellm/pull/38141</li>
+<li>fix(ci): abaikan-senarai perata medan bentuk rekursif dalam pengesan_rekursif oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38149</li>
+<li>betulkan(laluan): berhenti membocorkan kunci maya pemanggil pada laluan Vertex tanpa kelayakan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38114</li>
+<li>fix(router): berhenti menyalin bukti kelayakan yang dimajukan ke dalam serbuk roti cuba semula oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38133</li>
+<li>feat(e2e): rekod dan mainkan semula respons pembekal yang distrim chunk-for-chunk oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38136</li>
+<li>betulkan: bertolak ansur dengan potongan aliran tanpa kunci pilihan dalam stream_chunk_builder oleh @AkshaySasi dalam https://github.com/BerriAI/litellm/pull/34382</li>
+<li>betulkan(fail): menyahkod x-litelm-model dikodkan file_id dalam sembang + respons oleh @hclsys dalam https://github.com/BerriAI/litellm/pull/29832</li>
+<li>betulkan(video): ke hadapan fail sumber yang dimuat naik pada /v1/video/suntingan kepada pembekal oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38155</li>
+<li>fix(s3_v2): peratus mengekod kekunci objek sebaik sahaja ditandatangani dan dihantar padanan URL oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38005</li>
+<li>feat(ui): tambah gerudi kod ralat untuk permintaan yang gagal pada halaman caching oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38156</li>
+<li>feat(search): tambah Grounding dengan Bing Search (bing_grounding) sebagai penyedia carian oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38119</li>
+<li>ci: larang penulisan semula baris DML daripada migrasi prisma oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/37899</li>
+<li>fix(langsmith): pastikan id yang dijalankan root konsisten supaya pengambilan kumpulan berhenti menolak permintaan yang diberi tag pengepala oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38116</li>
+<li>ci(e2e): rakam suite e2e setiap minggu dan mainkan semula pada hari bekerja dengan sifar jalan keluar oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38163</li>
+<li>tugas (pemilik kod): paip bekas ui yang tidak dimiliki dan fail yang dijana oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38124</li>
+<li>fix(logging): langkau menghuraikan argumen panggilan alat yang disunting oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38169</li>
+<li>feat(complexity_router): mengikat blok konteks pengelas, bukan setiap pusingan di dalamnya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38145</li>
+<li>fix(http_handler): buang sesi aiohttp apabila AsyncHTTPHandler dimuktamadkan tanpa gelung larian oleh @anmolg1997 dalam https://github.com/BerriAI/litellm/pull/36670</li>
+<li>betulkan(proksi): tetapkan semula belanjawan ahli pasukan yang tersekat oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/37971</li>
+<li>fix(anthropic/bedrock): minta ringkasan pemikiran adaptif untuk reasoning_effort dan gunakan kiraan token pemikiran penyedia oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37979</li>
+<li>fix(completion_extras): forward reasoning_effort=maks melalui Responses API jambatan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38222</li>
+<li>feat(vertex_ai): tambahkan Vertex AI Interactions asli sokongan API oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38229</li>
+<li>ujian(mcp): mengalirkan pekerja pembalakan selepas setiap ujian supaya panggilan balik yang beratur tidak boleh bocor ke dalam ujian seterusnya oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38228</li>
+<li>fix(ui): memajukan URL pengeluar/keizinan/token/pendaftaran OAuth daripada borang edit pelayan MCP oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/38154</li>
+<li>fix(together_ai): titik akhir lalai kepada api.together.ai bukannya api.together.xyz oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38233</li>
+<li>fix(bedrock_mantle): daftarkan konfigurasi laluan laluan Bedrock supaya /bedrock/model/&lt;deployment&gt;/invoke berfungsi oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38231</li>
+<li>fix(router): selesaikan pembekal daripada api_base dalam pengesahan dan penyiapan penggunaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38235</li>
+<li>betulkan(harga_model): naikkan gpt-5.6 max_input_token kepada 1050000 Mantle yang dikuatkuasakan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38225</li>
+<li>fix(bedrock_mantle): normalkan jenis item input Codex Mantle tolak oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38227</li>
+<li>fix(proxy): simpan model yang dipilih sebenar dalam log perbelanjaan untuk Azure Model Router oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37770</li>
+<li>feat(router): setiap kumpulan menyokong usaha penaakulan dengan tahap maksimum oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/37897</li>
+<li>fix(proxy): hentikan respons 4xx yang dijangkakan daripada menjenuhkan CPU pekerja pada pengelogan kegagalan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38102</li>
+<li>betulkan(caching): gunakan huluan RedisCluster pada redis-py dengan pemulihan setiap sambungan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38171</li>
+<li>perf(auth): lepas dijamin-lepaskan cache dalaman Redis dibaca daripada carian objek pasukan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38073</li>
+<li>fix(together_ai): laluan pelengkapan sembang melalui TogetherAIChatConfig khusus oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38248</li>
+<li>fix(ui): baca token penaakulan daripada Respons API output_tokens_details oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/37952</li>
+<li>betulkan(papan pemuka): jangan tunjukkan cip cache segera penyedia yang lapuk pada cache respons yang dipukul oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/37951</li>
+<li>fix(ui): memaparkan mod pagar berasaskan tag dan bukannya merempuh halaman pagar oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37493</li>
+<li>fix(scim): kembalikan user_id sebagai ahli Kumpulan[].nilai pada respons kumpulan yang diubah oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38161</li>
+<li>fix(scim): kekalkan keahlian pasukan sedia ada apabila POST /Pengguna pakai tidak membawa kumpulan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38166</li>
+<li>fix(router): menyokong sandaran pertengahan strim untuk jenis laluan anthropic_messages oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/38153</li>
+<li>fix(auth): menyokong awalan kad bebas dalam jwt team_allowed_routes oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37756</li>
+<li>prestasi(model): tambah model tanpa pelayan AI Bersama yang hilang pada peta kos oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38230</li>
+<li>fix(cerebras)!: tambahkan max_retries dan extra_header untuk mendapatkan_supported_openai_params oleh @deepanshululla dalam https://github.com/BerriAI/litellm/pull/36601</li>
+<li>fix(anthropic): terjemah blok dokumen tool_result dalam jambatan /v1/messages oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38251</li>
+<li>betulkan(pasukan): bersiri member_add, member_delete, dan padam di bawah kunci nasihat pasukan oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/37969</li>
+<li>docs(pr-template): bahagikan peluru Kaveat kepada peringkat keterukan dan minta bahasa kejuruteraan biasa oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38252</li>
+<li>fix(anthropic): bawa blok dokumen tool_result melalui jambatan respons /v1/messages oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38261</li>
+<li>fix(together_ai): lulus alat untuk model yang hilang dari pendaftaran oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38265</li>
+<li>fix(anthropic): bawa blok dokumen kandungan pengguna melalui jambatan respons /v1/messeges oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38267</li>
+<li>betulkan(peringkat semula): mengeluarkan pengepala latensi dan kos pada /rerank oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35419</li>
+<li>perf(strim): tambah JSONFragmentAccumulator untuk Vertex dan Anthropic oleh @deepanshululla dalam https://github.com/BerriAI/litellm/pull/36610</li>
+<li>fix(together_ai): tanggalkan medan pemikiran dalaman daripada mesej keluar, kekalkan reasoning_content oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38275</li>
+<li>fix(router): pertahankan percubaan_fallbacks dan original_model_group ke dalam metadata log perbelanjaan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38107</li>
+<li>fix(logging): redaksikan argumen panggilan alat kepada JSON yang sah dan kekalkan kandungan nol oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38182</li>
+<li>fix(ui): susun pembina aliran dasar di bawah lapisan pop timbul supaya pilihan pagar dibuat oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38273</li>
+<li>ujian: gerbang pepohon ujian pada B003 supaya ujian tidak boleh menukar os.environ dengan dict biasa oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38274</li>
+<li>refactor(repositori): taip akses jadual prisma dengan satu protokol generik oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38205</li>
+<li>fix(antropik): respons menstrim penimbal yang membawa alatan yang dipenuhi pelayan supaya panggilan alat dapatkan tidak pernah sampai ke client oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/36245</li>
+<li>test(together_ai): suite regresi merentas sembang, respons dan permukaan mesej oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38283</li>
+<li>feat(logging): tambah async_post_call_failure_deployment_hook oleh @deepanshululla dalam https://github.com/BerriAI/litellm/pull/36657</li>
+<li>tugas: bump litellm-enterprise 0.1.59 -&gt; 0.1.60, litellm 1.99.0 -&gt; 1.100.0 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38243</li>
+<li>ujian(e2e): tutup Bersama penaakulan AI, panggilan alat, kwarg templat dan kos melalui proksi langsung oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38286</li>
+<li>fix(logging): simpan jejak balik untuk ralat 4xx yang berasal dari pembekal oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38296</li>
+<li>chore(ci): mempromosikan pementasan dalaman ke utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/38293</li>
+<li>refactor(ui): pasang amaran shadcn primitif oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38300</li>
+<li>refactor(ui): tarik semula label, textarea, pemisah dan rangka daripada pendaftaran oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38302</li>
+<li>feat(prometheus): konfigurasikan identiti pemanggil penempatan oleh @mphippnv dalam https://github.com/BerriAI/litellm/pull/38221</li>
+<li>ujian(e2e): biarkan kes penalaran Together yang diputar semula bertahan dalam satu penyedia yang terlepas oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38314</li>
+<li>fix(otel): peta /v1/messages provider errors before failure logging by @mateo-berri in https://github.com/BerriAI/litellm/pull/38310</li>
+<li>fix(exceptions): petakan kod status huluan untuk pembekal tanpa cawangan exception_type oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38318</li>
+<li>fix(passthrough): rekod pemilikan respons yang distrim di bawah id terurus oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38320</li>
+<li>fix(proxy): menyulitkan id respons yang distrim pada /openai/v1/responses dan /responses alias oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38325</li>
+<li>ujian(kos-kira): sematkan sandaran kadar di dalam peringkat harga berperingkat oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38327</li>
+<li>ujian(e2e): meliputi pelanggan sel ciri penyedia Bedrock yang dikendalikan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38232</li>
+<li>fix(together_ai): gagal dibuka pada response_format dan bukannya menggugurkannya untuk model tidak berdaftar oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38269</li>
+<li>betulkan(proksi): hormati DATABASE_DISABLE_PREPARED_STATEMENTS dalam titik masuk komponen oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38363</li>
+<li>betulkan (tindak balas antropik): mengekalkan ketegasan output berstruktur oleh @eugene-yao-zocdoc dalam https://github.com/BerriAI/litellm/pull/38211</li>
+<li>tugasan(menaip): gulungkan pembersihan hutang teknologi harian dari 20 Ogos hingga 26 Ogos oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37922</li>
+<li>fix(router): selesaikan alias tersembunyi untuk carian eksplisit oleh @daniel-meismer-zocdoc dalam https://github.com/BerriAI/litellm/pull/38272</li>
+<li>fix(ui): kekalkan fokus dalam input nama awam model tambah sambil menaip oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38366</li>
+<li>fix(model_prices): harga 1 jam cache menulis pada claude-3-haiku dan claude-3-opus pada input 2x oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38371</li>
+<li>fix(proxy): simpan token Google pemanggil pada laluan Vertex tanpa bukti kelayakan di bawah pengesahan tersuai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38299</li>
+<li>fix(mcp): kekalkan token akses pembekal sepanjang hayat oleh @daniel-meismer-zocdoc dalam https://github.com/BerriAI/litellm/pull/38271</li>
+<li>chore(ui): keluarkan lencana &quot;Baharu&quot; yang lapuk dari papan pemuka oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38374</li>
+<li>ujian(anggaran kos): sematkan harga dan jumlah tempoh /kos/anggaran pulangan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38315</li>
+<li>fix(ci): biarkan aliran kerja mutasi mencari garisan tertutup supaya ia menghasilkan mutan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38305</li>
+<li>betulkan(harga_model): naikkan gpt-5.5 dan gpt-5.4 max_input_token kepada 1050000 Mantle yang dikuatkuasakan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38368</li>
+<li>fix(azure/realtime): sahkan soket web masa nyata dengan token Azure AD apabila tiada kunci api oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/34658</li>
+<li>fix(bedrock): petakan reasoning_effort kepada reasoning.effort untuk OpenAI GPT-5.x pada Converse oleh @6matt dalam https://github.com/BerriAI/litellm/pull/38279</li>
+<li>ujian(prometheus): tutup kes kegagalan konfigurasi identiti pemanggil oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38380</li>
+<li>fix(redis): menyokong penyedia kelayakan merentas clients oleh @eugene-yao-zocdoc dalam https://github.com/BerriAI/litellm/pull/38094</li>
+<li>fix(health): sokong <code>mode: image_edit</code> dalam pemeriksaan kesihatan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38291</li>
+<li>betulkan(peta kos): tambahkan peningkatan residensi data AS pada entri claude-sonnet-4-6 dan mitos oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38369</li>
+<li>fix(anthropic): tingkatkan ralat kelayakan hilang pada /v1/message passthrough oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38240</li>
+<li>fix(mcp): selesaikan cabaran OAuth jambatan DCR oleh @daniel-meismer-zocdoc dalam https://github.com/BerriAI/litellm/pull/37384</li>
+<li>ujian(proksi): sematkan kontrak pengesahan permintaan dalam proksi/_types.py oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38307</li>
+<li>docs(CLAUDE.md): tambah peraturan tarik-sebelum-kerja oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38386</li>
+<li>fix(anthropic): skala kos cache mengikut mod pantas dan trust dilayan dengan kelajuan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38378</li>
+<li>betulkan(harga): tambahkan kadar tulis cache azure gpt-5.6 dan keutamaan zon data yang betul oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38370</li>
+<li>dokumen: ketatkan peraturan tarik-sebelum-kerja dalam CLAUDE.md oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38389</li>
+<li>betulkan(kesihatan): tanggalkan medan kelayakan daripada GET /kesihatan output oleh @Siraj637909 dalam https://github.com/BerriAI/litellm/pull/37090</li>
+<li>fix(minimax): lampirkan MINIMAX_API_KEY pada permintaan mesej antropik oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38393</li>
+<li>refactor(ui): gantikan nilai indeks-z yang dipilih sendiri dengan satu skala bernama dan selitkannya dengan @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38282</li>
+<li>betulkan(kesihatan): siasat laluan masa nyata Azure GA untuk model transkripsi sahaja oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38390</li>
+<li>fix(bedrock): parse cacheDetails untuk Converse 1j/5m cache write cost split by @danielva-monday in https://github.com/BerriAI/litellm/pull/36762</li>
+<li>fix(caching): flush async cache menulis dibatalkan pada penutupan gelung acara oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38385</li>
+<li>betulkan(penghala): selesaikan model_group_alias sebelum penghantaran strategi pra-hala oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38382</li>
+<li>feat(proxy): kuatkuasakan rpm/tpm pada model tambah + betulkan tajuk ralat pengesahan dalam UI oleh @kunal2002 dalam https://github.com/BerriAI/litellm/pull/36518</li>
+<li>refactor(ui): alihkan setiap pengepala halaman ke PageHeader yang dikongsi oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38306</li>
+<li>betulkan(proksi): hentikan ralat pengusiran cache daripada gagal /kunci/kemas kini oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38308</li>
+<li>fix(aiohttp): hormati ssl_verify global pada laluan pengendali aiohttp_openai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38400</li>
+<li>fix(logging_worker): menyelamatkan tugas pembalakan yang tertunda hilang pada gelung acara berhampiran @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38394</li>
+<li>fix(caching): memerlukan pembatas ruang nama apabila menyemak kekunci redis yang telah diruang nama oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38403</li>
+<li>betulkan(prompts): tolak prompt_data yang dikunci dengan prompt_id dan isikan versi gesaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38404</li>
+<li>fix(cost_calculator): selesaikan kunci kos sebenar apabila model_name alias mengandungi '/' oleh @ksk2023 dalam https://github.com/BerriAI/litellm/pull/38344</li>
+<li>betulkan(peta kos): prompt_cache_min_tokens yang betul untuk Claude Fable 5 dan isi semula entri eksport semula Anthropic oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38405</li>
+<li>test(azure-ai): sematkan percubaan semula 422 yang menjatuhkan medan yang ditolak oleh penyedia oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38309</li>
+<li>refactor(ui): baca set tier auto-router melalui satu senarai baris oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38408</li>
+<li>betulkan(proksi): hentikan senarai tetapan_penghala DB yang kosong daripada menghalang yaml sandaran oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38406</li>
+<li>fix(pasukan): benarkan belanjawan lalai tanpa set semula untuk ahli pasukan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37708</li>
+<li>betulkan: ke hadapan senarai kandungan imej ke model visi DeepSeek oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38397</li>
+<li>fix(fireworks_ai): berhenti menggunakan id jejak sebagai kunci perkaitan sesi oleh @Hamjaster dalam https://github.com/BerriAI/litellm/pull/35754</li>
+<li>fix(gemini-realtime): kekalkan suara client pada Vertex AI native-audio Live by @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38395</li>
+<li>fix(vertex_ai): bil pembumian Gemini setiap pertanyaan carian web unik oleh @ousamabenyounes dalam https://github.com/BerriAI/litellm/pull/36397</li>
+<li>betulkan(kesihatan): jadikan image_edit probe kesihatan menjadi sederhana-selamat oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38417</li>
+<li>ujian: gerbang pokok ujian pada lima belas penegasan dan peraturan pengendali yang telah dipenuhi oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38361</li>
+<li>fix(proxy): key lazy openapi stub off ciri berdaftar, bukan sys.modules oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38416</li>
+<li>fix(proxy): dapatkan kesihatan auto-router daripada model asasnya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38174</li>
+<li>betulkan(tindak balas): biarkan suntikan kawalan cache mencapai gesaan sistem daripada arahan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38120</li>
+<li>fix(gemini): bilkan pembumian Peta Google sebagai SKU sendiri oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38418</li>
+<li>betulkan(ucapan): simpan metadata proksi dan kos penyiapan melalui jambatan penyiapan TTS oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38414</li>
+<li>betulkan: peta Gemini ON_DEMAND_FLEX jenis trafik kepada flex perkhidmatan peringkat oleh @bisma-nawaz dalam https://github.com/BerriAI/litellm/pull/37724</li>
+<li>feat(langfuse): sokong langfuse_environment sebagai param panggil balik dinamik setiap kekunci oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38264</li>
+<li>feat(proxy): sembunyikan model yang tidak sihat daripada penyenaraian model, ikut serta oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38313</li>
+<li>fix(mcp): hormati URL OAuth yang dimasukkan pentadbir pada kebenaran selepas penerbit menghasilkan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38379</li>
+<li>betulkan(harga_model): harga baca cache fleksibel gemini-3.5-flash-lite yang betul oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38422</li>
+<li>betulkan(kos): harga gemini-live-2.5-flash-native-audio sesi masa nyata oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38419</li>
+<li>fix(cost-map): betul Gemini TTS dan kadar audio asli oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38412</li>
+<li>fix(prompts): sebarkan templat gesaan PATCHed kepada setiap pekerja dan pod oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38411</li>
+<li>fix(model_prices): bill Gemini -latest/preview alias cache dibaca pada 10% input oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38423</li>
+<li>betulkan(proksi): segerakkan alat carian ke dalam penghala pada tulisan pengurusan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38392</li>
+<li>prestasi(pengadang): jejaki penggunaan dan kos Azure Prompt Shield dengan pengasingan perbelanjaan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38387</li>
+<li>betulkan(prompts): gunakan templat segera sebelum membuat penghalaan pada /v1/responses dan hormati ignore_prompt_manager_model oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38407</li>
+<li>betulkan(kos): buat pengepala pecahan kos menghormati peringkat perkhidmatan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38424</li>
+<li>fix(mcp): tambah litellm[mcp] ralat tambahan dan boleh diambil tindakan apabila streamable_http_client tiada oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38399</li>
+<li>revert(proxy): alih keluar router_model_name daripada badan tindak balas yang dihalakan secara automatik oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38429</li>
+<li>fix(google_genai): harga distrim generateContent dengan pembekal yang menyampaikannya melalui @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36055</li>
+<li>fix(logging): hentikan pengebilan dan respons pengelogan dibaca semasa LLM memanggil oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36890</li>
+<li>betulkan(belanjawan): sirikan model_max_budget sebelum /bajet/kemas kini ditulis oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38430</li>
+<li>fix(ui): sekat penyerahan penghala automatik pada model pengelas yang hilang dan peraturan kata kunci yatim oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38427</li>
+<li>feat(complexity_router): rantaian pengelas pertama heuristik oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38428</li>
+<li>ujian(e2e): nyahlangkau kes kemas kini belanjawan setiap model oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38437</li>
+<li>fix(cost): hentikan token cache pengebilan dua kali yang bertindih dengan modaliti oleh @Srivatsa03 dalam https://github.com/BerriAI/litellm/pull/37407</li>
+<li>feat(ui): tambah Pasukan senarai eksport CSV dengan belanjawan, geran model dan had kadar oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38436</li>
+<li>fix(mcp): terima x-litellm-api-key mentah pada kemasukan HTTP boleh strim oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38364</li>
+<li>betulkan: kiraan baris terikat pada GET /spend/logs untuk menghentikan imbasan LiteLLM_SpendLogs tanpa had oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38420</li>
+<li>fix(scim): gunakan default_team_params (termasuk model) pada pasukan ciptaan SCIM oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38433</li>
+<li>fix(prompts): sebarkan pemadaman gesaan kepada setiap pekerja dan pod oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38434</li>
+<li>betulkan(anthropic_adapter): bawa kos carian web ke dalam /v1/message pecahan tajuk oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38439</li>
+<li>fix(ui): tunjukkan kata kunci teknikal tersuai pada setiap penghala yang penjaringnya dijalankan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38451</li>
+<li>fix(e2e): alihkan suite masa nyata puncak daripada model pratonton Langsung yang telah bersara oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38454</li>
+<li>feat(newrelic): kos setiap pasukan dan metrik penggunaan melalui panggilan balik pasukan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/37610</li>
+<li>fix(ui): bawa litellm_params setiap peringkat pratetap melalui praisi oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38453</li>
+<li>fix(e2e): saiz awalan cache sistem perbualan pertengahan di atas minimum secara deterministik oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38468</li>
+<li>fix(e2e): lumpuhkan pemikiran pada ujian kos sembang Gemini dan bukannya berlumba dengan bajetnya oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38469</li>
+<li>feat(ui): letakkan wira penjimatan penghala automatik pada rel belanja dan baris empat jubin oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38470</li>
+<li>feat(ui): togol keterlihatan pemeriksaan kesihatan dalaman dalam log permintaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38391</li>
+<li>fix(mcp): mengkanonikalkan skim pembawa pada jalan keluar jambatan oleh @daniel-meismer-zocdoc dalam https://github.com/BerriAI/litellm/pull/38398</li>
+<li>refactor: bersihkan hutang teknologi baru dari tetingkap 2026-08-27 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38484</li>
+<li>fix(exception_mapping_utils): petakan pengecualian yang tidak dipetakan apabila model dan pembekal dinyahset oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38496</li>
+<li>fix(ui_sso): selesaikan peranan apl Entra keistimewaan tertinggi, bukan yang pertama dalam tuntutan oleh @imranismail dalam https://github.com/BerriAI/litellm/pull/36728</li>
+<li>betulkan(proksi): jana semula syot kilat OpenAPI yang malas dan jaga dalam CI oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38410</li>
+<li>feat(ui): tambah penapis hit/miss cache ke Log Permintaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38432</li>
+<li>fix(bedrock): tandatangani permintaan kedudukan semula dengan pembantu SigV4 yang ditapis pengepala dikongsi (salinan dalaman #36462) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38093</li>
+<li>fix(bedrock): tandatangani permintaan kedudukan semula dengan pembantu SigV4 yang ditapis pengepala oleh @noahnistler dalam https://github.com/BerriAI/litellm/pull/36462</li>
+<li>fix(ui): pesan jadual auto-router terbaharu dahulu supaya penghala baharu tiba di halaman satu oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38545</li>
+<li>feat(ui): jalankan peringkat penaakulan pratetap Keluarga Anthropic pada Opus 5 dengan pemikiran tinggi oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38490</li>
+<li>build(ui): bump nginx ke 1.31-alpine oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38541</li>
+<li>feat(otel): menyokong perkhidmatan per-pasukan/per-kunci.nama untuk destinasi OTel v2 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38532</li>
+<li>ujian(e2e): nyah pecahkan cache pengepala kos yang dibaca dan kawalan sandaran penghala oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38435</li>
+<li>feat(gemini): sokongan hari-0 untuk gemini-3.5-transcribe dan transcribe-live oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38540</li>
+<li>prestasi(kesihatan): ikut serta senarai dibenarkan kumpulan model untuk pemeriksaan kesihatan latar belakang dan penghalaan pemeriksaan kesihatan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38539</li>
+<li>fix(mcp): kekalkan Keizinan OAuth huluan apabila cangkuk penandatangan jwt menyuntik satu pada alat/panggilan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38555</li>
+<li>betulkan: sekat amaran register_model yang mengelirukan kos tidak diselesaikan untuk entri tanpa penetapan harga tersuai oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38542</li>
+<li>prestasi(proksi): ikut serta peralihan belanjawan membawa lebihan ke tetingkap seterusnya oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38514</li>
+<li>fix(auth): langkau carian pasukan terjamin-rindu untuk pengawal papan pemuka litellm oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38471</li>
+<li>fix(key_management): benarkan /key/update untuk menyimpan atau mengecilkan pelayan MCP memberikan kunci yang telah dipegang oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38463</li>
+<li>betulkan: pastikan penyelarasan skema daripada melawan LiteLLM_SpendLogs yang dipartisi oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38452</li>
+<li>fix(ui): buka pop timbul pilih di bawah pencetus dan bukannya di atasnya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38554</li>
+<li>betulkan(masa nyata): bil mengekori audio apabila transkripsi Gemini sesi Langsung ditutup oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38563</li>
+<li>ujian(e2e): penjanaan kunci penutup dan kemas kini pada laluan UI Admin oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38448</li>
+<li>tugas: bump litellm-enterprise 0.1.60 -&gt; 0.1.61, litellm-proxy-extras 0.4.89 -&gt; 0.4.90 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38566</li>
+<li>fix(ui): biarkan carian bernombor pilih menyimpan apa yang ditaip pengguna oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38475</li>
+<li>fix(otel): sauhkan panggilan alat MCP menjangkau jejak pintu masuk itu sendiri, pautkan konteks client oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38317</li>
+<li>betulkan: gulungkan pembetulan deflake terbuka untuk baris gilir pengelogan MCP, rollup PTU, pintu lesen dan pengasingan ujian harga oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37833</li>
+<li>fix(model_prices): rolling registry audit - model dan kadar yang disahkan untuk Novita, DeepInfra, W&amp;B, Bedrock Sol, Gemini, Fireworks, Azure gpt-5.6, Mistral, Together oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38207</li>
+<li>test(together_ai): tegaskan fail-open yang disokong params untuk model yang hilang daripada pendaftaran oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38487</li>
+<li>test(e2e): biarkan ujian alat bersama menerima panggilan selari oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38567</li>
+<li>feat(mcp): biarkan token OAuth yang diselesaikan menyasarkan pengepala hulu tersuai oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38456</li>
+<li>feat(together_ai): peta reasoning_effort setiap kelas model oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38263</li>
+<li>feat(dashscope): menyokong penjanaan imej qwen-image-3.0 dan qwen-image-3.0-pro oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38449</li>
+<li>betulkan(kos): gunakan Bersama-sama AI cache baca harga dan kadar pendaftaran setiap model oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38280</li>
+<li>betulkan(pengadang): ke hadapan aws_external_id apabila pagar batuan asas mengambil alih peranan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38376</li>
+<li>betulkan(transkripsi): mensintesis output srt/vtt untuk penyesuai tanpa format sari kata asli oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38561</li>
+<li>betulkan(penstriman): kekalkan metadata peringkat perkhidmatan penyedia supaya Vertex flex menstrim bil pada kadar flex oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38458</li>
+<li>betulkan(masa nyata): bilkan token keluaran audio asli Gemini Live pada kadar audio oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38457</li>
+<li>fix(anthropic): bawa hasil alat_rujukan melalui terjemahan pagar pergi balik oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38465</li>
+<li>fix(anthropic-adapter): lulus alat asli pembekal dan format OpenAI melalui /v1/message oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38431</li>
+<li>ujian(e2e): hidangkan imej penglihatan daripada lekapan kami sendiri oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38575</li>
+<li>feat(together_ai): tambah zai-org/GLM-5.3-Flash ke daftar model oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38486</li>
+<li>fix(ui): hentikan kotak kombo yang dicari oleh pelayan daripada pilihan dan pertanyaan yang membingungkan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38574</li>
+<li>feat(model_prices): biarkan entri peta mengisytiharkan tahap usaha_penaakulan yang tepat oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38481</li>
+<li>fix(anthropic): bawa peringkat usaha penyesuaian ke setiap sasaran Claude yang dirapatkan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38533</li>
+<li>feat(alerting): tambahkan destinasi amaran Microsoft Teams asli oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38367</li>
+<li>tugas(proksi): segerakkan semula artifak API yang dijana dengan model semasa oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38587</li>
+<li>fix(router): tolak tetapan penghala kerumitan yang ditulis di luar complexity_router_config oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38570</li>
+<li>feat(ui): pemerhatian cache peringkat sesi dalam log permintaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38442</li>
+<li>fix(ui): pautan petunjuk Kekunci Maya melalui laluan /ui yang dipindahkan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38596</li>
+<li>fix(anthropic): bawa peringkat usaha hanya di mana sasaran mengisytiharkan reasoning_effort oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38592</li>
+<li>betulkan(presidio): bongkah teks bersaiz besar sebelum /analisa supaya blok kandungan yang besar tidak gagal oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38483</li>
+<li>fix(logging): hentikan pengumpul log berasaskan aliran mengklasifikasikan log INFO sebagai ralat oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38476</li>
+<li>feat(ui): keringkan konfigurasi penghala automatik pada bahagian belakang sebelum menyimpannya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38595</li>
+<li>betulkan(pengadang): tambah mod gagal-buka pada pagar penghadang AIDR CrowdStrike oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38568</li>
+<li>betulkan(penghala): salin dan bukannya mengubah metadata pemanggil apabila menyental kekunci setem sandaran oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38586</li>
+<li>feat(proxy): ikut serta enforce_fallback_model_access membenarkan sandaran penghala terhadap kunci panggilan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38572</li>
+<li>fix(langfuse): amaran dan lepaskan LANGFUSE_TRACING_ENVIRONMENT yang tidak sah dan bukannya gagal permintaan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38582</li>
+<li>fix(tencent): laluan memikirkan melalui extra_body dalam pelengkapan sembang oleh @FelipeRodriguesGare dalam https://github.com/BerriAI/litellm/pull/38100</li>
+<li>test-check-commit oleh @nickhac dalam https://github.com/BerriAI/litellm/pull/36344</li>
+<li>feat(proxy): keringkan badan permintaan sebenar pada /auto_router/test_routing oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38590</li>
+<li>fix(shadow_eval): menolak model hakim yang juga berfungsi sebagai salah satu senjata yang dinilai oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38589</li>
+<li>fix(anthropic): selesaikan /v1/message peringkat usaha melalui pemilik keupayaan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38492</li>
+<li>fix(router): jatuh pada ralat pertengahan strim yang meningkat dalam /v1/strim mesej oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38606</li>
+<li>feat(models): tambahkan skrip penyegerakan dan aliran kerja pendaftaran model Together AI setiap hari oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38257</li>
+<li>feat(ui): model dan lapisan wayar untuk set tier auto-router yang ditentukan oleh operator oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38602</li>
+<li>fix(moonshot, together_ai): hantar usaha penaakulan Kimi K3 terima oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38611</li>
+<li>fix(ui): tema one-click togol dan padankan penggayaan Dokumen/Blog di bar atas oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38601</li>
+<li>feat(proxy): bendera ikut serta memerlukan rpm/tpm pada model dan projek yang dibuat oleh @ansh-agrawal dalam https://github.com/BerriAI/litellm/pull/36514</li>
+<li>betulkan(pengecualian): simpan sambungan yang ditolak APIConnectionError oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38624</li>
+<li>chore(ci): mempromosikan pementasan dalaman ke utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/38616</li>
+<li>fix(anthropic): lepas dan pulihkan sendiri blok pemikiran kosong pada /v1/message oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38625</li>
+<li>fix(anthropic): kendalikan bendera penaakulan_usaha setiap peringkat tanpa sokongan_penaakulan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38618</li>
+<li>fix(complexity_router): laluankan panggilan pengemasan client ke peringkat termurah oleh @tin-berri di https://github.com/BerriAI/litellm/pull/38598</li>
+<li>ujian: betulkan regresi CI pementasan daripada #38182, #38144, #38265, #37962 dan #37969 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38304</li>
+<li>prestasi(perbelanjaan): laporkan penjimatan caching segera sebagai jumlah dan pintu masuk yang dikaitkan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38134</li>
+<li>betulkan(proksi): biarkan kekunci maya llm_api membaca /model_group/info oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38662</li>
+<li>feat(ui): edit set tier auto-router dengan tier yang ditentukan pengelas tersuai oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38603</li>
+<li>fix(proxy): mengira alat, sistem dan blok imej dan dokumen Anthropic dalam count_tokens fallback (salinan dalaman #36671) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38657</li>
+<li>ujian: muat semula suite yang hanyut dari langfuse dan Pembantu bersara OpenAI API oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38637</li>
+<li>ujian(e2e): nyahlangkau empat ujian yang penyekatnya tidak lagi dipegang oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38640</li>
+<li>feat(proxy): tambah penomboran GET /public/v1/model_hub oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38636</li>
+<li>refactor(ui): taip param alat carian daripada skema yang dijana oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38633</li>
+<li>feat(a2a): carian semantik ke atas pendaftaran ejen melalui pertanyaan GET /v1/agent? dan alat MCP carian_ejen oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38609</li>
+<li>fix(model_prices): tambahkan bedrock_mantle gpt-5.5/5.4 272K tier, sejajarkan sol dengan invois AWS oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38615</li>
+<li>fix(ui): pastikan penapis penggunaan kelihatan apabila skop pemanggil kosong oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38581</li>
+<li>fix(registry): tambah Gemini Omni 1.1 Flash, model imej xAI grok-imagine, harga baca cache Mistral, GLM 5.3 Flash + Entri kod Kimi K2.7 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38560</li>
+<li>fix(logging): kekalkan pengguna akhir nol dalam panggilan balik oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38642</li>
+<li>ujian: tutup jurang ujian mutasi dalam bekas, kemahiran dan kilang konfigurasi seperti openai oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38677</li>
+<li>betulkan: kuatkuasakan set alatan MCP yang dilampirkan pada pasukan, organisasi atau pengguna dalaman oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38488</li>
+<li>fix(ujian): mengalirkan pekerja pembalakan global dalam ujian pengebilan akueri RAG oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38653</li>
+<li>chore(techdebt): taip tandatangan baharu dan lepaskan ulasan slop dari 24j terakhir oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38644</li>
+<li>feat(auto_router): tulis dan pratonton pengelas menggesa set peringkat yang diedit dihantar oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38605</li>
+<li>fix(proxy): harga pengepala kos /v1/message mengikut model penggunaan, bukan alias client oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38691</li>
+<li>fix(strim): kekalkan model pembekal untuk pengiraan kos oleh @aaaaandrew dalam https://github.com/BerriAI/litellm/pull/38656</li>
+<li>feat(models): sync together_ai model registry oleh @github-actions[bot] dalam https://github.com/BerriAI/litellm/pull/38694</li>
+<li>test(e2e): cover Together reasoning_effort=none, json_schema, dan harga baca cache oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38697</li>
+<li>fix(model_info): peta supports_parallel_function_calling ke ModelInfo oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38692</li>
+<li>test(litelm_utils_tests): berikan gigi ujian pengangkutan aiohttp oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38066</li>
+<li>betulkan(proksi): gunakan default_factory untuk _BudgetCascade.rollover_caps oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/38687</li>
+<li>feat(guardrails): tambah Lakera v2 skip-message honoring and advisory (inject_system_message) mod oleh @deepanshululla dalam https://github.com/BerriAI/litellm/pull/34940</li>
+<li>fix(router): turunkan param peringkat yang tidak dapat diambil oleh sasaran yang dihalakan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38622</li>
+<li>betulkan(penghala): gosok kekunci setem sandaran pada tempatnya dan tanggalkannya di sempadan proksi oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38690</li>
+<li>fix(shadow-eval): sahkan bukti kelayakan hakim Anthropic SDK oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38701</li>
+<li>feat(ui): jalankan peringkat sederhana dan kompleks pratetap Lite pada usaha mereka yang didokumenkan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38482</li>
+<li>tugas: drop stray learnings.md workflow note daripada CLAUDE.md oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38704</li>
+<li>betulkan(belanja): alih keluar garis dasar simpanan autorouter seluruh proksi oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38700</li>
+<li>fix(router): reasoning_effort yang disematkan peringkat menggantikan pembawa usaha client oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38698</li>
+<li>fix(proxy): tetapkan semula pembilang tetingkap belanjawan kunci pada tetapan semula perbelanjaan oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/38686</li>
+<li>feat(shadow_eval): ukur kos kedua-dua lengan supaya kerja melaporkan perkara yang penghala akan disimpan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38631</li>
+<li>fix(gpt-5): hentikan suhu pemajuan dan top_p kepada model penaakulan yang menolaknya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38593</li>
+<li>fix(strim): laporkan response_cost dan petikan Anthropic daripada stream_chunk_builder oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38696</li>
+<li>feat(ui): jadikan logo penyedia boleh dibaca dalam mod gelap oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38588</li>
+<li>feat(terraform): pariti sumber dan sumber data dengan penyedia komuniti oleh @shivamrawat1 dalam https://github.com/BerriAI/litellm/pull/38158</li>
+<li>ujian(shadow_eval): konfigurasikan hakim sdk antropik dalam ujian corong-benih oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38717</li>
+<li>fix(ci): kembali ke github.token apabila rahsia GH_TOKEN dinyahset dalam aliran kerja penyegerakan Bersama oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38695</li>
+<li>feat(terraform): tambah sumber litellm_jwt_key_mapping oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38714</li>
+<li>feat(terraform): gerbang CI yang menguatkuasakan liputan terhadap spesifikasi OpenAPI terkini oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38710</li>
+<li>fix(terraform): muat semula entri senarai dibenarkan pemetaan kunci jwt sekarang setelah sumber digabungkan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38720</li>
+<li>betulkan(pengadang): rekod imbasan pasca_panggilan pada strim /v1/mesej asli oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38713</li>
+<li>chore(deps): naikkan RestrictedPython floor ke 8.5 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38715</li>
+<li>fix(proxy): cetuskan async_pre_call_hook pada POST /v1/files yang dimuat naik oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38607</li>
+<li>ujian(tindak balas): suaikan ujian suhu kepada pengesahan penaakulan gpt-5 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38748</li>
+<li>fix(router): pin kumpulan, fail dan id kerja penalaan halus kepada kumpulan model milik mereka pada sandaran oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38742</li>
+<li>betulkan (batu dasar): petakan kiraan rekod kumpulan sebenar dan jaga kiraan sifar bersara oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38744</li>
+<li>fix(aws): ke hadapan aws_external_id dalam benam Batuan Dasar dan pemuatan kelayakan SageMaker oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38727</li>
+<li>fix(aws): bina setiap titik akhir AWS dan ARN daripada partition wilayah (aws-cn, aws-us-gov) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38747</li>
+<li>refactor(types): gantikan Any dengan jenis sebenar merentas 178 fail backend oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38501</li>
+<li>feat(hosted_vllm): tambahkan video vLLM-Omni API oleh @mubashir1osmani dalam https://github.com/BerriAI/litellm/pull/38148</li>
+<li>fix(databricks): dapatkan URL token OAuth daripada asal ruang kerja oleh @ump45nose dalam https://github.com/BerriAI/litellm/pull/35940</li>
+<li>ujian(e2e): tambahkan liputan e2e pengelogan (s3_v2, gcs_bucket, panggil balik langfuse pasukan, kegagalan datadog) oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38552</li>
+<li>fix(batch): isi halaman kumpulan terurus melepasi baris yang tidak akan dihuraikan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38738</li>
+<li>betulkan(proksi): penghalaan teg terlepas teg gabungan proksi apabila permintaan sembang membawa litellm_metadata oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38739</li>
+<li>betulkan(kesihatan): kehormatan allow_requests_on_db_unavailable dalam siasatan kesediaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/37640</li>
+<li>feat(mcp): menyokong tandatangan asimetri (RS256) untuk token sesi get laluan MCP oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38728</li>
+<li>fix(ui): buat blok kod ikut tema dalam mod gelap oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38771</li>
+<li>perf(rust): gunakan pythonize untuk bersiri jambatan oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/38764</li>
+<li>betulkan(dasar): biarkan pencadang dasar AI menggugurkan pensampelan kerana modelnya ditolak oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38594</li>
+<li>feat(ui): memautkan pasukan dan cip model utama ke halaman model yang ditapis ke kumpulan itu oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38626</li>
+<li>fix(ui): buat log JSON viewer mengikut tema dalam mod gelap oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38778</li>
+<li>tugas: bump litellm-enterprise 0.1.61 -&gt; 0.1.62, litellm-proxy-extras 0.4.90 -&gt; 0.4.91 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38779</li>
+<li>refactor: bersihkan hutang teknologi yang mendarat pada 2026-08-29 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38743</li>
+<li>betulkan(sumber terurus): benarkan kunci tanpa user_id atau team_id membaca kumpulan dan fail mereka sendiri oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/34849</li>
+<li>fix(proxy): model pin selaraskan bacaan kepada penulis DB supaya /model/new tidak 500 di bawah lag replika baca oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38580</li>
+<li>fix(ui): pulihkan kawalan buka semula untuk bar sisi jejak laci log oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38782</li>
+<li>fix(azure): gunakan laluan imej /openai/v1 untuk v1, pratonton dan versi api terkini oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38285</li>
+<li>betulkan(soniox): selaraskan isyarat SRT/VTT yang disintesis kepada pemasaan pertuturan sebenar oleh @dan2k3k4 dalam https://github.com/BerriAI/litellm/pull/34440</li>
+<li>fix(bedrock): halakan semua model cohere.embed ke konfigurasi embedding cohere oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38670</li>
+<li>feat(mcp_gateway): tambah introspeksi RFC 7662 untuk token sesi get laluan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38726</li>
+<li>fix(headroom): selesaikan pengambilan CCR pada penstriman /chat/completions oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35017</li>
+<li>betulkan: bound Hugging Face config ambil dan teruskan membenamkan ujian dari rangkaian oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38752</li>
+<li>feat(vertex-ai): tambahkan veo 3.1 metadata model lite oleh @emerzon dalam https://github.com/BerriAI/litellm/pull/30782</li>
+<li>feat(proxy): konfigurasi pengurus rahsia cyberark conjur melalui Admin UI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38445</li>
+<li>ci: bina persekitaran penanda aras di luar pelari CodSpeed oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38426</li>
+<li>betulkan(proksi): berikan setiap panggilan <code>requests</code> tamat masa supaya pelayan senyap tidak boleh menggantung pemanggil oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38234</li>
+<li>fix(batch): token penaakulan agregat dan kiraan lulus/gagal setiap baris oleh @mubashir1osmani dalam https://github.com/BerriAI/litellm/pull/37208</li>
+<li>fix(ui): benarkan pengeditan di tempat input angka pengelas oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38803</li>
+<li>fix(anthropic): mengeluarkan blok pemikiran tandatangan sahaja pada jambatan /v1/message oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38809</li>
+<li>fix(ui): simpan pertanyaan carian yang dipadamkan daripada kosongkan kotak oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38830</li>
+<li>fix(proxy): jalankan SMTP send_email dari gelung acara dengan tamat masa sambungan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38473</li>
+<li>prestasi(belanjawan): menguatkuasakan belanjawan dikongsi pada kumpulan akses model oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38784</li>
+<li>feat(vertex_ai): sokong gemini-3.5-transcribe pada /v1/audio/transkripsi oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38740</li>
+<li>fix(anthropic_endpoints): sirikan HTTPExceptions butiran dict pada /v1/mesej seperti permukaan adik-beradik oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38741</li>
+<li>betulkan(proksi): kira kos pengelas auto-router dalam penjimatan dan penanda aras oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38835</li>
+<li>feat(proxy): tambah jadual LiteLLM_BudgetWindowSpend untuk perbelanjaan belanjawan setiap tetingkap oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/35854</li>
+<li>feat(policy_engine): laksanakan saluran paip pagar selepas panggilan pada respons penstriman oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38788</li>
+<li>betulkan(model): audit pendaftaran: model Together/Bunga Bunga/Gemini/Mistral/xAI baharu, penentuan harga persaraan xai, caching grok-4.6 asas, tarikh penamatan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38804</li>
+<li>feat(proxy): mengekalkan baris perbelanjaan belanjawan setiap tetingkap dalam penulis perbelanjaan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/35886</li>
+<li>perf(proksi): baca belanjawan-tetingkap perbelanjaan daripada jadual tetingkap yang diselenggara oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/35887</li>
+<li>fix(together_ai): berhenti menulis context_length sebagai max_output_tokens dalam penyegerakan tanpa pelayan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38820</li>
+<li>betulkan(openai): ratakan peringkat atas mana-manaOf/oneOf/allOf dalam Respons API skema alat oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38792</li>
+<li>betulkan(antropik): hadkan belanjawan pemikiran_usaha_penaakulan di bawah token_maks pada /v1/mesej oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38836</li>
+<li>betulkan(azure): ratakan penggabung skema alat peringkat atas untuk penempatan Azure Responses GPT-4-keluarga oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38837</li>
+<li>tugas: bina semula berkas UI Admin untuk keluaran seterusnya oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38846</li>
+<li>fix(proxy): senaraikan semua model bukan pasukan untuk pengguna dengan senarai model kosong oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38249</li>
+<li>betulkan(pengadang): hentikan mod monitor Lakera memajukan PII yang tidak bertopeng pada badan Respons-API oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38841</li>
+<li>feat(mcp): penyambung MCP Anthropic import pukal melalui API dan UI pentadbir oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38444</li>
+<li>feat(ui): tetapkan belanjawan kongsi kumpulan akses model daripada papan pemuka oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38843</li>
+<li>fix(ui): lepaskan teks sesat di sebelah Tutup dalam dialog ujian sambungan model oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38852</li>
+<li>feat(helm): jadikan laluan kemasukan tambahan boleh dikonfigurasikan dalam carta komponen oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35700</li>
+<li>betulkan(otel/v2): tanggalkan penyewa yang dihalakan kelayakan ke dalam jejak mereka sendiri oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38847</li>
+<li>ujian(e2e): hentikan ujian sandaran kebolehpercayaan mengelupas pada belanjawan penaakulan gpt-5.5 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38833</li>
+<li>ujian(e2e): cuba semula kegagalan ketepuan hulu dalam pemacu claude CLI oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/38850</li>
+<li>chore(ci): mempromosikan pementasan dalaman ke utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/38805</li>
+<li>betulkan(proksi): mengeluarkan pengepala pemasaan dan overhed untuk /v1/mesej dan /v1/respons oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38840</li>
+<li>fix(ujian): dapatkan garis dasar penjimatan tanpa-cache-read-rate daripada peta model oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38863</li>
+<li>tugasan(menaip): kosongkan Sebarang jahitan merentasi 47 fail, siling hak asasi ratchet -3,302 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/37778</li>
+<li>chore(typing): clear 1.2k basedpyright Sebarang ralat merentas 16 fail hotspot oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/36722</li>
+<li>feat(bedrock): hormati konfigurasi penimbal/persampelan penstriman untuk imbasan pasca_panggilan tanpa penimbal oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38722</li>
+<li>feat(cli): tetapkan ENABLE_TOOL_SEARCH=true untuk lite claude oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38942</li>
+<li>betulkan(proksi): menyampaikan makluman belanjawan pada makluman webhook sahaja dan terima ALERTING_WEBHOOK_URL oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38441</li>
+<li>docs(claude.md): memerlukan ujian untuk menyemak tingkah laku, bukan struktur kod oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38772</li>
+<li>tugasan(newrelic): tutup tetapan default_team_team statik setiap penghalaan pasukan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38857</li>
+<li>betulkan: kemas kini URL sumber lapuk dan tarikh penamatan dalam peta kos model oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38801</li>
+<li>feat(ci): menutup isu pendua selepas tempoh tangguh 3 hari oleh @mubashir1osmani dalam https://github.com/BerriAI/litellm/pull/38381</li>
+<li>docs(proxy): jelaskan semantik perbelanjaan pada /v2/user/info dan /user/daily/activity oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38883</li>
+<li>betulkan(pengadang): konfigurasikan dasar tamat masa fail Keselamatan Prompt oleh @davida-ps dalam https://github.com/BerriAI/litellm/pull/38083</li>
+<li>fix(bedrock): hentikan penduaan blok konfigurasi Converse di dalam inferenceConfig oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38993</li>
+<li>betulkan(pengadang): kecualikan imej daripada imbasan HiddenLayer v1 oleh @Ashton-Sidhu dalam https://github.com/BerriAI/litellm/pull/29210</li>
+<li>feat(spend_tracking): metadata penghala berterusan dalam log perbelanjaan untuk model penghala dalaman oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39001</li>
+<li>fix(vertex_ai): cantuman laluan bucu lalai apabila api_base mempunyai laluan versi sahaja oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38986</li>
+<li>fix(proxy): benarkan menyahsekat pelanggan melalui /customer/update oleh @cat0825 dalam https://github.com/BerriAI/litellm/pull/34696</li>
+<li>feat(openai): menyokong persekutuan identiti beban kerja (pertukaran token OIDC) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38995</li>
+<li>fix(otel): keluarkan kiraan token cache pada OTel v2 LLM span oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38716</li>
+<li>feat(proxy): tambah /v1/responses/input_tokens token count endpoint oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38997</li>
+<li>betulkan(docker): bump wolfi-base untuk glibc 2.44 dan pin apk python ke 3.13 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38917</li>
+<li>betulkan(docker): bump wolfi-base untuk glibc 2.44 dan pin apk python ke 3.13 dalam imej migrasi oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38973</li>
+<li>feat(friendli): tambahkan harga model zai-org/GLM-5.3-Flash oleh @Lee-Si-Yoon dalam https://github.com/BerriAI/litellm/pull/38880</li>
+<li>chore(techdebt): jelaskan hutang baru dari tingkap 2026-08-30 dan 2026-08-30 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38884</li>
+<li>betulkan(batu dasar): permukaan transkrip pengguna Nova Sonic, acara pertuturan dan penggunaan dalam masa nyata API oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38597</li>
+<li>betulkan(pengadang): bawa sumber imej url Anthropic ke pagar oleh @samtsai15 dalam https://github.com/BerriAI/litellm/pull/38940</li>
+<li>feat(friendli): tambahkan harga model zai-org/GLM-5.3 oleh @Lee-Si-Yoon dalam https://github.com/BerriAI/litellm/pull/38881</li>
+<li>fix(router): gunakan nama semula model pada senarai penempatan dalam memori oleh @yatishgoel dalam https://github.com/BerriAI/litellm/pull/38479</li>
+<li>ujian(e2e): meliputi penciptaan token SCIM dan pengesahan SCIM API dalam suite UI Admin oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39027</li>
+<li>feat(gigachat): tambah laluan laluan API asli dengan pengelogan perbelanjaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38913</li>
+<li>feat(gigachat): tambah laluan gigachat melalui @KnyazSh dalam https://github.com/BerriAI/litellm/pull/25886</li>
+<li>feat(complexity-router): tambah classification_mode untuk melangkau pengelas pada belokan kesinambungan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38861</li>
+<li>betulkan(proksi): kekalkan lajur jadual model pada putaran kunci induk oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38878</li>
+<li>betulkan(ucapan): hentikan pemajuan respon_format sebagai param sembang untuk Gemini TTS oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38819</li>
+<li>fix(proxy): kembalikan 200 daripada /model/block dan /model/unblock dan bukannya 500 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38873</li>
+<li>feat(complexity_router): tingkatkan gesaan bersaiz besar ke peringkat yang sesuai sebelum dihantar oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/38844</li>
+<li>feat(shadow_eval): pasukan sasaran dan pengguna supaya trafik JWT-auth boleh dinilai oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39015</li>
+<li>betulkan(anthropic_messages): longkang hulu dalam pam tertanggal jadi client … oleh @nuernber dalam https://github.com/BerriAI/litellm/pull/36008</li>
+<li>refactor(proxy): mengikat benih tetingkap bajet mengikut masa dan bukannya id permintaan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/38851</li>
+<li>fix(proxy): ship psycopg so partitioned SpendLogs detection actually run by @yassin-berriai in https://github.com/BerriAI/litellm/pull/38994</li>
+<li>test(e2e): menegaskan tingkah laku yang boleh diperhatikan pengguna dan bukannya struktur DOM oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39016</li>
+<li>bina(rust): konfigurasikan profil sambungan asli oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39020</li>
+<li>fix(ui): simpan litellm_credential_name daripada LiteLLM Params JSON apabila tiada kelayakan dipilih oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39005</li>
+<li>Kembalikan &quot;fix(ui): simpan litellm_credential_name daripada LiteLLM Params JSON apabila tiada kelayakan dipilih&quot; oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39046</li>
+<li>fix(auth): penolakan kunci maya cacat senyap untuk stdout oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38838</li>
+<li>betulkan(proksi): wayar panggilan balik pengelogan peringkat pasukan ke titik akhir laluan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/38979</li>
+<li>feat(complexity_router): penghalaan keupayaan berasaskan modaliti ikut serta untuk permintaan imej oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39032</li>
+<li>fix(ui): biarkan senarai peringkat pemarkahan penghala automatik mengikut tema oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39040</li>
+<li>feat(ui): kawalan auto-router untuk peningkatan konteks-tetingkap oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39054</li>
+<li>betulkan(redis): paksa env var jenis rentetan dan betulkan penemuan param melalui pembalut penghias oleh @koladefaj dalam https://github.com/BerriAI/litellm/pull/30644</li>
+<li>prestasi (pengurusan kunci): tunjukkan penggunaan tetingkap belanjawan pada /key/info oleh @Thijmen dalam https://github.com/BerriAI/litellm/pull/37044</li>
+<li>fix(websearch): menolak pilihan alat carian eksplisit yang tidak sah oleh @georgeatparallel dalam https://github.com/BerriAI/litellm/pull/38113</li>
+<li>feat(shadow_eval): bandingkan beberapa penghala automatik pada satu trafik sampel kerja oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39028</li>
+<li>betulkan(ucapan): hormati pcm/wav response_format untuk Gemini TTS dan tolak bekas yang tidak disokong oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38868</li>
+<li>fix(proxy): padankan /v1/audio/jenis kandungan pertuturan dengan format audio yang dikembalikan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38798</li>
+<li>ujian(e2e): lepaskan dua sel pendaftaran mgmt tiada ujian proksi kongsi boleh dilindungi oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39055</li>
+<li>feat(ui): satu pemilih kekerapan klasifikasi untuk penghala auto kerumitan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39042</li>
+<li>ujian(e2e/ui): mengautomasikan 8 aliran senarai semak QA manual oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39025</li>
+<li>betulkan(pengurusan_kunci): benarkan peralihan pratetap jenis_kunci bukan pentadbir pada /kunci/kemas kini oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39051</li>
+<li>chore(typing): clear 1.1k basedpyright Sebarang ralat merentas 53 fail hujung belakang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38796</li>
+<li>fix(openai): forward reasoning_effort untuk alias model yang tidak diketahui dan bukannya gagal ditutup oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39065</li>
+<li>ujian(e2e-ui): ketersediaan kelayakan tinjauan pendapat sebelum Ujian Sambung untuk mengecilkan berbilang contoh yang dijalankan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39073</li>
+<li>feat(ui): togol penghalaan modaliti pada penghala automatik buat dan edit borang oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39059</li>
+<li>fix(proxy): sertakan litellm_model_table dalam GET /v2/team/list oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39045</li>
+<li>betulkan(batu dasar): menutup tajuk permintaan yang ditandatangani dalam log nyahpepijat pagar oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39044</li>
+<li>fix(bedrock): ke hadapan aws_external_id dalam fail dan kumpulan pemuatan bukti kelayakan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39066</li>
+<li>fix(mcp): persist alias MCP memberikan verbatim dan bukannya menulis semula ke id pelayan setempat oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39119</li>
+<li>betulkan(tindak balas): json-mengekodkan argumen panggilan alat objek dalam jambatan penyiapan sembang oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35417</li>
+<li>betulkan(kos): bil halaman anotasi OCR melalui annotation_cost_per_page oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38985</li>
+<li>fix(policy_engine): pulihkan senarai pagar penghadang permintaan selepas saluran paip dibenarkan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39038</li>
+<li>fix(embeddings): abaikan encoding_format apabila client meninggalkannya pada panggilan serasi OpenAI oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38774</li>
+<li>ujian: deflake keadaan pendaftaran MCP, peta kos penjimatan dan ujian tambah nilai identiti MCP oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38891</li>
+<li>feat(helm): tambahkan cangkuk Argo CD PreSync dan tombol strategi pelancaran pada carta komponen oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39112</li>
+<li>betulkan(pendaftaran): peringkat penentuan harga veo 3.1 + gulungkan PR pendaftaran terbuka (glm-5.2, Qwen3.8-Flash, gemma-4-31b, scribe_v2, bunga api/databricks deepseek v4) + tarikh penamatan oleh @devin-ai-integration[bot60Z] dalam ZZPH4bot</li>
+<li>test(ui): penegasan struktur DOM bajet dalam ujian papan pemuka oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39082</li>
+<li>test(ui): menegaskan tingkah laku Jadual Data dan bukannya struktur DOM oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39084</li>
+<li>test(ui): tanya skrin dan bukannya hasil render oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39085</li>
+<li>fix(ui): hentikan kotak semak meregangkan ke lebar penuh medan borang oleh @yatishgoel dalam https://github.com/BerriAI/litellm/pull/39108</li>
+<li>tugas: bump litellm-enterprise 0.1.62 -&gt; 0.1.63, litellm-proxy-extras 0.4.91 -&gt; 0.4.92, litellm 1.100.0 -&gt; 1.101.0 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39140</li>
+<li>kembalikan: pulihkan sandaran alat carian apabila tiada penghala dikonfigurasikan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39146</li>
+<li>ujian(websearch): daftar alat carian yang dikonfigurasikan dalam ujian cangkuk pra-permintaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39074</li>
+<li>feat(proxy): lalai kepada penyelesai migrasi v2, kekalkan v1 sebagai tarik diri oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/31125</li>
+<li>build(deps): bump senarai penyemak imbas ke 4.28.8 untuk mengosongkan imbasan osv oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39142</li>
+<li>fix(ui): memaparkan halaman butiran kemahiran dengan token tema oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39130</li>
+<li>prestasi: tambahkan harga Azure AI DeepSeek V4 Flash 0731 oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39023</li>
+<li>betulkan(penstriman): pastikan id respons stabil merentasi bahagian yang distrim oleh @Timik232 dalam https://github.com/BerriAI/litellm/pull/38106</li>
+<li>ujian(e2e/ui): tutup halaman Belanjawan cipta, edit dan padam aliran oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39052</li>
+<li>feat(dashscope): tambahkan alias penyedia QwenCloud dan Qwen AI Platform oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39149</li>
+<li>fix(bedrock): ke hadapan output berstruktur asli pada Invoke dan bukannya menyelitkan skema secara senyap oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39070</li>
+<li>ujian(e2e/ui): penutup membuat, menguji dan memadam pagar oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39053</li>
+<li>refactor(jenis): gantikan Mana-mana dengan jenis tepat merentas 73 modul oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39104</li>
+<li>feat(models): tambahkan Claude Fable 5.1 merentasi Anthropic, Bedrock, Vertex AI dan Azure AI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39148</li>
+<li>feat(guardrails): tambah Alice guardrail oleh @seanyasno-af dalam https://github.com/BerriAI/litellm/pull/38898</li>
+<li>ujian(e2e/ui): tutup laci penapis halaman Log oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39056</li>
+<li>ujian(e2e/ui): hentikan suite gagal pada perkara yang bukan regresi oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39063</li>
+<li>ujian(e2e/ui): tutup tab Tetapan pasukan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39058</li>
+<li>ujian(e2e/ui): tutup tab Aktiviti halaman Penggunaan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39061</li>
+<li>fix(ui): tunjukkan halaman perincian taman pagar dengan token tema oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39131</li>
+<li>betulkan (tindak balas): bentuk id panggilan alat memecahkan gpt-5 -&gt; perbualan sandaran claude oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39144</li>
+<li>fix(openai): lepas tool_choice apabila permintaan tidak mempunyai alatan pada pelengkapan sembang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39147</li>
+<li>chore(ci): mempromosikan pementasan dalaman kepada utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39141</li>
+<li>test(ui): pilih pilih pilihan mengikut peranan dan bukannya melalui teks oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39175</li>
+<li>prestasi(kos): menyokong harga luar puncak berasaskan masa dalam pengiraan kos oleh @Srivatsa03 dalam https://github.com/BerriAI/litellm/pull/31725</li>
+<li>betulkan(openai): ratakan penggabung skema alat peringkat atas pada pelengkapan sembang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38839</li>
+<li>betulkan(s3): kunci objek s3 terikat dan muat turun nama fail untuk Respons panjang id API oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39164</li>
+<li>kembalikan: lalai proksi kembali ke penyelesai migrasi v1 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39178</li>
+<li>betulkan(prometheus): terikat requested_model label kardinaliti pada laluan kegagalan client oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39136</li>
+<li>feat(ui): tambah carian pada tab Agent Hub dan jadual ejen pentadbir oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39155</li>
+<li>fix(anthropic): betulkan response_format untuk claude-fable-5-1 pada Vertex AI dan Bedrock oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39184</li>
+<li>betulkan: simpan litellm_credential_name daripada LiteLLM Params JSON dan bukti kelayakan yang disimpan gate dilampirkan pada pentadbir proksi oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39047</li>
+<li>chore(ci): mempromosikan pementasan dalaman kepada utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39186</li>
+<li>ujian: mengecualikan ujian pembenaman bentuk permintaan MockTransport daripada main semula VCR oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39185</li>
+<li>fix(ui): memaparkan panel Alat log dengan token tema oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39129</li>
+<li>fix(proxy): lalai max_idle_connection_lifetime hingga 60s pada URL DB oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39134</li>
+<li>fix(mcp): ikut alat/senarai penomboran daripada pelayan huluan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39172</li>
+<li>betulkan(proksi): selesaikan alias model penghala dalam /utils/supported_openai_params oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39000</li>
+<li>fix(azure): ratakan penggabung skema alat peringkat atas pada pelengkapan sembang Azure oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38870</li>
+<li>betulkan(batu dasar): jalankan respons yang disalurkan-API keluaran melalui pagar pagar bersatu oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38734</li>
+<li>fix(ui): sembunyikan kemampuan menulis model daripada sesi pentadbir lihat sahaja oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38872</li>
+<li>betulkan(cli): petikan Kod Claude apiKeyHelper untuk cmd.exe pada Windows oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39174</li>
+<li>fix(logging): menjamin keluaran slot max_parallel_requests apabila penstriman logging gagal oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39093</li>
+<li>prestasi(memberitahu): makluman kendur untuk ambang perbelanjaan harian/bulanan setiap pengguna dan pengesanan anomali perbelanjaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38438</li>
+<li>betulkan (docker): tambah repo apk Wolfi awam pada imej masa jalan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39033</li>
+<li>fix(router): kekalkan sandaran pesanan pada tahap pesanan yang diminta oleh @emerzon dalam https://github.com/BerriAI/litellm/pull/38969</li>
+<li>ujian(e2e): tutup cuba semula pada tamat masa dan sandaran tetingkap konteks oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39197</li>
+<li>betulkan(belanjawan): menolak anggaran yang diketahui berbanding baki belanjawan di bawah fail_closed_budget_enforcement oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39214</li>
+<li>betulkan: hentikan medan Pasukan yang dikosongkan daripada menyekat penciptaan kunci peribadi oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39206</li>
+<li>ujian: rekod setiap lokasi sumber ujian e2e dalam laporan JUnit oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39209</li>
+<li>feat(router): kembali kepada penolakan perlindungan antropik pada /v1/mesej oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39157</li>
+<li>fix(proxy): laporkan model yang diminta pada Anthropic streaming message_start oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35816</li>
+<li>fix(helm): guna semula kunci induk yang dijana Rahsia pada naik taraf helm oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39219</li>
+<li>fix(mcp): laporkan hasil setiap pelayan dalam alat/senarai REST agregat oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39232</li>
+<li>betulkan(peta kos): cuba semula kegagalan pengambilan but sementara dan pulihkan penggunaan konfigurasi yang digugurkan oleh peta kos lapuk oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39230</li>
+<li>perf(scim): selesaikan ahli kumpulan dengan satu jadual pengguna dibaca setiap ahli oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39228</li>
+<li>betulkan(docker): pasang tambahan batuan dasar-masa nyata dalam imej proksi monolit oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39223</li>
+<li>fix(aiohttp_transport): petakan transport-internal CancelledError kepada ConnectError yang boleh dicuba semula oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39240</li>
+<li>fix(bedrock): gate Converse cachePoint emission on model prompt caching support by @tin-berri in https://github.com/BerriAI/litellm/pull/39210</li>
+<li>fix(datadog_llm_obs): hantar panggilan alat, hasil alat dan token cache dalam medan DD sendiri oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39222</li>
+<li>prestasi(prometheus): dedahkan had kadar setiap kunci dan setiap pasukan yang dibenarkan dan tolok yang digunakan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39236</li>
+<li>feat(scim): tambah penyenaraian pemegang tempat dan gabungkan supaya akaun berbayang boleh dipulihkan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39231</li>
+<li>betulkan: normalkan medan token cache khusus pembekal dalam penggunaan OTel v2 oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39202</li>
+<li>betulkan: hentikan pengerahan had utama API lalai yang bocor ke dalam permintaan pembekal oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39211</li>
+<li>betulkan(proksi): kekalkan metadata pengelogan laluan dan model_info dicts apabila panggilan balik pasukan disambungkan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39216</li>
+<li>betulkan(pengadang): hantar blok modify_response sebagai SSE yang sah pada sembang penstriman dan Respons oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39036</li>
+<li>betulkan(carian): ke hadapan param alat carian melalui penghala, lengkapkan pemetaan Parallel AI v1 param oleh @jliounis dalam https://github.com/BerriAI/litellm/pull/37883</li>
+<li>betulkan(batu dasar): hentikan Converse ranap pada pengesahan token pembawa tanpa kelayakan SigV4 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39166</li>
+<li>betulkan(enjin_dasar): gunakan penulisan semula teks talian paip selepas panggilan pada strim oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39233</li>
+<li>betulkan(docker): pasang saml tambahan dalam imej litellm-backend oleh @ojensen-berri dalam https://github.com/BerriAI/litellm/pull/39291</li>
+<li>betulkan(pengadang): jalankan penyedia apply_guardrail sahaja dalam mod logging_only oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39297</li>
+<li>feat(gemini): harga hari ke-0 untuk gemini-3.8-flash oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39340</li>
+<li>fix(vertex): elakkan pendua ruang nama model DeepSeek OCR oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39194</li>
+<li>feat(strim): membawa kos respons akhir pada penggunaan distrim secara lalai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39069</li>
+<li>fix(rerank): ralat penyedia peta dengan penyedia yang diselesaikan pada laluan penyegerakan dan async oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39176</li>
+<li>test(e2e): baca sifat JUnit dari item pytest yang dikumpul sebenar oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39246</li>
+<li>feat(proxy): display_name boleh dikonfigurasikan untuk penyenaraian /v1/models berbentuk Anthropic oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39238</li>
+<li>fix(helm): skalakan HPA carta klasik pada CPU 60 peratus yang didokumenkan oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35975</li>
+<li>fix(gemini): kembalikan kandungan pemikiran yang didayakan secara lalai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39160</li>
+<li>betulkan: jalankan kemas kini penyegerakan kunci kumpulan akses pada penulis, bukan replika baca oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39128</li>
+<li>fix(models): audit registry 2026-09-01: openai realtime and long-context tiers, mistral alias, voyage, xai, bunga api, together, scaleway, azure ai, govcloud, azure gov, cloudflare whisper, tarikh penamatan oleh @devin-ai-integration[bot45] dalam <code>docker.io/litellm/*</code>PH5</li>
+<li>betulkan: gunakan optional_pre_call_checks dan tolak tetapan penghala yang tidak disokong pada /config/update oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39249</li>
+<li>fix(vector_stores): pintasan penghala carian vektor s3 + kejatuhan konfigurasi pertanyaan kain buruk + telan ralat ui oleh @michelligabriele dalam https://github.com/BerriAI/litellm/pull/34788</li>
+<li>betulkan(model): kunci Azure DeepSeek V4 Flash 0731 oleh id katalog Foundry oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39341</li>
+<li>fix(deps): naikkan tornado dan lantai pypdf untuk enam nasihat baharu oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39188</li>
+<li>betulkan(ruang kepala): berhenti memampatkan semula kandungan CCR yang diambil dalam gelung alat client oleh @QuantumBreakz dalam https://github.com/BerriAI/litellm/pull/38591</li>
+<li>feat(agentcore-a2a): dapatkan id sesi masa jalan daripada A2A message.contextId oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39371</li>
+<li>fix(proxy): kongsi pembilang belanjawan setiap model merentas replika melalui cache kaunter perbelanjaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39375</li>
+<li>fix(proxy-extras): berikan prisma migrate menggunakan belanjawan tamat masanya sendiri oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39365</li>
+<li>betulkan(proksi): kontena laluan buat dan senaraikan melalui penggunaan model_list oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39220</li>
+<li>ujian(bina): sahkan kontrak roda pelepas oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39021</li>
+<li>refactor(rust): ekstrak domain neutral Python interop oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39026</li>
+<li>refactor(rust): menyeragamkan jenis Ralat teras oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39331</li>
+<li>fix(ui): kekalkan ARN masa jalan AgentCore penuh dalam borang edit ejen oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39382</li>
+<li>feat(ui): kemas kini peringkat model pratetap OpenAI oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39396</li>
+<li>fix(router): selesaikan model sesi masa nyata kepada penggunaan dihalakan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36811</li>
+<li>betulkan(keselamatan): menyekat dan mengesahkan muat naik fail di /v1/files dan /upload/logo oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39379</li>
+<li>feat(auth): menguatkuasakan dasar kata laluan boleh dikonfigurasikan dan log masuk SSO sahaja oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39381</li>
+<li>betulkan(agen): sunting medan litellm_params rahsia daripada semua /v1/agen respons oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39389</li>
+<li>fix(otel): cop input dan output pemerhatian akar Langfuse daripada tugas permintaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39369</li>
+<li>betulkan(pengadang): jejak dan hapuskan panggilan balik presidio adik-beradik pada pemadaman dan kemas kini oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39271</li>
+<li>betulkan(belanja): kekalkan setiap skop penggunaan pada tanda suntikan cache gateway oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39241</li>
+<li>fix(proxy/db): kekalkan predikat prisma daripada menaikkan TypeError di bawah modul prisma yang dipermainkan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39253</li>
+<li>fix(proxy): pangkalan data perkataan 503s dengan sama ada kesalahan itu sementara oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39256</li>
+<li>refactor(utils): keluarkan get_api_key provider-key resolver yang mati oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39260</li>
+<li>feat(mcp): carian alat semantik untuk Gerbang MCP asli oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39404</li>
+<li>fix(logging): redaksi parameter pertanyaan kelayakan daripada log akses uvicorn oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39293</li>
+<li>feat(model_prices): tambahkan meta/muse-spark-1.3 dan peringkat penyumbangnya oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39417</li>
+<li>refactor(core): alihkan transkripsi audio ke dalam teras oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39126</li>
+<li>fix(proxy): bina koordinasi Redis daripada REDIS_* env vars tanpa syarat oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39410</li>
+<li>ujian: tambahkan abah-abah pariti Rust Python interaktif dalam https://github.com/BerriAI/litellm/pull/39419</li>
+<li>ujian(proksi): sahkan NO_DOCS/NO_REDOC/NO_OPENAPI hadkan setiap permukaan dokumen oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39378</li>
+<li>ujian (batu dasar): terima kwarg penghala dalam carian pangkalan pengetahuan palsu oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39420</li>
+<li>refactor(python-bridge): belah laluan dan tambahkan penjejakan fungsi kongsi oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39031</li>
+<li>betulkan(python-bridge): mengeraskan penyegerakan dan sempadan pelaksanaan async oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39332</li>
+<li>refactor(python-bridge): mengisytiharkan laluan penyegerakan dan async sekali oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39333</li>
+<li>feat(python): satukan Rust ikut serta dan dasar jambatan oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39334</li>
+<li>feat(router): tambahkan penghalaan kerumitan v2 heuristik oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39276</li>
+<li>fix(anthropic): tingkatkan pemikiran warisan kepada adaptif pada model Claude adaptif sahaja untuk sembang, Bedrock Converse, Invoke, Vertex AI dan Databricks oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39159</li>
+<li>betulkan(proksi): tandakan kuki sesi/SSO/SAML Lindungi di sebalik proksi terbalik penamatan TLS oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39391</li>
+<li>betulkan(batu dasar): hormati BEDROCK_MANTLE_API_BASE pada mesej batuan dasar/mantel dan URL sembang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39364</li>
+<li>betulkan(batu dasar): tanggalkan client_metadata daripada converse additionalModelRequestFields oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35967</li>
+<li>chore(techdebt): jelaskan hutang baru dari tingkap 2026-08-31 dan 2026-09-01 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39091</li>
+<li>fix(mcp): pratonton alat cap dan sambungan ujian pada tamat masa penyenaraian dan namakan huluan yang tidak boleh dicapai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38791</li>
+<li>fix(hosted_vllm): ke hadapan truncate_prompt_tokens pada permintaan kedudukan semula oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39363</li>
+<li>betulkan(mesej): lepas cache_control ttl pada laluan bukan Anthropic /v1/messages oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39355</li>
+<li>fix(bedrock_mantle): bawa bukti kelayakan AWS setiap permintaan ke dalam pelengkapan sembang SigV4 menandatangani oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39362</li>
+<li>feat(router): tambah pengelas hibrid yang menunda berhampiran sempadan peringkat oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39403</li>
+<li>betulkan: pulihkan penyelesai migrasi v2 daripada kebuntuan penggunaan migrasi serentak oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39187</li>
+<li>fix(ollama_chat): cop finish_reason tool_calls apabila panggilan alat distrim sebelum bahagian selesai oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39010</li>
+<li>fix(router): halakan subagen Claude Code melalui penghala sesi oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39239</li>
+<li>betulkan(tindak balas): pastikan alatan ruang nama utuh apabila pagar mengembalikannya tidak diubah oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39366</li>
+<li>fix(vector-store): selesaikan bukti kelayakan pembenaman setiap permintaan oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/38936</li>
+<li>test(e2e/ui): berikan kata laluan kepada pengguna terpilih yang melepasi dasar kata laluan lalai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39442</li>
+<li>fix(http_handler): hormati HTTP(S)_PROXY / NO_PROXY apabila force_ipv4 menggunakan pengangkutan httpx oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39443</li>
+<li>betulkan(proksi): berhenti membocorkan butiran pengecualian dalaman kepada clients oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/39380</li>
+<li>betulkan(pengadang): mod hadapan dan penstriman param kepada pengendali crowdstrike_aidr oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39317</li>
+<li>fix(mcp): masukkan masa sambungan pra-penerbangan OBO pada pelayan yang dibenarkan oleh kunci oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39447</li>
+<li>betulkan(respons): simpan pengepala respons penyedia dalam penstriman panggilan balik pengelogan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38131</li>
+<li>fix(mcp): memagar tulisan token keluar terhadap ketidaksahihan bertindih oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35398</li>
+<li>feat(cli): praisi kod pengesahan SSO dalam penyemak imbas apabila proksi membenarkannya oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39428</li>
+<li>fix(ui): penomboran log permintaan mengikut kumpulan sesi sebelah pelayan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39257</li>
+<li>feat(proxy): sediakan katalog pratetap penghala automatik pada masa jalan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39412</li>
+<li>dokumen: tentukan struktur abah-abah Rust Python oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39456</li>
+<li>betulkan(pengadang): gunakan PUT /guardrails/{id} kepada pekerja yang sedang berkhidmat dengan segera dan tolak konfigurasi tidak sah dengan 422 by @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38877</li>
+<li>ujian(tindak balas): jangkakan 404 OpenAI kini kembali untuk model yang tidak diketahui oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39457</li>
+<li>betulkan(pengadang): langkau penstriman pusingan pagar yang mengimbas semula output yang dikosongkan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39386</li>
+<li>betulkan: pastikan litellm boleh diimport pada Python 3.10 dan jaga 3.11-only menaip import dalam CI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39448</li>
+<li>fix(proxy): pastikan SpendLogs dan id sesi panggil balik segerak apabila permintaan tiada oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39450</li>
+<li>feat(router): lengan perlindungan-penolakan sandaran pada rantai generik apabila tiada senarai dasar kandungan wujud oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39274</li>
+<li>feat(azure): menyokong rantai kelayakan untuk penyimpanan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39229</li>
+<li>tugasan(crowdstrike): jangkakan imbasan akhir strim yang telah dikurangkan dalam ujian irama crowdstrike oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39467</li>
+<li>fix(model_armor): kendalikan strim Anthropic Messages and Responses dalam post_call oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39181</li>
+<li>ujian: tambahkan OCR python-ke-rust lejar pariti ujian (WIP) dalam https://github.com/BerriAI/litellm/pull/39434</li>
+<li>feat(complexity_router): ganti masuk modaliti pin perkaitan sesi yang disimpan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39454</li>
+<li>feat(datadog_llm_obs): dimensi teg kos, medan keputusan penghala, metrik token penaakulan, gating redaksi oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39402</li>
+<li>ujian(rust-python-harness): wayar ujian e2e SDK sedia ada ke dalam matriks dalam https://github.com/BerriAI/litellm/pull/39463</li>
+<li>fix(mcp): jangan sekali-kali menukar kunci maya LiteLLM sebagai token subjek huluan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39446</li>
+<li>ujian: tambahkan liputan pariti transformasi ocr mistral dalam https://github.com/BerriAI/litellm/pull/39482</li>
+<li>test(vector-store): terima embedding_executor dalam pengendali palsu cangkuk Bedrock KB oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39472</li>
+<li>refactor(s3_vectors): benamkan pertanyaan carian melalui pelaksana kedai vektor kongsi oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39474</li>
+<li>fix(xai): bil daripada kos laporan xAI dan bukannya pengiraan semula (salinan dalaman #36281) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39441</li>
+<li>feat(ui): tambahkan konteks 1M auto-router pratetap oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39490</li>
+<li>fix(ui): hentikan organisasi dan model set semula borang pasukan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39476</li>
+<li>fix(ui): baca katalog pratetap semasa runtime dalam ujian papan pemuka oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39478</li>
+<li>fix(sso): selesaikan tuntutan peranan berbilang nilai kepada peranan keistimewaan tertinggi oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39480</li>
+<li>betulkan(pengadang): redaksi taman permainan rahsia sembunyi dan telemetri pagar oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39398</li>
+<li>fix(test): lepaskan arg embedding_executor duplikat dalam pengendali palsu Bedrock KB oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39502</li>
+<li>fix(ui): kekalkan keadaan senarai Kunci Maya dalam URL supaya ia kekal meninggalkan halaman oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39481</li>
+<li>fix(proxy): 404 pemadaman kelayakan yang tidak sepadan dengan apa-apa, dan naikkan dan bukannya pulangan oleh @eeshsaxena dalam https://github.com/BerriAI/litellm/pull/36260</li>
+<li>fix(proxy-extras): hanya menghabiskan percubaan migrasi-deploy apabila pas tidak membuat kemajuan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39506</li>
+<li>feat(cli): dayakan penemuan model get laluan Claude Code secara lalai dalam lite claude oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39445</li>
+<li>betulkan(docker): bump masa jalan nginx ke 1.31.5-alpine3.24 dan pin digest oleh @rakeshrepository dalam https://github.com/BerriAI/litellm/pull/39561</li>
+<li>betulkan: Kumpulan pepijat UI 1.99.0-rc2 (org kosong pada ciptaan kunci, penomboran sesi, namakan semula/padam kumpulan akses) oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39436</li>
+<li>feat(auto-router): menyokong usaha penaakulan pengelas oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39372</li>
+<li>fix(ui): gantikan entri URL butiran kunci apabila kunci maya diputar oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39471</li>
+<li>ujian(masa tamat): tamat masa terhadap titik akhir palsu tempatan dan bukannya api.openai.com oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39583</li>
+<li>ujian(harness): tambah pariti OCR dengan pelari strategi migrasi oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/38765</li>
+<li>fix(databricks): buang thinking_blocks dan reasoning_content daripada mesej keluar oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39409</li>
+<li>ujian(ocr): rekodkan lekapan pembekal dalam abah-abah migrasi oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39425</li>
+<li>feat(ui): log permintaan keyset-paginate mengikut jejak sesi oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38794</li>
+<li>fix(proxy/db): terjemahkan libpq sslrootcert dan sahkan-* ke dalam parameter TLS ketat Prisma oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39563</li>
+<li>fix(agen): simpan ejen yang diterbitkan dalam public_agent_groups oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39554</li>
+<li>fix(mcp): skop membenarkan-semua pelayan ke kunci maya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39531</li>
+<li>fix(pasukan): hasilkan ID pasukan untuk input kosong oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39571</li>
+<li>fix(bedrock_mantle): berhenti menggugurkan alat carian web pada /v1/responses oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/35987</li>
+<li>tugas: bump litellm-enterprise 0.1.63 -&gt; 0.1.64, litellm-proxy-extras 0.4.92 -&gt; 0.4.93 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39595</li>
+<li>betulkan(imej): majukan params yang disokong imej gpt seperti latar belakang ke OpenAI dan Azure oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39525</li>
+<li>fix(proxy): kembalikan keahlian pasukan yang berterusan daripada /user/new jadi log masuk CLI pertama mendapat pasukan lalai oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39545</li>
+<li>betulkan(spend_tracking): tambah missing_session_id: tinggalkan untuk meninggalkan SpendLogs.session_id null tanpa sesi client oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39458</li>
+<li>betulkan: hentikan medan Organisasi yang dikosongkan daripada gagal membuat kunci oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39316</li>
+<li>fix(ui): tunjukkan pelayan dan ejen MCP yang diwarisi daripada kumpulan akses pada gambaran keseluruhan pasukan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39215</li>
+<li>betulkan(proksi): dedahkan mod terkonfigurasi untuk model penghala automatik oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39619</li>
+<li>fix(ui): agregat penggunaan token sesi dalam jadual log oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39598</li>
+<li>betulkan(kos): gunakan off_peak_pricing dalam kalkulator kos dashscope oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39592</li>
+<li>ujian(bedrock): lepaskan EOL cohere.command-r-plus-v1:0 daripada local_testing oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39608</li>
+<li>fix(openai): penggunaan strim lalai pada PrivateLink dan hos api.openai.com serantau oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39614</li>
+<li>fix(proxy): lepaskan anthropic-beta pada laluan token kiraan laluan Vertex oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39597</li>
+<li>fix(headroom): selesaikan pengambilan CCR pada penstriman /v1/respons oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38808</li>
+<li>fix(openai): bridge gpt-5.4+ panggilan alat ke /v1/respons pada setiap hos api.openai.com oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39587</li>
+<li>fix(router): pin pemanggil yang disahkan JWT oleh id pengguna dalam deployment_affinity oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39594</li>
+<li>fix(cost): bilkan carian web bedrock_mantle pada $12 setiap 1k pertanyaan menggunakan kiraan Bedrock yang dilaporkan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39610</li>
+<li>fix(azure_ai): jangan klasifikasikan semula penempatan Foundry sebagai pembekal azure oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38975</li>
+<li>fix(vector_stores): hanya senaraikan stor vektor pemanggil telah diberikan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39612</li>
+<li>prestasi(model): tambahkan harga gpt-6-astra dan metadata oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39622</li>
+<li>chore(ci): mempromosikan pementasan dalaman ke utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39593</li>
+<li>feat(router): hadkan penghala auto heuristic_v2 kepada satu tanpa ciri lesen auto_router oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39468</li>
+<li>fix(ui): kosongkan ejen apabila mengemas kini kebenaran pasukan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39600</li>
+<li>fix(auto_router): bilkan pembenaman penghalaan pada kunci pemanggil dan pasukan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39532</li>
+<li>ujian(penghala): tutup mod get_configured supaya liputan_kod_penghala melalui @mubashir1osmani dalam https://github.com/BerriAI/litellm/pull/39630</li>
+<li>betulkan: layan nama gpt-6 sebagai keluarga permintaan gpt-5 dalam konfigurasi OpenAI dan Azure oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39631</li>
+<li>betulkan(prompts): kunci registry prompt dalam memori mengikut persekitaran oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38440</li>
+<li>fix(ui): biarkan kotak carian Pengguna Dalaman sepadan dengan user_id serta e-mel oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39604</li>
+<li>ujian(tindak balas): mengikat aliran latar belakang batalkan e2e supaya gerai hulu melangkau pantas oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39617</li>
+<li>fix(vertex): tambah versi API ke laluan projek tanpa versi pada laluan Vertex oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39625</li>
+<li>chore(ci): mempromosikan pementasan dalaman kepada utama oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39648</li>
+<li>betulkan(penjejakan_belanja): kekunci /v1/mesej menghabiskan baris pada id msg_ client yang diterima oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39511</li>
+<li>ci(rust): bina dan uji ciri pelayan ai-gateway oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39493</li>
+<li>ci(ui): jalankan semakan binaan UI melalui peringkat ui-builder imej oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39496</li>
+<li>betulkan(proksi): menghuraikan medan berbilang bahagian berangka pada /v1/imej/sunting semula menjadi nombor oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39510</li>
+<li>betulkan(pengadang): alih keluar pemetaan terjemahan modul-global yang bocor antara ujian oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39543</li>
+<li>feat(azure_ai): tambah grok-4.6 pada peta kos model oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39426</li>
+<li>betulkan: lampirkan hasil carian kedai vektor apabila pagar didaftarkan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/38984</li>
+<li>fix(proxy): berhenti meletakkan rentetan literal &quot;Tiada&quot; dalam muatan ralat oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39521</li>
+<li>fix(router): simpan serbuk roti cuba semula setiap permintaan dan keluar dari petikan permintaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39491</li>
+<li>fix(vector-stores): bertahan dalam carian kedai vektor yang gagal dalam cangkuk penyelesaian sembang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39495</li>
+<li>fix(utils): sunting kwarg kelayakan daripada baris permintaan set_verbose oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39526</li>
+<li>fix(bedrock): langkau rantai kelayakan SigV4 apabila token pembawa dikonfigurasikan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39411</li>
+<li>fix(proxy-extras): bunuh keseluruhan kumpulan proses Prisma apabila perintah tamat tempoh oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39466</li>
+<li>fix(rag): majukan param kedai vektor terurus ke panggilan carian oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39452</li>
+<li>fix(utils): sunting bukti kelayakan yang bersarang dalam extra_body pada baris params pilihan verbose oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39538</li>
+<li>betulkan (bekas): lulus status ralat huluan melalui dan ke hadapan senarai penomboran params oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39464</li>
+<li>betulkan(anthropic_messages): baris perbelanjaan penstriman terjepit utama pada id msg_ yang distrim oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39541</li>
+<li>fix(helm): jadikan jenis laluan serasi ingress-nginx melalui ingress.controller oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39465</li>
+<li>betulkan(cache): gunakan penyegerakan kumpulan Redis yang dibaca oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39358</li>
+<li>betulkan(pengadang): bina semula pagar pekerja yang sedang berkhidmat pada PUT dan bukannya menampalnya di tempat oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39243</li>
+<li>ujian(perlumbaan berpasukan): tunggu pada pg_locks dan bukannya tidur tetap oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39611</li>
+<li>fix(agen): sembunyikan ejen daripada bukan pentadbir yang tidak pernah diberikan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39636</li>
+<li>fix(team_endpoints): hentikan sebahagian /pasukan/kemas kini daripada memadam metadata pasukan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36328</li>
+<li>ujian(penghala): carian mod dikonfigurasikan penutup oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39634</li>
+<li>betulkan(respons): menyulitkan id respons pada setiap acara yang distrim oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39534</li>
+<li>fix(mcp): selesaikan titik akhir broker OAuth oleh server_id dengan semakan akses IP oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39432</li>
+<li>feat(proxy): menguatkuasakan pengasingan pasukan untuk id kelompok format pembekal dan fail output oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/33536</li>
+<li>fix(mcp): tanggalkan skim pengesahan masuk secara tidak sensitif huruf besar sebelum pertukaran token oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39346</li>
+<li>fix(mcp): normalkan authentication_token berskema pada laluan statik v2 dan OpenAPI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39345</li>
+<li>fix(docker): padankan USE_DDTRACE secara tidak sensitif huruf besar dan laluan build_from_pip melalui prod_entrypoint.sh oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39344</li>
+<li>perf(auth): langkau kebenaran objek carian DB apabila tiada kedai vektor diminta oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39347</li>
+<li>betulkan(caching): jangan tersandung pemutus litar redis pada masa tamat masa yang singkat oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38999</li>
+<li>fix(access_groups): dapatkan pasukan yang dilampirkan daripada jadual pasukan dan tolak id pasukan yang tidak diketahui oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39218</li>
+<li>ujian(penghala): lepaskan ujian get_configured_mode pendua gagal ruff F811 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39659</li>
+<li>prestasi(kos): berikan alasan harga off_peak_peak dan kadar penciptaan cache oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39635</li>
+<li>fix(openai): mencetak token identiti beban kerja untuk PrivateLink dan hos api.openai.com serantau oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39652</li>
+<li>feat(ui): cari baris dengan ID yang ditampal pada kunci, ejen, memori, audit dan log permintaan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39661</li>
+<li>ujian(proxy-extras): run_prisma palsu dan bukannya subprocess.run dalam abah-abah penggunaan migrasi oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39669</li>
+<li>fix(scim): sandaran pasukan lalai untuk membuat dan mengekalkan keahlian apabila PUT /Users tidak mempunyai kumpulan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39623</li>
+<li>fix(router): alat kira dan gesaan sistem Anthropic dalam semakan pra-panggilan tetingkap konteks oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39663</li>
+<li>ujian(proxy-extras): arahkan semula abah-abah alih-alih pada jahitan run_prisma oleh @mubashir1osmani dalam https://github.com/BerriAI/litellm/pull/39673</li>
+<li>perf(spend): kumpulan /spend/log ringkasan mengikut hari dalam Postgres dan bukannya setiap baris Prisma group_by oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39351</li>
+<li>fix(proxy): gunakan lokasi default_vertex_config sebelum membina URL asas laluan Vertex oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39662</li>
+<li>fix(anthropic_endpoints): kembalikan Anthropic type:error envelope for /v1/messages errors by @mateo-berri in https://github.com/BerriAI/litellm/pull/39037</li>
+<li>feat(ui): konfigurasikan pertalian sesi auto-router TTL oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39679</li>
+<li>perf(mcp): cache penegasan identiti SSO dibaca pada laluan ID-JAG oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39348</li>
+<li>test(e2e): padankan ruang letak carian Pengguna Dalaman yang dihantar oleh #39604 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39678</li>
+<li>fix(ui): tatal baris jadual pentadbir di dalam jadual dan bukannya halaman oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39684</li>
+<li>betulkan(penghala): mengusir entri pattern_router global yang lapuk pada upsert/padam oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39664</li>
+<li>fix(caching): kekalkan tamat masa nod daripada memaksa reinit topologi seluruh kelompok pada redis-py 8.x oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39349</li>
+<li>fix(logging): permintaan yang disekat tidak lagi melaporkan guardrail_status=kejayaan dalam konfigurasi berbilang pagar oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39596</li>
+<li>betulkan(snowflake): normalkan bentuk permintaan Cortex Claude oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39453</li>
+<li>feat(proxy): kawalan kemasukan setiap pekerja yang menolak lebihan permintaan dengan 503 oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39352</li>
+<li>betulkan(proksi): mengeluarkan SSE keepalives pada baris gilir, kain buruk, laluan biru, sembang penggunaan dan aliran memperkaya dasar oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39273</li>
+<li>fix(azure): hadkan rantaian kelayakan storan kepada identiti penempatan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39637</li>
+<li>fix(model_checks): lepaskan laluan wildcard seperti batuan dasar/* daripada /v1/models oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/31731</li>
+<li>fix(mcp): pra-penerbangan kelayakan ID-JAG di tepi pengangkutan oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35392</li>
+<li>feat(caching): tambah semantic_cache_scope untuk mengasingkan hits cache semantik bagi setiap pengguna akhir oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39590</li>
+<li>feat(ui): tambah satu persediaan Penghala Auto-click oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39693</li>
+<li>fix(ci): pin setup-uv ke v10.0.1 oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39111</li>
+<li>refactor(ujian): menyusun semula rust python memanfaatkan definisi strategi oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39628</li>
+<li>ujian(ocr): lengkapkan pariti ujian unit Rust oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39689</li>
+<li>prestasi: matikan jadual hab model awam /public/v1/model_hub, menyimpan setiap penapis oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39691</li>
+<li>refactor(rust): ekstrak peti konfigurasi oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39706</li>
+<li>feat(python): menamakan semula pelancaran Rust API oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39704</li>
+<li>betulkan: pulihkan keserasian Python dan uji 3.10 melalui 3.14 oleh @yujonglee-berri dalam https://github.com/BerriAI/litellm/pull/39399</li>
+<li>betulkan(penjejakan perbelanjaan): pastikan kunci perbelanjaan kelompok boleh disambung selepas gerbang asal v1.99 oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39568</li>
+<li>ujian: membaiki empat ujian CI yang gagal secara kronik oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39770</li>
+<li>feat(team): laporkan perbelanjaan setiap pengguna dalam pasukan untuk trafik JWT oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39771</li>
+<li>feat(router): tambahkan pemutus litar pengelas oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39701</li>
+<li>ci: laporkan setiap ujian yang gagal dalam kerja dan bukannya berhenti pada yang pertama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39772</li>
+<li>ujian(caching): memandu gerai redis meledak dari masa, bukan asyncio.wait_for oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39773</li>
+<li>fix(ui): apit indeks halaman DataTable bermuka surat pelayan apabila rowCount mengecut oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39776</li>
+<li>feat(mcp): gunakan x-mcp-&lt;access_group&gt;-* pengepala sebagai bukti kelayakan huluan lalai untuk ahli kumpulan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39717</li>
+<li>fix(ui): menomborkan penggunaan setiap pengguna dengan pengaki DataTable sebelah pelayan yang dikongsi oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39682</li>
+<li>fix(proxy): log mid-stream /v1/messeges failures sebagai kegagalan dengan penggunaan separa oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39589</li>
+<li>betulkan(kos): hargai off_peak_pricing dalam bunga api_ai dan kalkulator kos kebingungan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39632</li>
+<li>betulkan(organisasi): kosongkan had belanjawan org apabila PATCH /organisasi/kemas kini menghantar batal oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39670</li>
+<li>fix(organization): tolak had negatif dan unparseable budget_duration pada PATCH /v2/organization oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39793</li>
+<li>feat(organization): dedahkan PATCH /v2/organization/{organization_id} dalam skema OpenAPI oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39794</li>
+<li>betulkan(penghala-auto): halakan peringkat kompleks 1M ke GPT Sol oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39797</li>
+<li>fix(bedrock_mantle): menambat MANTLE_HOST_RE jadi hos Mantle tersuai dihormati oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39361</li>
+<li>fix(health): siasat test_connection dengan kelayakan nama permintaan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39801</li>
+<li>fix(router): kependaman pengelas auto-router terikat oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39696</li>
+<li>fix(ui): terima mana-mana nama kumpulan penghalaan yang bahagian belakang diterima oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39807</li>
+<li>fix(model_prices): audit pendaftaran yang disahkan, katalog Databricks Sep-2026, harga imej masa nyata, tarikh penamatan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39388</li>
+<li>fix(jwt): tidak sah cache pemetaan kunci JWT pada /key/regenerate oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39808</li>
+<li>fix(complexity_router): kembali kepada peer langsung apabila model peringkat yang ditentukan disejukkan sepenuhnya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39675</li>
+<li>feat(rails): gulungkan kos pagar batu dasar setiap kaunter penggunaan oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39196</li>
+<li>fix(auto_router): dapatkan definisi peringkat dalam editor segera oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39688</li>
+<li>fix(proxy): kenali pengepala x-session-id terbuka opencode untuk perkaitan sesi oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39802</li>
+<li>feat(cli): segerakkan model OpenCode daripada /v1/models dalam kod terbuka ringkas oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39789</li>
+<li>betulkan(penjejakan perbelanjaan): pastikan nama kunci akaun perkhidmatan dalaman boleh dibaca dalam log perbelanjaan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39572</li>
+<li>fix(anthropic): jangan sekali-kali membawa cache_control pada blok pemikiran yang diterjemahkan oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39815</li>
+<li>betulkan(respons/mcp): pastikan panggilan susulan tanpa status apabila store=false oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/36575</li>
+<li>fix(router): selesaikan retry_policy mengikut hierarki pengecualian, tambah ServiceUnavailableErrorRetries dan DefaultRetries oleh @shivamrawat1 dalam https://github.com/BerriAI/litellm/pull/35853</li>
+<li>fix(headroom): mengikat /v1/compress dan /v1/retrieve panggilan dengan tamat masa oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39527</li>
+<li>feat(vector_stores): tambah penyedia kedai vektor MongoDB untuk Atlas dan penempatan terurus sendiri oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39811</li>
+<li>fix(fireworks_ai): selesaikan tool_choice dan sokongan penaakulan untuk nama model pendek oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39763</li>
+<li>fix(datadog_llm_obs): simpan rekod audit pagar di bawah redaksi mesej oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39702</li>
+<li>betulkan(proksi): tidak sah kaunter perbelanjaan pengguna akhir dan cache pada tetapan semula belanjawan (#39726) oleh @amasen02 dalam https://github.com/BerriAI/litellm/pull/39729</li>
+<li>betulkan(proksi): tanggalkan setiap kelayakan TypedDict sebelum pengesanan medan bentuk angka oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39780</li>
+<li>fix(bedrock): berhenti menghantar definisi alat toolConfig ke pagar pada laluan melalui converse oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39281</li>
+<li>feat(shadow_eval): hakim alat-panggilan bertukar dan bukannya menjatuhkan atau ralat padanya oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39818</li>
+<li>feat(router): auto-meningkatkan tugas penghala kerumitan yang terhenti oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39809</li>
+<li>fix(team_endpoints): benarkan member_delete mengosongkan pasukan yang ditinggalkan pada baris pengguna oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/38703</li>
+<li>feat(cost-map): tambahkan harga azure/gpt-6-astra dan azure/us/gpt-6-astra Foundry oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39827</li>
+<li>feat(complexity_router): biarkan pengelas LLM melihat imej permintaan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39825</li>
+<li>feat(access-groups): selesaikan nama sumber pada respons kumpulan akses oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39822</li>
+<li>betulkan(datadog_llm_obs): simpan guardrail_cost_by_unit pada rentang yang disunting oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39848</li>
+<li>test(store_model_in_db): menegaskan kontrak 400 dalam ujian log perbelanjaan model yang tidak diketahui oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39842</li>
+<li>feat(cli): tambah laporan sesi <code>lite debug claude</code> dan arahan /debug-lite slash oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39435</li>
+<li>ujian: deflake JWT tamper, fuzzy picker, tag routing, liveliness, redis stall burst dan prakomit ujian gangguan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39306</li>
+<li>feat(otel): cop litellm.request.route pada jangka masa panggilan LLM oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39698</li>
+<li>feat(shadow_eval): skop tugas untuk memodelkan kumpulan, DAN dilengkapi dengan kunci, pasukan dan sasaran penggunanya oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39828</li>
+<li>ujian(e2e/kelompok): tegaskan batalkan kumpulan Batuan Dasar dan senaraikan dalam kitaran hayat oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39847</li>
+<li>refactor: jelaskan hutang teknologi baru dari 24 jam yang lalu (2026-09-03, 2026-09-04) oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39518</li>
+<li>refactor(menaip): potong 1,397 Sebarang ralat merentas 183 fail hujung belakang oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39461</li>
+<li>betulkan(tindak balas): nyahkod skema alat rentetan JSON sebelum dihantar kepada pembekal oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39844</li>
+<li>feat(helm): render nodeSelector, toleransi dan perkaitan pada migrasi carta komponen Job by @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39843</li>
+<li>betulkan(mcp): biarkan config.yaml pelayan MCP pin server_id oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39286</li>
+<li>feat(papan pemuka): konfigurasikan input penglihatan pengelas oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39840</li>
+<li>fix(batch): daftarkan pemilikan untuk setiap kumpulan buat laluan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39810</li>
+<li>betulkan(proksi): masuki laluan soket web OpenAI di belakang ikut serta secara eksplisit oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39841</li>
+<li>fix(ui): bawa semula belanjawan lint objek sebaris ke bawah silingnya oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39856</li>
+<li>betulkan(masa nyata): hantarkan soket web hulu dekat dengan client dan bukannya digantung oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39851</li>
+<li>feat(router): meter auto-router tier dan penyesuaian segera terhadap ciri lesen auto_router oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39674</li>
+<li>fix(shadow_eval): saizkan had keluaran hakim untuk hakim yang dibuat oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39817</li>
+<li>feat(organization): dedahkan PATCH /v2/organization/{organization_id} dalam spesifikasi OpenAPI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39672</li>
+<li>fix(ui): buat penomboran jadual UI Admin menghormati saiz halaman yang dipilih oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39680</li>
+<li>tugas: bump litellm-enterprise 0.1.64 -&gt; 0.1.65, litellm-proxy-extras 0.4.93 -&gt; 0.4.94 oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39912</li>
+<li>ujian(e2e): baiki probe kesediaan kad bebas dan penegasan perbelanjaan penghala automatik semantik oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39804</li>
+<li>betulkan(pengadang): merekodkan maklumat pagar untuk penggantian apply_guardrail tersuai yang tidak dihias oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39727</li>
+<li>feat(respons): hormati supported_endpoints /v1/responses ikut serta untuk penempatan serasi OpenAI oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39725</li>
+<li>fix(router): tahan slot max_parallel_requests sehingga respons penstriman habis atau ditutup oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39859</li>
+<li>betulkan(proksi): cuba semula kebuntuan dan requeue log perbelanjaan pada sebarang ralat tulis DB oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39883</li>
+<li>fix(mcp): tolak kelayakan URL untuk tiada pengesahan oleh @tin-berri dalam https://github.com/BerriAI/litellm/pull/39926</li>
+<li>betulkan(rahsia sembunyi): berhenti menyunting pengecam jinak oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39879</li>
+<li>perf(logging): imbas muatan base64 yang besar untuk pemangkasan log dari gelung acara oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39890</li>
+<li>fix(proxy): jadikan laluan model 403 yang tidak sah murah di bawah semburan penolakan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39892</li>
+<li>ujian(e2e): tutup penstriman Anthropic /chat/completions dan panggilan alat oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39916</li>
+<li>fix(router): selaraskan pengendali kegagalan async dan sync di tapak panggilan penghala yang tinggal oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39887</li>
+<li>fix(cloudzero): membuat kesimpulan skema kelompok harian dari setiap baris oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39871</li>
+<li>fix(cloudzero): kekalkan tag sumber lewat oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39873</li>
+<li>feat(ui): butiran pagar pautan dalam dengan ?guardrail= pada halaman pagar oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39930</li>
+<li>ujian: membaiki dua ujian CI yang dipecahkan oleh perubahan yang disengajakan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39932</li>
+<li>feat(terraform/gcp): mod kebergantungan sahaja dan bawa-rangkaian-anda-sendiri untuk GKE oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39695</li>
+<li>ujian(e2e): tutup cache segera Anthropic dan OpenAI, pembenaman Cohere dan laluan sembang /openai berkos oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39920</li>
+<li>ujian(e2e): tetapan semula perbelanjaan kunci penutup, jana semula tempoh tangguh dan pemberian llm_api_routes oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39917</li>
+<li>ujian(e2e/ui): pilih 50 baris setiap halaman sebelum menegaskan jadual Tag dan Hab Model melimpah oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39934</li>
+<li>feat(auto-router): nyahgandingan mampatan antara keputusan penghalaan dan panggilan model oleh @moe-berri dalam https://github.com/BerriAI/litellm/pull/39823</li>
+<li>feat(mcp): memperbaharui penegasan identiti SSO yang disimpan di sebalik ID-JAG oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35401</li>
+<li>feat(mcp): memberi amaran apabila pelayan oauth2_id_jag mengatasi tangkapan penegasan penyedia SSO oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35394</li>
+<li>perf: lazy-load simbol SDK jadi import litellm kekal di bawah 60 MB RSS oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39121</li>
+<li>ujian(e2e): tutup presidio post_call, tool_permission, dan anyaman sel pembalakan oleh @yucheng-berri dalam https://github.com/BerriAI/litellm/pull/39279</li>
+<li>fix(ci): berikan pull_requests menulis untuk pelapor roda keluaran oleh @cursor[bot] dalam https://github.com/BerriAI/litellm/pull/39922</li>
+<li>feat(pengadang): tambahkan keputusan bendera() tidak menyekat pada pagar kod tersuai oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39728</li>
+<li>feat(proxy): sediakan Prometheus /metrics daripada proses berasingan melalui --prometheus_metrics_port oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39889</li>
+<li>fix(mcp): imbas dan tutup hujah panggilan alat MCP dalam pagar pagar bersatu oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35142</li>
+<li>fix(proxy): tolak nama samar-samar atau kekunci alias dalam mcp_tool_permissions semasa ditulis oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39947</li>
+<li>ujian(e2e): strim balasan /v1/mesej yang lebih panjang supaya pin kiraan delta mempunyai jidar oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39946</li>
+<li>feat(ui): tunjukkan unit penggunaan pagar dan kos pada Monitor Pengawal oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39853</li>
+<li>fix(ui): tunjukkan pelayan MCP yang diberi dan diberi nama secara tidak langsung dalam matriks alat oleh @yassin-berriai dalam https://github.com/BerriAI/litellm/pull/35154</li>
+<li>ujian(e2e): buktikan caching konteks Vertex pada panggilan sejuk pertama dan pada baris perbelanjaan oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39938</li>
+<li>feat(ocr): tambah sokongan Cohere Parse untuk cohere dan azure_ai oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39862</li>
+<li>betulkan(proksi): kekalkan kos pagar dalam perbelanjaan untuk hit cache oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39960</li>
+<li>ujian(e2e): hakim /v1/mesej distrim pada jam, bukan pada kiraan delta penyedia oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39953</li>
+<li>fix(ui): alih keluar dialog Hab AI yang tidak boleh dicapai yang meletakkan kunci sesi dalam URL oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/39968</li>
+<li>fix(ui): baca Jumlah Permintaan Penggunaan jubin dari kiraan permintaan get laluan oleh @devin-ai-integration[bot] dalam https://github.com/BerriAI/litellm/pull/39963</li>
+<li>kembalikan: perf: malas memuatkan simbol SDK jadi import litellm kekal di bawah 60 MB RSS (#39121) oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39969</li>
+<li>tugas: bina semula berkas UI Admin untuk keluaran seterusnya oleh @yuneng-berri dalam https://github.com/BerriAI/litellm/pull/39959</li>
+<li>chore(ci): mempromosikan pementasan dalaman kepada utama oleh @yuneng-berri di https://github.com/BerriAI/litellm/pull/39849</li>
+<li>betulkan(proksi): sunting kunci pembekal daripada jejak balik kegagalan lulus oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39964</li>
+<li>fix(file_search): skop meniru file_search ke stor vektor permintaan oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39972</li>
+<li>feat(cli): tambah lite pi untuk menjalankan ejen pengekodan pi melalui proksi oleh @ryan-crabbe-berri dalam https://github.com/BerriAI/litellm/pull/36841</li>
+<li>prestasi(harga): tambahkan harga GovCloud untuk setiap model Bedrock hidup tetapi tidak berharga oleh @mateo-berri dalam https://github.com/BerriAI/litellm/pull/39764
+<strong>Changelog Penuh</strong>: https://github.com/BerriAI/litellm/releases/tag/v1.108.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/BerriAI/litellm">BerriAI/litelm</a> · <code>v1.108.0</code> · 2026-11-04 · <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.0">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/litellm/1.108.1"> <span class="k">← Se</span> <span class="t">v1.108.1</span> </a> <a href="/releases/litellm/1.106.7"> <span class="k">Sebelumnya →</span> <span class="t">v1.106.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.0" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener"> <span>BerriAI/litellm</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/litellm/1.110.4"> <span class="v">v1.110.4</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.109.5"> <span class="v">v1.109.5</span> <span class="d">26-11-25</span> </a> </li><li> <a href="/releases/litellm/1.110.3"> <span class="v">v1.110.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.109.4"> <span class="v">v1.109.4</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.17"> <span class="v">v1.108.17</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/litellm/1.108.16"> <span class="v">v1.108.16</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/litellm/1.108.15"> <span class="v">v1.108.15</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/litellm/1.110.2"> <span class="v">v1.110.2</span> <span class="d">26-11-20</span> </a> </li> </ul> <a href="/ms/releases/litellm" class="mono rail-all"> Lihat semua 74 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

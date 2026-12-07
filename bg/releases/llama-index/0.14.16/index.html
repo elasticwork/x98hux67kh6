@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>llama_index v0.14.16 — STAGS NextStack</title><meta name="description" content="Add token-bucket rate limiter for LLM and embedding API calls (#20712) · Fix/20706 chonkie init doc (#20713) · fix: pass tool_choice through FunctionCallingProgram (#20740) · feat: Multimodal LLMReranker (#20743)"><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/llama-index/0.14.16/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="llama_index v0.14.16 — STAGS NextStack"><meta property="og:description" content="Add token-bucket rate limiter for LLM and embedding API calls (#20712) · Fix/20706 chonkie init doc (#20713) · fix: pass tool_choice through FunctionCallingProgram (#20740) · feat: Multimodal LLMReranker (#20743)"><meta property="og:url" content="https://www.stags.cn/bg/releases/llama-index/0.14.16/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/llama-index/0.14.16/#article","headline":"llama_index v0.14.16 release notes","datePublished":"2026-03-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/run-llama/llama_index"},"opinion":"反序列化安全或异步问题用户可升并跟进参数弃用；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/llama-index/0.14.16/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/llama_index/llama_index_v0.14.16" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/llama-index/0.14.16/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/llama-index/0.14.16/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/llama-index/0.14.16/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/llama-index/0.14.16/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/llama-index/0.14.16/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/llama-index/0.14.16/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/llama-index/0.14.16/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/llama-index/0.14.16/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/llama-index/0.14.16/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/llama-index/0.14.16/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/llama-index/0.14.16/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/llama-index/0.14.16/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/llama-index/0.14.16/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/llama-index/0.14.16/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/llama-index/0.14.16/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/llama-index/0.14.16/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/llama-index/0.14.16/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/llama-index/0.14.16/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/llama-index/0.14.16/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/llama-index/0.14.16/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/llama-index/0.14.16/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/llama-index/0.14.16/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/llama-index/0.14.16/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/llama-index/0.14.16/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/llama-index/0.14.16/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/llama-index/0.14.16/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/llama-index/0.14.16/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/llama-index/0.14.16/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/llama-index/0.14.16/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/llama-index/0.14.16/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/llama-index/0.14.16/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/llama-index/0.14.16/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/llama-index/0.14.16/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/llama-index">llama_index</a> </nav> <h1 class="detail-title"> <span class="p">llama_index</span> v0.14.16 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>2035 думи · 10 мин. прочетено</span>  <span class="by-mode mode-analysis">STAGS анализ</span> </div> <div class="detail-meta"> <span class="chip chip--patch">пластир</span> <span><span class="k">Публикувано</span>Mar 10, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span class="k">Източник</span>run-llama/llama_index </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/llama-index/0.14.16/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/llama-index/0.14.16/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ЕЛЕНИ АНАЛИЗ</p> <div class="verdict-hd"> <h2 id="verdict-h">Присъда за надграждане</h2> <span class="verdict-level level-upgrade">Препоръчителен ъпгрейд</span> </div> <p class="verdict-text">反序列化安全或异步问题用户可升并跟进参数弃用；其余可等</p> <div class="verdict-row"> <span class="verdict-k">На кого трябва да му пука</span> <span class="verdict-tags"> <span class="tag">反序列化安全</span><span class="tag">异步可靠性</span><span class="tag">BedrockEmbedding</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Бележка за риска</span> <span>BedrockEmbedding 参数与 asyncio_module 弃用要跟进</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Доказателство</span> <span class="verdict-links"> <a href="https://github.com/run-llama/llama_index/pull/20712" target="_blank" rel="noopener">Доказателство 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>llama_index v0.14.16</h1>
+<h2>Акценти</h2>
+<ul>
+<li><strong>Засилване на сигурността</strong> — <code>RestrictedUnpickler</code> сега защитава десериализацията на <code>SimpleObjectNodeMapping</code> срещу CWE-502 опасни рискове от депиклинг (#20857). Надстройте, ако заредите съпоставяне на постоянни възли, особено от untrusted източници.</li>
+<li><strong>Асинхронна надеждност и надеждност на заявки</strong> — Core заменя блокирането <code>run_async_tasks</code> с <code>asyncio.gather</code>, прави отлагането при повторен опит неблокиращо, коригира крайния случай на безкраен цикъл в <code>ChatMemoryBuffer.get()</code> и подобрява обработката на частичен отказ в <code>SubQuestionQueryEngine</code>. Асинхронните услуги и услугите с висока паралелност трябва да се надстроят.</li>
+<li><strong>Ограничение на скоростта и контрол на повторен опит</strong> — Добавя ограничаване на токен-кофа за LLM и вграждане на повиквания плюс <code>SlidingWindowRateLimiter</code> за стриктни ограничения на минута; OpenAI интеграциите вече зачитат <code>Retry-After</code>. Тези контроли помагат на работните натоварвания да избегнат дроселиране и да опитат отново бури.</li>
+<li><strong>OpenAI и Anthropic коректност</strong> — OpenAI добавя <code>gpt-5-chat</code> и <code>reasoning_content</code>, коригира паралелната обработка на извикване на инструменти и прилага ограничено декодиране към <code>OpenAIResponses.structured_predict</code>; Anthropic ограничава <code>cache_control</code> до последния блок, за да удовлетвори лимита си от четири блока. Надстройте, ако използвате модели на разсъждения, извикване на инструменти, структурирани изходи или кеширане на подкани.</li>
+<li><strong>Съвместимост и обхват на надграждане</strong> — Не е посочена трудна промяна, но <code>asyncio_module</code> е отхвърлен в полза на <code>get_asyncio_module</code>, <code>BedrockEmbedding</code> сега повишава <code>ValueError</code> за <code>model=</code> (използвайте <code>model_name=</code>), а <code>llama-index-llms-mistralai</code> актуализира своето изискване за Python. Много издания на пакетни корекции са само за зависимости; потребителите, които не са засегнати от тези пътища, могат да пропуснат.</li>
+</ul>
+<h1>Release Notes</h1></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section"> <h2 id="cl-h">Промяна на списъка</h2> <details class="weak-fold"> <summary>Показване на списък с промени (132 елементи)</summary> <div class="prose"><h2>[2026-03-10]</h2>
+<h3>llama-index-core [0.14.16]</h3>
+<ul>
+<li>Добавете ограничител на скоростта на token-bucket за LLM и вграждане на API повиквания (<a href="https://github.com/run-llama/llama_index/pull/20712">#20712</a>)</li>
+<li>Fix/20706 chonkie init doc (<a href="https://github.com/run-llama/llama_index/pull/20713">#20713</a>)</li>
+<li>поправка: предаване на tool_choice през FunctionCallingProgram (<a href="https://github.com/run-llama/llama_index/pull/20740">#20740</a>)</li>
+<li>feat: Multimodal LLMReranker (<a href="https://github.com/run-llama/llama_index/pull/20743">#20743</a>)</li>
+<li>feat: добавете незадължителен embed_model към SemanticDoubleMergingSplitterNodeParser (<a href="https://github.com/run-llama/llama_index/pull/20748">#20748</a>)</li>
+<li>fix(core): запазване на doc_id в legacy_json_to_doc (<a href="https://github.com/run-llama/llama_index/pull/20750">#20750</a>)</li>
+<li>поправка: асинхронен повторен опит за оттегляне, за да се избегне блокиране на цикъл на събития (<a href="https://github.com/run-llama/llama_index/pull/20764">#20764</a>)</li>
+<li>Коригиране на допълнителни свойства в автоматично генерирани модели на KG схема (<a href="https://github.com/run-llama/llama_index/pull/20768">#20768</a>)</li>
+<li>поправка: спазване на db_schema, когато е предоставен персонализиран async_engine (<a href="https://github.com/run-llama/llama_index/pull/20779">#20779</a>)</li>
+<li>fix(core): замени блокиращия <code>run_async_tasks</code> с <code>asyncio.gather</code> (<a href="https://github.com/run-llama/llama_index/pull/20795">#20795</a>)</li>
+<li>feat(rate_limiter): добавете SlidingWindowRateLimiter за строги ограничения на минута (<a href="https://github.com/run-llama/llama_index/pull/20799">#20799</a>)</li>
+<li>fix(core): запазване на <code>docstore_strategy</code> през тръбопровода, когато не е прикачено векторно хранилище (<a href="https://github.com/run-llama/llama_index/pull/20824">#20824</a>)</li>
+<li>Коригирайте FunctionTool, който не спазва стандартните настройки на пидантичното поле (<a href="https://github.com/run-llama/llama_index/pull/20839">#20839</a>)</li>
+<li>Коригирайте MarkdownElementNodeParser за извличане на кодови блокове (<a href="https://github.com/run-llama/llama_index/pull/20840">#20840</a>)</li>
+<li>сигурност: добавете RestrictedUnpickler към SimpleObjectNodeMapping (CWE-502) (<a href="https://github.com/run-llama/llama_index/pull/20857">#20857</a>)</li>
+<li>постижение: разширяване на филтрите за метаданни за векторно съхранение (<a href="https://github.com/run-llama/llama_index/pull/20861">#20861</a>)</li>
+<li>fix(react): предаване на system_prompt към шаблона ReActChatFormatter (<a href="https://github.com/run-llama/llama_index/pull/20873">#20873</a>)</li>
+<li>рефакторинг: отхвърляне на asyncio_module в полза на get_asyncio_module (<a href="https://github.com/run-llama/llama_index/pull/20902">#20902</a>)</li>
+<li>fix(core): обработка на частичен отказ в SubQuestionQueryEngine (<a href="https://github.com/run-llama/llama_index/pull/20905">#20905</a>)</li>
+<li>поправка: добавете проверка на границите, за да предотвратите безкраен цикъл в ChatMemoryBuffer.get() (<a href="https://github.com/run-llama/llama_index/pull/20914">#20914</a>)</li>
+<li>поправка: гарантира нулиране на флага за поточно предаване при изключение в CondenseQuestionChatEngine (<a href="https://github.com/run-llama/llama_index/pull/20915">#20915</a>)</li>
+<li>поправка: правилно предаване на идентификатора на изпълнение (<a href="https://github.com/run-llama/llama_index/pull/20928">#20928</a>)</li>
+</ul>
+<h3>llama-index-embeddings-bedrock [0.7.4]</h3>
+<ul>
+<li>поправка: повдигане на ValueError, когато се предава 'model' вместо 'model_name' в BedrockEmbedding (<a href="https://github.com/run-llama/llama_index/pull/20836">#20836</a>)</li>
+</ul>
+<h3>llama-index-embeddings-openai [0.5.2]</h3>
+<ul>
+<li>Зачитане на заглавката Retry-After в декоратора за повторен опит на OpenAI (<a href="https://github.com/run-llama/llama_index/pull/20813">#20813</a>)</li>
+</ul>
+<h3>llama-index-embeddings-upstage [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-graph-stores-neo4j [0.6.0]</h3>
+<ul>
+<li>Добавяне на потребителски агент Neo4j (<a href="https://github.com/run-llama/llama_index/pull/20827">#20827</a>)</li>
+<li>feat(neo4j): добавете параметър apoc_sample за интроспекция на схемата на голяма база данни (<a href="https://github.com/run-llama/llama_index/pull/20859">#20859</a>)</li>
+</ul>
+<h3>llama-index-instrumentation [0.4.3]</h3>
+<ul>
+<li>подобрения на хотелската апаратура (<a href="https://github.com/run-llama/llama_index/pull/20816">#20816</a>)</li>
+</ul>
+<h3>llama-index-llms-anthropic [0.10.11]</h3>
+<ul>
+<li>Добавяне на заглавка на User-Agent за обаждания на Anthropic API (<a href="https://github.com/run-llama/llama_index/pull/20771">#20771</a>)</li>
+<li>поправка: прилагане на cache_control само към последния блок, за да спази ограничението от 4 блока на Anthropic (<a href="https://github.com/run-llama/llama_index/pull/20875">#20875</a>)</li>
+</ul>
+<h3>llama-index-llms-azure-inference [0.6.0]</h3>
+<ul>
+<li>fix(azure-inference): правилно управление на async client жизнен цикъл за предотвратяване на незатворени сесии (<a href="https://github.com/run-llama/llama_index/pull/20885">#20885</a>)</li>
+</ul>
+<h3>llama-index-llms-bedrock-converse [0.13.0]</h3>
+<ul>
+<li>fix(bedrock-converse): Подобряване на обработката на reasoningContent в отговорите от Converse &amp; ConverStream заявки (<a href="https://github.com/run-llama/llama_index/pull/20853">#20853</a>)</li>
+</ul>
+<h3>llama-index-llms-langchain [0.7.2]</h3>
+<ul>
+<li>поправка: bump ver за задействане на интегрирано издание на llama-index-llms-langchain (<a href="https://github.com/run-llama/llama_index/pull/20751">#20751</a>)</li>
+</ul>
+<h3>llama-index-llms-mistralai [0.10.0.post2]</h3>
+<ul>
+<li>Коригиране на грешка на mistralai pkg версия (<a href="https://github.com/run-llama/llama_index/pull/20776">#20776</a>)</li>
+<li>поправка: актуализиране на изискване за пакета Mistral Python (<a href="https://github.com/run-llama/llama_index/pull/20777">#20777</a>)</li>
+</ul>
+<h3>llama-index-llms-modelslab [0.1.0]</h3>
+<ul>
+<li>feat: Добавете интеграция на ModelsLab LLM (llama-index-llms-modelslab) (<a href="https://github.com/run-llama/llama_index/pull/20731">#20731</a>)</li>
+</ul>
+<h3>llama-index-llms-openai [0.6.26]</h3>
+<ul>
+<li>fix-openai-toolcall-after-thinking #20333 (<a href="https://github.com/run-llama/llama_index/pull/20725">#20725</a>)</li>
+<li>поправка: препращане на allow_parallel_tool_calls за завършвания на чат OpenAI (<a href="https://github.com/run-llama/llama_index/pull/20744">#20744</a>)</li>
+<li>feat: поддръжка на gpt-5-чат (<a href="https://github.com/run-llama/llama_index/pull/20774">#20774</a>)</li>
+<li>feat: поддръжка на reasoning_content в OpenAI Chat Completions (<a href="https://github.com/run-llama/llama_index/pull/20786">#20786</a>)</li>
+<li>nit: добавете име на openai модел (<a href="https://github.com/run-llama/llama_index/pull/20800">#20800</a>)</li>
+<li>поправка: Използвайте ограничено декодиране за OpenAIResponses structured_predict (<a href="https://github.com/run-llama/llama_index/pull/20808">#20808</a>)</li>
+<li>Зачитане на заглавката Retry-After в декоратора за повторен опит на OpenAI (<a href="https://github.com/run-llama/llama_index/pull/20813">#20813</a>)</li>
+<li>коригиране на извиквания на инструмент openai (<a href="https://github.com/run-llama/llama_index/pull/20831">#20831</a>)</li>
+<li>поправка: премахване на parallel_tool_calls за разсъждаващи модели (<a href="https://github.com/run-llama/llama_index/pull/20866">#20866</a>)</li>
+</ul>
+<h3>llama-index-node-parser-chonkie [0.1.2]</h3>
+<ul>
+<li>Fix/20706 chonkie init doc (<a href="https://github.com/run-llama/llama_index/pull/20713">#20713</a>)</li>
+</ul>
+<h3>llama-index-observability-otel [0.5.1]</h3>
+<ul>
+<li>постижение: добавете допълнителни процесори за обхват, за да се регистрирате в otel tracer (<a href="https://github.com/run-llama/llama_index/pull/20747">#20747</a>)</li>
+<li>постижение: предаване на персонализиран доставчик на проследяване (<a href="https://github.com/run-llama/llama_index/pull/20765">#20765</a>)</li>
+<li>подвиг: добавяне на наследяване за външен контекст (<a href="https://github.com/run-llama/llama_index/pull/20788">#20788</a>)</li>
+<li>подобрения на хотелската апаратура (<a href="https://github.com/run-llama/llama_index/pull/20816">#20816</a>)</li>
+</ul>
+<h3>llama-index-packs-agent-search-retriever [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-amazon-product-extraction [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-arize-phoenix-query-engine [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>chore(deps): разместете uv групата в 6 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20856">#20856</a>)</li>
+</ul>
+<h3>llama-index-packs-auto-merging-retriever [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-code-hierarchy [0.6.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 8 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20758">#20758</a>)</li>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+<li>chore(deps): разместете uv групата в 6 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20856">#20856</a>)</li>
+</ul>
+<h3>llama-index-packs-cohere-citation-chat [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-deeplake-deepmemory-retriever [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-deeplake-multimodal-retrieval [0.3.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-dense-x-retrieval [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-diff-private-simple-dataset [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-evaluator-benchmarker [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-fusion-retriever [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-fuzzy-citation [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-gmail-openai-agent [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-koda-retriever [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-llama-dataset-metadata [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-llama-guard-moderator [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-llava-completion [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-longrag [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>lama-index-packs-mixture-of-agents [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-multi-tenancy-rag [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-multidoc-autoretrieval [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-nebulagraph-query-engine [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-neo4j-query-engine [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>feat(neo4j): добавете параметър apoc_sample за интроспекция на голяма схема на база данни (<a href="https://github.com/run-llama/llama_index/pull/20859">#20859</a>)</li>
+</ul>
+<h3>llama-index-packs-node-parser-semantic-chunking [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-ollama-query-engine [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-panel-chatbot [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 8 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20758">#20758</a>)</li>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+<li>chore(deps): разместете uv групата в 6 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20856">#20856</a>)</li>
+</ul>
+<h3>llama-index-packs-raft-dataset [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-rag-evaluator [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-ragatouille-retriever [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-raptor [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 8 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20758">#20758</a>)</li>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+</ul>
+<h3>llama-index-packs-recursive-retriever [0.7.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 8 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20758">#20758</a>)</li>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+<li>chore(deps): разместете uv групата в 6 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20856">#20856</a>)</li>
+</ul>
+<h3>llama-index-packs-resume-screener [0.9.3]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 8 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20758">#20758</a>)</li>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+<li>chore(deps): разместете uv групата в 6 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20856">#20856</a>)</li>
+</ul>
+<h3>llama-index-packs-retry-engine-weaviate [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-searchain [0.2.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-self-discover [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-self-parca [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-sentence-window-retriever [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-snowflake-query-engine [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-stock-market-data-query-engine [0.5.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-streamlit-chatbot [0.5.2]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-sub-question-weaviate [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-timescale-vector-autoretrieval [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-packs-trulens-eval-packs [0.4.1]</h3>
+<ul>
+<li>chore(deps): разместете uv групата в 47 директории с 3 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20793">#20793</a>)</li>
+</ul>
+<h3>llama-index-postprocessor-cohere-rerank [0.7.0]</h3>
+<ul>
+<li>Актуализирайте CohereRerank до ClientV2, за да активирате V4 rerankers (<a href="https://github.com/run-llama/llama_index/pull/20778">#20778</a>)</li>
+</ul>
+<h3>llama-index-readers-github [0.10.0]</h3>
+<ul>
+<li>разместете uv групата в 9 директории с 2 актуализации (<a href="https://github.com/run-llama/llama_index/pull/20798">#20798</a>)</li>
+</ul>
+<h3>llama-index-readers-igpt-email [0.1.0]</h3>
+<ul>
+<li>feat: Добавяне на iGPT Email Intelligence инструмент и интеграции на четец (<a href="https://github.com/run-llama/llama_index/pull/20727">#20727</a>)</li>
+</ul>
+<h3>llama-index-readers-microsoft-sharepoint [0.8.1]</h3>
+<ul>
+<li>поправка: задайте _drive_id_endpoint преди ранно връщане в SharePointReader._get_drive_id (<a href="https://github.com/run-llama/llama_index/pull/20837">#20837</a>)</li>
+</ul>
+<h3>llama-index-readers-preprocess [0.5.0]</h3>
+<ul>
+<li>Отхвърляне на четеца за предварителна обработка: услугата е прекратена (<a href="https://github.com/run-llama/llama_index/pull/20759">#20759</a>)</li>
+</ul>
+<h3>llama-index-readers-screenpipe [0.1.0]</h3>
+<ul>
+<li>постижение: добавете интеграция на четеца на Screenpipe за OCR на екрана и аудио транслация… (<a href="https://github.com/run-llama/llama_index/pull/20789">#20789</a>)</li>
+</ul>
+<h3>llama-index-storage-chat-store-opensearch [0.1.0]</h3>
+<ul>
+<li>постижение: добавете OpenSearch интеграция на чат магазин (<a href="https://github.com/run-llama/llama_index/pull/20796">#20796</a>)</li>
+</ul>
+<h3>llama-index-storage-chat-store-redis [0.6.0]</h3>
+<ul>
+<li>perf(redis-chat-store): Използвайте Pydantic директно за сериализиране и десериализация на ChatMessage (<a href="https://github.com/run-llama/llama_index/pull/20931">#20931</a>)</li>
+</ul>
+<h3>llama-index-tools-aws-bedrock-agentcore [0.2.0]</h3>
+<ul>
+<li>feat(tools): добавете управление на браузъра и жизнения цикъл на интерпретатора на код към AWS Bedrock AgentCore (<a href="https://github.com/run-llama/llama_index/pull/20811">#20811</a>)</li>
+</ul>
+<h3>llama-index-tools-igpt-email [0.1.0]</h3>
+<ul>
+<li>feat: Добавяне на iGPT Email Intelligence инструмент и интеграции на четец (<a href="https://github.com/run-llama/llama_index/pull/20727">#20727</a>)</li>
+</ul>
+<h3>llama-index-tools-mcp [0.4.8]</h3>
+<ul>
+<li>поправка: обработка на типове enum в _resolve_union_option за литерални съюзи (<a href="https://github.com/run-llama/llama_index/pull/20780">#20780</a>)</li>
+</ul>
+<h3>llama-index-tools-moss [0.2.0]</h3>
+<ul>
+<li>корекция: грешка при интегриране на Moss с QueryOptions (<a href="https://github.com/run-llama/llama_index/pull/20815">#20815</a>)</li>
+</ul>
+<h3>llama-index-tools-seltz [0.2.0]</h3>
+<ul>
+<li>feat(seltz): актуализиране на интеграцията на Seltz до SDK 0.2.0 (<a href="https://github.com/run-llama/llama_index/pull/20906">#20906</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-azureaisearch [0.4.5]</h3>
+<ul>
+<li>fix(azureaisearch): повдигане на неподдържани режими на заявка (<a href="https://github.com/run-llama/llama_index/pull/20846">#20846</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-lancedb [0.4.5]</h3>
+<ul>
+<li>fix(lancedb): проверки за съществуване на таблица с страници (<a href="https://github.com/run-llama/llama_index/pull/20841">#20841</a>)</li>
+</ul>
+<h3>lama-index-vector-stores-lantern [0.4.2]</h3>
+<ul>
+<li>fix(lantern,yugabytedb): премахване на остарелия sessionmaker.close_all() от close() (<a href="https://github.com/run-llama/llama_index/pull/20884">#20884</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-neo4jvector [0.5.3]</h3>
+<ul>
+<li>Добавете потребителски агент Neo4j (<a href="https://github.com/run-llama/llama_index/pull/20827">#20827</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-opensearch [1.1.1]</h3>
+<ul>
+<li>fix(opensearch): отлагане на създаването на индекс OpensearchVectorClient за първа употреба (<a href="https://github.com/run-llama/llama_index/pull/20849">#20849</a>)</li>
+<li>fix(opensearch): проследяване на собствеността на client и почистване на незатворени сесии (<a href="https://github.com/run-llama/llama_index/pull/20903">#20903</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-qdrant [0.9.2]</h3>
+<ul>
+<li>fix(qdrant): предотвратява неправилното връщане на alpha=0.0 към 0.5 (<a href="https://github.com/run-llama/llama_index/pull/20880">#20880</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-weaviate [1.5.0]</h3>
+<ul>
+<li>поправка: принуждавайте стойностите на Weaviate MetadataFilter да съответстват на типовете схеми на колекция (<a href="https://github.com/run-llama/llama_index/pull/20730">#20730</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-yugabytedb [0.5.5]</h3>
+<ul>
+<li>fix(lantern,yugabytedb): премахване на остарелия sessionmaker.close_all() от close() (<a href="https://github.com/run-llama/llama_index/pull/20884">#20884</a>)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/run-llama/llama_index">run-llama/llama_index</a> · <code>v0.14.16</code> · 2026-03-10 · <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.16">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/llama-index/0.14.18"> <span class="k">← Следваща</span> <span class="t">v0.14.18</span> </a> <a href="/releases/llama-index/0.14.15"> <span class="k">Предишен →</span> <span class="t">v0.14.15</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.16" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span>run-llama/llama_index</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">На тази страница</summary> <nav> <a href="#" class>Акценти</a><a href="#" class>[2026-03-10]</a><a href="#" class="lv3">llama-index-core [0.14.16]</a><a href="#" class="lv3">llama-index-embeddings-bedrock [0.7.4]</a><a href="#" class="lv3">llama-index-embeddings-openai [0.5.2]</a><a href="#" class="lv3">llama-index-embeddings-upstage [0.5.1]</a><a href="#" class="lv3">llama-index-graph-stores-neo4j [0.6.0]</a><a href="#" class="lv3">llama-index-instrumentation [0.4.3]</a><a href="#" class="lv3">llama-index-llms-anthropic [0.10.11]</a><a href="#" class="lv3">llama-index-llms-azure-inference [0.6.0]</a><a href="#" class="lv3">llama-index-llms-bedrock-converse [0.13.0]</a><a href="#" class="lv3">llama-index-llms-langchain [0.7.2]</a><a href="#" class="lv3">llama-index-llms-mistralai [0.10.0.post2]</a><a href="#" class="lv3">llama-index-llms-modelslab [0.1.0]</a><a href="#" class="lv3">llama-index-llms-openai [0.6.26]</a><a href="#" class="lv3">llama-index-node-parser-chonkie [0.1.2]</a><a href="#" class="lv3">llama-index-observability-otel [0.5.1]</a><a href="#" class="lv3">llama-index-packs-agent-search-retriever [0.4.1]</a><a href="#" class="lv3">llama-index-packs-amazon-product-extraction [0.4.1]</a><a href="#" class="lv3">llama-index-packs-arize-phoenix-query-engine [0.4.1]</a><a href="#" class="lv3">llama-index-packs-auto-merging-retriever [0.5.1]</a><a href="#" class="lv3">llama-index-packs-code-hierarchy [0.6.1]</a><a href="#" class="lv3">llama-index-packs-cohere-citation-chat [0.5.1]</a><a href="#" class="lv3">llama-index-packs-deeplake-deepmemory-retriever [0.4.1]</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/llama-index/0.14.26"> <span class="v">v0.14.26</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/llama-index/0.14.25"> <span class="v">v0.14.25</span> <span class="d">26-09-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.24"> <span class="v">v0.14.24</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/llama-index/0.14.23"> <span class="v">v0.14.23</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/llama-index/0.14.22"> <span class="v">v0.14.22</span> <span class="d">26-05-14</span> </a> </li><li> <a href="/releases/llama-index/0.14.21"> <span class="v">v0.14.21</span> <span class="d">26-04-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.20"> <span class="v">v0.14.20</span> <span class="d">26-04-03</span> </a> </li><li> <a href="/releases/llama-index/0.14.19"> <span class="v">v0.14.19</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/bg/releases/llama-index" class="mono rail-all"> Вижте всички 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

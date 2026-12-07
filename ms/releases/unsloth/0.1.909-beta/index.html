@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>unsloth v0.1.909-beta — STAGS NextStack</title><meta name="description" content="DeepSeek-V4.1-Flash-1017 and FLUX.3 Image Klein are here! Run both locally in Unsloth. Also new: images and videos in chat, multi-GPU training with FSDP2 (alpha) and one-command MCP setup for coding agents."><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/unsloth/0.1.909-beta/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="unsloth v0.1.909-beta — STAGS NextStack"><meta property="og:description" content="DeepSeek-V4.1-Flash-1017 and FLUX.3 Image Klein are here! Run both locally in Unsloth. Also new: images and videos in chat, multi-GPU training with FSDP2 (alpha) and one-command MCP setup for coding agents."><meta property="og:url" content="https://www.stags.cn/ms/releases/unsloth/0.1.909-beta/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/unsloth/0.1.909-beta/#article","headline":"unsloth v0.1.909-beta release notes","datePublished":"2026-10-19","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/unslothai/unsloth"},"opinion":"要 DeepSeek 1-bit 或 FLUX.3 的可升；beta 其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/unsloth/0.1.909-beta/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/unsloth/unsloth_v0.1.909-beta" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/unsloth/0.1.909-beta/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/unsloth/0.1.909-beta/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/unsloth/0.1.909-beta/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/unsloth/0.1.909-beta/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/unsloth/0.1.909-beta/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/unsloth/0.1.909-beta/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/unsloth/0.1.909-beta/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/unsloth/0.1.909-beta/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/unsloth/0.1.909-beta/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/unsloth/0.1.909-beta/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/unsloth/0.1.909-beta/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/unsloth/0.1.909-beta/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/unsloth/0.1.909-beta/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/unsloth/0.1.909-beta/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/unsloth/0.1.909-beta/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/unsloth/0.1.909-beta/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/unsloth/0.1.909-beta/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/unsloth/0.1.909-beta/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/unsloth/0.1.909-beta/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/unsloth/0.1.909-beta/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/unsloth/0.1.909-beta/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/unsloth/0.1.909-beta/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/unsloth/0.1.909-beta/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/unsloth/0.1.909-beta/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/unsloth/0.1.909-beta/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/unsloth/0.1.909-beta/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/unsloth/0.1.909-beta/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/unsloth/0.1.909-beta/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/unsloth/0.1.909-beta/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/unsloth/0.1.909-beta/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/unsloth/0.1.909-beta/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/unsloth/0.1.909-beta/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/unsloth/0.1.909-beta/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/unsloth">unsloth</a> </nav> <h1 class="detail-title"> <span class="p">unsloth</span> v0.1.909-beta </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>5635 perkataan · 26 min baca</span>  <span class="by-mode mode-analysis">STAGS analysis</span> </div> <div class="detail-meta"> <span class="chip chip--pre">pra-keluaran</span> <span><span class="k">Diterbitkan</span>Oct 19, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener"> <span class="k">Sumber</span>unslothai/unsloth </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/unsloth/0.1.909-beta/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/unsloth/0.1.909-beta/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Keputusan naik taraf</h2> <span class="verdict-level level-upgrade">Naik taraf yang disyorkan</span> </div> <p class="verdict-text">要 DeepSeek 1-bit 或 FLUX.3 的可升；beta 其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang patut ambil berat</span> <span class="verdict-tags"> <span class="tag">DeepSeek-V4.1 1-bit</span><span class="tag">FLUX.3</span><span class="tag">MCP设置</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota risiko</span> <span>beta 版本</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/unslothai/unsloth/pull/13918" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>tidak longgar v0.1.909-beta</h1>
+<p>DeepSeek-V4.1-Flash-1017 dan FLUX.3 Image Klein ada di sini! Jalankan kedua-duanya secara tempatan di Unsloth. Juga baharu: imej dan video dalam sembang, latihan berbilang GPU dengan FSDP2 (alfa) dan persediaan MCP satu arahan untuk ejen pengekodan.</p>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>DeepSeek-V4.1-Flash-1017</strong>: 552B (16B aktif) - berjalan pada ~125 GB pada 1-bit dengan jadual Engramnya pada SSD <a href="https://unsloth.ai/docs/models/deepseek-v4.1-flash">Panduan</a></li>
+<li><strong>FLUX.3 Image Klein</strong>: Berjalan pada 24 GB dan mengedit dengan sehingga 10 imej rujukan <a href="https://huggingface.co/unsloth/flux-3-image-klein-GGUF">GGUF</a></li>
+<li><strong>Persediaan MCP satu arahan</strong>: <code>unsloth mcp add</code> menyambungkan Kod Claude, Codex atau Kursor kepada Unsloth.</li>
+<li><strong>Imej dan video dalam sembang</strong>: Model sembang tempatan menggunakan model imej atau video yang dimuatkan di sebelahnya.</li>
+<li><strong>Qwen-Image-Edit-2509 dan 2511</strong>: Edit dengan sehingga 3 imej sekaligus.</li>
+<li><strong>Pratonton token</strong>: Lihat perkara yang model anda akan pelajari sebelum latihan bermula.</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section"> <h2 id="cl-h">Tukar senarai</h2> <details class="weak-fold"> <summary>Tunjukkan senarai perubahan (item 33)</summary> <div class="prose"><h2>DeepSeek-V4.1</h2>
+<ul>
+<li>Jalankan DeepSeek-V4.1-Flash-1017, kemas kini kepada DeepSeek-V4.1-Flash dengan penaakulan, pengekodan dan keputusan agenik yang lebih baik serta output yang lebih pendek. Ia mempunyai parameter 552B ditambah 196B dalam jadual Engramnya, kira-kira 16B aktif dan 1M token konteks. Dengan jadual Engram ditinggalkan pada SSD, ia berjalan dalam kira-kira 125 GB memori pada 1-bit, atau 300 GB pada 4-bit. <a href="https://unsloth.ai/docs/models/deepseek-v4.1-flash">Panduan</a> · <a href="https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF">GGUF</a></li>
+<li>DeepSeek-V4.1-Flash-1017 menjaringkan 42.3 pada Terminal-Bench 4.0, naik daripada 31.2 untuk DeepSeek-V4.1-Flash yang terdahulu.</li>
+<li>Pemikiran dihidupkan secara lalai pada usaha yang tinggi. Pilih sebarang usaha daripada rendah hingga maksimum atau matikan pemikiran.</li>
+</ul>
+<h2>FLUX.3 Imej Klein</h2>
+<ul>
+<li>Jana dan edit imej dengan FLUX.3 Image Klein Black Forest Labs, model 5.6B yang menghasilkan teks dan suntingan dengan sehingga 10 imej rujukan. Ia berjalan pada memori GPU 24 GB, GGUFnya juga berjalan pada komputer tanpa GPU yang disokong, dan Pangkalan Klein yang belum didiamkan juga tersedia. <a href="https://huggingface.co/unsloth/flux-3-image-klein-GGUF">GGUF</a> · <a href="https://huggingface.co/unsloth/flux-3-image-klein-base-GGUF">GGUF Asas</a></li>
+<li>Pertingkat gesaan, dihidupkan secara lalai, mengembangkan gesaan pendek kepada kapsyen terperinci, yang membetulkan kebanyakan badan yang herot dalam pose keras. Pratonton menunjukkan kapsyen supaya anda boleh menyalin atau mengeditnya.</li>
+</ul>
+<h2>Imej + video</h2>
+<ul>
+<li>Qwen-Image-Edit-2509 dan Qwen-Image-Edit-2511 kini menerima sehingga 3 imej setiap suntingan.</li>
+<li>Tetapkan saiz video tersuai dan nisbah bidang dalam Buat video, atau pilih salah satu saiz terlatih model.</li>
+<li>Mulakan pengeditan terus daripada menu imej dalam galeri Imej atau Perpustakaan, atau seret imej yang dijana pada pemilih imej pada halaman Imej.</li>
+<li>Model imej dan video dengan pengekod teks yang besar kini memuatkan pengekod terkuantiti secara lalai di mana GPU menyokongnya, memotong memori pengekod sehingga separuh dan memuatkan lebih cepat. LTX-2.5 tidak lagi memerlukan log masuk Memeluk Wajah.</li>
+</ul>
+<h2>Sembang + Desktop</h2>
+<ul>
+<li>Model imej, video dan Baca dengan lantang kini boleh kekal dimuatkan di sebelah model sembang anda pada komputer dengan GPU khusus. Pilih Apabila ia sesuai atau Sentiasa dalam Tetapan &gt; Sumber &gt; Memori model.</li>
+<li>Dengan pil Imej dihidupkan, model sembang tempatan boleh menggunakan imej atau model video yang dimuatkan di sebelahnya untuk membuat imej dan video yang boleh dimainkan dalam sembang.</li>
+<li>Selepas model imej atau video menggantikan model sembang GGUF anda, sembang diteruskan tanpa membaca semula perbualan, selagi konteks sembang Keep merentas pemunggahan dihidupkan.</li>
+<li>Dalam Desktop Unsloth, pilih folder kerja sedia ada semasa membuat projek.</li>
+<li>Unsloth Desktop tidak lagi ranap semasa permulaan pada versi macOS yang lebih lama, dan panel penyemak imbasnya berfungsi pada macOS 27 dan mengikuti proksi sistem seperti Clash.</li>
+</ul>
+<h2>Latihan</h2>
+<ul>
+<li>Dalam Python, sebarkan LoRA, QLoRA dan penalaan halus penuh merentas GPU dengan FSDP2, dan pisahkan jujukan yang panjang, termasuk yang padat, dengan <code>context_parallel_size</code>. Periksa mesin terlebih dahulu dengan <code>unsloth doctor --gpus</code>.</li>
+<li>Pada halaman Kereta Api, token Pratonton menunjukkan bahagian mana dalam set data anda yang dilatih oleh model dan membenderakan sampel yang dipotong mengikut had konteks. Sembang Resipi Data kini dilatih sebagai perbualan berbilang pusingan, dan penalaan halus Qwen menyimpan teks <code>thinking</code> set data.</li>
+<li>Potong memori pengoptimum penalaan halus penuh dengan <code>optim = &quot;adamw_flash&quot;</code>, atau tetapkan <code>UNSLOTH_OFFLOAD_OPTIMIZER_STATE=1</code> untuk mengekalkan keadaan pengoptimum dalam memori sistem antara langkah pada kos kelajuan tertentu.</li>
+</ul>
+<h2>Prestasi</h2>
+<ul>
+<li>Sembang GGUF tempatan dengan alatan kini menunjukkan balasan sepantas model menulisnya, jadi panggilan alat seterusnya tidak lagi menunggu dan balasan yang panjang tidak lagi perlahan apabila ia berkembang.</li>
+<li>Latihan LoRA dengan <code>lora_dropout</code> atau <code>lora_bias</code> kini berjalan pada inti bercantum Unsloth, kira-kira 28% lebih pantas setiap langkah.</li>
+<li>Lapisan perhatian global Gemma 4 berlatih pada kernel baharu pada NVIDIA Ampere atau GPU yang lebih baharu, dengan perhatian 1.4x hingga 2.1x lebih pantas dan sehingga 4.9x kurang memori perhatian.</li>
+<li>Qwen3.8-Flash-Next pada MLX adalah sehingga 1.4x lebih pantas pada M5 Mac dan sehingga 1.2x lebih pantas pada M1 hingga M4 Mac.</li>
+<li>Pada M1 hingga M4 Mac, model MLX 4-bit dan 8-bit menjana beberapa sembang sekaligus sehingga 1.8x lebih pantas.</li>
+</ul>
+<h2>Ejen pengekodan</h2>
+<ul>
+<li>Sambungkan Kod Claude, Codex atau Kursor ke pelayan MCP Unsloth dengan <code>unsloth mcp add claude-code</code> (atau <code>codex</code>, <code>cursor</code>).</li>
+<li>Ejen boleh memuat naik set data, memulakan latihan dan memuatkan pusat pemeriksaan yang terhasil.</li>
+<li>Ejen juga boleh memuat turun model lebih awal daripada masa, pratonton perkara yang akan dimuat turun atau dipunggah oleh model, dan baris gilir kerja penjanaan video.</li>
+</ul>
+<h2>Model + tetapan</h2>
+<ul>
+<li>Tapis model yang dimuat turun mengikut keupayaan atau format, termasuk Eksport &amp; Penalaan Halus, dan cari pembuat seperti DeepSeek atau Meta untuk menyenaraikan muat naik model Unsloth.</li>
+<li>QwenCloud dan Z.ai kini tersedia sebagai pembekal API.</li>
+<li>Eksport penggunaan token daripada statistik Profil sebagai CSV.</li>
+<li><code>unsloth run</code> melepasi bendera pendek pelayan llama seperti <code>-ctv</code>, <code>-dev</code> dan <code>-ctxcp</code> melalui tidak berubah.</li>
+</ul>
+<h2>Keserasian perkakasan</h2>
+<ul>
+<li>PC tanpa GPU NVIDIA atau ROCm, seperti komputer riba Snapdragon dan papan Linux ARM, kini menjalankan GGUF pada GPU mereka melalui Vulkan dan bukannya CPU.</li>
+<li>Potongan NVIDIA MIG bersaiz dan dipilih dengan betul, dan mesin yang mencampurkan generasi GPU mendapat tetapan dan llama.cpp membina setiap GPU boleh dijalankan.</li>
+<li>Pada mesin Linux dengan AMD Strix APU dan GPU AMD diskret, PyTorch dipasang untuk GPU diskret. Pada PC AMD Windows dengan HIP SDK, Tetapan &gt; Sistem tidak lagi meminta akses pentadbir.</li>
+<li>Windows pada PC ARM kini boleh menghidupkan Kotak Pasir Tinggi dalam Tetapan &gt; Kotak Pasir.</li>
+</ul>
+<h2>Muat turun Desktop Unsloth</h2>
+<p>Unsloth Desktop ialah <strong>percuma dan sumber terbuka</strong>. Muat turun untuk:
+&lt;jadual&gt;</p>
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Platform&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;b&gt;Pautan&lt;/b&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Windows&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;macOS&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Linux x64 / Ubuntu (deb)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu.deb'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Linux ARM64 / Ubuntu 24.04+ (deb)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Ubuntu-ARM64.deb'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Linux x64 (AppImage)&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Linux.AppImage'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;&lt;b&gt;Windows ARM64&lt;/b&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;a href='https://github.com/unslothai/unsloth/releases/latest/Unsloth-Desktop-Windows-ARM64.exe'&gt;Muat turun&lt;/a&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+## Apa yang Berubah
+* Bump install.sh / install.ps1 pin ke unsloth&gt;=2026.10.6, unsloth-zoo&gt;=2026.10.6 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13918
+* Studio: pratonton token dan topeng siap sebelum latihan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13850
+* Cari MTP droper-drop fallback mengikut bentuknya, bukan satu ejaan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13922
+* Betulkan CI Backend merah utama selepas #13850 dan #13806 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13930
+* Studio: jangan hantar semula imej jana POST selepas sambungan terputus oleh @drakeo338 dalam https://github.com/unslothai/unsloth/pull/13790
+* NVFP4: menyahkod jubin berat di dalam GEMM untuk kumpulan kecil ke hadapan dan dX oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13840
+* Betulkan CI merah utama: token fon UI dalam pratonton token, pengawal langkau CUDA sebenar oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13936
+* Ujian NVFP4: pengawal langkau CUDA sebenar, dan format fail #13840 yang ditinggalkan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13937
+* Studio: lebih suka NVIDIA Wayland dmabuf berbanding penggubahan statik oleh @indrajeetapache dalam https://github.com/unslothai/unsloth/pull/13892
+* Gariskan penemuan imbasan 2026.10.6 unsloth-zoo dan transformer 5.20.0 selepas semakan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13949
+* Tambahkan sokongan selari konteks (SDPA sahaja) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/4257
+* Roda CUDA prabina: sematkan manifes CUDA 13.4.1 yang diterbitkan semula NVIDIA (win_arm64) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13954
+* GRPO: simpan gerbang logprob lama TRL apabila menggunakan vLLM oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13856
+* Tolak pertukaran offload_layers eksplisit di bawah FSDP / DeepSpeed by @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13857
+* RMSNorm: ikut serta menyimpan output norma dan bukannya inputnya (UNSLOTH_RMSNORM_SAVE_OUTPUT) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13868
+* Tambahkan inti perhatian Triton head_dim 512 untuk lapisan global Gemma-4 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13869
+* Gunakan cangkuk offload aliran sisi untuk pemeriksaan kecerunan bukan masuk semula oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13872
+* GRPO: tempat letak kenderaan ikut serta bagi keadaan pengoptimum dan kecerunan pada hos semasa pelancaran oleh @danielhanchen di https://github.com/unslothai/unsloth/pull/13866
+* Studio: muatkan imej/video automatik memilih GPU yang paling bebas, dan pilihan GPU menghormati perkara yang setiap kad boleh dijalankan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13928
+* Pemasang studio (Windows AMD): layan output hipinfo sebagai telah ditapis topeng apabila memilih sasaran gfx oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13925
+* Konteks selari: Ulysses belakang dengan pembungkusan dan perhatian varlen oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13848
+* Log prob yang dibungkus GRPO: OOM mengehadkan panjang yang dibungkus dan bukannya melumpuhkan pembungkusan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13877
+* Bina RoPE cos/sin cache hanya pada peranti yang menggunakannya oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13855
+* Ikut serta dalam kelompok mikro SFT seimbang token dan belanjawan token oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13878
+* GRPO: kecualikan baris bertopeng daripada metrik clip_ratio untuk pelengkapan satu token oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13883
+* Pemasang studio: tutupi GPU yang disembunyikan CUDA_VISIBLE_DEVICES apabila memilih himpunan CUDA llama.cpp oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13924
+* Konteks selari: Ulysses untuk hibrid DeltaNet Berpagar (Qwen3.5, Qwen3-Seterusnya) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13920
+* Teras: tentukan pilihan bfloat16, compile dan TMA daripada setiap GPU NVIDIA yang kelihatan pada hos campuran oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13923
+* Studio: pautan Unsloth Desktop halaman semak bot dibuka Bermula oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13958
+* Betulkan RMSNorm dan LayerNorm menimpa ke belakang kecerunan masuk oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13888
+* DPO, ORPO, MSM: ikut serta kehilangan keutamaan bersatu (UNSLOTH_FUSED_PREFERENCE_LOSS=1) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13870
+* Tambahkan pemuatan CPU keadaan pengoptimuman ikut serta (UNSLOTH_OFFLOAD_OPTIMIZER_STATE=1) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13882
+* Studio: Penyelidikan mendalam terletak di bawah Alat dalam menu + oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13959
+* fix(studio): muatkan audio GGUF yang dipilih daripada folder tersuai oleh @Imagineer99 dalam https://github.com/unslothai/unsloth/pull/13897
+* Studio: namakan sambungan terbuka, pimpin menu pembekal dengan Custom, logo OpenRouter baharu oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13964
+* FSDP2: LoRA kelas pertama dan penalaan penuh, kekalkan inti LoRA bersatu setiap blok oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13865
+* Studio: lampiran imej berkadar, kad lampiran dan Sembang dengan fail yang digilap oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13970
+* Pemasang (AMD, Linux): Strix APU menangguhkan obor kepada kad diskret, dan gfx1153 yang bersendirian memberi amaran daripada mendapatkan roda tanpa kernel oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13931
+* Simpan cache keupayaan biasa pada hos GPU tunggal oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13962
+* Tambah optim = &quot;adamw_flash&quot; (FlashAdamW daripada flashoptim) untuk memori pengoptimum yang lebih rendah oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13881
+* Qwen3 q_norm / k_norm RMSNorm + RoPE Triton kernel (ikut serta) bercantum oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13890
+* GRPO: ikut serta pengecualian kumpulan sifar varians dan pengagregatan kerugian peringkat segera oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13891
+* Ujian: gerbang keadaan pengoptimum memunggah kes CUDA pada peranti CUDA sebenar oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13982
+* Studio: naikkan belanjawan pakej permulaan mengikut pertumbuhan sejak 587079569a oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13983
+* Studio: biarkan safetensors dan model penglihatan MLX membaca imej lutsinar oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13939
+* Studio: hormati topeng MIG dan saiz kad MIG dengan kepingannya oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13927
+* Betulkan ranap pemunggahan keadaan pengoptimum dengan pengkuantitian berat Q-GaLore oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13979
+* Konteks selari: karang dengan FSDP2 pada jejaring (dp_shard, cp) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13910
+* Studio: latih perbualan lajur berstruktur sebagai sembang berbilang pusingan oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13940
+* Studio: selaraskan komposer dengan lajur sembang dalam apl Desktop macOS oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13965
+* Studio: betulkan meter konteks selepas panggilan alat pada MLX dan transformer oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13913
+* Studio: paparan pembahagian hab Model boleh diubah saiz, kebab baris yang lebih kecil, ikon token berpusat oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13966
+* Studio: pangkat Model Unsloth Terkini mengikut arah aliran ditimbang dengan umur keluaran oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13969
+* Studio: lukis jadual penurunan harga sembang sebaris dengan kawalan tuding dan dialog kembangkan berpusat oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13973
+* Studio: Model bahagian panel kadnya, walaupun bentuk pengaki, tanda OpenRouter di bawah nama fail baharu oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13974
+* Studio: walaupun jarak 17px dalam popover penapis Hub oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13972
+* Segerakkan pemberat halus penuh ke dalam vLLM yang digabungkan dalam beberapa panggilan load_weights oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13901
+* Studio: pastikan hasil alat pusingan sedang berjalan apabila pemadatan ditetapkan semula pertengahan pusingan oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13951
+* GRPO: kekalkan penyegerakan berat TRL vLLM pada TRL &lt; 0.28 melainkan fast_inference berkongsi pemberat oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13911
+* RMSNorm simpan output: langkau pemberat tensor inferens, pastikan laluan lalai bebas daripada semakan ikut serta oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13981
+* Studio: sembunyikan model safetensors yang melebihi VRAM apabila penapis muat dihidupkan oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13945
+* Pembungkusan tanpa gred GRPO: semak penutup panjang OOM sebelum meratakan id oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13980
+* FSDP2: pemberat QLoRA 4-bit serpihan dengan inti LoRA bercantum yang disimpan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13880
+* FSDP2: save_pretrained, save save dan 4-bit checkpoints untuk model sharded oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13895
+* Tambahkan `unsloth doctor --gpus` multi-GPU prapenerbangan dan UNSLOTH_DEBUG_DISTRIBUTED oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13884
+* GRPO: selak ketepatan autocast jurulatih pada laluan logprob yang cekap oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13968
+* Studio: naikkan belanjawan pakej permulaan mengikut pertumbuhan sejak 17901061h1 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13991
+* Studio: Sembang dengan fail X menyembunyikan panel, petua alat apl dan jejak kontras yang lebih tinggi oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13989
+* head_dim 512 perhatian: sm80+ sahaja, tiada penimbal autotune 256 MB, OOM kembali kepada SDPA, tiada penyegerakan topeng setiap panggilan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13977
+* Ujian: masukkan kes CUDA Q-GaLore baharu pada peranti CUDA sebenar oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13994
+* Studio: naikkan belanjawan pakej permulaan dengan pertumbuhan #13989 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13995
+* Studio: skalakan teks jadual penurunan nilai yang dikembangkan dengan saiz fon UI oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13996
+* Tutup id kedudukan RoPE yang jelas dan kira cache permulaan pada CPU oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13976
+* Studio: panel Sembang tersembunyi dengan fail kekal tersembunyi selepas mesej pertama oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13999
+* Studio: kedudukan pemilih model Disyorkan oleh Kedudukan terkini hub Model oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13993
+* Studio: mencari pembuat model dalam hab Model menyenaraikan muat naik model Unsloth oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/13998
+* Belanjawan token: metrik TRL pecah belah berat mengikut kiraan token oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13978
+* Tambahkan TFLOP ikut serta dan pengelogan MFU dengan kiraan FLOP yang sedar LoRA oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13885
+* Studio: naikkan belanjawan pakej permulaan dengan pertumbuhan #13998 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14004
+* petikan penukaran PEFT MoE: tambah rasuk, yang utama transformer kini bercantum sebagai qwen2_moe oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14005
+* studiobench CI: but Studio dengan semakan kemas kini dimatikan supaya keluaran llama.cpp pertengahan jalan tidak dapat meliputi adegan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14007
+* Inti LoRA bersatu: menyokong lora_dropout dan lora_bias oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13898
+* RMSNorm: pulihkan dX di tempat untuk norma penyahkod pra-norma oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13984
+* Pastikan pakar KPM 4-bit bnb ikut serta di luar blok yang disusun oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13946
+* Studio: tingkatkan penemuan AMD NPU, sokongan CLI dan maklum balas sembang oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13797
+* Studio: semakan jenis bahagian hadapan yang lebih pantas dengan TypeScript 7 dan semakan bun oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/13986
+* GRPO: skor masalah log lama dan rujukan ke atas sokongan pensampelan terpotong apabila mengikut serta oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13900
+* GRPO: pasang semula penghalaan MoE apabila UNSLOTH_GRPO_ROUTING_REPLAY=1 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13916
+* Susulan kernel: pelancaran norma pada HIP dan di bawah penyusunan, operan beku GEMM berkumpulan, tiada petunjuk pengusiran CE pada H100 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13967
+* Windows hipinfo: topeng ROCR yang tersembunyi masih bermakna tiada sasaran ROCm oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14019
+* Pemunggahan keadaan pengoptimum: kekalkan keadaan tidak aktif pada hos untuk langkah Q-GaLore weight_quant yang tidak dicuit oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14025
+* perf(studio): masukkan pendaftaran skop inferens Zoo pada laluan MLX Unsloth Studio oleh @Lyxot dalam https://github.com/unslothai/unsloth/pull/13975
+* Alihkan timbunan Unsloth Studio MLX ke mlx 0.32.4 dan mlx-lm 0.32.2 oleh @Lyxot dalam https://github.com/unslothai/unsloth/pull/13992
+* FP8 GEMV pada Blackwell + Triton 3.3: tiada pecah graf di bawah obor 2.7, simpan bentuk GEMV tepat yang lebih pantas oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14026
+* NF4 GEMV: kekalkan beban meja pada jubin lebar 256 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14027
+* Konteks selari: kumpulkan dict keadaan FSDP2 dalam save_model pada transformer 4.x oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14028
+* Susulan kepada ganjaran GRPO penduduk tempatan dan gabungan ketepatan campuran FSDP2 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14023
+* Belanjawan token: entropi pembahagian berat mengikut label pada TRL 1.3 kepada 1.14 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14024
+* AMD: Strix hanya menangguhkan teg generik yang boleh dipasang; gerbang kesihatan gfx1153 dikelaskan pada penyegaran inventori oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14022
+* Studio: senaraikan setiap binaan GGUF yang berkongsi kuantiti dalam folder tersuai oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13957
+* Studio: saiz video tersuai dan medan gesaan gaya Imej pada Buat video oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14050
+* Studio: tunjukkan titik bar sisi sembang selesai dalam warna aksen oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14042
+* Hab Studio: ikon pil dipadankan bar sisi, lepaskan statistik Memori oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14049
+* Studio: Bar alat halaman API mendapat ikon yang lebih jelas dan petua alat tuding oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14048
+* Studio: baca topeng uuid keseluruhan-GPU daripada baris nvidia-smi dan cache set MIG oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14017
+* Studio: kekalkan peletakan GPU automatik tidak aktif pada hos biasa oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14020
+* Asap UI sembang: but Studio dengan semakan kemas kini dimatikan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14053
+* CUDA spoof: tutup roda CUDA pada pelari tanpa GPU, bukan sahaja roda CPU oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14056
+* Buku nota berasap: jalankan sel pemasangan seperti yang dilakukan oleh Colab oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14058
+* Studio: selaraskan ikon roti bakar dengan baris pertama pada roti bakar berbilang baris oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14082
+* Hab Studio: Pada penapis dan isih Peranti, Eksport &amp; Lagu halus, pautan unsloth.ai oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14083
+* Studio: luncurkan pil yang dipilih pada setiap togol tersegmen oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14030
+* Studio: gunakan gaya jadual penurunan harga sebaris dalam Hab, pratonton fail dan draf komposer oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14087
+* Studio: panel penyemak imbas mengikuti proksi sistem pada macOS, Windows dan Linux oleh @Lyxot dalam https://github.com/unslothai/unsloth/pull/14029
+* Studio: kad set data Hab akaun terurus mungkin tidak menjadikan pelayan mendail URL http oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14091
+* CI: sematkan Arrow dan sqlite-vec menandakan tanda rumah roda Windows ARM untuk dilakukan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14092
+* Ujian: buat pemeriksaan --help, imbasan media, pembanding pemasang dan penyelesai memanfaatkan pada setiap hos oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14116
+* Studio: cache peletakan GPU automatik gagal probe, melangkau pemenang MIG, jangan sekali-kali menyekat gelung acara oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14118
+* Studio: beritahu Gemma 4 dengan Think off dan GLM tarikh hari ini oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14013
+* Biarkan templat sembang Gemma-4 memformat perbualan alat panggilan oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14015
+* Buat cawangan sebelum menolak LoRA GGUF ke semakan oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13915
+* Studio: kekalkan kemahiran yang dicipta dalam Docker pada volum unsloth-studio oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13912
+* Studio: muatkan bahagian asas pengetahuan kepada had input model pembenaman oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14045
+* Studio: simpan fail sembang dalam Perpustakaan selepas ia berpindah ke projek oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14044
+* betulkan(studio): jaga tiada scrollbar-gutter pada permulaan desktop Mac oleh @Souravrajvi0 dalam https://github.com/unslothai/unsloth/pull/14111
+* Studio: baca sel CSV yang dimuat naik seperti yang ditulis untuk membenamkan latihan oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14014
+* Studio: tolak eksport ke Hab dengan log masuk Hugging Face CLI oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14047
+* Studio: simpan teks pemikiran set data semasa melatih model Qwen oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14016
+* Studio: namakan jenis kuantiti GGUF yang tidak diketahui di bawah kiraan jenis yang digabungkan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14124
+* Studio: biarkan panel penyemak imbas dan pengambilan web berfungsi di sebalik proksi DNS IP palsu oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14127
+* Studio: biarkan balasan selesai disunting apabila penulisan penyelesaiannya ditolak oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14131
+* Unsloth Studio / Desktop (AMD, Windows): hentikan amd-smi daripada muncul gesaan UAC/DiskPart pada halaman Sistem oleh @LeoBorcherding dalam https://github.com/unslothai/unsloth/pull/14041
+* Muatkan enam model lama dalam 4bit dan bukannya repo yang hilang oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13941
+* Studio: langkau masuk Terminal PATH MXC tidak boleh berikan dan bukannya gagal setiap pelancaran oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14129
+* Studio: biarkan panel sumber Projek disembunyikan dalam sembang projek oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14125
+* Kontrak pemilih model: ikuti penapis Pada Peranti ke pilihan keupayaan Discover oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14138
+* Studio: jauhkan penyenaraian varian GGUF daripada kumpulan benang lalai supaya Hab yang terhenti tidak boleh menyekat model yang dimuat turun oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14134
+* Studio: memunggah model tempatan tanpa menghentikan sembang pembekal luaran oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13917
+* Studio: kekalkan gesaan sistem lalai sambungan llama.cpp dan vLLM oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14043
+* Studio: lalai kepada himpunan Vulkan llama.cpp apabila hos terikat CPU mempunyai GPU Vulkan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13599
+* Studio: namakan nod peranti AMD tertutup dalam notis GPU tab Sistem oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14126
+* Studio: tanya sebelum membuat panggilan berisiko apabila folder sembang terlalu besar untuk diperiksa oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13914
+* Betulkan normalisasi kehilangan Nemotron merentas pengumpulan kecerunan dengan @taking-lying-flat dalam https://github.com/unslothai/unsloth/pull/14002
+* Susulan kernel: Gerbang bercantum yang sedar bentuk NVFP4, jubin sandaran MoE, pembetulan ujian merentas obor 2.10 - 2.14 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14122
+* Studio: bungkus perintah panjang dan tutup tinggi contoh API dalam Tetapan oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14071
+* Studio: tanya sebelum ffmpeg atau pandoc tulis di luar kotak pasir oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/13942
+* Baca kepala keluaran FSDP2 semasa apabila menjaringkan prob log GRPO dengan @taking-lying-flat dalam https://github.com/unslothai/unsloth/pull/14060
+* Studio: tambah QwenCloud sebagai pembekal API oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14033
+* Betulkan kuantisasi palsu berat kepala LM dalam CE bercantum dengan @taking-baring-flat dalam https://github.com/unslothai/unsloth/pull/14006
+* Muatkan pertanyaan peringkat rendah Ling 3.x pada bailing_hybrid asli dan betulkan eksportnya oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14136
+* Betulkan sempadan dokumen yang dibungkus dalam Qwen PLE dengan @taking-lying-flat dalam https://github.com/unslothai/unsloth/pull/14011
+* Studio: FLUX.3 Image Klein (disstilled and base), dengan sokongan INT8 / FP8 / GGUF oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13933
+* Studio: pasang daripada indeks pakej yang ketinggalan PyPI oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14133
+* Studio: tambah Z.ai sebagai pembekal API oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14034
+* Studio: simpan carian web Claude ke tapak yang diminta oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14046
+* Studio: audio.cpp v0.9.2 sokongan oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14073
+* Studio: FLUX.3 Imej Klein pada enjin sd.cpp asli oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14144
+* Studio (macOS): imej saiz dimuatkan pada set kerja Logam, bukan RAM tolak 20% oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13776
+* Studio: simpan pemberat disematkan MiniMax-H3 daripada belanjawan sd.cpp pada GPU AMD bersepadu oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/13786
+* Studio: keluarga video lalai kepada pengekod teks terkuantasi yang dihoskan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14000
+* Studio: Pensampelan segera FLUX.3 (Tingkatkan gesaan) melalui kereta sampingan llama.cpp oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14137
+* Studio: ambil setiap komponen imej daripada repo unsloth oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14008
+* Studio: keluarga imej lalai kepada pengekod teks terkuantasi yang dihoskan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14009
+* Studio: ambil setiap komponen video daripada repos unsloth oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14003
+* RMSNorm: kekalkan penimbal dX norma terakhir apabila keadaan tersembunyi dikembalikan kepada pemanggil oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14139
+* Susulan pemasangan AMD: sasaran inferens boleh dipasang, peer lspci gfx1153, mengatasi petunjuk kesihatan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14117
+* Log belanjawan: ukur tinjauan status upsampler gesaan FLUX.3 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14167
+* Ujian: hentikan ujian laluan pemilihan GPU yang membocorkan pemilik CHAT ke dalam ujian upsampler oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14169
+* Studio: jauhkan butang muat turun daripada komposer sembang pada telefon oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14163
+* Studio: model audio.cpp tiba di halaman kanan oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14072
+* Studio: persediaan MCP satu arahan, gesaan resipi, katalog model dan anotasi alat oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14077
+* Studio: ralat audio.cpp yang lebih jelas, Speak/Clone yang lebih bersih, boleh dihasilkan semula oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14075
+* Studio: penjanaan imej dan video mengikut lalai dan petua gesaan setiap model, dan /v1/videos mengambil kawalan Unsloth Studio oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14078
+* Studio: lepaskan jubin jalur Imej pada pemilih imej untuk menggunakannya oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14166
+* Studio: tambah Edit imej pada menu item Galeri imej oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14162
+* GRPO: selak autocast di bawah vLLM sahaja, pengecualian sifar varians pada TRL sebelum 1.6 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14123
+* Studio: tambahkan tetapan untuk menghentikan sembang dan Penyelidikan Dalam apabila tab ditutup oleh @alkinun dalam https://github.com/unslothai/unsloth/pull/14062
+* Studio: MCP audio melaporkan perkara yang digunakan, menerangkan ralat audio, semakan mengambil dan membatalkan dengan id oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14080
+* Studio: pil Imej membuat imej dan video dalam sembang dengan model tempatan yang dimuatkan oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14110
+* Studio: MCP mengembalikan pautan muat turun tanpa kunci dan mencari media, suara dan bingkai video sekali lagi oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14079
+* Studio: tambahkan pilihan Sentiasa untuk Pastikan berbilang model dimuatkan, jejak setiap model pada GPU dan laporkan setiap model pemunggahan beban oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14088
+* Studio: model imej dan video kekal dimuatkan di sebelah sembang apabila muat oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14106
+* Studio: Ralat MCP, pembatalan dan ejen kawalan sembang boleh bertindak oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14081
+* Studio: Ejen MCP mengikuti kerja panjang dalam satu panggilan dan melihat setiap model yang dimuatkan oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14089
+* Studio: pilih Mati, Apabila ia muat atau Sentiasa dalam memori Model dan kekalkan konteks sembang apabila imej atau model video mengambil GPU oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14108
+* Studio: tunjukkan langkah berjalan pada bar muat turun kad Hub oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14171
+* Studio: Ejen MCP memilih cara dan tempat model dimuatkan, pratonton muatan dan video gilir oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14090
+* Studio: Ejen MCP memuat naik set data, memuatkan perkara yang mereka latih dan memuat turun model lebih awal daripada masa oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14107
+* Studio MCP: simpan satu teg [kod] pada ralat audio oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14175
+* Studio: tambah Edit imej pada menu imej Perpustakaan oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14170
+* Studio: muatkan salinan penuh FLUX.3 yang telah bersara melalui pangkalan mereka oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14173
+* Studio: muat turun sampel atas gesaan UD-Q4_K_XL FLUX.3 secara lalai oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14177
+* Studio: labelkan Sembang dengan pil komposer fail Files dan bukannya RAG oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14179
+* Studio: padankan pintasan huruf dengan huruf dengan jenis susun atur oleh @Souravrajvi0 dalam https://github.com/unslothai/unsloth/pull/14113
+* Desktop: pastikan DMA-BUF dimatikan pada NVIDIA Wayland apabila penggubahan dimatikan oleh persekitaran oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14141
+* Studio: togol pemilih model tidak dipilih yang lebih gelap, ikon runtuh untuk perbualan Kompak oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14183
+* CLI: doktor --mcp menghantar kunci API hanya kepada Studio yang membuktikan identitinya oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14178
+* Studio: jalankan kotak pasir Windows (MXC) pada PC ARM64 dengan binaan ARM64 Microsoft oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14176
+* Studio: satu reka bentuk petua alat di mana-mana, memadankan warna teks sembang dalam terang dan gelap oleh @shimmyshimmer dalam https://github.com/unslothai/unsloth/pull/14172
+* Studio: pin FLUX.3 Image Klein (Fast FP8) ke bahagian atas pemilih Imej oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14184
+* Desktop: bump rustls ke 0.23.46 dan quinn-proto ke 0.11.19 untuk nasihat RustSec oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14186
+* Studio: jauhkan upsampler segera client daripada bahagian permulaan, tetapkan semula belanjawan permulaan kepada binaan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14168
+* Studio: kemas kini Lemonade kepada 2026.42.1 dan FastFlowLM kepada v1.0.9 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14189
+* Notebooks CI: muat semula syot kilat oracle Colab kepada masa jalan GPU semasa oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14182
+* Studio: akaun terurus menggunakan titik akhir HF pelayan sendiri untuk benih resipi oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14187
+* Studio: buka //pautan hos sebagai pautan web; jalankan apt-get dengan laluan mutlak; abaikan rumah Studio dev oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14190
+* Studio: naikkan belanjawan pakej permulaan untuk #14190 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14198
+* Studio: simpan baris FLUX.3 Image Klein GGUF di bawah baris Fast FP8 di bahagian atas pemilih Imej oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14197
+* Studio: jalur penanda alat daripada teks yang distrim tanpa mengimbas semula seluruh giliran setiap token oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14143
+* Studio: naikkan belanjawan pakej permulaan untuk #14197 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14203
+* Pembungkusan hibrid + penyusunan blok: betulkan ranap pengawal, varlen yang dilangkau dan kebocoran dokumen silang oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/13956
+* Studio: susun FLUX.3 Klein sekali untuk setiap panjang segera oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14211
+* Salin baki sebelum norma di tempat dalam penyahkod pantas Granit oleh @vineethsaivs dalam https://github.com/unslothai/unsloth/pull/13454
+* Studio: ikuti muat semula MLX model yang sama dalam tetapan praisi lebar KV dan int8 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14210
+* Studio: pasang S3 SDK atas permintaan oleh @AlbertoLMa dalam https://github.com/unslothai/unsloth/pull/14157
+* Studio: mulakan upsampler gesaan FLUX.3 manakala gesaan Enhance dihidupkan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14208
+* Betulkan tetingkap gelongsor praisi empuk menjadi satu kunci terlalu lebar oleh @vineethsaivs dalam https://github.com/unslothai/unsloth/pull/13906
+* Studio: betulkan penjajaran bar alat penyemak imbas dan susun atur sempit oleh @Imagineer99 dalam https://github.com/unslothai/unsloth/pull/14018
+* GRPO: metrik compute_loss fail mengikut model.training, bukan control.should_evaluate oleh @vineethsaivs dalam https://github.com/unslothai/unsloth/pull/14112
+* Studio: pastikan pengguna dilog masuk apabila auth.db sibuk oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14151
+* Fused QKNorm + RoPE: kekalkan promosi jenis untuk jadual dtype bercampur, gunakan semula grad dalam sandaran norma boleh dilatih oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14200
+* Studio: eksport penggunaan token daripada statistik Profil sebagai CSV oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14213
+* Studio: teruskan membaca output sembang yang tahan lama semasa acaranya disimpan oleh @danielhanchen di https://github.com/unslothai/unsloth/pull/14135
+* larian tidak selamba: luluskan bendera pendek pelayan llama seperti -ctv, -dev, -ctxcp melalui keseluruhan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14224
+* Keselarian konteks: lepaskan pembalut SDPA setiap langkah cincin yang ditinggalkan dalam pendaftaran obor oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14193
+* head_dim 512 perhatian: gunakan kernel untuk topeng yang dibuat di bawah mod inferens oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14202
+* Lulus layers_to_transform, use_rslora dan modules_to_save ke LoraConfig pada laluan pengekod pantas SentenceTransformer oleh @vineethsaivs dalam https://github.com/unslothai/unsloth/pull/14150
+* fix(studio): tolak Logam bersaiz besar bersama-sama beban sebelum dimulakan oleh @Imagineer99 dalam https://github.com/unslothai/unsloth/pull/14209
+* Penyusun blok: kekalkan pemeriksaan sendiri GatedDeltaNet daripada pusat pemeriksaan bukan kemasukan semula oleh @oobabooga dalam https://github.com/unslothai/unsloth/pull/14195
+* Studio: pengeditan berbilang imej untuk Qwen-Image-Edit oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14230
+* Studio: betulkan bar skrol sembang membeku pada pagar kod panjang oleh @Sneakr dalam https://github.com/unslothai/unsloth/pull/13919
+* Studio: pulihkan Qwen causal-conv1d atas permintaan, mamba-ssm yang membawa maut sempit, penyediaan inti SSM dalam eksport oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/13971
+* Perhatian: GQA tidak pernah memaksa matematik SDPA, cuDNN-over-varlen pada sm100 sahaja, asli sebelum xformers oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14158
+* Roda prabina: drop -lineinfo, SASS tidak boleh dicapai dan PTX flash-attn; tambahkan mamba-ssm tanpa sambungan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14142
+* Studio: pemasangan prabina peringkat dalam dir yang mewarisi ACL induk pada Windows oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14212
+* Pemunggahan keadaan pengoptimum: jejak keadaan DTensor yang dimuatkan pada hos apabila disambung semula oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14155
+* doktor --gpus: baca pemalar enum NVML P2P sebagai int oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14164
+* RoPE: bina cache berkembang pada GPU sekali lagi, 32768 baris pada satu masa oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14206
+* Ujian pengindeksan panjang FP8 GEMV: input berbiji dan toleransi bit terakhir oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14220
+* Studio: pilih folder yang berfungsi semasa membuat projek oleh @Imagineer99 dalam https://github.com/unslothai/unsloth/pull/13873
+* Penyahkod Qwen3: saiz RoPE dibaca mengikut kedudukan eksplisit, bukan sahaja panjang KV oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14156
+* Studio: pastikan model pertuturan Baca lantang dimuatkan di sebelah model sembang oleh @Etherll dalam https://github.com/unslothai/unsloth/pull/14191
+* Studio: kekalkan warna kod sambil menatal sembang panjang oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14242
+* Studio: laluan clicks dan tatal ke halaman penyemak imbas pada macOS 27 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14216
+* prakomit: potong CPU pemformat kwarg 6.5x dan hentikan bom fork ruff (#14174) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14249
+* Studio: bina skema OpenAPI dari gelung acara oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14239
+* FSDP2 QLoRA: kembalikan berat 4-bit yang terkumpul semua kelas Params4bit dan bentuk 3D oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14204
+* Studio: Ikut serta mod pembangun untuk penjanaan video CPU percubaan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14247
+* Studio: naikkan belanjawan pakej permulaan untuk #14247 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14258
+* Honor layers_to_transform dan finetune_last_n_layers dengan regex target_modules oleh @vineethsaivs dalam https://github.com/unslothai/unsloth/pull/14021
+* feat(studio): tambahkan tetapan untuk menyembunyikan ikon bar menu macOS oleh @Mathews-Tom dalam https://github.com/unslothai/unsloth/pull/11937
+* CI: simpan satu generasi cache yang dipulihkan awalan, kongsi cache pip Core oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14263
+* Studio: padam blok resipi yang dipilih dengan kekunci Padam oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14223
+* Imej Studio: pilihan enjin setiap beban untuk pilihan GGUF (sd.cpp asli untuk LoRA) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14232
+* Studio: wayar dalam DeepSeek-V4.1-Flash-1017 (deepseek41) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14260
+* Studio: naikkan belanjawan pakej permulaan untuk #11937 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14264
+* Studio: buat topeng inpaint dan edit setempat daripada teks dengan SAM 3 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14235
+* Pemasang studio: tunjukkan versi unsloth sebelumnya bersebelahan dengan versi baharu oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14248
+* Studio: tunjukkan penghujung gesaan panjang dalam monitor API oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14241
+* Konteks selari: balut kaedah jurulatih hanya sekali jurulatih mendayakan CP (masa langkah obor 2.10) oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14152
+* Studio: beban yang disimpan pendek pada GPU sendiri tidak lagi memunggah model pada GPU lain atau pada CPU oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14234
+* Nyahkod: tutup kedudukan eksplisit melepasi cache RoPE yang malas dalam Gemma2, Cohere, Granite dan FalconH1 oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14199
+* Pengelogan MFU di bawah graf penuh, log NCCL di bawah nyahpepijat teragih, metrik belanjawan token merentas peringkat oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14207
+* Studio: biarkan rm yang diluluskan berjalan, jangan sekali-kali rekursif oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14238
+* Studio: keluarkan model dengan sembang berjalan dari kad model dimuatkan oleh @NilayYadav dalam https://github.com/unslothai/unsloth/pull/14161
+* Unsloth Studio / Desktop: namakan eksport sembang selepas model, tajuk dan hari, dan buka semula folder simpan terakhir oleh @LeoBorcherding dalam https://github.com/unslothai/unsloth/pull/12586
+* Ujian: seorang cucu dituai semasa statistik /procnya dibaca dikira sebagai hilang oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14268
+* Ujian: echo gguf_filename dalam pengekod teks imej rintisan status Penulis drama oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14269
+* Ujian: buat pilihan imej-enjin dan imej-topeng-daripada-teks semakan taip oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14272
+* Studio: cap masa setiap bingkai video sampel lain untuk sembang GGUF oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14254
+* Formatkan dua fail #14247 yang ditinggalkan dari titik tetap pemformat oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14270
+* unsloth start vscode: cetak kumpulan daripada menulis fail mati di dalam bekas kosong oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14237
+* Studio: sembang mengingati model yang terakhir digunakan, bukan sahaja model yang dimulakan oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14259
+* Ujian: mulakan setiap ujian diffusion_segment tanpa pemastautin arbiter GPU oleh @danielhanchen dalam https://github.com/unslothai/unsloth/pull/14271
+## Penyumbang Baharu
+* @AlbertoLMa membuat sumbangan pertama mereka dalam https://github.com/unslothai/unsloth/pull/14157
+**Changelog Penuh**: https://github.com/unslothai/unsloth/compare/v0.1.908-beta...v0.1.909-beta
+---
+&gt; **Sumber** [unslothai/unsloth](https://github.com/unslothai/unsloth) · `v0.1.909-beta` · 2026-10-19 · [keluaran huluan](https://github.com/unslothai/unsloth/releases/tag/v0.1.909-beta)
+* Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/unsloth/0.1.910-beta"> <span class="k">← Se</span> <span class="t">v0.1.910-beta</span> </a> <a href="/releases/unsloth/0.1.908-beta"> <span class="k">Sebelumnya →</span> <span class="t">v0.1.908-beta</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.909-beta" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener"> <span>unslothai/unsloth</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Pada halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>DeepSeek-V4.1</a><a href="#" class>FLUX.3 Imej Klein</a><a href="#" class>Imej + video</a><a href="#" class>Sembang + Desktop</a><a href="#" class>Latihan</a><a href="#" class>Prestasi</a><a href="#" class>Ejen pengekodan</a><a href="#" class>Model + tetapan</a><a href="#" class>Keserasian perkakasan</a><a href="#" class>Muat turun Desktop Unsloth</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Penyumbang Baharu</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/unsloth/0.1.917-beta"> <span class="v">v0.1.917-beta</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/unsloth/0.1.916-beta"> <span class="v">v0.1.916-beta</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/unsloth/0.1.915-beta"> <span class="v">v0.1.915-beta</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/unsloth/0.1.914-beta"> <span class="v">v0.1.914-beta</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/unsloth/0.1.913-beta"> <span class="v">v0.1.913-beta</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/unsloth/0.1.912-beta"> <span class="v">v0.1.912-beta</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/unsloth/0.1.911-beta"> <span class="v">v0.1.911-beta</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/unsloth/0.1.910-beta"> <span class="v">v0.1.910-beta</span> <span class="d">26-10-23</span> </a> </li> </ul> <a href="/ms/releases/unsloth" class="mono rail-all"> Lihat semua 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

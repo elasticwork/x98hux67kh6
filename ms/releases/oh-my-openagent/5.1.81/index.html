@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.81 — STAGS NextStack</title><meta name="description" content="The programming skill's language gate now routes rendered web work (.html, .css, .jsx, .tsx, .vue, .svelte, .astro, or any task that ships a UI) to the frontend skill before the first line of UI code."><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/oh-my-openagent/5.1.81/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.81 — STAGS NextStack"><meta property="og:description" content="The programming skill's language gate now routes rendered web work (.html, .css, .jsx, .tsx, .vue, .svelte, .astro, or any task that ships a UI) to the frontend skill before the first line of UI code."><meta property="og:url" content="https://www.stags.cn/ms/releases/oh-my-openagent/5.1.81/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/oh-my-openagent/5.1.81/#article","headline":"oh-my-openagent v5.1.81 release notes","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.81/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.81/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.81/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.81/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.81/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.81/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.81/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.81/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.81/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.81/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.81/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.81/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.81/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.81/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.81/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.81/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.81/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.81/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.81/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.81/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.81/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.81/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.81/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.81/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.81/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.81/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.81/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.81/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.81/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.81/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.81/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.81/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.81/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.81/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.81 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>10074 perkataan · 46 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--patch">te</span> <span><span class="k">Diterbitkan</span>Nov 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Sumber</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.81/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/oh-my-openagent/5.1.81/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-openagent v5.1.81</h1>
+<h3>Berubah</h3>
+<ul>
+<li>Gerbang bahasa kemahiran <code>programming</code> kini mengarahkan kerja web yang dihasilkan (<code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.tsx</code>, <code>.vue</code>, <code>.svelte</code>, <code>.astro</code> atau sebarang tugas yang menghantar UI) ke kemahiran <code>frontend</code> sebelum baris pertama kod UI. Ia memberitahu ejen untuk melihat dari rujukan kemahiran bahagian hadapan apabila tiada arah reka bentuk (tiada jenama bernama, rujukan, <code>DESIGN.md</code> atau UI gaya sedia ada untuk dipadankan), dan untuk menamatkan hanya selepas <code>visual-qa</code> melepasi permukaan yang diberikan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14604">#14604</a>, betulkan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/14602">#14602</a>)</li>
+</ul>
+<h3>Tetap</h3>
+<ul>
+<li>Penyegerakan memori: log keluar kini menghentikan pin trust bagi akaun yang dilog keluar, jadi <code>omo account show --account &lt;id&gt;</code> tidak lagi menjawab <code>joined</code> sebaik sahaja kekunci log masuk itu hilang. <code>omo account forget</code> biasa (log keluar desktop bagi sesi item CLI) digunakan untuk menghentikan apa-apa. Ia kini membaca log masuk yang disimpan dahulu untuk mencari akaunnya. Log masuk tersimpan yang tidak boleh dibaca masih dipadamkan dan pinnya ditinggalkan; satu baris amaran dicetak hanya selepas pemadaman berjaya. Lupa yang gagal pada kedai yang dikunci hanya melaporkan ralat itu (#12308, #12384). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13642">#13642</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+<li>Penyegerakan memori: sesetengah log masuk memperoleh pin mereka sebelum <code>omo sync</code> merekodkan akaun mereka. Pada penyegaran yang ditolak, <code>forget</code>, <code>forget --device</code> dan <code>adopt --replace</code>, omo kini meminta perkhidmatan untuk akaun itu, seperti yang telah dilakukan oleh <code>omo logout</code> dan menghentikan pin apabila perkhidmatan menamakannya. Ia bertanya hanya semasa pin hidup wujud dan token akses belum tamat tempoh; pada muat semula yang ditolak, token mungkin masih sah dalam 30 s sebelum tamat tempoh, apabila muat semula berjalan. Token yang telah tamat tempoh tidak pernah dihantar. Pin yang akaunnya tidak diketahui disimpan dan omo mencetak satu baris yang menamakan <code>omo account retire-sync --account &lt;id&gt;</code> untuk mengosongkannya, kerana <code>omo account show</code> terus menjawab <code>joined</code> untuknya (#12383, #13662). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13642">#13642</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+</ul>
+<h3>Ditambah</h3>
+<ul>
+<li><code>omo sync status</code> (dan <code>--json</code>) menunjukkan keadaan penyegerakan memori peranti ini: akaun yang dilog masuk, sama ada peranti ini telah bergabung dan sama ada suis penyegerakannya dihidupkan, peranti akaun dengan keahlian penyegerakannya dan masa terakhir dilihat, permintaan penyertaan belum selesai dan sama ada enjin sedang berjalan pada mesin ini. Ia tidak menulis keadaan penyegerakan, tidak mencetak bahan utama, dan setiap bahagian melaporkan kegagalannya sendiri dan bukannya gagal arahan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14437">#14437</a>, betulkan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/14435">#14435</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+<li>097ce1ebed Permintaan tarik Gabung #14604 daripada kod-yeongyu/kemahiran/pengaturcaraan-frontend-pointer</li>
+<li>e9aa3b02e7 docs(programming): kekalkan UI gaya sedia ada sebagai arah reka bentuk; betulkan rujukan baris untuk fail bukan skrip</li>
+<li>9e448c6c35 Gabung permintaan tarik #14576 daripada code-yeongyu/ci/platform-red-first-red</li>
+<li>a4edd85601 docs(changes): serpihan untuk #14604</li>
+<li>eaef6a31fd docs(programming): laluan yang diberikan kerja web ke bahagian hadapan dan kemahiran visual-qa (#14602)</li>
+<li>a321e72973 Gabung permintaan tarik #14580 daripada code-yeongyu/train/14555-windows-platform-red</li>
+<li>7fa1efbdc0 Permintaan tarik gabungan #14575 daripada code-yeongyu/ci/speed-critical-path</li>
+<li>9b5c5ba40a ci(platform-red-tracker): kerja status macOS yang lulus kekal berjaya apabila gabungan macos dijalankan</li>
+<li>013af34a38 ci(knip): mengisytiharkan jq, skrip/platform-jobs.test.ts yang dijalankan</li>
+<li>ea1a2fedff ci(platform-red-tracker): tugas status macOS hanya membuktikan apa yang dijalankan oleh gabungan macos</li>
+<li>9312ca70da Gabungkan cawangan penjejakan jauh 'asal/pembetulan/14555-status-tidak boleh dibaca-pin' ke dalam HEAD</li>
+<li>5d841a24c6 Gabungkan cabang penjejakan jauh 'asal/baiki/inactive-backlog-windows-ebusy' ke dalam HEAD</li>
+<li>784106c771 Gabungkan cabang penjejakan jauh 'asal/perbaiki/14556-win-service-auth' ke dalam HEAD</li>
+<li>c2d9e6cce3 ci(platform-red-tracker): baca klasifikasi kerja platform daripada satu fail jq</li>
+<li>b0a5e836a0 ci(platform-red-tracker): namakan gabungan yang mana dev dijalankan pertama kali gagal setiap kerja macOS/Windows</li>
+<li>ujian d50841a3b2(memori-sync): jalankan kes kebenaran carian status penyegerakan hanya di mana bit mod wujud</li>
+<li>gaya 01cb170e19(pengesahan perkhidmatan): format ujian berpagar platform</li>
+<li>0eaecf33d7 Gabung permintaan tarik #14533 daripada code-yeongyu/train/memsync-cli-4</li>
+<li>88b8a40602 fix(thread): memuktamadkan pernyataan pembenihan supaya ujian get laluan mengeluarkan db pada Windows (#14555)</li>
+<li>13d18f61d5 tugas(kereta api): menjana semula berkas selepas menggabungkan dev 09342bcdc5 (keadaan sumber v5.1.80)</li>
+<li>9e5b23c93c test(service-auth): jalankan fail keadaan Linux sebenar hanya pada hos POSIX (#14556)</li>
+<li>99bed2ebb8 Gabungkan dev 09342bcdc5 (keadaan sumber v5.1.80) ke dalam kereta api/memsync-cli-4</li>
+<li>09342bcdc5 Permintaan tarik gabungan #14524 daripada code-yeongyu/release/v5.1.80-source-state</li>
+<li>10d8c5f2ca chore(kereta api): menjana semula berkas selepas menggabungkan dev 8032185db8 (kereta api 11)</li>
+<li>eb53e9cbd1 Gabungkan dev 8032185db8 (kereta api 11) ke dalam kereta api/memsync-cli-4</li>
+<li>8032185db8 Gabung permintaan tarik #14537 daripada code-yeongyu/release-train/omo-20261121-thread-train-11</li>
+<li>8a8311a97e docs(perubahan): lipat serpihan ahli kereta api menjadi satu serpihan kereta api (14533.md)</li>
+<li>60411effb7 docs(perubahan): satu blok log pakej setiap log dalam serpihan kereta api 11 (#14537)</li>
+<li>7e07cbfd5e docs(perubahan): lipat serpihan ahli ke dalam serpihan train 11 (#14537)</li>
+<li>ac9ae578f2 Gabungkan PR#14521 @b73da831ba ke dalam keretapi benang 11</li>
+<li>c63476b07d Gabungkan PR#14482 @dd22c8ef7b ke dalam kereta api benang 11</li>
+<li>d3520ca33e Gabungkan PR#14487 @00b14e9845 ke dalam keretapi berulir 11</li>
+<li>d1f5139d52 Gabungkan PR#14480 @fba8b162b5 ke dalam keretapi berulir 11</li>
+<li>c06ef71e6b Gabungkan PR#14502 @8790887279 ke dalam kereta api benang 11</li>
+<li>961948d55d Gabungkan PR#14514 @0b74338b74 ke dalam keretapi berulir 11</li>
+<li>d604802113 Gabungkan PR#14416 @74b903a2d2 ke dalam keretapi berulir 11</li>
+<li>29bc0b11e5 Gabungkan PR#14513 @c00e6420f5 ke dalam keretapi berulir 11</li>
+<li>74dff18c7e Gabungkan PR#13640 @ee29e3c501 ke dalam keretapi berulir 11</li>
+<li>b1391d5936 Gabungkan PR#14518 @0e3d300fdd ke dalam kereta api benang 11</li>
+<li>f6e252240d Gabungkan PR#14536 @45942f1199 ke dalam kereta api benang 11</li>
+<li>04a66b86bd Gabungkan PR#14532 @96d4e9b7f9 ke dalam kereta api benang 11</li>
+<li>bdb3b0e656 Gabungkan permintaan tarik #14517 daripada code-yeongyu/release-train/omo-20261121-thread-train-10</li>
+<li>45942f1199 test(thread): selesaikan panggilan lepas buang dengan settled(), not expect().rejects (larangan matcher gateway)</li>
+<li>96d4e9b7f9 chore(knip): lepaskan liveRecordRpcChildPids yang dialih keluar daripada senarai eksport yang tidak digunakan yang sedia ada (#14529)</li>
+<li>268368e4f9 chore(bundles): jana semula omo.js, omo-wake.js dan thread-sdk untuk pembaikan pelupusan kedai (#14535)</li>
+<li>485b5ea8b0 tambahkan serpihan changelog untuk #14536</li>
+<li>682d026123 betulkan(benang): kedai pintu masuk melupuskan membolehkan panggilan dalam penerbangan selesai sebelum ia menutup pekerja (#14535)</li>
+<li>96d40926b9 docs(perubahan): #14437 changelog names service-auth/devices.ts listLiveDevices (semak LOW L1)</li>
+<li>a7645299fa chore(train): jana semula berkas untuk memsync-cli train v4 (#14437, #13642, #14434)</li>
+<li>7e3e132ec2 kereta api: gabungkan #14434 (81455eaf478ddeaca735cca7f5b162ce4082230b)</li>
+<li>0a10f1a0a2 kereta api: gabungkan #13642 (832512007f3a3d958e4da91e95770de8db10c6e5)</li>
+<li>310e3d24b6 kereta api: cantumkan #14437 (dc833190ecf435c08958da18c9b1c0d6e73e680e)</li>
+<li>gaya dd22c8ef7b(benang): format ujian regresi perlawanan semula</li>
+<li>b848160e4c fix(thread): buang semula model_state_unavailable sahaja sebagai penolakan enjin pada perlawanan semula yang gagal (semakan #14482)</li>
+<li>00b14e9845 fix(thread): simpan pembayang fail tersalah letak #14270 apabila peranti menjawab carian senyap (semak L1 daripada #14487)</li>
+<li>732f3d36dd Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14477-silent-probe-reason</li>
+<li>65399addb3 fix(thread): kekalkan penolakan set_model enjin pada perlawanan semula yang gagal dan dokumen kedua-dua hasil baharu (semak L1, L2 daripada #14482)</li>
+<li>fba8b162b5 build(service-auth): hasilkan semula berkas untuk nama semula label warisan desktop (#14475)</li>
+<li>0267aa58d0 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam akhiran fix/14445-set-model-provider-suffix</li>
+<li>2aa99a81a8 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam label-peranti-baik/14475-desktop-legacy-device-label</li>
+<li>dc833190ec Gabungkan asal/dev 4a8c752c ke dalam feat/memsync-sync-status-verb</li>
+<li>0e3d300fdd chore(omo-native): menjana semula perkhidmatan-auth di atas kereta api 9 (collapse_key dari #14431 mencapai himpunan pengesahan perkhidmatan)</li>
+<li>b73da831ba changelog: serpihan untuk #14521</li>
+<li>ujian c9fe02029d(benang): taip pernyataan dan format baris tanpa nama</li>
+<li>c00e6420f5 build(omo-sdk): jana semula ikatan omo SDK</li>
+<li>a01b6b5bd4 Gabungkan 'asal/dev' cawangan pengesan jauh ke dalam fix/14389-reland-ultrawork-arming</li>
+<li>a8b7054435 fix(omo-sdk): tindakan seterusnya penolakan log masuk tidak menamakan arahan</li>
+<li>c7195fff86 fix(thread): namakan baris yang tidak dinamakan daripada folder nama laluannya</li>
+<li>445942cd1c fix(thread): selesaikan peranti baris penyenaraian dengan id tepat sahaja (#14305)</li>
+<li>74b903a2d2 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam refactor/fleet-hint-omo-relay</li>
+<li>68f9d13768 ujian(jarak): pin nilai pulangan candidateLines; kata semula tajuk daripada penyelesai yang dipadamkan</li>
+<li>92d14db027 docs(perubahan): lipat serpihan #14469 dan #14431 ke dalam serpihan train 9 (#14518)</li>
+<li>4fd3aa2539 dokumen(perubahan): lipat serpihan #14440 ke dalam serpihan kereta api 10 (#14517)</li>
+<li>593c73e826 tugasan(berkumpulan): menjana semula berkas yang dijana sekali di atas kereta api 9</li>
+<li>920dc692d2 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam wt/13640-linux-state-file</li>
+<li>db27bacc68 Gabungkan PR#14440 @2e376e8eef ke dalam keretapi benang 10</li>
+<li>f63b1810e4 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/11632-dag-cases-in-memory-journal</li>
+<li>0498050eaa test(thread): baris yang tidak dinamakan menamakan folder laluannya (RED)</li>
+<li>Ujian 3fc29b2392(benang): peranti baris penyenaraian diselesaikan dengan id tepat sahaja (RED)</li>
+<li>b1f1ace736 Gabungkan dev (selepas #14501) ke dalam kereta api 9</li>
+<li>4a8c752c6e Gabungkan permintaan tarik #14501 daripada code-yeongyu/chore/regen-generated-14468</li>
+<li>d2f1b014ef docs(changes): serpihan untuk #14514</li>
+<li>a3929784df docs(perubahan): serpihan untuk #14513</li>
+<li>8f064be19e binaan(omo-sdk): hasilkan semula berkas pada dev; menggugurkan empat import yang tidak digunakan dalam akaun-cli</li>
+<li>6c2d88d25f Gabungkan dev @486d98b992 (latihan 8 #14415) ke dalam susulan semakan</li>
+<li>be08f4a95d chore(bundles): menjana semula di atas dev 486d98b992; Serpihan changelog (#14468)</li>
+<li>21695b0c99 feat(omo-sdk): kata kerja log masuk menjawab siasatan tanpa kesan sampingan --check</li>
+<li>f53f3823f1 feat(omo-sdk): kata kerja log masuk mengambil pilihannya sebagai satu baris JSON pada stdin</li>
+<li>02ec428161 binaan(omo-sdk): jana semula perkhidmatan-auth dan himpunan omo SDK; dokumen</li>
+<li>Gaya 5f2eb92b4b(omo-sdk): format</li>
+<li>b8f814338e feat(omo-sdk): log masuk menggunakan kod peranti dan namakan semula peranti</li>
+<li>Ujian 252aed4681(omo-sdk): kata kerja log masuk kod peranti, log masuk SDK dan nama peranti.ubah (RED)</li>
+<li>6960e48822 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam tugas/regen-generated-14468</li>
+<li>4ba1d78b67 Gabungkan dev (selepas #14415) ke dalam kereta api 9</li>
+<li>486d98b992 Gabungkan permintaan tarik #14415 daripada code-yeongyu/release-train/omo-20261119-thread-train-8</li>
+<li>bfd9e5c3be Gabung permintaan tarik #14467 daripada code-yeongyu/fix/14465-brand-names-plugin</li>
+<li>6e91ae75cf Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam wt/13640-linux-state-file</li>
+<li>cefb8a80fa Gabungkan #14431 (d36dacd7fa) ke dalam kereta api</li>
+<li>d4f483c5b0 Gabungkan #14469 (726a3f8e8e) ke dalam kereta api</li>
+<li>02bc927f00 tugasan(berkumpulan): menjana semula di atas dev 3fe56c0668 (#14468)</li>
+<li>2be368c404 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam tugas/regen-generated-14468</li>
+<li>baa0266737 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/11632-dag-cases-in-memory-journal</li>
+<li>3fe56c0668 Gabung permintaan tarik #14495 daripada code-yeongyu/fix/11632-scheduler-test-in-memory-journal</li>
+<li>80dd9311cd tambah serpihan changelog untuk #14502</li>
+<li>fa645fb693 chore(bundles): menjana semula bundle yang dijana basi dan input bundle pada dev (#14468)</li>
+<li>f949b96fca chore(perubahan): lipat serpihan #11624 ke dalam #14495 (satu serpihan setiap PR)</li>
+<li>52e9574915 test(dag): jurnal pesanan e2e dan kes kemahiran hilang dalam ingatan (#11632)</li>
+<li>2e3773179c test(dag): bina laluan stor dalam memori dengan pembina stor fail sendiri; muat semula rasional tamat masa</li>
+<li>gaya e91b1516fd(dag): bun fmt stor dalam memori, kontrak kedai dan eksport pengesah kedai</li>
+<li>018ec10f56 tambahkan serpihan changelog untuk #14495</li>
+<li>916c8b4937 chore(knop): lepaskan baris dagKeyHash lapuk yang sedia ada; stor dalam memori mengimportnya</li>
+<li>9e1a91a9dc test(dag): jurnal kes penjadual dalam ingatan (#11632)</li>
+<li>4a50ec3a30 Gabungkan cawangan penjejakan jauh 'asal/pembetulan/11621-infra-cuba-semula-dalam-memori-jurnal' ke dalam pembetulan/11632-penjadual-ujian-dalam-memori-jurnal</li>
+<li>dc3a1b9aaa Gabung permintaan tarik #14486 daripada code-yeongyu/fix/14470-serial-reads-causal</li>
+<li>Binaan 648b521f0a: jana semula artifak yang dijana selepas penggabungan dev (input himpunan, pengesahan perkhidmatan, sambungan, pemasangan codex)</li>
+<li>67bbff2b8a Gabungkan asal/dev ke dalam fix/14465-brand-names-plugin; jana semula plugin/scripts/install.mjs (Set B)</li>
+<li>806fb95c3a Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam wt/13640-linux-state-file</li>
+<li>dd7d69f691 Gabungkan dev @0b56df2abb ke dalam keretapi benang 8</li>
+<li>ujian a31c37df47(benang): lekapan baris tanpa nama menamakan foldernya dalam laluan (#14415)</li>
+<li>d36dacd7fa Gabungkan cawangan penjejakan jauh 'asal/pembetulan/14428-sasaran-tunggak-tidak aktif' ke dalam pembetulan/14428-benang-tunggak-saliran</li>
+<li>Ujian 726a3f8e8e(omo-asli): sematkan tapak panggilan kedai kedua isClaimantDead (#14466 ulasan)</li>
+<li>0b56df2abb Permintaan tarik gabungan #14448 daripada code-yeongyu/fix/14430-error-streak-alert</li>
+<li>3207ee96ee Gabungkan cawangan penjejakan jauh 'asal/pembetulan/14428-sasaran-tunggak-tidak aktif' ke dalam pembetulan/14428-benang-tunggak-saliran</li>
+<li>259725feb8 Gabungkan pembangun @af161f9a4d (#14458) ke dalam keretapi benang 8</li>
+<li>Ujian 145fe6c74e(benang): sediakan tunggakan sasaran tidak aktif dalam satu transaksi dan bukannya tamat masa setiap ujian (#14466)</li>
+<li>af161f9a4d Gabungkan permintaan tarik #14458 daripada kod-yeongyu/fix/14429-buka semula-sesi-tidak diketahui</li>
+<li>a2842eb0e8 docs(changes): tambah serpihan untuk #14487</li>
+<li>649186c0df fix(thread): kekalkan sebab carian senyap</li>
+<li>80d5731668 fix(thread): pulihkan keadaan model apabila akhiran pemikiran ditolak</li>
+<li>Ujian 1f7936b23f(benang): ujian bacaan bersiri menegaskan susunan secara bersebab, bukan oleh satu sampel (pembetulan #14470)</li>
+<li>Ujian 870abf92c3(benang): menghasilkan semula suis separa pada keengganan berfikir</li>
+<li>695635b538 ujian(benang): menghasilkan semula sebab carian senyap yang digugurkan</li>
+<li>1acefa9a48 docs(perubahan): serpihan untuk #14482</li>
+<li>6b3405f364 Gabungkan asal/dev ke dalam fix/14465-brand-names-plugin</li>
+<li>3d4af11b30 fix(thread): gunakan akhiran pemikiran model dan kenal pasti pembekal yang tidak hadir</li>
+<li>aca7ff7692 docs(perubahan): #14480</li>
+<li>0d2e6f13c7 fix(service-auth): menamakan semula label peranti warisan yang dijana desktop semasa muat semula (#14475)</li>
+<li>abf0a19c2d test(service-auth): label warisan yang dijana desktop dinamakan semula semasa muat semula (#14475, RED)</li>
+<li>5ac71bd3e3 Gabungkan #14469 (4a60b503bd) ke dalam #14431: baris tuntutan tamat tempoh meninggalkan baki setiap lorong (#14466)</li>
+<li>Ujian 3663db8533(benang): menghasilkan semula akhiran model sasaran dan tersasar pembekal</li>
+<li>2c9ce28ff7 fix(thread): menyenaraikan nama kedai yang tidak boleh dibaca dalam backlog_error; ujian runtuh peringkat alat (#14431 ulasan 3)</li>
+<li>ba35e2e0b8 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14428-thread-backlog-drain</li>
+<li>f22daf7d4c fix(thread): penyenaraian kekal dalam kedai yang tidak boleh dibaca, lorong kosong sesuai dengan mana-mana penghantaran yang diterima, ulangan yang diserap katakan runtuh (#14431 ulasan 2)</li>
+<li>81455eaf47 test(memori-sync): lepaskan rujukan repositori daripada komen bentuk pasangan</li>
+<li>Binaan 00eaeb01bd: jana semula omo-device-account dan omo-feedback selepas pembantu kedai menjadi tertutup</li>
+<li>c3dcfcb915 fix(thread): kekunci runtuh mengekalkan penanda baris beratur pada rollback dan setiap resit penghantaran (#14431 ulasan)</li>
+<li>1d91444a42 chore(knip): lekapan fail negeri ialah entri laluan sampingan, mkfifo alat ujian yang diketahui dan pembantu fail kedai kekal peribadi</li>
+<li>f5bce41c01 Gabungkan dev @6555140b8b (#14447) ke dalam keretapi benang 8</li>
+<li>binaan e3ccdcc9fe: jana semula akaun-peranti-omo dan maklum balas omo selepas penggabungan pembangun</li>
+<li>3a3814077f Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam refactor/fleet-hint-omo-relay</li>
+<li>211fffaee9 chore(bundle): jana semula omo-task.js untuk delta siasatan hos sibuk #14437 pada dev 6555140b8b</li>
+<li>f8d8e3d59c Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam sesi pembetulan/14429-buka semula-tidak-dikenali</li>
+<li>7bb318dcd6 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam feat/memsync-sync-status-verb</li>
+<li>6257fa6459 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam ujian pasangan paip d14/win32</li>
+<li>5649123ec8 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/signout-pin-retire-12308</li>
+<li>de4ba9b1ad Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam wt/13640-linux-state-file</li>
+<li>c6a3eb1582 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14430-error-streak-alert</li>
+<li>6555140b8b Permintaan tarik gabungan #14447 daripada code-yeongyu/fix/14427-fmt</li>
+<li>4a60b503bd fix(thread): biarkan baris pengambilan tamat tempoh kepada penyelarasan sasaran (#14466 ulasan)</li>
+<li>Ujian 3b8289574a(benang): isikan penutup sasaran melalui pengambilan kedai, satu panggilan setiap baris (#14428)</li>
+<li>ujian f3dbf5e785(benang): isikan penutup sasaran dengan satu pas longkang dan bukannya had tamat masa (#14428)</li>
+<li>Ujian 3df4b16a50(benang): mengikat kes tunggakan penuh secara eksplisit (#14428)</li>
+<li>b662fd293e Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14428-thread-backlog-drain</li>
+<li>Ujian 22aec0f4b3(benang): senario QA yang tertunggak sibuk, jangkaan penghijrahan v16 dan entri knip (#14428)</li>
+<li>a9d9e32d86 docs: rekod himpunan dan muat semula pengesahan kategori (#14447)</li>
+<li>f0fdf2e08a Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam refactor/fleet-hint-omo-relay</li>
+<li>3e8101ab1b docs(perubahan): serpihan untuk #14469</li>
+<li>acafacd8b9 fix(thread): biarkan tunggakan sasaran yang tidak aktif tamat tempoh dan bukannya kekal beratur_penuh (#14466)</li>
+<li>26d80411ff chore(knop): lepaskan penyiapan lapukHasil baris sedia ada (#14430)</li>
+<li>b4aebabf9b docs(perubahan): serpihan untuk #14467</li>
+<li>659fa1d783 fix(omo-native): namakan pemalam yang disuntik dalam profil jenama supaya permulaan yang dilampirkan tidak menolaknya (#14465)</li>
+<li>849bdb1fc2 test(thread): tutup laluan kosong backback juga (#14458 delta review LOW)</li>
+<li>b274aa2e8e docs(perubahan): serpihan untuk #14458 (#14429 ulasan M1)</li>
+<li>a56afdbbb0 Gabungkan pembangun @03423f1943 ke dalam tren 8</li>
+<li>d37ab58681 Balikkan &quot;Gabungkan PR#14392 @f4243bd92e ke dalam kereta api benang 8&quot;: #14392 meninggalkan tren 8 (#14415)</li>
+<li>f67df1a0cd Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/signout-pin-retire-12308</li>
+<li>4c123c6ec1 fix(thread): lepaskan keadaan coretan sesi yang telah tamat; dokumen yang operator_alerts dibaca sekali (#14430 ulasan r2 RENDAH)</li>
+<li>6096ca13b1 chore(bundles): omo.js budget = 1565721 B diukur pada dev merge (e1004d4d) + 4 KiB</li>
+<li>03423f1943 Gabung permintaan tarik #14462 daripada code-yeongyu/feat/14442-deepseek-gpt-ultrawork</li>
+<li>6bda73c507 docs(perubahan): serpihan untuk #14462</li>
+<li>f87b57c4b3 feat(ultrawork): DeepSeek V4.1 Flash menerima gesaan ultrawork GPT (#14442)</li>
+<li>b3aeaf0968 fix(thread): resit thread_handoff melaporkan folder berfungsi juga (#14429 ulasan M1)</li>
+<li>ca51612836 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14430-error-streak-alert</li>
+<li>e1004d4d0d Gabung permintaan tarik #14460 daripada code-yeongyu/feat/14441-ultrawork-gpt-directive</li>
+<li>8306277f72 dokumen(perubahan): serpihan untuk #14460</li>
+<li>28e258db5a chore(bundles): menjana semula untuk arahan ultrawork GPT; bajet omo.js = regen ini (1559896 B) + 4 KiB</li>
+<li>db42f0a6a7 feat(kerja ultra): lalai dan arahan GPT sebagai dua gesaan keseluruhan</li>
+<li>Ujian 5cb0adb7ee(eq): rekod semula EQ.omo E21-E24 emas untuk gerbang kategori GPT-6.2 yang tepat</li>
+<li>0098c7729e fix(thread): baca operator_alerts daripada lapisan pengguna sahaja; jadikan pesanan ujian komponen amaran bebas (#14430)</li>
+<li>76a8ae5404 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/signout-pin-retire-12308</li>
+<li>efef34e123 chore(omo-native): hasilkan semula himpunan pengesahan perkhidmatan untuk panduan penciptaan penyegerakan</li>
+<li>96bd3f498d fix(thread): benang pada peranti lain melaporkan folder berfungsi, bukan nama folder (#14429)</li>
+<li>Binaan 382c7002d3: bundle-inputs menyenaraikan dua sumber pengesahan perkhidmatan baharu</li>
+<li>Ujian 1cdd811cf9(audit): layan codex-model-catalog.ts sebagai fail identiti model</li>
+<li>74b493d555 fix(service-auth): carian akaun buangan mendapat belanjawan pembaikan, bukan 30 saat permintaan tamat (#13642 ulasan L1)</li>
+<li>d151e64c4e fix(memory-sync): status penyegerakan memberitahu soket yang ditolak daripada soket yang tidak boleh dibaca dan menamakan kesan jam terbiar probe</li>
+<li>Binaan 38c59e49a1: jana semula himpunan pengesahan perkhidmatan daripada sumber ini</li>
+<li>230b526446 fix(memory-sync): status penyegerakan membaca kehadiran enjin tanpa dilampirkan, berkongsi peranti dibaca dan melaporkan kegagalan setiap bahagian sendiri</li>
+<li>940885c491 fix(service-auth): laporkan pin yang disimpan hanya apabila pin itu disiarkan dan beri amaran bahawa ia mungkin milik akaun log masuk lain (#13642 ulasan L1, L2)</li>
+<li>6822512718 ujian(memori-sync): sebutkan kontrak pasangan desktop dengan repositorinya (semakan L2)</li>
+<li>416983d446 test(service-auth): pelancaran fail negeri dijalankan sebelumSemua persediaan, bukan tamat masa ujian yang dinaikkan</li>
+<li>Binaan 39c4c01c81: simpan berkas yang dijana oleh dev; kereta api pelepas menjana semula mereka</li>
+<li>906da177a1 Gabungkan 'dev' cawangan ke dalam fix/7185b-linux-no-keyring-state-file</li>
+<li>2bb3bfdf4e perubahan: serpihan untuk #14448</li>
+<li>013cd1556f tugasan(berkumpulan): bajet omo.js = 1556648 B diukur dengan #14430 + 4 KiB</li>
+<li>293610e2a2 feat(thread): maklumkan operator apabila sesi berakhir 10 berjalan berturut-turut dengan ralat (#14430)</li>
+<li>74f9081420 ujian (memori-sync): soket operator memutuskan no_engine</li>
+<li>Gaya 7ca726e3f2: ujian format digabungkan tidak diformatkan oleh #14427</li>
+<li>2e376e8eef docs(perubahan): serpihan untuk #14440 (#14305 U7b)</li>
+<li>6de1bf512a Gabungkan pembangun @8b75b271f2 (#14427) ke dalam keretapi benang 8</li>
+<li>689f7c90d4 docs(changes): namakan serpihan status penyegerakan selepas #14437</li>
+<li>ujian c02d7200fa(benang): Pengesan jalur ralat MERAH didorong oleh jam yang disuntik (#14430)</li>
+<li>40e56235df docs(perubahan): serpihan status penyegerakan</li>
+<li>4d8ed83a96 feat(memori-sync): status penyegerakan omo menunjukkan peranti ini, peranti akaun, sambungan belum selesai dan enjin</li>
+<li>a652bb1779 fix(service-auth): pin penyegerakan yang disimpan bagi akaun yang tidak diketahui dilaporkan dengan arahan berhenti segerak (#13662)</li>
+<li>8b75b271f2 Gabung permintaan tarik #14427 daripada code-yeongyu/fix/14155-exact-gpt62-defaults</li>
+<li>b9c468be2f fix(routing): gunakan lalai GPT-6.2 yang tepat untuk kategori dalam dan Codex</li>
+<li>Ujian 8f8fa82e4d(penyegerakan memori): jalankan tiga ujian saluran pada win32 ke atas pasangan paip fd 5/6 (#12698)</li>
+<li>135b0ac387 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/signout-pin-retire-12308</li>
+<li>6761972319 dokumen(perubahan): serpihan untuk #14431</li>
+<li>7baf0c1da4 fix(thread): mengemudi rizab, kunci runtuh dan fakta tunggakan untuk sasaran yang berhenti mengambil baris gilirnya (#14428)</li>
+<li>e1177b6fd6 chore(omo-native): jana semula perkhidmatan-auth di thread train 8 atas selepas dev @8ed8b4ccdc (#14415)</li>
+<li>bc6f016b1a Gabungkan pembangun @8ed8b4ccdc ke dalam tren benang 8</li>
+<li>6e175bed10 fix(thread): butiran turn_conflict menamakan baris dengan kuncinya; candidateLines mempunyai satu dokumen (#14305 U7b)</li>
+<li>Ujian 1ab29bed21(benang): MERAH - butiran turn_conflict menamakan baris tanpa kunci; ujian tanpa kunci menegaskan medan ditaip sahaja (#14305 U7b)</li>
+<li>0031186084 ujian(konfigurasi): gunakan ID Astra semasa dalam konfigurasi dan lekapan peraturan</li>
+<li>f1f7350c73 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam feat/14305-u7b-relay-transport</li>
+<li>Dokumen 8ed8b4ccdc: alih keluar bahagian penaja daripada semua terjemahan README</li>
+<li>89ff2470c5 Gabung permintaan tarik #14425 daripada kod-yeongyu/fix/memory-sync-cli-refusal-20261120</li>
+<li>bf41a6b2e2 docs(perubahan): perhatikan panduan persediaan penyegerakan CLI</li>
+<li>9041d7518b fix(omo-native): terangkan penolakan penyegerakan peranti pertama dengan alasan</li>
+<li>74bb9e00d9 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam refactor/fleet-hint-omo-relay</li>
+<li>b036a83c62 Gabung permintaan tarik #14412 daripada code-yeongyu/fix/14384-windows-test-paths</li>
+<li>3b89490daa docs(perubahan): lipat serpihan #14406 dan #14374 ke dalam serpihan kereta api 8 (#14415)</li>
+<li>558c172f45 Gabungkan dev @2818426be3 ke dalam keretapi benang 8</li>
+<li>cc1815c199 test(eq): perihalan alat eval membawa petunjuk armada yang dipendekkan</li>
+<li>733b502de7 chore(thread): #14406 review nits: senarai dibaca sekali setiap pemulihan, dokumen sessionOn di tempatnya, kaki pemulihan perkhidmatan senyap diuji (#14305 U7b)</li>
+<li>f41c20d3a7 refactor(thread): peranti terakhirPemanggil dalam talian menyemak peranti melalui resolveTypedDevice; deviceOnline and rowThreadId go (#14305 U7b)</li>
+<li>4cfc217485 Cantumkan PR#14374 @8f2c5a60f5 ke dalam kereta api benang 8</li>
+<li>59e8630451 fix(thread): jawapan tentang sesi tanpa id tahan lama membawa kunci barisnya (#14305 U7b, semak M2 daripada #14386)</li>
+<li>732cc49bf8 Gabungkan PR#14406 @3e2f5b4dbb ke dalam keretapi berulir 8</li>
+<li>Ujian 3cfc5f8e7c(benang): MERAH - menjawab tentang sesi tanpa nama id tahan lama dengan kekunci barisnya (#14305 U7b, semak M2 daripada #14386)</li>
+<li>2818426be3 Gabung permintaan tarik #14408 daripada kod-yeongyu/ujian/hero-stabil-semua-tempat</li>
+<li>5d064bd45d Permintaan tarik gabungan #14401 daripada kod-yeongyu/feat/muat turun-ke-stabil</li>
+<li>ujian fe8061bc9c(jauh): berikan kes titik akhir EACCES fail rahsianya pada Windows, di mana titik akhir diselesaikan melaluinya (#14384)</li>
+<li>57931d737d tugas(perubahan): nomborkan serpihan petunjuk armada</li>
+<li>2393d144b6 refactor(petunjuk kemahiran): petunjuk armada menunjuk pada kemahiran omo-relay</li>
+<li>3e2f5b4dbb fix(thread): monitor &lt;this device&gt;/&lt;thread&gt; yang dipulihkan menonton sesi itu pada peranti ini (#14305 U7, ulasan L1 daripada #14406)</li>
+<li>Ujian 66ba0b9fe4(benang): MERAH - monitor &lt;peranti ini&gt;/&lt;benang&gt; yang dipulihkan menonton sesi itu (#14305 U7, ulasan L1 daripada #14406)</li>
+<li>5af3c05a23 fix(thread): monitor seluruh peranti yang dipulihkan pada peranti luar talian atau senyap menyimpan jamnya (#14305 U7, ulasan M1 daripada #14406)</li>
+<li>Ujian 62d085624f(petunjuk kemahiran): peranti dan mata perkataan armada pada kemahiran geganti omo</li>
+<li>Ujian 682f90e1a5(benang): MERAH - monitor seluruh peranti yang dipulihkan pada peranti luar talian terus mengikuti penyenaraiannya (#14305 U7, ulasan M1 daripada #14406)</li>
+<li>6636278aa8 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam feat/14305-u7-buang-penyelesai-lama</li>
+<li>a6349823cd docs(perubahan): lipat serpihan #14379, #14392, #14397, #14402 dan #14409 ke dalam serpihan kereta api 8 (#14415)</li>
+<li>865dd43023 Gabungkan PR#14392 @c492d8666c ke dalam keretapi berulir 8</li>
+<li>5372c34843 Gabungkan PR#14397 @758c9c0357 ke dalam keretapi berulir 8</li>
+<li>523725f9b2 Cantumkan PR#14392 @f4243bd92e ke dalam kereta api benang 8</li>
+<li>b77fd5acae Gabungkan PR#14402 @9e0558d909 ke dalam keretapi benang 8</li>
+<li>fa2e3b9589 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam feat/14364-omo-sdk-entry</li>
+<li>d5e79a7925 Gabungkan PR#14409 @a7e8ca9f99 ke dalam keretapi benang 8</li>
+<li>42e6e4e35b Cantumkan PR#14379 @d6d95ec830 ke dalam kereta api benang 8</li>
+<li>9dd731a047 Gabungkan asal/dev (tread train 7) ke dalam fix/14389-ultrawork-arming-off-switch</li>
+<li>c46257dbdd Permintaan tarik gabungan #14404 daripada code-yeongyu/release-train/omo-20261119-thread-train-7</li>
+<li>df9c89675e Gabungkan PR#14387 @ba86a52f7b ke dalam keretapi benang 7</li>
+<li>9f4413a69e fix(thread): restore fallback menonton pada id peranti yang diselesaikan dan hanya menghantar id tidak tersenarai (#14305 U7)</li>
+<li>Ujian 06d32d8dc6(benang): MERAH - sandaran pemulihan menyelesaikan bahagian peranti dan tidak sekali-kali menghantar nama tidak tersenarai (#14305 U7)</li>
+<li>bec529776f Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam feat/14364-omo-sdk-entry</li>
+<li>ujian c46d8339c1(eq-omo): rekod semula darwin-arm64 E21-E24 emas untuk kereta api 7, kotak pasir di luar pokok rumah (#14404)</li>
+<li>Ujian 0be4edfab2(eq-omo): rekod semula linux-x64 E21-E24 emas untuk kereta api 7 dalam persekitaran yang bersih (#14404)</li>
+<li>9cb03cffa1 docs(perubahan): lipat serpihan #14378, #14381 dan #14393 ke dalam serpihan kereta api 7 (#14404)</li>
+<li>ac44a5a096 Gabungkan PR#14393 @d68599991a ke dalam keretapi benang 7</li>
+<li>6d1b64679f Gabungkan PR#14386 @9be350a3fd ke dalam kereta api benang 7</li>
+<li>758c9c0357 fix(thread): ciptaan jauh yang belum dicapai mengalih keluar worktree yang dibuatnya atau menamakannya, setiap ciptaan disemak untuk capaian dan route_unlisted adalah muktamad hanya selepas b ditanya semula (#14397 ulasan M1 L1 L2 L3)</li>
+<li>51b9dace02 test(thread): ciptaan jauh yang belum dicapai mengalih keluar worktreenya, ciptaan alias sahaja disemak, id penghalaan yang hilang dikatakan dan satu route_unlisted lewat tidak menamatkan apa-apa (merah, #14397 ulasan M1 L1 L2 L3)</li>
+<li>5ae86dc267 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14394-remote-create-unreachable</li>
+<li>412741a93b Gabungkan PR#14381 @8d95580240 ke dalam keretapi berulir 7</li>
+<li>a53b45c153 Gabungkan origin/dev (a9f9939d74) ke dalam fix/14389-ultrawork-arming-off-switch</li>
+<li>9e0558d909 dokumen(perubahan): serpihan untuk #14402</li>
+<li>aff3383d15 fix(thread): penyelesaian yang ditutup akan menyebabkan ia kalah dalam perlumbaan; wake nothing_queued melaporkan kehabisan markah (#14383)</li>
+<li>d6d95ec830 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14351-settled-hooks-bounded</li>
+<li>4f8b0d5525 Gabungkan PR#14378 @c6acf8bca8 ke dalam kereta api benang 7</li>
+<li>a7e8ca9f99 chore(changes): serpihan untuk #14409</li>
+<li>67a4f3a199 feat(thread): baris thread_list pada peranti ini menamakan versi enjin hosnya (#14278)</li>
+<li>bc7dd9eadc test(web): ujian hero flag-off meliputi kesemua 9 tempat dan label setiap tempat sendiri</li>
+<li>a9f9939d74 Gabung permintaan tarik #14407 daripada code-yeongyu/test/eq-darwin-goldens-host-independent</li>
+<li>Ujian 54c985392f(eq-omo): pulihkan darwin-arm64 E21-E24 emas kepada rakaman bebas hos terakhir</li>
+<li>680e976699 tugasan(benang): pembaikan lint dan komen lapuk selepas lulus penuh (#14305 U7)</li>
+<li>eea1c84bb5 Gabung permintaan tarik #14356 daripada code-yeongyu/release-train/omo-20261119-thread-train-6</li>
+<li>2cc4d36c8f Gabung permintaan tarik #14395 daripada code-yeongyu/feat/14388-ulw-execute-light-profile</li>
+<li>5353ee1f94 Gabung permintaan tarik #14400 daripada code-yeongyu/fix/12022-test-macos-realpath</li>
+<li>5faf6afee6 fix(web): butang desktop halaman utama membuka halaman muat turun yang stabil, perkataan sebagai muat turun apl desktop</li>
+<li>2969af4e16 refactor(thread): relayAddressEntry membaca row.durable_id; rowThreadId dibiarkan relay-transport.ts (#14305 U7)</li>
+<li>5ed6ec09b8 refactor(thread): relay-session-host's open menyemak perantinya melalui resolveTypedDevice (#14305 U7)</li>
+<li>d30779be0c fix(remote): sessions.resolve kesamaran calon membawa tanpa nama (#14305 U7)</li>
+<li>ujian f222d3ef13(jauh): MERAH - sessions.resolve calon sebut apabila nama adalah sandaran (#14305 U7)</li>
+<li>8d25d051cc refactor(thread): setiap pemanggil mengimport akaun yang dibaca daripada thread/alamat; remote/account.ts dan pemegangSasaran eksport semula pergi (#14305 U7)</li>
+<li>b86820c86e refactor(thread): padamkan relayAddressBook dan ingatannya yang disenaraikan terakhir; thread_list memberi suapan modul (#14305 U7)</li>
+<li>ef0d4af95f docs(changes): serpihan untuk #14401</li>
+<li>632ce3bde7 fix(thread): monitor yang dipulihkan pada peranti yang berada di luar talian atau senyap menonton kunci yang disimpan (#14305 U7)</li>
+<li>Ujian 2e3730d332(benang): MERAH - monitor yang dipulihkan pada peranti luar talian terus menonton (#14305 U7)</li>
+<li>ebed66d997 fix(thread): rowName menamakan urutan tersenarai peranti ini dan setiap calon; baris tanpa kunci diteruskan oleh rowKey (#14305 U7, semak M3 daripada #14386)</li>
+<li>ujian c9a6803c16(benang): MERAH - benang tidak bernama dinamakan oleh rowName pada kaki peranti ini dan dalam calon (#14305 U7, semak M3 daripada #14386)</li>
+<li>0be2df85d3 fix(web): hantar /muat turun ke halaman muat turun desktop yang stabil; ?channel=beta menyimpan halaman beta</li>
+<li>c38f309373 refactor(thread): Fail U7 membaca row.durable_id dan bukannya rowThreadId (#14305 U7)</li>
+<li>4c008f63e3 refactor(thread): padamkan resolveAcross dan pembantunya; pembantu peranti operasi jauh menjadi peribadi (#14305 U7)</li>
+<li>896d0d1cd9 refactor(thread): memantau sasaran menyelesaikan melalui modul alamat (#14305 U7)</li>
+<li>ujian ce6c632fe1(benang): MERAH - sasaran memantau menyelesaikan bahagian benang dan nama peranti mereka melalui modul (#14305 U7)</li>
+<li>bbb12c34f8 docs(thread): nama resolveAddress di mana AGENTS.md masih bernama resolveAcross / resolveStoredSession (#14305 U7)</li>
+<li>a920fbf553 refactor(thread): semakan luar talian thread_create melalui resolusi peranti modul (#14305 U7)</li>
+<li>ujian ae485872c8(benang): MERAH - thread_create membuka semula benang pada peranti luar talian menamakan peranti itu (#14305 U7)</li>
+<li>4eb0f5df8f refactor(thread): lepaskan resolveEntries; dua pemanggilnya membina buku yang mereka serahkan modul (#14305 U7)</li>
+<li>5c910c9010 refactor(thread): alihkan pemegangSasaran ke dalam thread/alamat (#14305 U7)</li>
+<li>ujian ab92611e03(eq-omo): rekod semula keemasan linux-x64 E21-E24 dalam persekitaran yang bersih (#14356)</li>
+<li>ujian b8b4e34aef(kemas kini): bandingkan lekapan pemasangan versi mengikut laluan sebenar supaya macOS /var -&gt; /private/var sepadan (#12022)</li>
+<li>3cf29fa38b Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam entri feat/14364-omo-sdk</li>
+<li>9be350a3fd fix(thread,remote): semak M1, L1, L4, L5 daripada #14386 (#14305 U6)</li>
+<li>Ujian 8f2ebe0195(benang): MERAH untuk semakan M1 dan L1 daripada #14386 (#14305 U6)</li>
+<li>e59b6249c2 fix(thread): nilaikan capaian ciptaan jauh mengikut route_unlisted perkhidmatan sahaja, daripada nama atau keadaan gesaan pertama yang dibaca, jadi tiada kos ciptaan untuk perjalanan pergi dan balik yang tidak (#14394 gate)</li>
+<li>f7942f48ef fix(ci): jana semula pemasang Codex dan input himpunan untuk #14392, lepaskan eksport KeywordTypeSchema yang tidak digunakan</li>
+<li>6e811f166b dokumen(perubahan): serpihan untuk #14397</li>
+<li>d68599991a docs(perubahan): serpihan untuk #14393</li>
+<li>61068b5c44 fix(thread): ciptaan jauh menamatkan sesi yang laluan peranti tidak sampai dan menolak host_unavailable, jangan sekali-kali ok dengan thread yatim (#14394)</li>
+<li>ujian ca6a781cee(benang): ciptaan jauh yang sesi baharunya tidak dicapai oleh laluan peranti ditolak, tanpa apa-apa lagi (merah, #14394)</li>
+<li>Ujian 1a2d7efd27(benang): bingkai buka semula pada b menamakan laporan find_session folder (#14296)</li>
+<li>f1991bd724 dokumen(perubahan): serpihan untuk #14395</li>
+<li>2a0a93ec82 chore(bundles): tetapkan belanjawan omo.js kepada ukuran #14392 + 4 KiB</li>
+<li>3c1d0f457c Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/14389-ultrawork-arming-off-switch</li>
+<li>e271f83646 feat(ulw-execute): --light menyimpan rancangan, menggunakan satu worktree dan mengesahkan sekali pada akhirnya (#14388)</li>
+<li>abce6764cd fix(thread): buka semula menamakan folder rakaman sesi, jadi enjin tidak pernah menyiasat laluan fail pada hos yang dimuatkan (#14296)</li>
+<li>ujian c33f7e5003(benang): buka semula menamakan folder rekod fail sesinya (merah, #14296)</li>
+<li>e9f6a221d3 docs(perubahan): serpihan untuk #14392</li>
+<li>cdd244eb70 Gabungkan dev @bf159fb831 (kereta api benang 5 #14332) ke dalam kereta api benang 6</li>
+<li>bf159fb831 Gabungkan permintaan tarik #14332 daripada code-yeongyu/release-train/omo-20261119-thread-train-5</li>
+<li>ujian ba86a52f7b(benang): hantaran ke benang secara langsung di bawah kunci enjin lain pada perantinya sampai ke pemegang itu sekali gus (rujuk #14298)</li>
+<li>8d95580240 fix(omo-relay): sel mengimport armada SDK; namakan alatan benang dalam bentuk evalnya</li>
+<li>ujian cd24706a70(eq-omo): rekod semula linux-x64 E23 pada hos terbiar: status memori 4 langkah yang menentukan (#14287)</li>
+<li>13b4dd37e7 Gabungkan tren5 @c16067f14c ke dalam tren benang 6</li>
+<li>ujian ca5902cfec(eq-omo): E21-E24 emas membawa perihalan model tugasan yang diperbetulkan; pajakan QA menamakan ejen tersuai</li>
+<li>9669b45f16 Gabungkan PR#14363 @b41242db44 ke dalam keretapi benang 6</li>
+<li>b41242db44 fix(thread): a create menjawab gesaan yang disimpan untuk sesi terjaga kerana beratur menunggu semasa bangun, dan aras bangun ialah sekurang-kurangnya satu kos terukur untuk bangun (#14363 delta review L1 L2)</li>
+<li>ujian abd077fd6a(benang): gesaan yang disimpan untuk sesi terjaga diterima dan aras bangun tidak pernah turun di bawah kos satu bangun (merah, ulasan delta #14363 L1 L2)</li>
+<li>b9e068ebac tugas(perubahan): perhatikan kemahiran omo-relay</li>
+<li>61ad2d6c8c docs(perubahan): serpihan untuk #14379</li>
+<li>e25183815e Gabung permintaan tarik #14373 daripada code-yeongyu/docs/14372-features-defaults</li>
+<li>2090ccd3e4 fix(memori): penyelesaian melangkau keadaan tulis hanya apabila keadaan.json sudah memegangnya (#14351)</li>
+<li>742d62b6a1 refactor(thread): padamkan Penyenaraian akaun; relayAddressBook membaca pusingan itu sendiri (#14305 U6)</li>
+<li>b338a7c09f chore(thread,remote): format fail unit senarai; Penyenaraian akaun adalah modul peribadi sekarang (#14305 U6)</li>
+<li>4960cedb07 fix(thread): thread_list pada identiti satu baris, cantuman, penamaan dan keadaan peranti (#14305 U6)</li>
+<li>dfaf319560 fix(remote): sessions.list pada identiti satu baris, cantuman, penamaan dan keadaan peranti (#14305 U6)</li>
+<li>ujian e45c73b7bf(benang, jauh): MERAH untuk identiti baris unit senarai, nama dan --peranti (#14305 U6)</li>
+<li>Ujian 8fb9087b26(asli): kes gagal-busctl menulis stubnya sendiri, kerana /bin/false ialah /usr/bin/false pada macOS (#14348)</li>
+<li>ujian bb6bf97cda(omo-relay): pembantu menjawab satu hasil setiap sasaran dan tidak menulis apa-apa</li>
+<li>d788e86a33 tugas (perubahan): serpihan untuk #14378</li>
+<li>0f3f7a3c72 chore(knip): senaraikan senario QA yang anggun-tutup run-all.mjs dijalankan mengikut laluan (#14324)</li>
+<li>581d408947 Gabungkan PR#14363 @0fcdd7cd47 ke dalam keretapi benang 6</li>
+<li>0fcdd7cd47 fix(thread): a create menjawab gesaan pertama thread yang dimasukkan ke baris gilirnya sebagai baris gilir, dan tingkat ingatan bangun ialah suku had di bawah 4 GiB (#14363 ulasan M1 L1)</li>
+<li>ujian f1ec5e79ae(benang): gesaan pertama yang dimasukkan ke baris gilir diterima dan had ingatan kecil masih terjaga (merah, #14363 ulasan M1 L1)</li>
+<li>e30420201d Permintaan tarik Gabung #14360 daripada code-yeongyu/docs/14357-signin-categories</li>
+<li>75bd1b3d2a docs(perubahan): lipat serpihan #14339, #13994 dan #13895 ke dalam serpihan kereta api 6 (#14356)</li>
+<li>2b2114aed6 docs(changes): simpan serpihan #14337 dan #14346 dev; keretapi 6 lipatan itu memindahkan mereka ke 14356.md</li>
+<li>be47d567ed Gabungkan PR#13940 @8c2bf2e1cc ke dalam keretapi benang 6</li>
+<li>72468a770d Gabungkan PR#13895 @14323a6225 ke dalam kereta api benang 6</li>
+<li>0f327237b5 gaya(benang): format fail cipta-segera-langsung (fmt gate)</li>
+<li>Gaya 640d1bd2ce(benang): formatkan rangkaian 6 resolusi gabungan (#14355, #14339)</li>
+<li>bef42ffaab docs(cli): log masuk omo --api memerlukan --peranti atau --tiada-pelayar semasa akaun ditutup (#14357)</li>
+<li>tugas fb26510a9f(berkumpulan): tetapkan belanjawan omo.js kepada ukuran atas 6 tren benang + 4 KiB</li>
+<li>929de417e1 fix(thread): ciptaan yang membuka utas secara langsung sudah menghantar gesaannya kepadanya, menjawab penghantaran atau prompt_not_started (#14335)</li>
+<li>78c5d75f80 Gabungkan PR#14355 @f433feb879 ke dalam kereta api benang 6</li>
+<li>d5d5bcf7cd fix(memori): menyelesaikan kerja bergabung dengan supersesi dan jurnal mendamaikan secara berperingkat (#14351)</li>
+<li>03ab3ad2e1 Gabungkan PR#14339 @5825d630a4 ke dalam keretapi benang 6</li>
+<li>d88fdf8057 Gabungkan PR#13994 @c5866d6330 ke dalam keretapi benang 6</li>
+<li>14c83104dd Gabungkan PR#14353 @c8dab2918d ke dalam kereta api benang 6</li>
+<li>4728f77e3f Gabungkan PR#14299 @377fe50438 ke dalam kereta api benang 6</li>
+<li>3291c8c281 Gabungkan PR#14324 @64ac9319f5 ke dalam keretapi benang 6</li>
+<li>05d65550b4 Gabungkan PR#14348 @5e3c44437e ke dalam kereta api benang 6</li>
+<li>c618fc02aa Gabungkan tren5 @80b769d056 ke dalam tren benang 6</li>
+<li>f7ba8ec52a Balikkan cantuman #14321 daripada tren benang 6</li>
+<li>5add9f4ea9 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam docs/14357-login-kategori</li>
+<li>80b769d056 Gabungkan dev 10714ddf (#14361 dev-red fix) ke dalam tren benang 5</li>
+<li>10714dddfa Permintaan tarik gabungan #14361 daripada code-yeongyu/fix/dev-red-14345-14337</li>
+<li>4db631f8b7 fix(ci): format doctor.js dan hasilkan semula himpunan omo-task yang lapuk pada dev (#14345, #14337)</li>
+<li>54223d54f7 docs: log masuk terminal dokumen, pisahkan rantaian kategori mengikut abah-abah, betulkan kiraan kemahiran dikongsi (pembetulan #14357)</li>
+<li>29624a6248 dokumen(perubahan): lipat serpihan ahli ke dalam serpihan kereta api 6 (#14356)</li>
+<li>10fea9c993 docs(perubahan): namakan serpihan thread train 6 untuk PRnya (#14356)</li>
+<li>c8dab2918d Gabungkan cawangan 'feat/14313-graceful-close' (dengan pelepasan-kereta api/omo-20261119-thread-train-6) ke dalam tetapan/14352-wait-capped-limit</li>
+<li>377fe50438 Gabungkan cawangan penjejakan jauh 'asal/release-train/omo-20261119-thread-train-6' ke dalam tsf-close/14299</li>
+<li>64ac9319f5 Gabungkan cawangan penjejakan jauh 'asal/release-train/omo-20261119-thread-train-6' ke dalam tsf-close/14324</li>
+<li>ujian f433feb879(benang): ujian wake-thread melepasi mod hantarnya sebagai penghantaran, medan thread_send mengambil (#14240 pemanggil medan yang tidak diketahui)</li>
+<li>3a2b2cc50f Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam tsf-close/14299</li>
+<li>5825d630a4 fix(thread): kaki geganti melaporkan lorong yang dijawab penerima dan tindakan susulan tidak lagi memerlukan siasatan keadaan (#14333)</li>
+<li>5c80bd4657 ujian(benang): hasil geganti menamakan lorong yang dibuktikan oleh jawapan penerima; susulan terselamat daripada siasatan yang hilang (merah)</li>
+<li>6dc0625c15 Gabungkan PR #14299 @030e18d0a8 ke dalam keretapi benang 6</li>
+<li>4202694b49 Gabungkan PR #13077 @5d04e8a711 ke dalam keretapi benang 6</li>
+<li>5e3c44437e test(omo-native): jadikan hung-busctl stub merekodkan pid sebenar; dokumenkan had pra-semakan bas (#14341)</li>
+<li>50df41e321 Gabung permintaan tarik #14310 daripada code-yeongyu/test/14270-desktop-host-leg</li>
+<li>005797e73c Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam pembetulan/sesi-bangun</li>
+<li>9b6ee2e310 fix(thread): alat benang menolak medan yang mereka tidak ambil, menamakan medan yang dimaksudkan; a create states prompt null when given none</li>
+<li>1aef56234a test(thread): medan alat yang tidak diketahui atau tersalah nama ditolak, dan create states null prompt apabila tiada yang diberikan (merah)</li>
+<li>7c040a3975 fix(thread): ciptaan yang gesaan pertamanya tidak memulakan giliran gagal prompt_not_started, tidak pernah ok dan senyap</li>
+<li>ujian d35f7bc8da(benang): ciptaan yang gesaan pertamanya tidak pernah dimulakan gagal prompt_not_started dan bukannya menjawab ok (merah)</li>
+<li>07bec8317f fix(thread): blok penahanan tanpa pengawasan sahaja yang disimpan selewat-lewatnya (pembawa dan menunggu_pada membaca satu predikat)</li>
+<li>ujian b7a993b53e(benang): sesi pembawa bangun dan dikembalikan semula untuk penghantaran kemudian, dipegang tanpa pengawasan atau tidak (merah)</li>
+<li>ujian f70d96145e(benang): pengawal gelung pasangan menguji pin nombornya, bukan perkataannya</li>
+<li>ujian d54aa61b60(benang): penghantaran ke sesi yang dimulakan semula hos diletak semula di bawah cap enjin dev</li>
+<li>01fa0b0220 betulkan(benang): tiada penutup sesi terjaga tetap; pembawa menangguhkan bangun hanya pada memori hos yang diukur (host_memory_pressure)</li>
+<li>ujian a7ad9d1639(benang): sesi meletak bangun tanpa had kiraan, ditangguhkan hanya pada ingatan hos yang diukur (merah)</li>
+<li>3707d9dcef fix(thread): baldi pasangan menjawab pair_loop_guard yang benar, tidak terlebih beban, pada kedua-dua kaki</li>
+<li>6912c97fad fix(thread): jawapan yang beratur menunggu_on mengekalkan jenisnya (tsgo)</li>
+<li>Ujian 308a8cf429(benang): hantaran letusan ke-9 ke satu sesi ditolak pair_loop_guard dengan letusan terukur (merah)</li>
+<li>48dd6841e2 fix(thread): tiada had setiap pusingan pada bilangan sesi yang dicapai oleh satu pusingan</li>
+<li>f015ad1077 fix(thread): jawapan kemasukan enjin 'dipegang' beratur menunggu di tahan, pada kaki tempatan dan geganti</li>
+<li>8dfb297ba1 fix(thread): get engine wake membaca awalan CalVer enjin dev</li>
+<li>2e5a0601e2 docs(changes): lipat serpihan #14321 ke dalam TRAIN6.md</li>
+<li>5d04e8a711 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/13074-kibitzer-hook-never-block</li>
+<li>92b134dc5d Gabungkan PR #14321 @ac06c390d1 ke dalam keretapi benang 6</li>
+<li>da2cdc961f Gabungkan tren benang 5 @182e24cd7d ke dalam tren benang 6</li>
+<li>10530305ba refactor(thread): resolusi adalah modul-pribadi setelah resolveStoredSession hilang (#14322 dengan #14328)</li>
+<li>9d0a0bd6da chore(knip): senaraikan senario QA penghantaran lalai run-all.mjs dijalankan mengikut laluan (#14334)</li>
+<li>d84a3ef562 Permintaan tarik gabungan #14337 daripada code-yeongyu/fix/doctor-enjin-commands-14336</li>
+<li>9363c60b8d fix(omo-native): gerbangkan skop hos pada bas pengguna yang digunakan oleh busctl; menggugurkan eksport yang tidak digunakan; tutup laluan tamat masa (#14341)</li>
+<li>071e05f081 ujian(benang): satu jadual dibuka semula membuktikan jenis pemegang mencapai laluan (#14270 ulasan)</li>
+<li>Ujian 182e24cd7d(audit): kategorikan literal /bin/omo dalam self-update-versioned-install.test.ts (ahli #14256)</li>
+<li>c315cf2b88 fix(thread): penutup yang anggun menamakan penutup kaki hanya apabila penutup menutupi longkangnya (#14352)</li>
+<li>ac068db85d docs(changes): tambah baris yang menghadap pengguna untuk #14282 dan #14276 yang tertinggal 5 lipatan benang</li>
+<li>db4f43cd30 fix(omo-native): alihkan penyelia hos ke dalam skopnya sendiri melalui StartTransientUnit, tidak pernah gagal dalam pelancaran (#14341)</li>
+<li>adacbfff1c Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam ujian/14270-desktop-host-leg</li>
+<li>1416c63836 dokumen(perubahan): lipat benang melatih 6 serpihan ahli ke dalam TRAIN6.md</li>
+<li>8b4d72ad92 Gabungkan PR #13975 @b40c5121be ke dalam keretapi benang 6</li>
+<li>b7ee168110 Gabungkan PR #14334 @fc22f87e44 ke dalam keretapi benang 6</li>
+<li>b6dbd668ce Gabungkan PR #14309 @fe2c5179cf ke dalam tren benang 6</li>
+<li>ef0a71962a Gabungkan PR #14304 @93d376f3c4 ke dalam keretapi benang 6</li>
+<li>fabf1ea181 Gabungkan PR #14283 @395b2894ce ke dalam tren benang 6</li>
+<li>9e0c8ef3f4 Gabungkan PR #14331 @ee9907a57d ke dalam keretapi benang 6</li>
+<li>Ujian 5d00a273ac(asli): lepaskan pin kebolehcapaian panggilan sendAddressBook dalam resolveStoredSession, dipadamkan oleh #14322 (penggabungan benang 6 daripada #14328)</li>
+<li>9a6fd5bc0e Gabung permintaan tarik #14346 daripada code-yeongyu/fix/14344-installer-real-root</li>
+<li>b8656bbc68 Gabungkan PR #14328 @208dbac564 ke dalam tren benang 6</li>
+<li>43f6e1910c Gabungkan PR #14327 @e632537b62 ke dalam kereta api benang 6</li>
+<li>c576af8eb6 Gabungkan PR #14322 @8f37ff3disusun ke dalam tren benang 6</li>
+<li>Ujian 1baf721b91(get-worker): format ujian root-guard</li>
+<li>8c2bf2e1cc Gabung rpc-relay-parity-measured (#13895 di 14323a6225) ke dalam cawangan</li>
+<li>14323a6225 fix(knip): pemacu pariti langsung ialah entri eksport-tidak ditanda (dijalankan melalui laluan dari qa:rpc-relay-parity)</li>
+<li>0dcc384405 Gabungkan PR #14318 @0cabf948e2 ke dalam keretapi benang 6</li>
+<li>0786a1e54b fix(omo-native): mulakan hos enjin Linux dalam skop pengguna sistemd mereka sendiri (#14341)</li>
+<li>a937c0d510 docs(perubahan): serpihan untuk #14346</li>
+<li>edd8d0734e fix(get-worker): pasang untuk shell akar sebenar; tolak sahaja peningkatan sudo/doas (#14344)</li>
+<li>8861e9914d Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/doctor-enjin-commands-14336</li>
+<li>96095efa14 fix(omo-native): doktor hanya menyimpan arahan omo sendiri; arahan enjin datang daripada senarai kongsi (#14337 ulasan LOW-1, LOW-2)</li>
+<li>e1bd464629 Gabungkan dev d03b389029 (kereta api 4 #14284 + #14255) ke dalam rangkaian kereta api 5</li>
+<li>d03b389029 Gabung permintaan tarik #14284 daripada code-yeongyu/release-train/omo-20261119-thread-train-4</li>
+<li>e4b101f45b Gabung rpc-relay-parity-measured (#13895 at 4a2d72a4d1, dev digabungkan) ke dalam cawangan</li>
+<li>4a2d72a4d1 Gabungkan asal/dev (c9c4cfb4bc) ke dalam cawangan; jadual pariti dijana semula dengan skrip bun/rpc-relay-parity.ts</li>
+<li>a2ef67b1e3 test(omo-native): lepaskan kod mati pengawal bunuh yang disalin dan simpan masa jalanan Windows dalam rumah lekapan (#14255 ulasan LOW-3, LOW-4)</li>
+<li>19a52acbda qa(benang): penghantaran lalai menunggu giliran yang dikendalikan untuk diselesaikan sebelum langkah 3 (#14333)</li>
+<li>c5866d6330 Gabungkan asal/dev (c9c4cfb4bc) ke dalam cawangan; berkas yang dihasilkan membawa salinan dev</li>
+<li>b40c5121be Gabungkan asal/dev (c9c4cfb4bc) ke dalam cawangan; berkas yang dihasilkan membawa salinan dev</li>
+<li>f932a8c33a Gabung permintaan tarik #14255 daripada code-yeongyu/fix/session-of-pid-dispatch-14253</li>
+<li>af42d0120b docs(perubahan): serpihan untuk #14339</li>
+<li>d82e7a2436 fix(thread): laporan permulaan terbiar berkesan=mula, bukan susulan (#14333)</li>
+<li>f6a7c63d39 docs(perubahan): serpihan untuk #14337</li>
+<li>a6124545b0 fix(omo-native): doktor membaca arahan enjin satu pukulan daripada senarai kongsi; pengepala ujian sesi-pid (#14336)</li>
+<li>ujian ce613b134e(benang): satu pusingan mencapai 40 sesi, semuanya dihantar (merah: had setiap pusingan 16)</li>
+<li>ee9907a57d fix(asli): kunci penyenaraian yang ditaip ditetapkan pada medan benang, pautan dan butiran.benang, bukan dengan menulis semula output bersiri (#14305 delta review 2 M2 susulan)</li>
+<li>Ujian 550ccd5f09(asli): kunci penyenaraian yang ditaip menamakan sesi pada medan urutan dan pautan, tidak sekali-kali di dalam teks balasan (RED, #14305 delta review 2 M2 susulan)</li>
+<li>Ujian 6272d2b84b(benang): hantaran ke sasaran yang dipegang oleh enjinnya menjawab kaki pegangan, tempatan dan geganti (merah)</li>
+<li>fc22f87e44 fix(thread): semak r1: kekalkan kontrak omo-native import jenis sahaja, tegaskan lalai literal, tutup gesaan pertama cipta (#14333)</li>
+<li>9d4469b155 ujian(benang): get enjin wake membaca awalan CalVer enjin dev (merah)</li>
+<li>2e8c52ebfd docs(perubahan): omo remote attach memeriksa geganti sebelum memasang (#14305 delta review 2, L1)</li>
+<li>ba0f9e8795 refactor(asli): satu nama untuk semakan geganti: remoteAvailable, dieksport semula untuk lampiran (#14305 delta review 2, L2)</li>
+<li>65468c636f fix(native): kunci penyenaraian yang orang taip menamakan sesi dalam setiap jawapan --json (#14305 delta review 2, M2)</li>
+<li>0ad0f36907 fix(remote): pemegang peranti ini menyemak jawapan daripada membaca resolusi yang telah dibuat (#14305 delta review 2, M1)</li>
+<li>Ujian 4391a9c419(asli): dapatan semakan delta kedua (MERAH, #14305 ulasan delta 2 daripada #14331)</li>
+<li>83a998a077 qa(benang): senario penghantaran lalai langsung: tiada mod memulakan TUI melahu dan mengemudi yang sibuk; menunggu susulan (#14333)</li>
+<li>9a1a7ff162 Balikkan &quot;kerja (kerja): hasilkan semula delta berkas PR ini sendiri (#14333)&quot;</li>
+<li>31f091de88 tugasan(kereta api): Tetapkan regen pada tren benang 5 atas selepas dev c9c4cfb4bc (#14303)</li>
+<li>7ac6a4a49f docs(perubahan): serpihan untuk #14334</li>
+<li>1a60e7f739 chore(bundle): menjana semula delta bundle PR ini sendiri (#14333)</li>
+<li>484cafd3b2 fix(thread): satu penghantaran lalai dikongsi, auto, pada setiap permukaan penghantaran (#14333)</li>
+<li>87a05d6327 Gabungkan dev c9c4cfb4bc ke dalam kereta api benang 5 (membawa #14303)</li>
+<li>c5d909fb54 docs(perubahan): lipat benang melatih 5 serpihan ahli ke dalam 14332.md</li>
+<li>1e41f87365 tugasan(kereta api): Tetapkan regen pada tren benang 5 atas</li>
+<li>6c46be6899 fix(native): setiap kata kerja jauh omo menyemak geganti dahulu sekali lagi, menamakan kunci yang ditaip dalam jawapan, dan memetakan nasihat senarai_benang dalam --json (#14305 ulasan delta H1, LOW2, LOW3)</li>
+<li>6d23a6f8f4 fix(remote): resolveTypedAddress menolak id tahan lama yang disenaraikan oleh peranti ini juga dan menjawab urutan yang dipegang di sini daripada peleraian pertamanya (#14305 delta review H2, LOW1)</li>
+<li>ujian eb08a1205b(asli): penemuan semakan delta untuk alamat jauh omo CLI (RED, #14305 semakan delta #14331)</li>
+<li>569e20373a Gabungkan PR #14287 @ed9afe1f43 ke dalam keretapi benang 5</li>
+<li>32e00c3a08 Gabungkan PR #14326 @cc4edefbe2 ke dalam keretapi benang 5</li>
+<li>a581a9c045 Gabungkan PR #14256 @b0475d7e49 ke dalam keretapi benang 5</li>
+<li>cd3c15b0d6 Gabungkan PR #14307 @bd54812e5c ke dalam keretapi benang 5</li>
+<li>77f91d06aa Gabungkan PR #14228 @eaf6231620 ke dalam keretapi benang 5</li>
+<li>dc9ddae518 Gabungkan PR #14276 @fc57619930 ke dalam keretapi benang 5</li>
+<li>f50f5273c6 Gabungkan PR #14282 @530d5007bd ke dalam kereta api benang 5</li>
+<li>9f49b2fea3 Gabungkan PR #14292 @6a73675a8d ke dalam keretapi benang 5</li>
+<li>5e9b21bd5d Gabungkan PR #14285 @1274b936b7 ke dalam keretapi benang 5</li>
+<li>Ujian 7439c89aea(asli): lima urutan kata kerja sesi membaca satu penyenaraian yang ditapis dan tiada satu senarai keseluruhan akaun (#14305)</li>
+<li>d1c382cae4 docs(remote): bahagian Alamat menyatakan apabila peranti ditanya sendiri, apakah jawapan di sini dan cara calon mencetak (#14305 ulasan M3, L1, M4)</li>
+<li>d857cdd695 fix(asli): /sesi dan peranti/ digunakan semula, dan lampirkan menyemak sasarannya tanpa lontaran-kemudian-tangkap (#14305 ulasan L2, L4, M2, M4, L1)</li>
+<li>1caeb6b02b fix(native): kata kerja sesi membaca keadaan geganti sekali, simpan kunci penyenaraian yang ditaip sebagai urutan dan cetak calon (#14305 ulasan L3, L2, M2, M4, L1)</li>
+<li>0aeb7c48f9 fix(remote): resolveTypedAddress menolak senarai dua peranti id tahan lama dan menjawab utas yang disimpan di sini sebagai modul's not_found (#14305 ulasan M2, L2)</li>
+<li>bbbbc0bc04 fix(asli): membatalkan senarai calon kesamaran satu setiap baris dan membawa id mereka dalam --json (#14305 ulasan M4, L8)</li>
+<li>af5fb6d2f4 fix(native): sessions --device mencetak kegagalan taip peranti yang tidak jelas dalam --json, dengan calonnya satu setiap baris (#14305 ulasan M1, M4, L7)</li>
+<li>Ujian 4a7f32ae4c(asli): semak penemuan untuk alamat jauh omo CLI (RED, #14305 ulasan #14331)</li>
+<li>d02db7a5b4 docs(perubahan): serpihan untuk #14331</li>
+<li>05c8bfe8d3 test(asli): urutan panggilan kata kerja sesi merekodkan penapis penyenaraian dan sematkan bacaan modul alamat (#14305)</li>
+<li>1600733486 dokumen(jauh): satu bahagian Alamat untuk tatabahasa jauh omo (#14305)</li>
+<li>1cb6bae49a feat(asli): peranti akaun omo membatalkan nama peranti dengan id, nama atau awalan dan menolak kesamaran (#14305)</li>
+<li>c64f2d1020 feat(native): kata kerja jauh omo menyelesaikan satu alamat yang ditaip melalui modul alamat; sasaran-sesi-jauh pergi (#14305)</li>
+<li>5587230fd7 feat(remote): jahitan 4, resolveTypedAddress, penyelesai satu untuk alamat thread yang ditaip (#14305)</li>
+<li>079480711e ujian(asli): sesi --kes nama peranti berpindah ke unit senarai (#14305)</li>
+<li>Ujian 4e25357f52(asli): CLI jauh dan pembatalan peranti mengambil setiap borang alamat (RED, #14305)</li>
+<li>Ujian 208dbac564(asli): pin kebolehcapaian menyenaraikan panggilan sendBookFor untuk sendAddressBook, satu tapak L4 berpindah ke sana (#14305 ulasan L4 daripada #14328)</li>
+<li>ac06c390d1 fix(build): lipat define versi enjin ke dalam compileDefinesForOmoBinary (#14321 ulasan)</li>
+<li>4e8af35ed7 docs(perubahan): #14328 serpihan menamakan id peranti calon dan penolakan peranti luar talian</li>
+<li>ujian e632537b62(jarak): attach berjalan terbuka di bawah apa yang tinggal dari satu tarikh akhir pemanggil; serpihan itu menamakan tarikh akhir yang dikongsi (#14327 delta review L-d)</li>
+<li>ujian f877abc082(benang): pariti laluan menegaskan butiran penyenaraian_tidak lengkap, bukan perkataan mesej (#14305 ulasan L7 daripada #14328)</li>
+<li>91c91c9244 test(thread): balasan yang tidak disahkan bertulis &lt;peranti&gt;/&lt;id&gt; menamakan perantinya, jadi unique_holder tidak digunakan (#14305 ulasan L6 daripada #14328)</li>
+<li>50c5995fac fix(thread): thread_create's existing-thread lookup meminta buku peranti ini bagi setiap bahagian alamat, jadi di sini/&lt;id&gt; menemui fail sesi (#14305 ulasan L3 daripada #14328)</li>
+<li>8ba7deead3 fix(remote): lampirkan hakim nama terlepas seperti yang dilakukan oleh ahli sesi, listing_incomplete semasa peranti terlepas pusingan (#14327 delta review L-f)</li>
+<li>64741cd0ba test(thread): thread_create dibuka di sini/&lt;id&gt; thread yang hanya diketahui oleh fail sesinya, tanpa akaun (RED, #14305 ulasan L3 daripada #14328)</li>
+<li>Ujian 8fba59d6c2(jauh): lampirkan dengan nama pada peranti dalam talian yang terlepas pusingan adalah listing_incomplete (RED, #14327 delta review L-f)</li>
+<li>0557590d8b refactor(benang): satu sendBookFor di sebelah sendAddressBook menyerahkan penyelesai buku peranti ini setiap bahagian alamat; alatan, buat dan cari lepaskan salinannya (#14305 ulasan L4 daripada #14328)</li>
+<li>7351e983b6 fix(remote): laluan terlepas senarai menggunakan semula penyenaraian yang dibacanya, jadi ia membaca penyenaraian sekali (#14327 delta review L-a)</li>
+<li>Ujian 45c25a1d8e(jauh): alamat peranti yang dinamakan penyenaraian membaca penyenaraian sekali (RED, #14327 delta review L-a)</li>
+<li>ae55079bdb fix(thread): penutupan anggun benang peranti lain mengalir paling lama 35 saat; wait_ms memerlukan anggun (#14324 ulasan)</li>
+<li>8f37ff3fed docs(thread): balut perenggan alamat omo-thread.md kepada lebar fail (#14322 delta review N2)</li>
+<li>Ujian 43620d85e2(benang): satu objek SDK membangkitkan sesi yang bermula selepas penghantaran awalnya (#14322 semakan delta N1)</li>
+<li>caee0befe5 fix(remote): peranti bernama penyenaraian dibaca di luar talian dalam setiap jawapan, kerana sessions.list menunjukkannya (#14327 delta review L-b)</li>
+<li>Ujian 06c3d7c07d(jauh): baris timbul peranti yang dinamakan penyenaraian berada di luar talian kerana sessions.list menunjukkannya, manakala teras menyelesaikannya dalam talian (RED, #14327 delta review L-b)</li>
+<li>13c6919d9d fix(thread): modul alamat menjawab device_offline untuk perkara yang tidak diselesaikan oleh baris peranti luar talian di tangan dan tidak pernah menyiasatnya; peranti eksport terasOffline (#14305 ulasan M2 daripada #14328)</li>
+<li>b3079f3359 refactor(jarak): baris peranti yang diselesaikan datang daripada senarai atau peranti yang dinamakan penyenaraian, tiada sandaran yang tidak boleh dicapai (#14327 delta review L-c)</li>
+<li>3409b9e3ea Kembalikan &quot;ujian(benang): SDK tanpa jarak jauh hantar ke id yang tidak dimiliki oleh kedai sekali untuk menyenaraikan hos (RED, #14322 ulasan L5)&quot;</li>
+<li>ea62ff8e94 Kembalikan &quot;perf(thread): penghantaran SDK tanpa jarak jauh menyenaraikan hos sekali: get laluan membaca paparan penghantaran diselesaikan (#14322 ulasan L5)&quot;</li>
+<li>98b6a02d82 chore(remote): lepaskan ulasan dokumen Peringkat tertinggal dalam sessions.ts (#14327 delta review L-e)</li>
+<li>003cbb7829 ujian(benang): &lt;peranti luar talian&gt;/&lt;benang&gt; menyelesaikan hanya daripada baris dalam tangan, jika tidak peranti_luar talian tanpa dihantar (RED, #14305 ulasan M2 daripada #14328)</li>
+<li>105b8b9988 fix(thread): id thread yang layak peranti menyerahkan penyenaraian dan senarai yang sudah dibaca ke dalam ask yang disematkan; ia dibaca semula hanya untuk pas #14280 saat (#14305 ulasan M1 daripada #14328)</li>
+<li>7e03e4fe6f test(thread): &lt;device&gt;/&lt;thread id&gt; membaca penyenaraian peranti itu sekali (ditambah dengan #14280 yang dibaca semula apabila terlepas) dan senarai sekali (RED, #14305 ulasan M1 daripada #14328)</li>
+<li>2365febec8 fix(thread): modul alamat menyemak hit yang layak peranti terhadap buku peranti ini sahaja dan membaca pusingan seluruh akaun hanya apabila peranti terlepas bahagian bukan id (#14305 ulasan H1 #14328)</li>
+<li>ujian e675de1e12(benang): alamat yang layak peranti yang dijawab oleh perantinya tidak membaca senarai seluruh akaun; rindu membacanya sekali sahaja untuk bahagian bukan id (RED, #14305 ulasan H1 daripada #14328)</li>
+<li>e729765168 ujian(benang): anggun-tutup QA melaporkan penutupan yang menjawab sebelum ia dipagar (#14313)</li>
+<li>f4c416d3a0 docs(perubahan): #14327 nama serpihan dilampirkan di bawah peraturan bentuk id</li>
+<li>7ed76e06d4 fix(remote): sessions.resolve, ahli sesi dan lampirkan menghabiskan satu tarikh akhir merentas senarai, penyenaraian dan ahli (#14327 ulasan L1)</li>
+<li>10bfaa774e fix(asli): pulihkan koma yang digugurkan oleh pengeditan penggunaan (#14322 ulasan L1)</li>
+<li>1927b513ca docs(changes): #14322 nama serpihan skop_denied perubahan dan operasi pengikatan tempatan pertama</li>
+<li>7a302a832c docs(thread): rujukan thread omo sepadan dengan kod: hantar ke peranti lain, hos_unavailable untuk operasi mengikat, keluar 1 untuk get laluan tidak disokong, tiada diri (#14322 ulasan M2, L1)</li>
+<li>ae70c6943b fix(native): penggunaan thread omo tidak lagi menawarkan diri, yang tidak pernah selesai untuk pemanggil cli:&lt;uid&gt; (#14322 ulasan L1)</li>
+<li>Ujian 7b14152e62(benang): ujian session_on_other_device menegaskan butiran, bukan perkataan mesej (#14322 ulasan L6)</li>
+<li>372ab20d96 gaya(benang): lepaskan baris kosong penyingkiran resolveStoredSession yang ditinggalkan dalam internals.ts (#14322 ulasan L3)</li>
+<li>71fd48e112 tugas(benang): lepaskan id_prefix berlebihan penghantaran SDK: benar, lalai penyelesai (#14322 ulasan L4)</li>
+<li>0a1fb1001d perf(thread): penghantaran SDK tanpa jarak jauh menyenaraikan hos sekali: get laluan membaca paparan penghantaran diselesaikan (#14322 ulasan L5)</li>
+<li>Ujian dd8f9503b1(benang): langsung QA anggun-tutup pada sesi daemon yang sibuk dan terminal yang sibuk (#14313)</li>
+<li>9319105c0f test(thread): SDK tanpa jarak jauh hantar ke id yang kedai tidak memiliki senarai hos sekali (RED, #14322 ulasan L5)</li>
+<li>ujian f3714f13a3(benang): hantaran SDK kepada nama yang hanya dipegang oleh ruang kerja lain skop_dinafikan melainkan semua_skop (#14322 ulasan M1)</li>
+<li>1fd262161a revert(thread): buku penghantaran SDK membaca setiap ruang kerja sekali lagi, seperti thread_send dan locate lakukan; skop hakim penyelesai (#14322 ulasan M1)</li>
+<li>bff7f45c76 fix(thread): operasi SDK kedai sahaja diselesaikan pada peranti ini dahulu dan rujuk akaun hanya pada not_found setempat (#14322 ulasan H1)</li>
+<li>ujian b5ed975f9b(benang): namakan sesi setempat dan bahagian rangkaian peranti lain mengikat dan melaporkan secara setempat (RED, #14322 ulasan H1)</li>
+<li>702ec1904e docs(perubahan): serpihan untuk #14328</li>
+<li>Ujian 3a80e4d5da(jauh): penyelesaian yang layak peranti menjalankan penyenaraian di bawah baki satu tarikh akhir pemanggil (RED, #14327 ulasan L1)</li>
+<li>01a06814de docs(remote): komen predikat bentuk id menamakan peraturan teras Berbentuk id, bukan pada peranti.ts (#14327 ulasan L3)</li>
+<li>ffa2f7c26b fix(remote): attach menghantar bahagian sesi ke perantinya hanya apabila ia berbentuk id atau kunci tersenarai (#14327 ulasan L7)</li>
+<li>Ujian 7ccf87de88(jauh): attach menolak bahagian sesi yang tiada bentuk id dan tiada kunci tersenarai, dengan peranti tidak pernah dilampirkan (RED, #14327 ulasan L7)</li>
+<li>58d07f29b1 fix(remote): senarai alias tidak lengkap menamakan alamat yang diminta, bukan id peranti kosong (#14327 ulasan L5)</li>
+<li>03a992b63d refactor(jarak): peranti yang diselesaikan sentiasa membawa barisnya; cawangan ahli yang menolak baris yang hilang pergi (#14327 ulasan L4)</li>
+<li>961ce324a8 fix(remote): peranti bernama penyenaraian yang terlepas senarai diselesaikan dengan id tepatnya semula (#14327 ulasan M2)</li>
+<li>ujian fab4246dea(jauh): peranti yang terlepas senarai tetapi nama penyenaraian diselesaikan dengan id tepatnya (RED, #14327 ulasan M2)</li>
+<li>08ff97d2da fix(remote): peranti terlepas menyimpan details.id, peranti teras dan calon ditambah di sebelahnya (#14327 ulasan M3)</li>
+<li>ujian d342d1a74d(jarak jauh): peranti terlepas menyimpan butiran.id di sebelah peranti dan calon (RED, #14327 ulasan M3)</li>
+<li>59e5a1ba57 fix(remote): alamat yang layak peranti yang dijawab oleh dua baris ialah ambiguous_target semula (#14327 ulasan M1)</li>
+<li>ujian e905dff2cb(jarak): dua baris yang menjawab alamat yang layak peranti ialah ambiguous_target (RED, #14327 ulasan M1)</li>
+<li>cc4edefbe2 fix(thread): pemandu yang dipegang yang penghantaran semulanya ditolak turn_conflict menyelesaikan resitnya (#14320 ulasan)</li>
+<li>148818e5c9 fix(thread): modul alamat menyelesaikan bahagian peranti daripada senarai dan bahagian benang berbentuk id daripada satu peranti itu, pada satu pusingan status setiap resolusi (#12709, #14305)</li>
+<li>45c304de91 fix(thread): modul alamat menyelesaikan baris penyenaraian yang tidak menerbitkan id urutan dengan kunci penyenaraiannya, pada perantinya dan kosong (#14305)</li>
+<li>ujian e47698a286(benang): id yang layak peranti hanya membaca peranti itu; baris tanpa id benang diselesaikan dengan kunci penyenaraiannya (RED, #12709, #14305)</li>
+<li>8b415ce890 refactor(thread): padam replyOnDevice; pemanggil terakhirnya kini diselesaikan melalui pin resolveAddress, yang jadualnya (resolve-refusals.test.ts dan reply-device.test.ts) menyimpan setiap kes yang ada; tiada ujian memanggilnya secara langsung (#14305)</li>
+<li>gaya 36e7cdca04(benang): bun fmt (#14305)</li>
+<li>987052c416 feat(thread): cari, hantar dan buat tangan penyelesai buku peranti ini bagi setiap bahagian alamat dan bukannya menanggalkan di sini/ (#14305 ulasan M2)</li>
+<li>ec0eea8f32 fix(thread): modul alamat meminta buku peranti ini untuk bahagian benang sebaik sahaja bahagian peranti menamakan peranti ini (ResolveContext.localFor, #14305 ulasan M2)</li>
+<li>cb85246930 test(thread): &lt;this device&gt;/&lt;thread&gt; meminta buku peranti ini untuk bahagian thread (RED, #14305 ulasan M2)</li>
+<li>Ujian 1a14df0d89(benang): lekapan dua peranti memberikan peranti ini id heks tersendiri, jadi di sini dan id diuji secara berasingan (#14305 ulasan M2)</li>
+<li>c6ef0a75d8 fix(thread): modul alamat meminta satu peranti menamakan &lt;peranti&gt;/&lt;thread id&gt; apabila penyenaraiannya tidak menunjukkan id, seperti yang ditunjukkan oleh balasan yang disematkan (#14305 ulasan H1)</li>
+<li>ujian d354dbea37(benang): &lt;peranti&gt;/&lt;id utas&gt; pada peranti lain meminta peranti itu; jadual melalui resolveAddress dan thread_read (RED, #14305 ulasan H1)</li>
+<li>b8ec49c654 feat(thread): modul alamat menghantar bahagian sesi berbentuk id yang tidak tersenarai ke perantinya; eksport teras idShaped (#13748, #14305)</li>
+<li>97aa60e9e8 test(thread): a miss while b missed the round is host_unavailable penamaan b, not not_found (#14305, membalikkan pilihan #14172)</li>
+<li>89bd5bc944 ujian(benang): mengira setiap senarai bacaan hantaran, melalui alat kawalan jauh client juga; balasan kini membaca akaun sekali (#14305)</li>
+<li>8d2416bdca feat(thread): balasan yang tidak dibuktikan menyemak pemegang satu pengirimnya pada akaun resolusi yang dibaca sendiri (#14048, #14305)</li>
+<li>dddf25bad1 feat(thread): modul alamat menolak senarai dua peranti urutan apabila pemanggil meminta pemegang unik (#14048, #14305)</li>
+<li>1459a407a6 feat(thread): alamat nama modul sebab balasan yang disematkan tidak dapat memberitahu (#14280 perbendaharaan kata) dan siapa yang menjawab siasatan (#14305)</li>
+<li>Pangkalan 512f12bbce sahaja: PR #14285 (#14280 sebab balasan) digabungkan secara tempatan; digugurkan oleh rebase ke dev</li>
+<li>4996f91a7c feat(thread): thread_send dan thread_handoff menyelesaikan sasaran mereka melalui resolveAddress (#14305)</li>
+<li>4d533dab06 feat(thread): thread_create menyelesaikan thread sedia ada dan sumber fork melalui resolveAddress (#14305)</li>
+<li>ujian da51d9cb01(benang): thread_send, thread_handoff dan thread_create take &lt;device&gt;/&lt;thread&gt; (RED, #14305)</li>
+<li>pangkalan c87fcbc4ed sahaja: lepaskan kereta api 4 (#14284) digabungkan secara tempatan jadi tools.ts membawa #14263; digugurkan oleh rebase ke dev</li>
+<li>7b5ea02f79 fix(thread): penghantaran SDK membaca fail sesi skop pemanggil, seperti yang dilakukan oleh thread_send ejen (#14322)</li>
+<li>e1726af1d8 docs(perubahan): serpihan untuk #14327</li>
+<li>125cf34ee2 fix(remote): peranti dalam talian pemegang alias yang terlepas jawapan bulat listing_incomplete (#14305)</li>
+<li>ujian c1c4ef4ced(benang): pemandu yang dipegang yang penghantaran semulanya ditolak turn_conflict menyelesaikan resitnya (RED, #14320 ulasan)</li>
+<li>Ujian 0b63d251fb(jarak): pemegang alias pada peranti dalam talian yang terlepas pusingan disenaraikan_tidak lengkap, bukan peranti_luar talian (RED, #14305)</li>
+<li>7f5431d137 fix(remote): penolakan peranti menamakan tiada teks yang ditaip, jadi sessions.resolve typechecks (#14305)</li>
+<li>68eff9f87f fix(remote): attach menyelesaikan bahagian perantinya melalui penyelesai peranti teras (#14305)</li>
+<li>ujian c9aa59fd58(jauh): attach menyelesaikan bahagian perantinya dengan nama dalam apa jua keadaan, tidak_ditemukan{device} sebaliknya (RED, #14305)</li>
+<li>72997a9377 refactor(remote): alias menghuraikan pemegang sekali melalui penghurai kongsi; sessionOf goes (#14305)</li>
+<li>329937eb4b fix(remote): laluan lalu tidak tersenarai hanya untuk bahagian sesi berbentuk id; listing_incomplete from the core's deviceListing (#14305)</li>
+<li>ujian e740053e4e(jarak): hanya bahagian sesi berbentuk id yang tidak tersenarai ke perantinya; kehilangan peranti yang tidak lengkap ialah listing_incomplete (RED, #14305)</li>
+<li>c5e9006da4 refactor(jarak): ahli sesi menyelesaikan pengendalian melalui modul alamat, menaip penolakan untuk nama (#14305)</li>
+<li>af40602ed9 refactor(remote): sessions.resolve menghurai dan menyelesaikan peranti melalui modul alamat (#14305)</li>
+<li>Ujian 112dd1ae6b(jarak): bahagian sesi yang tidak boleh diselesaikan ialah penolakan ditaip, tidak pernah melalui peranti (RED, #14305)</li>
+<li>ujian f2450b6d11(jarak): awalan peranti, nama NFKC, bahagian di sini dan penyenaraian_tertinggal tidak lengkap (MERAH, #14305)</li>
+<li>0bb0d1a7c7 fix(thread): penghantaran SDK menyelesaikan melalui modul alamat dengan atau tanpa permukaan jauh (#14322)</li>
+<li>Ujian 3aaef55c13(benang): penghantaran SDK tanpa permukaan jauh diselesaikan di sini/&lt;id&gt; dan &lt;peranti&gt;/&lt;id&gt; melalui modul alamat (RED, #14322)</li>
+<li>81581c1c69 dokumen(perubahan): serpihan untuk #14326</li>
+<li>cd352e4584 fix(thread): hantaran silang peranti yang ditolak turn_conflict dihantar semula sebagai susulan; sasaran yang sibuk tidak pernah 'tidak disokong' (#14320)</li>
+<li>Ujian 18c86ed846(benang): turn_conflict yang ditolak pada penghantaran merentas peranti (RED, #14320)</li>
+<li>Ujian 0cabf948e2(benang): memori tersenarai terakhir hanya menamakan peranti yang diingati apabila dua peranti terlepas pusingan (#14318 ulasan delta)</li>
+<li>d4a5fe77d1 docs(changes): serpihan untuk #14322</li>
+<li>56829739a7 perf(benang): memori tersenarai terakhir dikemas kini di tempatnya, bukan disalin setiap peleraian (#14318 ulasan L3)</li>
+<li>e50f9a3c5d fix(thread-address-core): di sini tanpa id peranti ialah penolakan, bukan peranti yang dinamakan di sini (#14318 ulasan L2)</li>
+<li>2de6296ef5 chore(thread-address-core): Node dan Bun global gagal menyemak taip sumbernya (#14318 ulasan L1)</li>
+<li>Ujian 4b55029971(benang): nama lekapan dua peranti apabila peranti luar talian kali terakhir dilihat (#14318 ulasan M4)</li>
+<li>ba77678d33 fix(remote): penapis peranti disemak oleh id tepat sekali lagi, jadi &quot;di sini&quot; tidak_ditemui (#14318 ulasan M1)</li>
+<li>0922b4d71d fix(remote): omo remote menyelesaikan peranti yang ditaip hanya apabila ia dalam talian, mengikut setiap borang (#14318 ulasan H2)</li>
+<li>336f5fa4b9 feat(thread): thread_close { anggun } menghabiskan giliran dan menjawab setiap mesej yang belum dibaca (#14313)</li>
+<li>39ac84267d refactor(thread): padam resolveStoredSession, pemanggil terakhirnya dialihkan ke modul alamat (#14305)</li>
+<li>4b23044c34 feat(thread): thread SDK menyelesaikan setiap alamat melalui modul kongsi (#14305)</li>
+<li>ujian cc41f926b0(benang): SDK menyelesaikan setiap borang alamat melalui modul kongsi (RED, #14305)</li>
+<li>40bc9089bb docs(perubahan): serpihan untuk #14321</li>
+<li>1514f3a7fa docs(perubahan): serpihan untuk #14318</li>
+<li>77b461a6bf fix(thread): hanya bendera dalam talian pemanggil yang menentukan sama ada peranti luar talian menyelesaikan, mengikut setiap borang (#14305)</li>
+<li>gaya ff2d4566e6(benang): format ujian kaki hos desktop</li>
+<li>fe2c5179cf Gabungkan cawangan penjejakan jauh 'asal/pembetulan/14278-roster-wait-state-truncation' ke dalam fix/14308-local-listing-state</li>
+<li>93d376f3c4 fix(thread): senarai urutan yang diarkibkan juga melaporkan fail yang dibiarkan belum dibaca; penolakan peranti tidak lengkap tidak lagi mengatakan peranti tidak menjawab (ulasan #14304 M1, L1, L3; L2 difailkan sebagai #14315)</li>
+<li>fc57619930 fix(thread): find_session melangkau kunci utama, melepasi tiada dir asing dan mengehadkan sandaran (#14271 ulasan)</li>
+<li>395b2894ce fix(thread): mesej ralat tanpa kandungan tidak sekali-kali menjadikan keseluruhan mesej dengan ralat tidak terhad; bawa berkas dev (ulasan #14283)</li>
+<li>68b2bf955d perf(thread): bahagian omo.js locate dan penyelesai malas kekal dalam bajet (#14305)</li>
+<li>a27789e5b2 perf(thread): accountDevices kekal seperti yang dimiliki oleh omo.js; senarai terakhir dilihat ialah kereta sampingan (#14305)</li>
+<li>eaf6231620 fix(thread): penolakan cipta menamakan skema binari dahulu, kedai kedua (#14228 pusingan 4)</li>
+<li>a5341fd3fe fix(thread): baris peranti membawa last_seen_ms hanya apabila perkhidmatan menamakan satu (#14305)</li>
+<li>a9611f9e57 chore(thread): simpan hanya nama yang digunakan pada tong alamat (#14305)</li>
+<li>9023c902f3 gaya(benang): format modul alamat (#14305)</li>
+<li>b09dfed503 feat(thread): pemanggil menyelesaikan peranti dan alamat melalui modul alamat (#14305)</li>
+<li>a1c7b250ba refactor(jarak): seams.ts menghuraikan dengan tatabahasa alamat teras (#14305)</li>
+<li>4d327a8101 prestasi(benang): modul alamat pusat pemeriksaan API (#14305)</li>
+<li>dbf33cb555 feat(benang): utas client sidecar mengeksport semula resolveAddress (#14305)</li>
+<li>Ujian 51b8873445(benang): pemegang apl desktop membuka semula sesi TUI CLI tertutup seperti daemon CLI (#14270)</li>
+<li>fb70a0a565 tugas (perubahan): serpihan untuk #14309</li>
+<li>c6cc5178d8 fix(thread): thread_list menyatakan apabila enjin peranti ini tidak menjawab dan menyimpan nota utasnya (#14308)</li>
+<li>152e8dd915 fix(thread): satu serpihan changelog dinamakan untuk PR; penolakan cipta mengatakan bahawa benang itu wujud (#14228 pusingan 3)</li>
+<li>c9c4cfb4bc Gabung permintaan tarik #14303 daripada code-yeongyu/fix/14300-windows-taskkill-bound</li>
+<li>ujian e942aa16ab(benang): satu jadual modul alamat dan &lt;peranti&gt;/&lt;benang&gt; melalui alat kawalan (RED, #14305)</li>
+<li>dd779393cc tugas (perubahan): serpihan untuk #14307</li>
+<li>039e8efc29 feat(thread): baris thread_list membawa pembekal thread yang sedang berjalan cuba tunggu semula sebagai waiting_on (#14278)</li>
+<li>d7d356fac6 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam keadaan fix/thread-liveness-typed-state</li>
+<li>fffcc30b3e chore(perubahan): serpihan untuk #14304</li>
+<li>86e0d09c28 fix(thread): keluarkan baki terakhir cawangan skema SDK yang digugurkan (#14228 ulasan pusingan 2)</li>
+<li>1eb9f9b48d fix(thread): thread_list melaporkan separa peranti dan urutan tidak aktif yang ditinggalkannya (#14295)</li>
+<li>acc144bc2e fix(thread): semak pusingan 2 - lepaskan cawangan SDK yang mati, bersihkan serpihan cantuman, sejajarkan changelog (#14228)</li>
+<li>030e18d0a8 fix(thread): namakan thread_create dalam bentuk evalnya dalam tindakan seterusnya target_closed (#14273)</li>
+<li>a397780f93 fix(thread): penutupan atas permintaan menyelesaikan pengambilan beratur yang digantikannya (#14273)</li>
+<li>4e214d2bdd Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam laluan fix/14271-find-session-route</li>
+<li>45d5ff158c fix(thread): find_session fallback melepasi bukan jawapan, bertanya yang utama sekali dan menamakan sebab gagal (#14271 ulasan)</li>
+<li>d2a4011a9a tugas(kereta api): Tetapkan regen pada tren utas 4 atas selepas dev 822bd92303 (v5.1.79)</li>
+<li>1a194b3816 Gabungkan dev 822bd92303 (lepaskan v5.1.79) ke dalam rangkaian tren 4</li>
+<li>530d5007bd fix(thread): buka semula pada peranti lain menyemak nama yang diberikan untuk konflik (#14274)</li>
+<li>b2d347c310 docs(perubahan): serpihan untuk #14292</li>
+<li>gaya 16442fa1bd: bun fmt (#14265 baris)</li>
+<li>1427a404d1 tugas(kereta api): Tetapkan regen selepas pembaikan #14262 di bahagian atas tren 4</li>
+<li>0a1f478a8c docs(changes): #14279's host_unavailable answer in the thread train 4 fragment (ulasan L1)</li>
+<li>80cb5c602f Gabung #14262 @03f24e7b95 (route_unlisted mengekalkan alasannya apabila find_session ditolak; train 4 review H1) ke dalam thread train 4</li>
+<li>661f6142a9 fix(thread): pastikan tunggu ditaip sebagai jenis DeliveryWait</li>
+<li>03f24e7b95 fix(thread): pertanyaan semula baris parkir yang find_session tidak dapat menjawab mengekalkan penolakan route_unlisted (#14240, #14237)</li>
+<li>87ca154da0 Gabungkan dev (kereta api 4 asas abfb5be796) ke dalam fix/14240-parked-live-row-wake</li>
+<li>687f713c98 fix(thread): formatkan sumber yang digabungkan (fmt check)</li>
+<li>1274b936b7 perubahan(14285): terangkan sebab penolakan balasan</li>
+<li>ac5518433b chore(bundles): tetapkan bajet omo.js kepada thread train 4 ukuran atas + 4 KiB</li>
+<li>c3ef1bb639 fix(thread): balasan kepada pengirim pada nama peranti lain mengapa ia tidak dapat diselesaikan; not_found hanya apabila peranti menjawab (#14280)</li>
+<li>a38e758afe docs(perubahan): lipat benang melatih 4 serpihan ahli ke dalam 14284.md</li>
+<li>kerja a8810d9cd7(kereta api): Tetapkan regen pada tren benang 4 atas (dev abfb5be796)</li>
+<li>d4e215d2b6 Gabungkan asal/dev selepas kereta api 3 (omo#14248) mendarat; simpan fail yang dijana oleh dev (peraturan ahli train-4)</li>
+<li>370df06ac2 Cantumkan #14279 (host_unavailable menamakan peranti yang menjawab (#14270)) ke dalam thread train 4</li>
+<li>441ed2d662 Gabung #14265 (hantar kotak taip benang client dalam masa jalan yang disusun, Pembaikan #14204) ke dalam tren benang 4</li>
+<li>30fef8946f Cantumkan #14264 (kursor masukan lama menjawab cursor_stale, Pembetulan #14180) ke dalam rangkaian tren 4</li>
+<li>721643b7b4 Cantumkan #14263 (peranti laluan balasan thread_hantar terikat dibaca oleh belanjawan panggilan, Pembetulan #14226) ke dalam tren rangkaian 4</li>
+<li>acea172939 Gabungkan #14262 (hantar kepada utas tersenarai langsung yang diletakkan bertanya semula kepada pemegang dan bangunkannya, Betulkan #14240) ke dalam rangkaian tren 4</li>
+<li>0c2b029251 Gabungkan #14261 (tolak thread_create tanpa gesaan mahupun utas, Pembetulan #14050) ke dalam tren benang 4</li>
+<li>aa89df6eef Merge #14254 (tamat tempoh baca-baca attach-pool mengambil masa port (#14252)) ke dalam tren 4</li>
+<li>9feaea2164 Gabungkan #14281 (ujian(jarak): label peranti lekapan neutral) ke dalam tren benang 4</li>
+<li>e05caa1402 fix(thread): thread_read menunjukkan teks ralat pembekal dan bukannya [] (#14278)</li>
+<li>57e70f712e Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam label fix/remote-tui-neutral-fixture-label</li>
+<li>1f4aa0783d fix(thread): buka semula mengekalkan nama thread dan menggunakan nama yang diberikan semasa buka semula (#14274)</li>
+<li>df5b237a09 tugasan(perubahan): serpihan untuk #14281</li>
+<li>Ujian 70d3e049d9(jauh): label peranti lekapan neutral</li>
+<li>1750fac7f0 fix(thread): hos_unavailable untuk id sesi yang tidak dipegang menamakan peranti yang menjawab (#14270)</li>
+<li>3ce9c69c30 fix(thread): cari fail thread tertutup pada mana-mana enjin yang disenaraikan oleh perantinya apabila primary mendahului find_session (#14271)</li>
+<li>7e8bb66404 fix(thread): percubaan semula route_unlisted mengumumkan penghantarannya sekali dan mengekalkan stamp lompatannya (#14240 ulasan L)</li>
+<li>11d3aa5e7a docs(perubahan): serpihan untuk #14265</li>
+<li>d788725d2e fix(binary): kotak taip sebaris ke dalam benang client sidecar supaya CLI boleh memuatkannya (#14204)</li>
+<li>782cddd4fa docs(changes): serpihan perubahan untuk #14264 (#14180)</li>
+<li>bc840d3b8d docs(changes): serpihan perubahan untuk #14263 (#14226)</li>
+<li>ee3e6e6631 docs(changes): serpihan perubahan untuk #14262 (#14240)</li>
+<li>6b1e23fc08 docs(changes): serpihan perubahan untuk #14261 (#14050)</li>
+<li>3abe6eef08 fix(thread): kursor masukan lama menjawab cursor_stale; pembayang CLI menamakan mesej lama (#14180)</li>
+<li>2a6081fce4 fix(thread): peranti laluan balasan thread_send terikat dibaca oleh belanjawan panggilan (#14226)</li>
+<li>7ee82346a0 fix(thread): hantaran ke utas tersenarai langsung hosnya yang diletakkan bertanya semula kepada pemegang dan membangunkannya (#14240)</li>
+<li>c9d2531d61 fix(thread): menolak gesaan thread_create kosong, yang membuka thread kosong tanpa nama (#14050)</li>
+<li>b0475d7e49 fix(kemas kini): pakai dir versi siap, berhenti pada pemasang langsung, pangkas sisa, jana semula pembungkus (#12022)</li>
+<li>Ujian 61fe785b4e(omo-asli): tiada tamat masa setiap ujian dalam ujian binari terbina (lint ratchet)</li>
+<li>6a2ac890f6 docs(changes): tambahkan serpihan #14256</li>
+<li>9baf96c592 fix(thread): menerima pakai gateway_schema_too_new penolakan dev; lanjutkannya ke gesaan pertama thread_create dan CLI SDK (#13927)</li>
+<li>87f6974991 fix(kemas kini): kemas kini susun atur pelancar versi omo pada PATH (#12022)</li>
+<li>ujian d88ea391cf(omo-asli): melahirkan binari terbina sama seperti yang dilakukan oleh pengesahan sesi g13 (#14253)</li>
+<li>e7d344cbbe docs(perubahan): serpihan untuk #14255</li>
+<li>84effb77f9 fix(omo-native): hantar sesi-pid kepada enjin tidak berubah; ujian binari binari dan pengawal penghantaran enjin (#14253)</li>
+<li>19c47579ee ujian(benang): tamat tempoh baca ditahan kolam lampiran mengambil masa port; batas 10 minit diuji (#14252)</li>
+<li>461c5eb37b Lipat RENDAH ulasan (#14235) ke dalam cawangan penolakan skema yang ditaip</li>
+<li>ca3f177bf9 Gabungkan asal/dev selepas pemotongan 5.1.78: kekalkan penolakan skema yang ditaip melalui thread_create refactor</li>
+<li>98e43971ff fix(thread): semak RENDAH penolakan skema yang ditaip - dokumen, ulasan dan baris SDK langsung (#14228)</li>
+<li>6f3cc6687d fix(thread): permukaan CLI memetakan skema kedai yang terlalu baharu ditaip juga (#13927)</li>
+<li>bf7d86b082 fix(thread): skema kedai yang lebih baharu daripada binari ini enggan ditaip, bukan internal_error (#13927)</li>
+<li>8a33a8cc12 Gabungkan asal/dev (630a673483) ke dalam cawangan; menjana semula berkas sekali</li>
+<li>50bd9de79a chore(build): menjana semula berkas selepas menggabungkan dev</li>
+<li>c68a49838b Gabungkan pembangun ke dalam rt/13972-inbound-nextaction</li>
+<li>dd39f65d83 chore(build): menjana semula berkas selepas menggabungkan dev</li>
+<li>cfc010c259 chore(build): menjana semula berkas selepas menggabungkan dev</li>
+<li>3923bec08b Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam oms/13994</li>
+<li>468731137a Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam oms/13975</li>
+<li>705e90609a chore(bundles): jana semula omo.js pada #13972 aea22da461 dengan tindakan seterusnya masuk PR ini</li>
+<li>96908fd5d8 Gabungkan cawangan 'rt/13942-nextaction' ke dalam rt/13972-inbound-nextaction</li>
+<li>ff9df399bb docs(changes): namakan serpihan untuk #13994, nombor GitHub yang diberikan</li>
+<li>b4f841607a fix(thread): penyambung tindakan seterusnya untuk binding_inactive dan tidak disokong inbound</li>
+<li>19e4ad0395 Gabungkan asal/dev ke dalam rt/local-engine-msg</li>
+<li>aa853d5d5e fix(remote): namakan enjin peranti ini untuk setiap kegagalan pemasangan setempat, bukan sahaja yang hilang</li>
+<li>e65136461f fix(remote): namakan enjin peranti ini, bukan perkhidmatan peranti, apabila tiada enjin tempatan menjawab ikutan atau pasang</li>
+<li>9ec48be09a fix(rpc): navigasi/edit yang dibatalkan sambungan tidak digunakan sama ada (#13940 ulasan L1)</li>
+<li>001ed063d5 fix(rpc): hanya hasil yang &quot;ditolak&quot; tidak digunakan; hasil kejayaan enjin kekal dilayan (#13940 ulasan M1)</li>
+<li>7b57b6d4cf fix(rpc): balasan dengan hasil yang tidak digunakan tidak disampaikan secara setempat (unload_session berbeza, #13940 ulasan)</li>
+<li>a5ad485347 fix(rpc): jadual pariti menunjukkan hasil balasan yang tidak digunakan (unload_session ditolak, #13895 ulasan)</li>
+<li>9cb68fcc1d docs(changes): #13895 serpihan menyatakan hanya nombor yang ditunjukkan oleh jadual pariti (113 daripada 128, 15 dikecualikan, 36 baris tidak selamat untuk siasatan)</li>
+<li>3a0d95b7f3 docs(perubahan): #13895 serpihan memberikan pembahagian terukur bagi kuar bentuk tidak berbahaya (23 ditolak, 13 tiada operasi)</li>
+<li>f2872231ca docs(changes): #13895 serpihan menyatakan dengan tepat apa yang diukur (113 daripada 128; 15 connection_local dikecualikan; 36 dalam bentuk tidak berbahaya)</li>
+<li>0e226a1c6b Gabungkan 'dev' cawangan ke dalam rpc-relay-parity-measured</li>
+<li>e1786637b5 docs(perubahan): serpihan untuk #13895</li>
+<li>ac13d3cd33 Gabungkan 'dev' cawangan ke dalam rpc-relay-parity-measured</li>
+<li>42aaa91280 ujian(rpc): diukur pariti tempatan lawan geganti untuk setiap kaedah RPC enjin (#13478)</li>
+<li>b4fe844da5 fix(service-auth): terus dibuangDari modul-pribadi (krip: eksport yang tidak digunakan)</li>
+<li>8be0c2da91 docs(perubahan): #13640 serpihan mengikuti migrasi terkawal</li>
+<li>43ac5e5094 fix(service-auth): jangan biarkan fail keadaan Linux menggantikan log masuk keyring lain (#13640 ulasan)</li>
+<li>c2c3c96672 fix(service-auth): lipat RENDAH ulasan #13642</li>
+<li>af4c05cb9e chore(perubahan): serpihan untuk #13642</li>
+<li>c95af80b53 fix(service-auth): setiap log keluar menghentikan pin penyegerakan akaun yang dilog keluar (#12308, #12384, #12383)</li>
+<li>ceb42baa9d docs(changes): serpihan untuk #13640</li>
+<li>5e6cf60e49 fix(service-auth): simpan log masuk Linux dalam fail keadaan peribadi apabila tiada Perkhidmatan Rahsia wujud</li>
+<li>94d2eadbcb docs(changelog): rekodkan Kibitzer tool_result hang fix</li>
+<li>4b17f5e408 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/13074-kibitzer-hook-never-block</li>
+<li>7c075f26f0 Gabungkan 'asal/dev' cawangan penjejakan jauh ke dalam fix/13074-kibitzer-hook-never-block</li>
+<li>a0b8b79abe fix(memori): cangkuk alat_hasil Kibitzer mula memanggil semula penghantaran tanpa menunggunya (#13074)</li>
+<li>Ujian 5f45c8f713(memori): penghantaran ingat Kibitzer yang tidak pernah mengendap tidak boleh memegang cangkuk PostToolUse (#13074)</li>
+<li>4d5d721cd6 tambahkan serpihan changelog untuk #11624</li>
+<li>558ba29e11 gabungkan asal/dev ke dalam fix/11621-infra-cuba-dalam-memori-jurnal</li>
+<li>923105d30e test(dag): tahan stor dalam memori kepada kontrak stor fail</li>
+<li>a335412bb8 test(dag): jurnal kes infra-retry dalam ingatan</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">kod-yeongyu/oh-my-openagent</a> · <code>v5.1.81</code> · 2026-11-21 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.81">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.82"> <span class="k">← Se</span> <span class="t">v5.1.82</span> </a> <a href="/releases/oh-my-openagent/5.1.79"> <span class="k">Sebelumnya →</span> <span class="t">v5.1.79</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.81" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Pada halaman ini</summary> <nav> <a href="#" class="lv3">Berubah</a><a href="#" class="lv3">Tetap</a><a href="#" class="lv3">Ditambah</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81" aria-current="true"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ms/releases/oh-my-openagent" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

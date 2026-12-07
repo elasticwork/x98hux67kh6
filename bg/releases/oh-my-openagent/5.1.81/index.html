@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.81 — STAGS NextStack</title><meta name="description" content="The programming skill's language gate now routes rendered web work (.html, .css, .jsx, .tsx, .vue, .svelte, .astro, or any task that ships a UI) to the frontend skill before the first line of UI code."><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/oh-my-openagent/5.1.81/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.81 — STAGS NextStack"><meta property="og:description" content="The programming skill's language gate now routes rendered web work (.html, .css, .jsx, .tsx, .vue, .svelte, .astro, or any task that ships a UI) to the frontend skill before the first line of UI code."><meta property="og:url" content="https://www.stags.cn/bg/releases/oh-my-openagent/5.1.81/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/oh-my-openagent/5.1.81/#article","headline":"oh-my-openagent v5.1.81 release notes","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.81/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.81/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.81/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.81/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.81/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.81/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.81/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.81/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.81/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.81/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.81/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.81/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.81/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.81/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.81/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.81/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.81/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.81/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.81/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.81/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.81/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.81/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.81/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.81/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.81/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.81/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.81/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.81/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.81/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.81/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.81/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.81/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.81/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.81/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.81 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>10989 думи · 50 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--patch">пластир</span> <span><span class="k">Публикувано</span>Nov 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Източник</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.81/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/oh-my-openagent/5.1.81/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-openagent v5.1.81</h1>
+<h3>Променен</h3>
+<ul>
+<li>Езиковата порта на умението <code>programming</code> вече насочва изобразената уеб работа (<code>.html</code>, <code>.css</code>, <code>.jsx</code>, <code>.tsx</code>, <code>.vue</code>, <code>.svelte</code>, <code>.astro</code> или всяка задача, която доставя потребителски интерфейс) към умението <code>frontend</code> преди първия ред на кода на потребителския интерфейс. Той казва на агента да погледне от референциите на умението за интерфейс, когато няма указание за проектиране (няма наименована марка, референция, <code>DESIGN.md</code> или съществуващ стилизиран потребителски интерфейс, който да съответства) и да завърши само след като <code>visual-qa</code> премине върху изобразената повърхност. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14604">#14604</a>, поправки <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/14602">#14602</a>)</li>
+</ul>
+<h3>Поправено</h3>
+<ul>
+<li>Синхронизиране на паметта: излизането вече оттегля trust щифта на акаунта, от който излиза, така че <code>omo account show --account &lt;id&gt;</code> вече не отговаря на <code>joined</code>, след като ключовете за влизане изчезнат. Обикновен <code>omo account forget</code> (излизане на работния плот от сесия на CLI-елемент), използван за оттегляне на нищо. Сега той първо чете съхраненото влизане, за да намери своя акаунт. Съхранено влизане, което не може да бъде прочетено, все още се изтрива и неговият ПИН остава; един предупредителен ред се отпечатва само след като изтриването е успешно. Забравяне, което се проваля при заключен магазин, отчита само тази грешка (#12308, #12384). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13642">#13642</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+<li>Синхронизиране на паметта: някои влизания са спечелили своя ПИН, преди <code>omo sync</code> да запише техния акаунт. При отказано опресняване, обикновени <code>forget</code>, <code>forget --device</code> и <code>adopt --replace</code>, omo сега пита услугата за този акаунт, както вече направи <code>omo logout</code>, и оттегля щифта, когато услугата го назове. Той пита само докато съществува активен ПИН и токенът за достъп не е изтекъл; при отказано опресняване токенът все още може да е валиден през 30-те секунди преди изтичането, когато тече опресняването. Изтекъл токен никога не се изпраща. ПИН, чийто акаунт остава неизвестен, се запазва и omo отпечатва един ред с име <code>omo account retire-sync --account &lt;id&gt;</code>, за да го изчисти, защото <code>omo account show</code> продължава да отговаря на <code>joined</code> за него (#12383, #13662). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13642">#13642</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+</ul>
+<h3>Добавено</h3>
+<ul>
+<li><code>omo sync status</code> (и <code>--json</code>) показва състоянието на синхронизиране на паметта на това устройство: акаунтът, в който е влязъл, дали това устройство се е присъединило и дали превключвателят му за синхронизиране е включен, устройствата на акаунта с тяхното членство в синхронизирането и последно време на използване, чакащи заявки за присъединяване и дали двигател работи на тази машина. Той не записва състояние на синхронизиране, не отпечатва ключов материал и всяка секция отчита своя собствена грешка, вместо неуспешна команда. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14437">#14437</a>, поправки <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/14435">#14435</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/14533">#14533</a>)</li>
+<li>097ce1ebed Заявка за изтегляне на сливане #14604 от code-yeongyu/skill/programming-frontend-pointer</li>
+<li>e9aa3b02e7 документи (програмиране): запазване на съществуващ стилизиран потребителски интерфейс като посока на проектиране; коригирайте препратката към реда за нескрипт файлове</li>
+<li>9e448c6c35 Заявка за изтегляне на сливане #14576 от code-yeongyu/ci/platform-red-first-red</li>
+<li>a4edd85601 документи (промени): фрагмент за #14604</li>
+<li>eaef6a31fd docs (програмиране): насочване на изобразената уеб работа към интерфейса и визуални qa умения (#14602)</li>
+<li>a321e72973 Заявка за изтегляне на сливане #14580 от code-yeongyu/train/14555-windows-platform-red</li>
+<li>7fa1efbdc0 Заявка за изтегляне на сливане #14575 от code-yeongyu/ci/speed-critical-path</li>
+<li>9b5c5ba40a ci(platform-red-tracker): преминаваща задача за състояние на macOS остава успешна, когато се изпълни комбинация от macos</li>
+<li>013af34a38 ci(knip): декларирайте jq, кой скрипт/platform-jobs.test.ts се изпълнява</li>
+<li>ea1a2fedff ci(platform-red-tracker): задание за състояние на macOS доказва само това, което е изпълнило комбинацията от macos</li>
+<li>9312ca70da Обединяване на клон за дистанционно проследяване 'origin/fix/14555-sync-status-unreadable-pin' в HEAD</li>
+<li>5d841a24c6 Обединяване на клон за дистанционно проследяване 'origin/fix/inactive-backlog-windows-ebusy' в HEAD</li>
+<li>784106c771 Обединяване на клон за дистанционно проследяване 'origin/fix/14556-win-service-auth' в HEAD</li>
+<li>c2d9e6cce3 ci(platform-red-tracker): прочетете класификацията на работата на платформата от един jq файл</li>
+<li>b0a5e836a0 ci(platform-red-tracker): наименувайте сливането, чието изпълнение за разработка първо е неуспешно при всяко задание на macOS/Windows</li>
+<li>d50841a3b2 test(memory-sync): стартирайте случая на разрешение за търсене на състояние на синхронизиране само там, където съществуват битове за режим</li>
+<li>01cb170e19 style(service-auth): форматирайте тестовете, свързани с платформа</li>
+<li>0eaecf33d7 Заявка за изтегляне на сливане #14533 от code-yeongyu/train/memsync-cli-4</li>
+<li>88b8a40602 fix(thread): финализиране на изявления за зареждане, така че тестовете на шлюза да освободят db на Windows (#14555)</li>
+<li>13d18f61d5 chore(train): регенериране на пакети след сливане dev 09342bcdc5 (v5.1.80 изходно състояние)</li>
+<li>9e5b23c93c test(service-auth): изпълнете реалния файл със състоянието на Linux само на POSIX хост (#14556)</li>
+<li>99bed2ebb8 Обединяване на dev 09342bcdc5 (изходно състояние v5.1.80) във влак/memsync-cli-4</li>
+<li>09342bcdc5 Заявка за изтегляне на сливане #14524 от code-yeongyu/release/v5.1.80-source-state</li>
+<li>10d8c5f2ca chore(train): регенериране на пакети след сливане dev 8032185db8 (влак 11)</li>
+<li>eb53e9cbd1 Обединяване на dev 8032185db8 (влак 11) във влак/memsync-cli-4</li>
+<li>8032185db8 Заявка за изтегляне на сливане #14537 от code-yeongyu/release-train/omo-20261121-thread-train-11</li>
+<li>8a8311a97e документи (промени): сгънете фрагментите на членовете на влака в един фрагмент от влака (14533.md)</li>
+<li>60411effb7 документи (промени): един пакетен журнален блок на регистрационен файл във фрагмента на влак 11 (#14537)</li>
+<li>7e07cbfd5e документи (промени): сгънете фрагментите на членовете във фрагмента на влака 11 (#14537)</li>
+<li>ac9ae578f2 Обединяване на PR#14521 @b73da831ba в поредицата от нишки 11</li>
+<li>c63476b07d Обединяване на PR#14482 @dd22c8ef7b в поредица от нишки 11</li>
+<li>d3520ca33e Обединяване на PR#14487 @00b14e9845 в поредица от нишки 11</li>
+<li>d1f5139d52 Обединяване на PR#14480 @fba8b162b5 в поредица от нишки 11</li>
+<li>c06ef71e6b Обединяване на PR#14502 @8790887279 в поредица от нишки 11</li>
+<li>961948d55d Обединяване на PR#14514 @0b74338b74 в поредица от нишки 11</li>
+<li>d604802113 Обединяване на PR#14416 @74b903a2d2 в поредица от нишки 11</li>
+<li>29bc0b11e5 Обединяване на PR#14513 @c00e6420f5 в поредица от нишки 11</li>
+<li>74dff18c7e Обединяване на PR#13640 @ee29e3c501 в поредица от нишки 11</li>
+<li>b1391d5936 Обединяване на PR#14518 @0e3d300fdd в поредица от нишки 11</li>
+<li>f6e252240d Обединяване на PR#14536 @45942f1199 в поредица от нишки 11</li>
+<li>04a66b86bd Обединяване на PR#14532 @96d4e9b7f9 в поредица от нишки 11</li>
+<li>bdb3b0e656 Заявка за изтегляне на сливане #14517 от code-yeongyu/release-train/omo-20261121-thread-train-10</li>
+<li>45942f1199 test(thread): уреждане на повикването след изхвърляне с settled(), not expect().rejects (забрана за съвпадение на шлюза)</li>
+<li>96d4e9b7f9 chore(knip): премахване на премахнатите liveRecordRpcChildPids от вече съществуващия неизползван списък за експортиране (#14529)</li>
+<li>268368e4f9 chore(bundles): повторно генериране на omo.js, omo-wake.js и thread-sdk за корекцията за изхвърляне на магазина (#14535)</li>
+<li>485b5ea8b0 добавете changelog фрагмент за #14536</li>
+<li>682d026123 fix(thread): gateway store dispose позволява на повикванията по време на полет да се установят, преди да затвори работника (#14535)</li>
+<li>96d40926b9 документи (промени): #14437 changelog имена service-auth/devices.ts listLiveDevices (преглед LOW L1)</li>
+<li>a7645299fa chore(train): регенериране на пакети за memsync-cli влак v4 (#14437, #13642, #14434)</li>
+<li>7e3e132ec2 влак: сливане #14434 (81455eaf478ddeaca735cca7f5b162ce4082230b)</li>
+<li>0a10f1a0a2 влак: сливане #13642 (832512007f3a3d958e4da91e95770de8db10c6e5)</li>
+<li>310e3d24b6 влак: сливане #14437 (dc833190ecf435c08958da18c9b1c0d6e73e680e)</li>
+<li>dd22c8ef7b style(thread): форматирайте регресионния тест за реванш</li>
+<li>b848160e4c fix(thread): хвърля отново само model_state_unavailable като отказ на двигателя при неуспешен реванш (преглед на #14482)</li>
+<li>00b14e9845 fix(thread): запазва #14270 намек за неуместен файл, когато устройство отговори на безшумно търсене (преглед L1 на #14487)</li>
+<li>732f3d36dd Обединете клона за дистанционно проследяване 'origin/dev' в fix/14477-silent-probe-reason</li>
+<li>65399addb3 fix(thread): запазване на отказа set_model на двигателя при неуспешен реванш и документира и двата нови резултата (преглед L1, L2 от #14482)</li>
+<li>fba8b162b5 build(service-auth): повторно генериране на пакети за преименуване на наследения етикет на работния плот (#14475)</li>
+<li>0267aa58d0 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/14445-set-model-provider-suffix</li>
+<li>2aa99a81a8 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/14475-desktop-legacy-device-label</li>
+<li>dc833190ec Обединете origin/dev 4a8c752c в feat/memsync-sync-status-verb</li>
+<li>0e3d300fdd chore(omo-native): регенерирайте service-auth в горната част на влак 9 (collapse_key от #14431 достига пакета service-auth)</li>
+<li>b73da831ba changelog: фрагмент за #14521</li>
+<li>c9fe02029d test(thread): въведете твърденията за ненаименован ред и форматирайте</li>
+<li>c00e6420f5 build(omo-sdk): регенерирайте пакета omo SDK</li>
+<li>a01b6b5bd4 Обединете клона за дистанционно проследяване 'origin/dev' в fix/14389-reland-ultrawork-arming</li>
+<li>a8b7054435 fix(omo-sdk): следващото действие на отказа за влизане не назовава команда</li>
+<li>c7195fff86 fix(thread): наименувайте неименуван ред от папката, неговите имена на пътища</li>
+<li>445942cd1c fix(thread): разрешаване на устройството на ред в списъка само по точен идентификатор (#14305)</li>
+<li>74b903a2d2 Обединете клона за дистанционно проследяване 'origin/dev' в refactor/fleet-hint-omo-relay</li>
+<li>68f9d13768 тест (дистанционно): връщане на стойността на кандидатаLines; преформулирайте заглавие от изтрития резолвер</li>
+<li>92d14db027 документи (промени): сгънете фрагментите #14469 и #14431 във фрагмента на влак 9 (#14518)</li>
+<li>4fd3aa2539 документи (промени): сгънете #14440 фрагмент във влак 10 фрагмент (#14517)</li>
+<li>593c73e826 chore(bundles): регенерирайте генерираните пакети веднъж в горната част на влак 9</li>
+<li>920dc692d2 Обединете клона за дистанционно проследяване 'origin/dev' в wt/13640-linux-state-file</li>
+<li>db27bacc68 Обединяване на PR#14440 @2e376e8eef в поредица от нишки 10</li>
+<li>f63b1810e4 Обединете клона за дистанционно проследяване 'origin/dev' в fix/11632-dag-cases-in-memory-journal</li>
+<li>0498050eaa test(thread): неименуван ред наименува папката на своя път (ЧЕРВЕНО)</li>
+<li>3fc29b2392 тест (нишка): устройството на ред в списъка се разрешава само по точен идентификатор (ЧЕРВЕНО)</li>
+<li>b1f1ace736 Обединяване на dev (след #14501) във влак 9</li>
+<li>4a8c752c6e Заявка за изтегляне на сливане #14501 от code-yeongyu/chore/regen-generated-14468</li>
+<li>d2f1b014ef документи (промени): фрагмент за #14514</li>
+<li>a3929784df документи (промени): фрагмент за #14513</li>
+<li>8f064be19e build(omo-sdk): регенериране на пакети на dev; пуснете четири неизползвани импортирания в акаунт-cli</li>
+<li>6c2d88d25f Обединете dev @486d98b992 (влак 8 #14415) в последващия преглед</li>
+<li>be08f4a95d скучна работа (пакети): регенерирайте върху dev 486d98b992; changelog фрагмент (#14468)</li>
+<li>21695b0c99 feat(omo-sdk): глаголът за влизане отговаря на без страничен ефект --проверете сонда</li>
+<li>f53f3823f1 feat(omo-sdk): глаголът за влизане приема своите опции като един JSON ред на stdin</li>
+<li>02ec428161 build(omo-sdk): регенерирайте service-auth и пакета omo SDK; документи</li>
+<li>5f2eb92b4b стил (omo-sdk): формат</li>
+<li>b8f814338e feat(omo-sdk): влезте с код на устройство и преименувайте устройство</li>
+<li>252aed4681 тест (omo-sdk): глагол за влизане в код на устройство, SDK вход и devices.rename (ЧЕРВЕН)</li>
+<li>6960e48822 Обединете клона за дистанционно проследяване 'origin/dev' в chore/regen-generated-14468</li>
+<li>4ba1d78b67 Обединяване на dev (след #14415) във влак 9</li>
+<li>486d98b992 Заявка за изтегляне на сливане #14415 от code-yeongyu/release-train/omo-20261119-thread-train-8</li>
+<li>bfd9e5c3be Заявка за изтегляне на сливане #14467 от code-yeongyu/fix/14465-brand-names-plugin</li>
+<li>6e91ae75cf Обединяване на клон за дистанционно проследяване 'origin/dev' в wt/13640-linux-state-file</li>
+<li>cefb8a80fa Обединяване #14431 (d36dacd7fa) във влак</li>
+<li>d4f483c5b0 Обединяване #14469 (726a3f8e8e) във влак</li>
+<li>02bc927f00 скучна работа (пакети): регенерирайте върху dev 3fe56c0668 (#14468)</li>
+<li>2be368c404 Обединяване на клон за дистанционно проследяване 'origin/dev' в chore/regen-generated-14468</li>
+<li>baa0266737 Обединете клона за дистанционно проследяване 'origin/dev' в fix/11632-dag-cases-in-memory-journal</li>
+<li>3fe56c0668 Заявка за изтегляне на сливане #14495 от code-yeongyu/fix/11632-scheduler-test-in-memory-journal</li>
+<li>80dd9311cd добавя changelog фрагмент за #14502</li>
+<li>fa645fb693 chore(bundles): регенерирайте остарелите генерирани пакети и входове за пакети на dev (#14468)</li>
+<li>f949b96fca скучна работа (промени): сгънете #11624's фрагмент в #14495 (един фрагмент за PR)</li>
+<li>52e9574915 test(dag): регистрирайте случаите на подреждане на e2e и липсващи умения в паметта (#11632)</li>
+<li>2e3773179c test(dag): изграждане на пътеки за съхранение в паметта със собствения създател на файловото хранилище; опресняване на обосновката за изчакване</li>
+<li>e91b1516fd style(dag): bun fmt експортирането на хранилището в паметта, договора за съхраняване и валидатора на магазина</li>
+<li>018ec10f56 добавете changelog фрагмент за #14495</li>
+<li>916c8b4937 chore(knip): премахване на стария съществуващ ред dagKeyHash; хранилището в паметта го импортира</li>
+<li>9e1a91a9dc test(dag): регистрира случаите на планировчика в паметта (#11632)</li>
+<li>4a50ec3a30 Обединяване на клон за дистанционно проследяване 'origin/fix/11621-infra-retry-in-memory-journal' в fix/11632-scheduler-test-in-memory-journal</li>
+<li>dc3a1b9aaa Искане за изтегляне на сливане #14486 от code-yeongyu/fix/14470-serial-reads-causal</li>
+<li>648b521f0a компилация: регенерирайте генерираните артефакти след сливане на dev (пакетни входове, удостоверяване на услуги, разширения, инсталиране на кодекс)</li>
+<li>67bbff2b8a Обединете origin/dev в fix/14465-brand-names-plugin; повторно генериране на плъгин/скриптове/install.mjs (Набор B)</li>
+<li>806fb95c3a Обединете клона за отдалечено проследяване 'origin/dev' в wt/13640-linux-state-file</li>
+<li>dd7d69f691 Обединяване на dev @0b56df2abb в нишка влак 8</li>
+<li>a31c37df47 test(thread): приспособлението за неименуван ред наименува своята папка в пътя (#14415)</li>
+<li>d36dacd7fa Обединяване на клон за дистанционно проследяване 'origin/fix/14428-inactive-target-backlog' в fix/14428-thread-backlog-drain</li>
+<li>726a3f8e8e тест (omo-native): закачете втория сайт за обаждания на isClaimantDead store-ops (#14466 преглед)</li>
+<li>0b56df2abb Заявка за изтегляне на сливане #14448 от code-yeongyu/fix/14430-error-streak-alert</li>
+<li>3207ee96ee Обединяване на клон за дистанционно проследяване 'origin/fix/14428-inactive-target-backlog' в fix/14428-thread-backlog-drain</li>
+<li>259725feb8 Обединяване на dev @af161f9a4d (#14458) в нишка влак 8</li>
+<li>145fe6c74e test(thread): зареждане на изоставането на неактивната цел в една транзакция вместо изчакване за всеки тест (#14466)</li>
+<li>af161f9a4d Заявка за изтегляне на сливане #14458 от code-yeongyu/fix/14429-reopen-unknown-session</li>
+<li>a2842eb0e8 документи (промени): добавете фрагмент за #14487</li>
+<li>649186c0df fix(thread): запазване на безшумни причини за търсене</li>
+<li>80d5731668 fix(thread): възстановяване на състоянието на модела, когато мислещият суфикс е отказан</li>
+<li>1f7936b23f test(thread): тестът за серийно четене потвърждава реда причинно-следствено, а не чрез една проба (поправки #14470)</li>
+<li>870abf92c3 тест (нишка): възпроизвежда частично превключване на мислене отказ</li>
+<li>695635b538 test(thread): възпроизвежда причини за отпаднало тихо търсене</li>
+<li>1acefa9a48 документи (промени): фрагмент за #14482</li>
+<li>6b3405f364 Обединете origin/dev в fix/14465-brand-names-plugin</li>
+<li>3d4af11b30 fix(thread): приложете суфикси за моделно мислене и идентифицирайте отсъстващи доставчици</li>
+<li>aca7ff7692 документи (промени): #14480</li>
+<li>0d2e6f13c7 fix(service-auth): преименуване на генериран от работния плот наследен етикет на устройство при опресняване (#14475)</li>
+<li>abf0a19c2d test(service-auth): наследен етикет, генериран от работния плот, се преименува при опресняване (#14475, ЧЕРВЕН)</li>
+<li>5ac71bd3e3 Обединяване #14469 (4a60b503bd) в #14431: изтекли редове и редове с мъртви претенции напускат изоставането за всяка лента (#14466)</li>
+<li>3663db8533 test(thread): възпроизвежда суфикс на целевия модел и пропуски на доставчика</li>
+<li>2c9ce28ff7 fix(thread): списък с имена на нечетлив магазин в backlog_error; свит тест на ниво инструмент (#14431 преглед 3)</li>
+<li>ba35e2e0b8 Обединете клона за дистанционно проследяване 'origin/dev' в fix/14428-thread-backlog-drain</li>
+<li>f22daf7d4c fix(thread): списъкът оцелява в нечетлив магазин, празна лента пасва на всяка приета доставка, абсорбирани повторения казват, че е свит (#14431 преглед 2)</li>
+<li>81455eaf47 test(memory-sync): изтрийте препратката към хранилището от коментара за формата на двойка</li>
+<li>00eaeb01bd компилация: регенерирайте omo-device-account и omo-feedback, след като помощниците на магазина станаха лични</li>
+<li>c3dcfcb915 fix(thread): ключът за свиване поддържа маркера на реда в опашката при връщане назад и всяко получаване на изпращане (#14431 преглед)</li>
+<li>1d91444a42 chore(knip): приспособлението на държавния файл е запис от пътя, mkfifo е известен инструмент за тестване, а помощните файлове на магазина остават частни</li>
+<li>f5bce41c01 Обединяване на dev @6555140b8b (#14447) в нишка влак 8</li>
+<li>e3ccdcc9fe build: регенерирайте omo-device-account и omo-feedback след сливане на dev</li>
+<li>3a3814077f Обединяване на клон за дистанционно проследяване 'origin/dev' в refactor/fleet-hint-omo-relay</li>
+<li>211fffaee9 chore(bundle): регенерирайте omo-task.js за делта на сондата за зает хост #14437 на dev 6555140b8b</li>
+<li>f8d8e3d59c Обединете клона за дистанционно проследяване 'origin/dev' в fix/14429-reopen-unknown-session</li>
+<li>7bb318dcd6 Обединяване на клон за дистанционно проследяване 'origin/dev' в feat/memsync-sync-status-verb</li>
+<li>6257fa6459 Обединяване на клон за дистанционно проследяване 'origin/dev' в d14/win32-pipe-pair-tests</li>
+<li>5649123ec8 Обединете клона за дистанционно проследяване 'origin/dev' в fix/signout-pin-retire-12308</li>
+<li>de4ba9b1ad Обединете клона за отдалечено проследяване 'origin/dev' в wt/13640-linux-state-file</li>
+<li>c6a3eb1582 Обединете клона за дистанционно проследяване 'origin/dev' в fix/14430-error-streak-alert</li>
+<li>6555140b8b Заявка за изтегляне на сливане #14447 от code-yeongyu/fix/14427-fmt</li>
+<li>4a60b503bd fix(thread): оставете изтеклите редове за приемане за съгласуване на целта (преглед #14466)</li>
+<li>3b8289574a тест (нишка): попълнете целевата граница чрез приемане в магазина, едно обаждане на ред (#14428)</li>
+<li>f3dbf5e785 test(thread): запълване на целевата капачка с едно източване вместо ограничение за изчакване (#14428)</li>
+<li>3df4b16a50 test(thread): обвързва изрично пълните неизпълнени случаи (#14428)</li>
+<li>b662fd293e Обединете клона за дистанционно проследяване 'origin/dev' в fix/14428-thread-backlog-drain</li>
+<li>22aec0f4b3 тест (нишка): QA сценарий за заетост, v16 очаквания за миграция и knip записи (#14428)</li>
+<li>a9d9e32d86 документи: запишете пакета и опресняването на проверката на категорията (#14447)</li>
+<li>f0fdf2e08a Обединете клона за дистанционно проследяване 'origin/dev' в refactor/fleet-hint-omo-relay</li>
+<li>3e8101ab1b документи (промени): фрагмент за #14469</li>
+<li>acafacd8b9 fix(thread): нека неактивната цел да изтече, вместо да остане queue_full (#14466)</li>
+<li>26d80411ff chore(knip): премахване на стария съществуващ ред completionOutcome (#14430)</li>
+<li>b4aebabf9b документи (промени): фрагмент за #14467</li>
+<li>659fa1d783 fix(omo-native): наименувайте инжектирания плъгин в профила на марката, така че прикрепящото начало да не го отказва (#14465)</li>
+<li>849bdb1fc2 test(thread): покрива и резервния резервен път (#14458 делта преглед НИСКО)</li>
+<li>b274aa2e8e документи (промени): фрагмент за #14458 (#14429 преглед M1)</li>
+<li>a56afdbbb0 Обединяване на dev @03423f1943 в нишка влак 8</li>
+<li>d37ab58681 Връщане на &quot;Обединяване на PR#14392 @f4243bd92e в нишка влак 8&quot;: #14392 напуска влак 8 (#14415)</li>
+<li>f67df1a0cd Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/signout-pin-retire-12308</li>
+<li>4c123c6ec1 fix(thread): премахване на състоянието на поредица от приключила сесия; документ, който operator_alerts се чете веднъж (#14430 преглед на r2 LOWs)</li>
+<li>6096ca13b1 chore(bundles): omo.js бюджет = 1565721 B измерен при сливането на dev (e1004d4d) + 4 KiB</li>
+<li>03423f1943 Заявка за изтегляне на сливане #14462 от code-yeongyu/feat/14442-deepseek-gpt-ultrawork</li>
+<li>6bda73c507 документи (промени): фрагмент за #14462</li>
+<li>f87b57c4b3 feat(ultrawork): DeepSeek V4.1 Flash получава подканата за GPT ultrawork (#14442)</li>
+<li>b3aeaf0968 fix(thread): разписката на thread_handoff отчита и работната папка (#14429 преглед M1)</li>
+<li>ca51612836 Обединете клона за дистанционно проследяване 'origin/dev' в fix/14430-error-streak-alert</li>
+<li>e1004d4d0d Заявка за изтегляне на сливане #14460 от code-yeongyu/feat/14441-ultrawork-gpt-directive</li>
+<li>8306277f72 документи (промени): фрагмент за #14460</li>
+<li>28e258db5a chore(bundles): регенерирайте за GPT ultrawork директивата; omo.js бюджет = тази регенерация (1559896 B) + 4 KiB</li>
+<li>db42f0a6a7 feat(ultrawork): директиви по подразбиране и GPT като две цели подкани</li>
+<li>5cb0adb7ee test(eq): презапишете EQ.omo E21-E24 златни за точни порти от категория GPT-6.2</li>
+<li>0098c7729e fix(thread): четете operator_alerts само от потребителския слой; направете тестовата поръчка на компонента за предупреждение независима (#14430)</li>
+<li>76a8ae5404 Обединете клона за дистанционно проследяване 'origin/dev' в fix/signout-pin-retire-12308</li>
+<li>efef34e123 chore(omo-native): повторно генериране на пакет за удостоверяване на услугата за насоки за създаване на синхронизиране</li>
+<li>96bd3f498d fix(thread): нишка на друго устройство отчита своята работна папка, а не името на папката (#14429)</li>
+<li>382c7002d3 build: bundle-inputs изброява двата нови източника за удостоверяване на услуги</li>
+<li>1cdd811cf9 тест (одит): третира codex-model-catalog.ts като файл с идентичност на модела</li>
+<li>74b493d555 fix(service-auth): търсенето на акаунт на отхвърляне получава бюджета за корекция, а не времето за изчакване на заявката от 30 s (#13642 преглед L1)</li>
+<li>d151e64c4e fix(memory-sync): статусът на синхронизиране разпознава отказан сокет от нечетлив и назовава ефекта на празен часовник на сондата</li>
+<li>38c59e49a1 build: регенерирайте пакетите за удостоверяване на услуги от този източник</li>
+<li>230b526446 fix(memory-sync): статусът на синхронизирането чете присъствието на двигателя без прикачване, споделя прочетеното от устройството и докладва собствената грешка на всяка секция</li>
+<li>940885c491 fix(service-auth): докладвайте за запазен щифт само когато такъв е активен и предупреждавайте, че той може да принадлежи на друг акаунт, в който сте влезли (#13642 преглед L1, L2)</li>
+<li>6822512718 test(memory-sync): цитирайте договора за двойка настолни компютри с неговото хранилище (преглед L2)</li>
+<li>416983d446 test(service-auth): програмата за стартиране на държавни файлове се изпълнява предиВсички настройки, а не повишено време за изчакване на теста</li>
+<li>39c4c01c81 компилация: запазва генерираните от разработчиците пакети; освобождаващият влак ги регенерира</li>
+<li>906da177a1 Обединяване на клон 'dev' в fix/7185b-linux-no-keyring-state-file</li>
+<li>2bb3bfdf4e промени: фрагмент за #14448</li>
+<li>013cd1556f скучна работа (пакети): omo.js бюджет = 1556648 B измерено с #14430 + 4 KiB</li>
+<li>293610e2a2 feat(thread): предупреждава оператора, когато една сесия приключи 10 последователни изпълнения с грешка (#14430)</li>
+<li>74f9081420 test(memory-sync): операторският сокет решава no_engine</li>
+<li>Стил 7ca726e3f2: тестове за форматиране, обединени неформатирани от #14427</li>
+<li>2e376e8eef документи (промени): фрагмент за #14440 (#14305 U7b)</li>
+<li>6de1bf512a Обединяване на dev @8b75b271f2 (#14427) в нишка влак 8</li>
+<li>689f7c90d4 документи (промени): наименувайте фрагмента за състояние на синхронизиране след #14437</li>
+<li>c02d7200fa тест (нишка): ЧЕРВЕН детектор за ивици грешки, управляван от инжектиран часовник (#14430)</li>
+<li>40e56235df документи (промени): фрагмент на състоянието на синхронизиране</li>
+<li>4d8ed83a96 feat(memory-sync): състоянието на синхронизирането на omo показва това устройство, устройствата на акаунта, чакащи присъединявания и двигателя</li>
+<li>a652bb1779 fix(service-auth): запазен щифт за синхронизиране на неизвестен акаунт се съобщава с командата retire-sync (#13662)</li>
+<li>8b75b271f2 Заявка за изтегляне на сливане #14427 от code-yeongyu/fix/14155-exact-gpt62-defaults</li>
+<li>b9c468be2f fix(routing): използвайте точните настройки по подразбиране на GPT-6.2 за дълбоки категории и Codex</li>
+<li>8f8fa82e4d тест (синхронизиране на паметта): изпълнете трите канални теста на win32 върху двойката тръби fd 5/6 (#12698)</li>
+<li>135b0ac387 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/signout-pin-retire-12308</li>
+<li>6761972319 документи (промени): фрагмент за #14431</li>
+<li>7baf0c1da4 fix(thread): насочване на резерв, свиване на ключ и факти за изоставане за цел, която спира да заема опашката си (#14428)</li>
+<li>e1177b6fd6 chore(omo-native): повторно генериране на service-auth в нишката влак 8 отгоре след dev @8ed8b4ccdc (#14415)</li>
+<li>bc6f016b1a Обединяване на dev @8ed8b4ccdc в нишка влак 8</li>
+<li>6e175bed10 fix(thread): подробностите на turn_conflict назовават реда по неговия ключ; kandidatLines има един документ (#14305 U7b)</li>
+<li>1ab29bed21 тест (нишка): ЧЕРВЕНО - подробностите на turn_conflict дават име на реда без ключ; безключовите тестове потвърждават само въведени полета (#14305 U7b)</li>
+<li>0031186084 test(config): упражнете текущите идентификатори на Astra в конфигурацията и правилата</li>
+<li>f1f7350c73 Обединете клона за дистанционно проследяване 'origin/dev' в feat/14305-u7b-relay-transport</li>
+<li>8ed8b4ccdc документи: премахнете раздела за спонсори от всички преводи README</li>
+<li>89ff2470c5 Заявка за изтегляне на сливане #14425 от code-yeongyu/fix/memory-sync-cli-refusal-20261120</li>
+<li>bf41a6b2e2 документи (промени): забележка CLI ръководство за настройка на синхронизиране</li>
+<li>9041d7518b fix(omo-native): обяснете отказа за синхронизиране на първото устройство по причина</li>
+<li>74bb9e00d9 Обединете клона за дистанционно проследяване 'origin/dev' в refactor/fleet-hint-omo-relay</li>
+<li>b036a83c62 Заявка за изтегляне на сливане #14412 от code-yeongyu/fix/14384-windows-test-paths</li>
+<li>3b89490daa документи (промени): сгънете фрагментите #14406 и #14374 във фрагмента на влак 8 (#14415)</li>
+<li>558c172f45 Обединяване на dev @2818426be3 в нишка влак 8</li>
+<li>cc1815c199 test(eq): описанието на инструмента за оценка съдържа съкратената подсказка за флота</li>
+<li>733b502de7 скучна работа (нишка): #14406 нита за преглед: списъкът се чете веднъж на възстановяване, документът на sessionOn е на място, кракът за възстановяване на тиха услуга е тестван (#14305 U7b)</li>
+<li>f41c20d3a7 refactor(thread): последното устройствоОнлайн обаждащите се проверяват устройството чрез resolveTypedDevice; deviceOnline и rowThreadId отиват (#14305 U7b)</li>
+<li>4cfc217485 Обединяване на PR#14374 @8f2c5a60f5 в поредица от нишки 8</li>
+<li>59e8630451 fix(thread): отговори за сесия без траен идентификатор носят своя ключ за ред (#14305 U7b, преглед M2 от #14386)</li>
+<li>732cc49bf8 Обединяване на PR#14406 @3e2f5b4dbb в поредица от нишки 8</li>
+<li>3cfc5f8e7c тест (нишка): ЧЕРВЕНО - отговаря за сесия без траен идентификатор, наименувайте я по ключа на реда (#14305 U7b, преглед M2 от #14386)</li>
+<li>2818426be3 Заявка за изтегляне на сливане #14408 от code-yeongyu/test/hero-stable-all-locales</li>
+<li>5d064bd45d Заявка за изтегляне на сливане #14401 от code-yeongyu/feat/download-to-stable</li>
+<li>fe8061bc9c test(remote): дайте на случай на крайна точка EACCES неговия таен файл в Windows, където крайната точка разрешава чрез него (#14384)</li>
+<li>57931d737d скучна работа (промени): номерирайте фрагмента с подсказване на флота</li>
+<li>2393d144b6 refactor (skill-pointers): флотът подсказва точки за умението omo-relay</li>
+<li>3e2f5b4dbb fix(thread): възстановен &lt;this device&gt;/&lt;thread&gt; монитор наблюдава тази сесия на това устройство (#14305 U7, преглед L1 на #14406)</li>
+<li>66ba0b9fe4 тест (нишка): ЧЕРВЕНО - възстановен &lt;this device&gt;/&lt;thread&gt; монитор наблюдава тази сесия (#14305 U7, преглед L1 на #14406)</li>
+<li>5af3c05a23 fix(thread): възстановен монитор за цялото устройство на офлайн или тихо устройство запазва часовника си (#14305 U7, преглед M1 от #14406)</li>
+<li>62d085624f тест (указатели за умения): формулировката на устройството и флота точки при умението omo-relay</li>
+<li>682f90e1a5 тест (нишка): ЧЕРВЕНО - възстановен монитор за цялото устройство на офлайн устройство продължава да следва своя списък (#14305 U7, преглед M1 от #14406)</li>
+<li>6636278aa8 Обединяване на клон за дистанционно проследяване 'origin/dev' в feat/14305-u7-remove-old-resolvers</li>
+<li>a6349823cd документи (промени): сгънете фрагментите #14379, #14392, #14397, #14402 и #14409 във фрагмента на влак 8 (#14415)</li>
+<li>865dd43023 Обединяване на PR#14392 @c492d8666c в поредица от нишки 8</li>
+<li>5372c34843 Обединяване на PR#14397 @758c9c0357 в поредица от нишки 8</li>
+<li>523725f9b2 Обединяване на PR#14392 @f4243bd92e в поредица от нишки 8</li>
+<li>b77fd5acae Обединяване на PR#14402 @9e0558d909 в поредица от нишки 8</li>
+<li>fa2e3b9589 Обединяване на клон за дистанционно проследяване 'origin/dev' в feat/14364-omo-sdk-entry</li>
+<li>d5e79a7925 Обединяване на PR#14409 @a7e8ca9f99 в поредица от нишки 8</li>
+<li>42e6e4e35b Обединяване на PR#14379 @d6d95ec830 в поредица от нишки 8</li>
+<li>9dd731a047 Обединете origin/dev (нишка 7) във fix/14389-ultrawork-arming-off-switch</li>
+<li>c46257dbdd Заявка за изтегляне на сливане #14404 от code-yeongyu/release-train/omo-20261119-thread-train-7</li>
+<li>df9c89675e Обединяване на PR#14387 @ba86a52f7b в нишка 7</li>
+<li>9f4413a69e fix(thread): резервното възстановяване наблюдава идентификатора на разрешеното устройство и изпраща само идентификатор, който не е посочен (#14305 U7)</li>
+<li>06d32d8dc6 тест (нишка): ЧЕРВЕНО - резервното възстановяване разрешава частта на устройството и никога не изпраща име, което не е в списъка (#14305 U7)</li>
+<li>bec529776f Обединяване на клон за дистанционно проследяване 'origin/dev' в feat/14364-omo-sdk-entry</li>
+<li>c46d8339c1 test(eq-omo): презапишете darwin-arm64 E21-E24 goldens за влак 7, пясъчна кутия извън домашното дърво (#14404)</li>
+<li>0be4edfab2 тест (eq-omo): презапишете linux-x64 E21-E24 goldens за влак 7 в чиста среда (#14404)</li>
+<li>9cb03cffa1 документи (промени): сгънете фрагментите #14378, #14381 и #14393 във фрагмента на влак 7 (#14404)</li>
+<li>ac44a5a096 Обединяване на PR#14393 @d68599991a в поредица от нишки 7</li>
+<li>6d1b64679f Обединяване на PR#14386 @9be350a3fd в поредица от нишки 7</li>
+<li>758c9c0357 fix(thread): недостигнато дистанционно създаване премахва създаденото от него работно дърво или го наименува, всяко създаване се проверява за обхват и route_unlisted е окончателно само след като b бъде попитано отново (#14397 преглед M1 L1 L2 L3)</li>
+<li>51b9dace02 test(thread): недостигнато дистанционно създаване премахва своето работно дърво, проверява се създаване само на псевдоним, казва се липсващ идентификатор на маршрутизиране и един късен route_unlisted не завършва нищо (червено, #14397 преглед M1 L1 L2 L3)</li>
+<li>5ae86dc267 Обединете клона за отдалечено проследяване 'origin/dev' в fix/14394-remote-create-unreachable</li>
+<li>412741a93b Обединяване на PR#14381 @8d95580240 в поредица от нишки 7</li>
+<li>a53b45c153 Обединете origin/dev (a9f9939d74) във fix/14389-ultrawork-arming-off-switch</li>
+<li>9e0558d909 документи (промени): фрагмент за #14402</li>
+<li>aff3383d15 fix(thread): сетълмент на затваряне изпуска редове, за които е загубил състезанието; събуждане в опашка за нищо не отчита източени знаци (#14383)</li>
+<li>d6d95ec830 Обединете клона за дистанционно проследяване 'origin/dev' в fix/14351-settled-hooks-bounded</li>
+<li>4f8b0d5525 Обединяване на PR#14378 @c6acf8bca8 в поредица от нишки 7</li>
+<li>a7e8ca9f99 скучна работа (промени): фрагмент за #14409</li>
+<li>67a4f3a199 feat(thread): thread_list редовете на това устройство назовават версията на двигателя на техния хост (#14278)</li>
+<li>bc7dd9eadc тест (уеб): тестът за герой на флага обхваща всичките 9 локализации и собствения етикет на всяка локализация</li>
+<li>a9f9939d74 Заявка за изтегляне на сливане #14407 от code-yeongyu/test/eq-darwin-goldens-host-independent</li>
+<li>54c985392f test(eq-omo): възстановяване на дарвин-arm64 E21-E24 златни до последния независим от хост запис</li>
+<li>680e976699 скучна работа (нишка): корекция на мъх и остарели коментари след пълното преминаване на вратата (#14305 U7)</li>
+<li>eea1c84bb5 Заявка за изтегляне на сливане #14356 от code-yeongyu/release-train/omo-20261119-thread-train-6</li>
+<li>2cc4d36c8f Заявка за изтегляне на сливане #14395 от code-yeongyu/feat/14388-ulw-execute-light-profile</li>
+<li>5353ee1f94 Заявка за изтегляне на сливане #14400 от code-yeongyu/fix/12022-test-macos-realpath</li>
+<li>5faf6afee6 fix(web): бутонът на работния плот на началната страница отваря стабилната страница за изтегляне, формулирана като изтегляне на приложението за настолен компютър</li>
+<li>2969af4e16 refactor(thread): relayAddressEntry чете row.durable_id; rowThreadId се оставя на relay-transport.ts (#14305 U7)</li>
+<li>5ed6ec09b8 refactor(thread): Relay-session-host open проверява своето устройство чрез resolveTypedDevice (#14305 U7)</li>
+<li>d30779be0c fix(remote): sessions.resolve кандидатите за неяснота носят ненаименувани (#14305 U7)</li>
+<li>f222d3ef13 тест (дистанционно): ЧЕРВЕНО - sessions.resolve кандидатите казват, че името е резервно (#14305 U7)</li>
+<li>8d25d051cc refactor(thread): всеки повикващ импортира акаунта, който чете от нишка/адрес; remote/account.ts и holderTarget re-export go (#14305 U7)</li>
+<li>b86820c86e refactor(thread): изтриване на relayAddressBook и неговата последна изброена памет; thread_list захранва този на модула (#14305 U7)</li>
+<li>ef0d4af95f документи (промени): фрагмент за #14401</li>
+<li>632ce3bde7 fix(thread): възстановен монитор на устройство, което е офлайн или без звук, наблюдава съхранения ключ (#14305 U7)</li>
+<li>2e3730d332 тест (нишка): ЧЕРВЕНО - възстановен монитор на офлайн устройство продължава да гледа (#14305 U7)</li>
+<li>ebed66d997 fix(thread): rowName наименува изброените нишки на това устройство и всеки кандидат; безключов ред се предава обратно от rowKey (#14305 U7, преглед M3 от #14386)</li>
+<li>c9a6803c16 тест (нишка): ЧЕРВЕНО - ненаименувани нишки, именувани от rowName на крака на това устройство и в кандидатите (#14305 U7, преглед M3 от #14386)</li>
+<li>0be2df85d3 fix(web): изпращане/изтегляне към страницата за изтегляне на стабилен работен плот; ?channel=beta запазва бета страницата</li>
+<li>c38f309373 refactor(thread): файловете на U7 четат row.durable_id вместо rowThreadId (#14305 U7)</li>
+<li>4c008f63e3 refactor(thread): изтриване на resolveAcross и неговите помощници; помощните устройства за отдалечени операции стават лични (#14305 U7)</li>
+<li>896d0d1cd9 refactor(thread): целите на монитора се разрешават чрез адресния модул (#14305 U7)</li>
+<li>ce6c632fe1 тест (нишка): ЧЕРВЕНО - целите на монитора разрешават своята част от нишката и името на устройството чрез модула (#14305 U7)</li>
+<li>bbb12c34f8 docs(thread): име resolveAddress, където AGENTS.md все още е име на resolveAcross / resolveStoredSession (#14305 U7)</li>
+<li>a920fbf553 refactor(thread): офлайн проверката на thread_create преминава през разделителната способност на устройството на модула (#14305 U7)</li>
+<li>ae485872c8 test(thread): RED - thread_create повторно отваряне на нишка на офлайн устройство именува устройството (#14305 U7)</li>
+<li>4eb0f5df8f refactor(thread): пуснете resolveEntries; неговите двама обаждащи се създават книгата и подават модула (#14305 U7)</li>
+<li>5c910c9010 refactor(thread): преместете holderTarget в нишка/адрес (#14305 U7)</li>
+<li>ab92611e03 test(eq-omo): презапишете linux-x64 E21-E24 goldens в чиста среда (#14356)</li>
+<li>b8b4e34aef test(update): сравнете приспособлението за инсталиране с версии по реалния му път, така че macOS /var -&gt; /private/var съвпада (#12022)</li>
+<li>3cf29fa38b Обединяване на клон за дистанционно проследяване 'origin/dev' в feat/14364-omo-sdk-entry</li>
+<li>9be350a3fd fix (нишка, дистанционно): преглед на M1, L1, L4, L5 от #14386 (#14305 U6)</li>
+<li>8f2ebe0195 тест (нишка): ЧЕРВЕНО за преглед M1 и L1 на #14386 (#14305 U6)</li>
+<li>e59b6249c2 fix(thread): преценете обхвата на отдалечено създаване само по route_unlisted на услугата, от името или прочетеното състояние на първата подкана, така че без създаване да струва двупосочно пътуване, което не е (#14394 gate)</li>
+<li>f7942f48ef fix(ci): повторно генериране на инсталатора на Codex и групиране на входове за #14392, премахване на неизползваното експортиране на KeywordTypeSchema</li>
+<li>6e811f166b документи (промени): фрагмент за #14397</li>
+<li>d68599991a документи (промени): фрагмент за #14393</li>
+<li>61068b5c44 fix(thread): дистанционно създаване прекратява сесия, маршрутът на устройството не достига и отказва host_unavailable, никога не е добре с осиротяла нишка (#14394)</li>
+<li>ca6a781cee test(thread): отдалечено създаване, чиято нова сесия маршрутът на устройството не достига, се отказва, без да остава нищо (червено, #14394)</li>
+<li>1a2d7efd27 test(thread): рамката за повторно отваряне на b наименува папката find_session report (#14296)</li>
+<li>f1991bd724 документи (промени): фрагмент за #14395</li>
+<li>2a0a93ec82 chore(bundles): задайте бюджета на omo.js на измерване #14392 + 4 KiB</li>
+<li>3c1d0f457c Обединете клона за дистанционно проследяване 'origin/dev' в fix/14389-ultrawork-arming-off-switch</li>
+<li>e271f83646 feat(ulw-execute): --light запазва плана, използва едно работно дърво и проверява веднъж в края (#14388)</li>
+<li>abce6764cd fix(thread): повторното отваряне наименува записаната папка на сесията, така че двигателят никога не проверява пътя на файла на зареден хост (#14296)</li>
+<li>c33f7e5003 test(thread): повторното отваряне наименува папката, в която се записват файловете на сесията (червено, #14296)</li>
+<li>e9f6a221d3 документи (промени): фрагмент за #14392</li>
+<li>cdd244eb70 Обединяване на dev @bf159fb831 (поредица от нишки 5 #14332) в поредица от нишки 6</li>
+<li>bf159fb831 Заявка за изтегляне на сливане #14332 от code-yeongyu/release-train/omo-20261119-thread-train-5</li>
+<li>ba86a52f7b test(thread): изпращане до нишка на живо под ключ на друг двигател на нейното устройство достига този притежател наведнъж (refs #14298)</li>
+<li>8d95580240 fix(omo-relay): клетката импортира флота SDK; именувайте инструментите за нишки в тяхната eval форма</li>
+<li>cd24706a70 test(eq-omo): презапис на linux-x64 E23 на неактивен хост: детерминистично състояние на паметта в 4 стъпки (#14287)</li>
+<li>13b4dd37e7 Обединяване на train5 @c16067f14c в нишка 6</li>
+<li>ca5902cfec тест (eq-omo): E21-E24 златисти носят коригираните описания на модела на задачите; lease QA назовава потребителски агент</li>
+<li>9669b45f16 Обединяване на PR#14363 @b41242db44 в поредица от нишки 6</li>
+<li>b41242db44 fix(thread): създаване отговаря на подкана, съхранена за събудена сесия като чакаща на опашка за събуждане, а етажът на събуждане е измерената цена на поне едно събуждане (#14363 делта преглед L1 L2)</li>
+<li>abd077fd6a test(thread): подкана, съхранена за събудена сесия, се приема и нивото на събуждане никога не пада под цената на едно събуждане (червено, #14363 делта преглед L1 L2)</li>
+<li>b9e068ebac chore(changes): обърнете внимание на умението omo-relay</li>
+<li>61ad2d6c8c документи (промени): фрагмент за #14379</li>
+<li>e25183815e Заявка за изтегляне на сливане #14373 от code-yeongyu/docs/14372-features-defaults</li>
+<li>2090ccd3e4 fix(memory): сетъл пропуска състоянието запис само когато state.json вече го държи (#14351)</li>
+<li>742d62b6a1 refactor(thread): изтриване на accountListing; relayAddressBook чете самия кръг (#14305 U6)</li>
+<li>b338a7c09f chore(thread,remote): форматирайте файловете на списъчната единица; accountListing вече е частен за модул (#14305 U6)</li>
+<li>4960cedb07 fix(thread): thread_list на идентичност на един ред, сливане, именуване и състояние на устройството (#14305 U6)</li>
+<li>dfaf319560 fix(remote): sessions.list на идентичност на един ред, сливане, именуване и състояние на устройството (#14305 U6)</li>
+<li>e45c73b7bf тест (нишка, дистанционно): ЧЕРВЕНО за идентичността на реда на единицата от списъка, имената и --device (#14305 U6)</li>
+<li>8fb9087b26 test(native): случайът failing-busctl записва свой собствен мъниче, тъй като /bin/false е /usr/bin/false на macOS (#14348)</li>
+<li>bb6bf97cda тест (омо-реле): помощниците отговарят на един резултат на цел и не пишат нищо</li>
+<li>d788e86a33 скучна работа (промени): фрагмент за #14378</li>
+<li>0f3f7a3c72 chore(knip): избройте сценария за QA на грациозно затваряне run-all.mjs, изпълняван по пътя (#14324)</li>
+<li>581d408947 Обединяване на PR#14363 @0fcdd7cd47 в поредица от нишки 6</li>
+<li>0fcdd7cd47 fix(thread): създаване отговаря на първа подкана, нишката е допусната до своята опашка като поставена на опашка, а подът на паметта за събуждане е една четвърт от ограничението под 4 GiB (#14363 преглед M1 L1)</li>
+<li>f1ec5e79ae test(thread): първата подкана, допусната до опашката, се приема и малко ограничение на паметта все още се събужда (червено, #14363 преглед M1 L1)</li>
+<li>e30420201d Заявка за изтегляне на сливане #14360 от code-yeongyu/docs/14357-signin-categories</li>
+<li>75bd1b3d2a документи (промени): сгънете фрагментите #14339, #13994 и #13895 във фрагмента на влак 6 (#14356)</li>
+<li>2b2114aed6 документи (промени): запазване на #14337 и #14346 фрагменти на разработчика; влакът 6 пъти ги премести в 14356.md</li>
+<li>be47d567ed Обединяване на PR#13940 @8c2bf2e1cc в поредица от нишки 6</li>
+<li>72468a770d Обединяване на PR#13895 @14323a6225 в поредица от нишки 6</li>
+<li>0f327237b5 style(thread): форматирайте файловете create-live-prompt (fmt gate)</li>
+<li>640d1bd2ce style(thread): форматирайте нишката с 6 разделителни способности за сливане (#14355, #14339)</li>
+<li>bef42ffaab docs(cli): omo login --api се нуждае от --device или --no-browser, докато акаунтите са затворени (#14357)</li>
+<li>fb26510a9f скучна работа (пакети): задайте бюджета на omo.js за влака на нишката 6 горно измерване + 4 KiB</li>
+<li>929de417e1 fix(thread): създаване, което отваря нишка на живо, вече изпраща своята подкана към нея, отговаряйки на доставката или prompt_not_started (#14335)</li>
+<li>78c5d75f80 Обединяване на PR#14355 @f433feb879 в поредица от нишки 6</li>
+<li>Корекция на d5d5bcf7cd (памет): уреждането на работата се обединява чрез заместване и списанията се съгласуват постепенно (#14351)</li>
+<li>03ab3ad2e1 Обединяване на PR#14339 @5825d630a4 в поредица от нишки 6</li>
+<li>d88fdf8057 Обединяване на PR#13994 @c5866d6330 в поредица от нишки 6</li>
+<li>14c83104dd Обединяване на PR#14353 @c8dab2918d в поредица от нишки 6</li>
+<li>4728f77e3f Обединяване на PR#14299 @377fe50438 в поредица от нишки 6</li>
+<li>3291c8c281 Обединяване на PR#14324 @64ac9319f5 в поредица от нишки 6</li>
+<li>05d65550b4 Обединяване на PR#14348 @5e3c44437e в поредица от нишки 6</li>
+<li>c618fc02aa Обединяване на влак5 @80b769d056 в нишка влак 6</li>
+<li>f7ba8ec52a Връщане на #14321 сливане от нишка 6</li>
+<li>5add9f4ea9 Обединяване на клон за дистанционно проследяване 'origin/dev' в docs/14357-signin-categories</li>
+<li>80b769d056 Обединяване на dev 10714ddf (#14361 dev-red fix) в нишка 5</li>
+<li>10714dddfa Заявка за изтегляне на сливане #14361 от code-yeongyu/fix/dev-red-14345-14337</li>
+<li>4db631f8b7 fix(ci): форматирайте doctor.js и регенерирайте остарелия пакет omo-task на dev (#14345, #14337)</li>
+<li>54223d54f7 документи: влизане в терминал за документи, разделени категории вериги по сбруя, коригиране на броя на споделените умения (поправки #14357)</li>
+<li>29624a6248 документи (промени): сгънете фрагменти от член във фрагмента от влак 6 (#14356)</li>
+<li>10fea9c993 docs(changes): наименувайте фрагмента на влака 6 на нишката за неговия PR (#14356)</li>
+<li>c8dab2918d Обединяване на клон 'feat/14313-graceful-close' (с release-train/omo-20261119-thread-train-6) в fix/14352-wait-capped-limit</li>
+<li>377fe50438 Обединяване на клон за дистанционно проследяване 'origin/release-train/omo-20261119-thread-train-6' в tsf-close/14299</li>
+<li>64ac9319f5 Обединяване на клон за дистанционно проследяване 'origin/release-train/omo-20261119-thread-train-6' в tsf-close/14324</li>
+<li>f433feb879 test(thread): тестът за събуждане на паркирана нишка преминава своя режим на изпращане като доставка, полето thread_send отнема (#14240 повикващ на неизвестно поле)</li>
+<li>3a2b2cc50f Обединяване на клон за дистанционно проследяване 'origin/dev' в tsf-close/14299</li>
+<li>5825d630a4 fix(thread): кракът на релето отчита лентата, на която приемникът е отговорил, и follow_up вече не се нуждае от проверка на състоянието (#14333)</li>
+<li>5c80bd4657 test(thread): резултатът от предаването назовава лентата, която отговорът на получателя доказва; последващо действие оцелява след изгубена сонда (червено)</li>
+<li>6dc0625c15 Обединяване на PR #14299 @030e18d0a8 в поредица от нишки 6</li>
+<li>4202694b49 Обединяване на PR #13077 @5d04e8a711 в поредица от нишки 6</li>
+<li>5e3c44437e test(omo-native): накарайте hung-busctl stub да запише своя реален pid; документира лимитите за предварителна проверка на автобуса (#14341)</li>
+<li>50df41e321 Заявка за изтегляне на сливане #14310 от code-yeongyu/test/14270-desktop-host-leg</li>
+<li>005797e73c Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/held-session-wake</li>
+<li>9b6ee2e310 fix(thread): инструментите за нишки отказват поле, което не заемат, като наименуват предназначеното поле; a create извежда подкана null, когато не е дадена</li>
+<li>1aef56234a test(thread): неизвестни или погрешно наименувани полета на инструмента се отказват и при създаване се извежда подкана за нула, когато не е дадено нито едно (червено)</li>
+<li>7c040a3975 fix(thread): създаване, чиято първа подкана не започва ход, е неуспешна prompt_not_started, никога не е добре и без звук</li>
+<li>d35f7bc8da test(thread): създаване, чиято първа подкана никога не започва, се проваля prompt_not_started вместо да отговори ok (червено)</li>
+<li>07bec8317f fix(thread): съхранени блокове за задържане само без наблюдение без по-късно събуждане (носителят и waiting_on четат един предикат)</li>
+<li>b7a993b53e тест (нишка): сесия, която превозвачът е събудил и върнал, се събужда отново за по-късна доставка, задържана без надзор или не (червено)</li>
+<li>f70d96145e тест (нишка): тестовете за защита на двойката закрепват номерата, а не формулировката</li>
+<li>d54aa61b60 test(thread): доставка до сесия, рестартиране на хост, паркирано възобновява под печат на разработчици</li>
+<li>01fa0b0220 fix(thread): няма фиксирано ограничение за събуждане на сесията; превозвачът отлага събуждане само при измерена памет на хост (host_memory_pressure)</li>
+<li>a7ad9d1639 test(thread): паркираните сесии се събуждат без ограничение на броя, отложено само при измерена хост памет (червено)</li>
+<li>3707d9dcef fix(thread): кофата за двойки отговаря на верен pair_loop_guard, не е претоварен, на двата крака</li>
+<li>6912c97fad fix(thread): waiting_on на поставения в опашката отговор запазва вида си (tsgo)</li>
+<li>308a8cf429 test(thread): 9-то изпращане на пакет към една сесия се отказва pair_loop_guard с измерения пакет (червено)</li>
+<li>48dd6841e2 fix(thread): няма ограничение за ход на колко сесии достига един ход</li>
+<li>f015ad1077 fix(thread): &quot;задържано&quot; приемане на двигателя отговаря на опашка, чакащо на изчакване, на локални и релейни крака</li>
+<li>8dfb297ba1 fix(thread): вратата на двигателя на събуждането чете CalVer префикса на dev engine</li>
+<li>2e5a0601e2 документи (промени): сгънете фрагмента #14321 в TRAIN6.md</li>
+<li>5d04e8a711 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/13074-kibitzer-hook-never-blocks</li>
+<li>92b134dc5d Обединяване на PR #14321 @ac06c390d1 в поредица от нишки 6</li>
+<li>da2cdc961f Обединяване на нишка 5 @182e24cd7d в нишка 6</li>
+<li>10530305ba refactor(thread): резолюцията е частна за модула, след като resolveStoredSession изчезне (#14322 с #14328)</li>
+<li>9d0a0bd6da chore(knip): списък на QA сценария за доставка по подразбиране run-all.mjs се изпълнява по пътя (#14334)</li>
+<li>d84a3ef562 Заявка за изтегляне на сливане #14337 от code-yeongyu/fix/doctor-engine-commands-14336</li>
+<li>9363c60b8d fix(omo-native): портирайте обхвата на хоста в потребителската шина, използвана от busctl; премахване на неизползван експорт; покриване на пътя на изчакване (#14341)</li>
+<li>071e05f081 тест (нишка): една повторно отворена таблица доказва, че видът на притежателя достига маршрута (преглед #14270)</li>
+<li>182e24cd7d test(одит): категоризирайте /bin/omo литералите в self-update-versioned-install.test.ts (член #14256)</li>
+<li>c315cf2b88 fix(thread): грациозно затваряне назовава капачката на крака само когато капачката ограничава дренажа (#14352)</li>
+<li>ac068db85d docs(changes): добавете обърнатите към потребителя редове за #14282 и #14276, които 5-тото сгъване на нишката е оставено</li>
+<li>корекция на db4f43cd30 (omo-native): преместване на супервайзора на хоста в неговия собствен обхват чрез StartTransientUnit, никога неуспешно стартиране (#14341)</li>
+<li>adacbfff1c Обединете клона за отдалечено проследяване 'origin/dev' в test/14270-desktop-host-leg</li>
+<li>1416c63836 документи (промени): сгънете фрагментите от 6 члена на нишката в TRAIN6.md</li>
+<li>8b4d72ad92 Обединяване на PR #13975 @b40c5121be в поредица от нишки 6</li>
+<li>b7ee168110 Обединяване на PR #14334 @fc22f87e44 в поредица от нишки 6</li>
+<li>b6dbd668ce Обединяване на PR #14309 @fe2c5179cf в поредица от нишки 6</li>
+<li>ef0a71962a Обединяване на PR #14304 @93d376f3c4 в поредица от нишки 6</li>
+<li>fabf1ea181 Обединяване на PR #14283 @395b2894ce в поредица от нишки 6</li>
+<li>9e0c8ef3f4 Обединяване на PR #14331 @ee9907a57d в поредица от нишки 6</li>
+<li>5d00a273ac test(native): премахване на щифта за достижимост на повикването sendAddressBook в resolveStoredSession, изтрит от #14322 (обединяване на нишка 6 от #14328)</li>
+<li>9a6fd5bc0e Заявка за изтегляне на сливане #14346 от code-yeongyu/fix/14344-installer-real-root</li>
+<li>b8656bbc68 Обединяване на PR #14328 @208dbac564 в поредица от нишки 6</li>
+<li>43f6e1910c Обединяване на PR #14327 @e632537b62 в поредица от нишки 6</li>
+<li>c576af8eb6 Обединяване на PR #14322 @8f37ff3fed в поредица от нишки 6</li>
+<li>1baf721b91 test(get-worker): тест за root-guard формат</li>
+<li>8c2bf2e1cc Обединяване на rpc-relay-parity-measured (#13895 при 14323a6225) в клона</li>
+<li>14323a6225 fix(knip): драйверът за паритет на живо е непроверен запис за експортиране (изпълняван по пътя от qa:rpc-relay-parity)</li>
+<li>0dcc384405 Обединяване на PR #14318 @0cabf948e2 в поредица от нишки 6</li>
+<li>0786a1e54b поправка (omo-native): стартирайте хостове на Linux двигател в техния собствен потребителски обхват на systemd (#14341)</li>
+<li>a937c0d510 документи (промени): фрагмент за #14346</li>
+<li>edd8d0734e fix(get-worker): инсталиране за истинска root shell; откажете само sudo/doas ескалация (#14344)</li>
+<li>8861e9914d Обединете клона за дистанционно проследяване 'origin/dev' в fix/doctor-engine-commands-14336</li>
+<li>96095efa14 fix(omo-native): лекарят запазва само собствените команди на omo; командите на двигателя идват от споделения списък (#14337 преглед LOW-1, LOW-2)</li>
+<li>e1bd464629 Обединяване на dev d03b389029 (влак 4 #14284 + #14255) в нишка влак 5</li>
+<li>d03b389029 Заявка за изтегляне на сливане #14284 от code-yeongyu/release-train/omo-20261119-thread-train-4</li>
+<li>e4b101f45b Обединете rpc-relay-parity-measured (#13895 при 4a2d72a4d1, dev обединени) в клона</li>
+<li>4a2d72a4d1 Сливане origin/dev (c9c4cfb4bc) в клона; таблица за четност, регенерирана с bun script/rpc-relay-parity.ts</li>
+<li>a2ef67b1e3 тест (omo-native): премахване на копирания мъртъв код за защита от убийства и запазване на времето за изпълнение на Windows в началната страница на приспособлението (#14255 преглед LOW-3, LOW-4)</li>
+<li>19a52acbda qa(нишка): доставката по подразбиране изчаква управлението да се установи преди стъпка 3 (#14333)</li>
+<li>c5866d6330 Сливане origin/dev (c9c4cfb4bc) в клона; генерираните пакети носят копие на разработчиците</li>
+<li>b40c5121be Обединете origin/dev (c9c4cfb4bc) в клона; генерираните пакети носят копие на разработчиците</li>
+<li>f932a8c33a Заявка за изтегляне на сливане #14255 от code-yeongyu/fix/session-of-pid-dispatch-14253</li>
+<li>af42d0120b документи (промени): фрагмент за #14339</li>
+<li>d82e7a2436 fix(thread): неактивен старт съобщава за ефективно=старт, а не за последващи действия (#14333)</li>
+<li>f6a7c63d39 документи (промени): фрагмент за #14337</li>
+<li>a6124545b0 fix(omo-native): лекарят чете еднократни команди на двигателя от споделения списък; сесия на pid тест заглавка (#14336)</li>
+<li>ce613b134e тест (нишка): един ход достига 40 сесии, всички доставени (червено: ограничението на ход от 16)</li>
+<li>ee9907a57d fix(native): въведен ключ за списък е зададен в полетата нишка, връзка и details.thread, а не чрез пренаписване на сериализиран изход (#14305 делта преглед 2 M2 проследяване)</li>
+<li>550ccd5f09 test(native): въведен ключ за списък назовава сесията в полетата за нишка и връзка, никога в текста на отговора (ЧЕРВЕНО, #14305 делта преглед 2 M2 проследяване)</li>
+<li>6272d2b84b тест (нишка): изпращане до цел, което неговият двигател държи, отговаря на задържането, локалните и релейните крака (червено)</li>
+<li>fc22f87e44 fix(thread): преглед на r1: запазване на договорите за импортиране на omo-native само тип, утвърждаване на литерала по подразбиране, покриване на първата подкана на create (#14333)</li>
+<li>9d4469b155 test(thread): вратата на двигателя на събуждането чете CalVer префикса на dev engine (червено)</li>
+<li>2e8c52ebfd документи (промени): omo дистанционно свързване проверява релето преди свързване (#14305 делта преглед 2, L1)</li>
+<li>ba0f9e8795 refactor(native): едно име за релейната проверка: remoteAvailable, повторно експортирано за прикачване (#14305 делта преглед 2, L2)</li>
+<li>65468c636f fix(native): ключ за списък, въведен от лицето, назовава сесията във всеки отговор --json (#14305 делта преглед 2, M2)</li>
+<li>0ad0f36907 fix(remote): проверката на притежателя на това устройство отговаря от четенето на вече направената резолюция (#14305 делта преглед 2, M1)</li>
+<li>4391a9c419 тест (местен): констатации от втори делта преглед (ЧЕРВЕН, #14305 делта преглед 2 от #14331)</li>
+<li>83a998a077 qa(нишка): реален сценарий за доставка по подразбиране: нито един режим не стартира неактивен TUI и управлява зает; последващи изчаквания (#14333)</li>
+<li>9a1a7ff162 Връщане на &quot;chore(bundle): регенериране на собствената делта на пакета на този PR (#14333)&quot;</li>
+<li>31f091de88 chore(train): Задайте A regen в нишката train 5 отгоре след dev c9c4cfb4bc (#14303)</li>
+<li>7ac6a4a49f документи (промени): фрагмент за #14334</li>
+<li>1a60e7f739 скучна работа (пакет): регенерирайте собствената делта на пакета на този PR (#14333)</li>
+<li>484cafd3b2 fix(thread): една споделена доставка по подразбиране, автоматично, на всяка изпращаща повърхност (#14333)</li>
+<li>87a05d6327 Обединяване на dev c9c4cfb4bc в поредица от нишки 5 (носи #14303)</li>
+<li>c5d909fb54 docs(changes): сгънете фрагментите от 5 члена на нишката в 14332.md</li>
+<li>1e41f87365 скучна работа (влак): Задайте регенерация на нишка 5 отгоре</li>
+<li>6c46be6899 fix(native): всеки отдалечен глагол omo първо проверява отново релето, назовава въведен ключ в отговора и картографира съвета за списък с нишки в --json (#14305 делта преглед H1, LOW2, LOW3)</li>
+<li>6d23a6f8f4 fix(remote): resolveTypedAddress отказва траен идентификатор, изброен от това устройство, и отговаря на нишка, задържана тук от първата си резолюция (#14305 делта преглед H2, LOW1)</li>
+<li>eb08a1205b тест (местен): констатации от делта преглед за отдалечения адрес omo CLI (ЧЕРВЕН, #14305 делта преглед на #14331)</li>
+<li>569e20373a Обединяване на PR #14287 @ed9afe1f43 в поредица от нишки 5</li>
+<li>32e00c3a08 Обединяване на PR #14326 @cc4edefbe2 в поредица от нишки 5</li>
+<li>a581a9c045 Обединяване на PR #14256 @b0475d7e49 в поредица от нишки 5</li>
+<li>cd3c15b0d6 Обединяване на PR #14307 @bd54812e5c в нишка 5</li>
+<li>77f91d06aa Обединяване на PR #14228 @eaf6231620 в поредица от нишки 5</li>
+<li>dc9ddae518 Обединяване на PR #14276 @fc57619930 в нишка 5</li>
+<li>f50f5273c6 Обединяване на PR #14282 @530d5007bd в поредица от нишки 5</li>
+<li>9f49b2fea3 Обединяване на PR #14292 @6a73675a8d в поредица от нишки 5</li>
+<li>5e9b21bd5d Обединяване на PR #14285 @1274b936b7 в поредицата от нишки 5</li>
+<li>7439c89aea тест (роден): петте последователности от глаголи на сесии четат един филтриран списък и нито един за целия акаунт (#14305)</li>
+<li>d1c382cae4 docs(remote): секцията Адреси посочва кога дадено устройство се пита само, какво отговаря тук и как кандидатите печатат (#14305 преглед M3, L1, M4)</li>
+<li>d857cdd695 fix(native): /сесията и устройството/ се използват отново и прикачването проверява целта си без хвърляне след това хващане (#14305 преглед L2, L4, M2, M4, L1)</li>
+<li>1caeb6b02b fix(native): глаголите на сесията четат състоянието на релето веднъж, запазват въведения ключ за списък като нишка и отпечатват кандидати (#14305 преглед L3, L2, M2, M4, L1)</li>
+<li>0aeb7c48f9 fix(remote): resolveTypedAddress отказва списък с две устройства с траен идентификатор и отговаря на нишка, която се съхранява тук като not_found на модула (#14305 преглед M2, L2)</li>
+<li>bbbbc0bc04 fix(native): revoke изброява кандидатите за неяснота по един на ред и пренася техните идентификатори в --json (#14305 преглед M4, L8)</li>
+<li>af5fb6d2f4 fix(native): сесии --device отпечатва двусмислена въведена повреда на устройството в --json, с нейните кандидати по един на ред (#14305 преглед M1, M4, L7)</li>
+<li>4a7f32ae4c тест (роден): преглед на констатациите за отдалечения адрес omo CLI (ЧЕРВЕН, #14305 преглед на #14331)</li>
+<li>d02db7a5b4 документи (промени): фрагмент за #14331</li>
+<li>05c8bfe8d3 test(native): последователностите от извиквания на глаголите на сесията записват филтъра за списък и закрепват четенията на адресния модул (#14305)</li>
+<li>1600733486 документи (отдалечено): една секция с адреси за отдалечената граматика на omo (#14305)</li>
+<li>1cb6bae49a feat(native): устройствата на omo акаунт отменят имена на устройство по id, име или префикс и отказват неяснота (#14305)</li>
+<li>c64f2d1020 feat(native): omo отдалечени глаголи разрешават един въведен адрес чрез адресния модул; целта на отдалечената сесия отива (#14305)</li>
+<li>5587230fd7 feat(remote): шев 4, resolveTypedAddress, единственият резолвер за въведен адрес на нишка (#14305)</li>
+<li>079480711e test(native): случаите на имената на сесиите се преместват в списъка (#14305)</li>
+<li>4e25357f52 test(native): дистанционното CLI и отмяната на устройството приемат всеки формуляр за адрес (RED, #14305)</li>
+<li>208dbac564 test(native): щифтът за достъпност изброява извикването на sendBookFor на sendAddresBook, единственият сайт L4, преместен там (#14305 преглед L4 от #14328)</li>
+<li>ac06c390d1 fix(build): сгънете дефинираната версия на двигателя в compileDefinesForOmoBinary (#14321 преглед)</li>
+<li>4e8af35ed7 docs(changes): #14328 фрагмент наименува ID на кандидат устройство и отказ на офлайн устройство</li>
+<li>e632537b62 тест (дистанционно): прикачването стартира отварянето си под това, което е останало от един краен срок на повикващия; фрагментът назовава споделения краен срок (#14327 делта преглед L-d)</li>
+<li>f877abc082 test(thread): паритетът на маршрута потвърждава подробностите listing_incomplete, а не текста на съобщението (#14305 преглед L7 от #14328)</li>
+<li>91c91c9244 test(thread): непроверен отговор, написан &lt;device&gt;/&lt;id&gt; наименува устройството си, така че unique_holder не се прилага (#14305 преглед L6 от #14328)</li>
+<li>50c5995fac fix(thread): търсенето на съществуваща нишка на thread_create пита книгата на това устройство за адресна част, така че тук/&lt;id&gt; намира файл на сесия (#14305 преглед L3 от #14328)</li>
+<li>8ba7deead3 fix(remote): прикачете пропуск на съдиите, както правят членовете на сесията, listing_incomplete, докато устройството е пропуснало рунда (#14327 делта преглед L-f)</li>
+<li>64741cd0ba test(thread): thread_create се отваря тук/&lt;id&gt; на нишка, известна само от нейния сесиен файл, без акаунт (RED, #14305 преглед L3 от #14328)</li>
+<li>8fba59d6c2 тест (дистанционно): прикачване по име на онлайн устройство, което е пропуснало кръга, е listing_incomplete (ЧЕРВЕНО, #14327 делта преглед L-f)</li>
+<li>0557590d8b refactor(thread): един sendBookFor до sendAddressBook предава на резолвера книгата на това устройство за адресна част; инструменти, създавайте и намирайте, пускайте техните копия (#14305 преглед L4 от #14328)</li>
+<li>7351e983b6 fix(remote): пътят на roster-miss използва повторно списъка, който е прочел, така че чете списъка веднъж (#14327 делта преглед L-a)</li>
+<li>45c25a1d8e тест (дистанционно): адресът на устройство с име в списъка прочита списъка веднъж (ЧЕРВЕНО, #14327 делта преглед L-a)</li>
+<li>ae55079bdb fix(thread): грациозно затваряне на нишка на друго устройство се източва най-много 35 s; wait_ms се нуждае от грациозен (#14324 преглед)</li>
+<li>8f37ff3fed docs(thread): обвийте адресния параграф на omo-thread.md до ширината на файла (#14322 делта преглед N2)</li>
+<li>43620d85e2 test(thread): един SDK обект събужда сесия, започнала след по-ранното му изпращане (#14322 делта преглед N1)</li>
+<li>caee0befe5 fix(remote): устройство с име в списъка чете офлайн във всеки отговор, както го показва sessions.list (#14327 делта преглед L-b)</li>
+<li>06c3d7c07d тест (дистанционен): появилият се ред на устройство с име в списъка е офлайн, тъй като sessions.list го показва, докато ядрото го разрешава онлайн (ЧЕРВЕНО, #14327 делта преглед L-b)</li>
+<li>13c6919d9d fix(thread): адресният модул отговаря device_offline за това, което редовете на офлайн устройство в ръка не разрешават и никога не го изследва; ядро експортира устройствоОфлайн (#14305 преглед M2 от #14328)</li>
+<li>b3079f3359 refactor(remote): редът на разрешеното устройство идва от списъка или устройството с име в списъка, няма недостъпен резервен вариант (#14327 делта преглед L-c)</li>
+<li>3409b9e3ea Връщане на &quot;тест(нишка): SDK без дистанционно изпращане до идентификатор, който магазинът не притежава, изброява хоста веднъж (ЧЕРВЕНО, #14322 преглед L5)&quot;</li>
+<li>ea62ff8e94 Връщане на &quot;perf(thread): изпращане без дистанционно SDK изброява хоста веднъж: шлюзът чете изгледа, върху който изпращането е разрешено (#14322 преглед L5)&quot;</li>
+<li>98b6a02d82 скучна работа (дистанционно): пуснете коментара на документа Етап, оставен в sessions.ts (#14327 делта преглед L-e)</li>
+<li>003cbb7829 test(thread): &lt;offline device&gt;/&lt;thread&gt; решава само от редове в ръка, иначе device_offline без нищо изпратено (RED, #14305 преглед M2 от #14328)</li>
+<li>105b8b9988 fix(thread): идентификатор на нишка, квалифициран за устройство, предава списъка и списъка, който вече е прочетен в закачения запитване; той препрочита само за второто преминаване #14280 (#14305 преглед M1 на #14328)</li>
+<li>7e03e4fe6f test(thread): &lt;device&gt;/&lt;thread id&gt; чете списъка на това устройство веднъж (плюс #14280 повторно четене при пропуск) и списъка веднъж (RED, #14305 преглед M1 от #14328)</li>
+<li>2365febec8 fix(thread): адресният модул проверява квалифицирано за устройство попадение само спрямо книгата на това устройство и чете кръга за целия акаунт само когато устройството пропусне част, която не е идентификатор (#14305 преглед H1 от #14328)</li>
+<li>e675de1e12 test(thread): квалифициран за устройство адрес, на който устройството отговаря, не чете списък за целия акаунт; пропуск го чете само веднъж за част без идентификатор (ЧЕРВЕНО, #14305 преглед H1 от #14328)</li>
+<li>e729765168 test(thread): graceful-close QA отчита затваряне, което отговаря, преди да се огради (#14313)</li>
+<li>f4c416d3a0 docs(changes): #14327 имена на фрагменти се прикачват под правилото за id-shape</li>
+<li>7ed76e06d4 fix(remote): sessions.resolve, членовете на сесията и прикачените файлове прекарват един краен срок в списъка, списъка и члена (#14327 преглед L1)</li>
+<li>10bfaa774e fix(native): възстановяване на запетаята, отпаднала редакцията на използването (#14322 преглед L1)</li>
+<li>1927b513ca docs(changes): #14322 фрагмент наименува промяната scope_denied и операциите за локално първо свързване</li>
+<li>7a302a832c docs(thread): препратката към нишката omo съвпада с кода: изпращане до друго устройство, host_unavailable за операциите на свързване, изход 1 за шлюз не се поддържа, без себе си (#14322 преглед M2, L1)</li>
+<li>ae70c6943b fix(native): използването на нишката omo вече не предлага self, което никога не се решава за cli:&lt;uid&gt; повикващ (#14322 преглед L1)</li>
+<li>7b14152e62 test(thread): тестът session_on_other_device потвърждава подробности, а не текст на съобщение (#14322 преглед L6)</li>
+<li>372ab20d96 style(thread): пуснете празния ред премахването на resolveStoredSession, оставен във internals.ts (#14322 преглед L3)</li>
+<li>71fd48e112 chore(thread): премахване на излишния id_prefix на изпращането на SDK: true, резолверът по подразбиране (#14322 преглед L4)</li>
+<li>0a1fb1001d perf(thread): изпращане без дистанционно SDK изброява хоста веднъж: шлюзът чете изгледа, върху който е разрешено изпращането (#14322 преглед L5)</li>
+<li>dd8f9503b1 test(thread): QA на живо с грациозно затваряне на натоварена сесия на демон и натоварен терминал (#14313)</li>
+<li>9319105c0f тест (нишка): SDK без дистанционно изпращане до идентификатор, който магазинът не притежава, изброява хоста веднъж (ЧЕРВЕН, #14322 преглед L5)</li>
+<li>f3714f13a3 тест (нишка): изпращане на SDK до име, което само друго работно пространство притежава, е scope_denied, освен ако all_scope (#14322 преглед M1)</li>
+<li>1fd262161a revert(thread): книгата за изпращане на SDK чете всяко работно пространство отново, както правят thread_send и locate; резолверът оценява обхвата (#14322 преглед M1)</li>
+<li>bff7f45c76 fix(thread): SDK операциите само за магазин се решават първо на това устройство и се консултирайте с акаунта само на локален not_found (#14322 преглед H1)</li>
+<li>b5ed975f9b test(thread): име локална сесия и споделяне на нишка на друго устройство се свързва и отчита локално (RED, #14322 преглед H1)</li>
+<li>702ec1904e документи (промени): фрагмент за #14328</li>
+<li>3a80e4d5da тест (дистанционно): решение, квалифицирано от устройство, изпълнява списъка под това, което е останало от един краен срок на обаждащия се (ЧЕРВЕНО, #14327 преглед L1)</li>
+<li>01a06814de docs(remote): коментарът на предиката на id-shape назовава основното правило idShaped, а не on-device.ts (#14327 преглед L3)</li>
+<li>ffa2f7c26b fix(remote): прикачването изпраща част от сесията към своето устройство само когато е с форма на id или ключ в списъка (#14327 преглед L7)</li>
+<li>7ccf87de88 тест (дистанционно): прикачването отказва част от сесията, която няма форма на идентификатор и няма включен ключ, като устройството никога не е прикачено (ЧЕРВЕНО, #14327 преглед L7)</li>
+<li>58d07f29b1 fix(remote): listing_incomplete на псевдоним назовава поискания адрес, а не ID на голото устройство (#14327 преглед L5)</li>
+<li>03a992b63d refactor(remote): разрешеното устройство винаги носи своя ред; членският клон, който е отказал липсващ ред, отива (#14327 преглед L4)</li>
+<li>961ce324a8 fix(remote): устройство с име в списъка, което списъкът пропуска, се разрешава отново с точния си идентификатор (#14327 преглед M2)</li>
+<li>fab4246dea тест (дистанционно): устройство, което списъкът пропуска, но имената в списъка се разрешават по точния му идентификатор (RED, #14327 преглед M2)</li>
+<li>08ff97d2da fix(remote): пропуснато устройство запазва details.id, устройството на ядрото и кандидатите, добавени до него (#14327 преглед M3)</li>
+<li>d342d1a74d тест (дистанционно): пропуснато устройство запазва details.id до устройство и кандидати (ЧЕРВЕНО, #14327 преглед M3)</li>
+<li>59e5a1ba57 fix(remote): квалифициран за устройство адрес, на който два реда отговарят, отново е ambiguous_target (#14327 преглед M1)</li>
+<li>e905dff2cb тест (дистанционно): два реда, отговарящи на квалифициран от устройство адрес, са ambiguous_target (ЧЕРВЕНО, #14327 преглед M1)</li>
+<li>cc4edefbe2 fix(thread): задържан кормил, чието повторно изпращане е отказано turn_conflict, урежда получаването си (#14320 преглед)</li>
+<li>148818e5c9 fix(thread): модулът за адрес разрешава част от устройство от списъка и част от нишка с форма на идентификатор от това едно устройство, в един кръг на състоянието на резолюция (#12709, #14305)</li>
+<li>45c304de91 fix(thread): модулът за адрес разрешава ред от списък, който не публикува идентификатор на нишка чрез своя ключ за списък, на своето устройство и голи (#14305)</li>
+<li>e47698a286 test(thread): id, квалифициран за устройство, чете само това устройство; ред без идентификатор на нишка се разрешава чрез неговия ключ за списък (ЧЕРВЕНО, #12709, #14305)</li>
+<li>8b415ce890 refactor(thread): изтриване на replyOnDevice; последният му повикващ вече се разрешава чрез pin на resolveAddress, чиято таблица (resolve-refusals.test.ts и reply-device.test.ts) съдържа всеки случай, който е имал; нито един тест не го е извикал директно (#14305)</li>
+<li>36e7cdca04 стил (нишка): bun fmt (#14305)</li>
+<li>987052c416 feat(thread): намерете, изпратете и създайте ръка на резолвера на книгата на това устройство по адресна част вместо премахване тук/ (#14305 преглед M2)</li>
+<li>ec0eea8f32 fix(thread): адресният модул пита книгата на това устройство за частта на нишката, след като частта на устройството наименува това устройство (ResolveContext.localFor, #14305 преглед M2)</li>
+<li>cb85246930 test(thread): &lt;this device&gt;/&lt;thread&gt; пита книгата на това устройство за частта на нишката (RED, #14305 преглед M2)</li>
+<li>1a14df0d89 test(thread): приспособлението за две устройства дава на това устройство собствен шестнадесетичен идентификатор, така че тук и идентификаторът се тестват отделно (#14305 преглед M2)</li>
+<li>c6ef0a75d8 fix(thread): модулът за адреси пита едното устройство за имена &lt;device&gt;/&lt;thread id&gt;, когато неговият списък не показва идентификатора, както го прави фиксираният отговор (#14305 преглед H1)</li>
+<li>d354dbea37 test(thread): &lt;device&gt;/&lt;thread id&gt; на друго устройство пита това устройство; таблица чрез resolveAddress и thread_read (RED, #14305 преглед H1)</li>
+<li>b8ec49c654 feat(thread): модулът за адреси предава част от сесията, която не е посочена във формата на id, към своето устройство; основни експорти idShaped (#13748, #14305)</li>
+<li>97aa60e9e8 тест (нишка): пропуск, докато b е пропуснал рунда е host_unavailable именуване b, а не not_found (#14305, обръща избора на #14172)</li>
+<li>89bd5bc944 test(thread): брои всяко прочитане на списък на изпращане, също и през отдалечения client; отговорът вече чете акаунта веднъж (#14305)</li>
+<li>8d2416bdca feat(thread): непроверен отговор проверява единия притежател на своя подател в прочетения собствен акаунт на резолюцията (#14048, #14305)</li>
+<li>dddf25bad1 feat(thread): адресният модул отказва нишка от списък с две устройства, когато повикващият поиска уникален притежател (#14048, #14305)</li>
+<li>1459a407a6 feat(thread): имена на модули за адреси защо фиксираният отговор не може да каже (#14280 речник) и кой е отговорил на сонда (#14305)</li>
+<li>Само база 512f12bbce: PR #14285 (#14280 причини за отговор) обединени локално; изпуснат от повторното базиране на dev</li>
+<li>4996f91a7c feat(thread): thread_send и thread_handoff разрешават своята цел чрез resolveAddress (#14305)</li>
+<li>4d533dab06 feat(thread): thread_create разрешава съществуващи нишки и разклонителни източници чрез resolveAddress (#14305)</li>
+<li>da51d9cb01 test(thread): thread_send, thread_handoff и thread_create вземат &lt;устройство&gt;/&lt;нишка&gt; (ЧЕРВЕНО, #14305)</li>
+<li>само база c87fcbc4ed: освобождаване на влак 4 (#14284) се слива локално, така че tools.ts носи #14263; изпуснат от повторното базиране на dev</li>
+<li>7b5ea02f79 fix(thread): SDK изпращане чете файловете на сесията от обхвата на повикващия, както прави thread_send на агента (#14322)</li>
+<li>e1726af1d8 документи (промени): фрагмент за #14327</li>
+<li>125cf34ee2 fix(remote): онлайн устройство на притежател на псевдоним, което е пропуснало кръглите отговори listing_incomplete (#14305)</li>
+<li>c1c4ef4ced test(thread): задържан кормил, чието повторно изпращане е отказано turn_conflict урежда получаването си (RED, #14320 преглед)</li>
+<li>0b63d251fb тест (дистанционно): притежател на псевдоним на онлайн устройство, което е пропуснало рунда, е listing_incomplete, а не device_offline (ЧЕРВЕНО, #14305)</li>
+<li>7f5431d137 fix(remote): резервният отказ на устройството не именува въведен текст, така че sessions.resolve проверки на типа (#14305)</li>
+<li>68eff9f87f fix(remote): прикачването разрешава своята част от устройството чрез резолвера на ядрото (#14305)</li>
+<li>c9aa59fd58 тест (дистанционно): прикачването разрешава своята част от устройството по име във всеки случай, not_found{device} в противен случай (ЧЕРВЕНО, #14305)</li>
+<li>72997a9377 refactor(remote): псевдонимите анализират манипулатор веднъж чрез споделения анализатор; sessionOf отива (#14305)</li>
+<li>329937eb4b корекция (дистанционно): непосочено преминаване само за части от сесия с форма на id; listing_incomplete от устройството на ядрото Listing (#14305)</li>
+<li>e740053e4e тест (дистанционно): само част от сесията с форма на id преминава непосочена към своето устройство; пропуск на непълно устройство е listing_incomplete (ЧЕРВЕНО, #14305)</li>
+<li>c5e9006da4 refactor(remote): членовете на сесията разрешават манипулации чрез адресния модул, въведен отказ за имена (#14305)</li>
+<li>af40602ed9 refactor(remote): sessions.resolve анализира и разрешава устройства чрез адресния модул (#14305)</li>
+<li>112dd1ae6b тест (дистанционно): неразрешима част от сесията е въведен отказ, никога преминаване през устройство (ЧЕРВЕНО, #14305)</li>
+<li>f2450b6d11 тест (дистанционно): префикс на устройството, име на NFKC, тук част и пропуски в listing_incomplete (ЧЕРВЕНО, #14305)</li>
+<li>0bb0d1a7c7 fix(thread): изпращането на SDK се решава чрез адресния модул със или без отдалечена повърхност (#14322)</li>
+<li>3aaef55c13 тест (нишка): изпращане на SDK без отдалечена повърхност разрешава тук/&lt;id&gt; и &lt;устройство&gt;/&lt;id&gt; през адресния модул (RED, #14322)</li>
+<li>81581c1c69 документи (промени): фрагмент за #14326</li>
+<li>cd352e4584 fix(thread): отказано изпращане на различни устройства turn_conflict изпраща повторно като последващо действие; заета цел никога не е „неподдържана“ (#14320)</li>
+<li>18c86ed846 test(thread): отказан turn_conflict при изпращане между устройства (RED, #14320)</li>
+<li>0cabf948e2 test(thread): последната изброена памет назовава само запомненото устройство, когато две устройства пропуснат рунда (#14318 делта преглед)</li>
+<li>d4a5fe77d1 документи (промени): фрагмент за #14322</li>
+<li>56829739a7 perf(thread): последната изброена памет се актуализира на място, а не се копира за резолюция (#14318 преглед L3)</li>
+<li>e50f9a3c5d fix(thread-address-core): тук без идентификатор на устройство е отказ, а не устройство, посочено тук (#14318 преглед L2)</li>
+<li>2de6296ef5 chore(thread-address-core): Node и Bun globals се провалят при проверката на типа на своите източници (#14318 преглед L1)</li>
+<li>4b55029971 test(thread): имената на приспособленията за две устройства, когато офлайн устройството е било видяно последно (#14318 преглед M4)</li>
+<li>ba77678d33 fix(remote): филтър за устройство се проверява отново по точен идентификатор, така че „тук“ не е намерено (#14318 преглед M1)</li>
+<li>0922b4d71d fix(remote): omo remote разрешава въведено устройство само когато е онлайн, от всяка форма (#14318 преглед H2)</li>
+<li>336f5fa4b9 feat(thread): thread_close { graceful } източва хода и отговаря на всяко непрочетено съобщение (#14313)</li>
+<li>39ac84267d refactor(thread): изтриване на resolveStoredSession, последният извикващ се премества в адресния модул (#14305)</li>
+<li>4b23044c34 feat(thread): нишката SDK разрешава всеки адрес чрез споделения модул (#14305)</li>
+<li>cc41f926b0 тест (нишка): SDK разрешава всяка адресна форма чрез споделения модул (RED, #14305)</li>
+<li>40bc9089bb документи (промени): фрагмент за #14321</li>
+<li>1514f3a7fa документи (промени): фрагмент за #14318</li>
+<li>77b461a6bf fix(thread): само онлайн флагът на повикващия решава дали офлайн устройство разрешава, от всеки формуляр (#14305)</li>
+<li>ff2d4566e6 style(thread): форматирайте теста за крака на работния плот</li>
+<li>fe2c5179cf Обединяване на клон за дистанционно проследяване 'origin/fix/14278-roster-wait-state-truncation' в fix/14308-local-listing-state</li>
+<li>93d376f3c4 fix(thread): списък с архивирани теми също отчита файловете, които е оставил непрочетени; отказът на непълно устройство вече не казва, че устройството не е отговорило (преглед #14304 M1, L1, L3; L2 подадено като #14315)</li>
+<li>fc57619930 fix(thread): find_session пропуска първичния по ключ, преминава през none на чужд dir и ограничава резервния (#14271 преглед)</li>
+<li>395b2894ce fix(thread): съобщение с грешка без съдържание никога не изобразява цялото съобщение с неговата неограничена грешка; носят пакети за разработчици (ревю #14283)</li>
+<li>68b2bf955d perf(thread): omo.js страната на locate и мързеливият резолвер остават в рамките на бюджета (#14305)</li>
+<li>a27789e5b2 perf(thread): accountDevices остава като omo.js; последният видян списък е на коша (#14305)</li>
+<li>eaf6231620 fix(thread): отказът за създаване именува първо схемата на двоичния файл, второто на магазина (#14228 кръг 4)</li>
+<li>a5341fd3fe fix(thread): ред на устройство носи last_seen_ms само когато услугата го наименува (#14305)</li>
+<li>a9611f9e57 chore(thread): запазва само използваните имена в адресните барели (#14305)</li>
+<li>9023c902f3 style(thread): форматирайте адресния модул (#14305)</li>
+<li>b09dfed503 feat(thread): обаждащите се разрешават устройства и адреси чрез адресния модул (#14305)</li>
+<li>a1c7b250ba refactor(remote): seams.ts анализира с граматиката на основния адрес (#14305)</li>
+<li>4d327a8101 feat(thread): контролна точка на адресния модул API (#14305)</li>
+<li>dbf33cb555 feat(thread): нишката client sidecar реекспортира resolveAddress (#14305)</li>
+<li>51b8873445 тест (нишка): притежател на настолно приложение отваря отново затворена CLI TUI сесия като CLI демон (#14270)</li>
+<li>fb70a0a565 скучна работа (промени): фрагмент за #14309</li>
+<li>c6cc5178d8 fix(thread): thread_list казва, когато двигател на това устройство не отговори, и запазва бележката за своите нишки (#14308)</li>
+<li>152e8dd915 fix(thread): един changelog фрагмент, наречен за PR; отказът за създаване казва, че нишката съществува (#14228 кръг 3)</li>
+<li>c9c4cfb4bc Заявка за изтегляне на сливане #14303 от code-yeongyu/fix/14300-windows-taskkill-bound</li>
+<li>e942aa16ab test(thread): една таблица с адресен модул и &lt;device&gt;/&lt;thread&gt; чрез контролните инструменти (RED, #14305)</li>
+<li>dd779393cc скучна работа (промени): фрагмент за #14307</li>
+<li>039e8efc29 feat(thread): редове от thread_list носят доставчика на работеща нишка, повторете изчакване като waiting_on (#14278)</li>
+<li>d7d356fac6 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/thread-liveness-typed-state</li>
+<li>fffcc30b3e скучна работа (промени): фрагмент за #14304</li>
+<li>86e0d09c28 fix(thread): премахване на последния остатък от изпуснатия клон на схемата SDK (#14228 преглед кръг 2)</li>
+<li>1eb9f9b48d fix(thread): thread_list отчита частични устройства и неактивните нишки, които е пропуснал (#14295)</li>
+<li>acc144bc2e fix(thread): преглед на кръг 2 - пуснете мъртвия клон SDK, почистете остатъците от сливането, подравнете changelog (#14228)</li>
+<li>030e18d0a8 fix(thread): име thread_create в неговата eval форма в target_closed next action (#14273)</li>
+<li>a397780f93 fix(thread): затваряне при поискване урежда приема на опашка, който е заместил (#14273)</li>
+<li>4e214d2bdd Обединете клона за дистанционно проследяване 'origin/dev' в fix/14271-find-session-route</li>
+<li>45d5ff158c fix(thread): резервната функция find_session преминава през липсата на отговори, пита основния веднъж и посочва защо е неуспешно (преглед #14271)</li>
+<li>d2a4011a9a chore(train): Задайте A regen в нишката влак 4 отгоре след dev 822bd92303 (v5.1.79)</li>
+<li>1a194b3816 Обединяване на dev 822bd92303 (издание v5.1.79) в поредица от нишки 4</li>
+<li>530d5007bd fix(thread): повторно отваряне на друго устройство проверява дадено име за конфликти (#14274)</li>
+<li>b2d347c310 документи (промени): фрагмент за #14292</li>
+<li>16442fa1bd стил: кок fmt (#14265 реда)</li>
+<li>1427a404d1 chore(train): Задайте A regen след корекцията на #14262 в горната част на нишката 4</li>
+<li>0a1f478a8c docs(changes): #14279's host_unavailable отговор във фрагмент от влак 4 на нишката (преглед L1)</li>
+<li>80cb5c602f Обединяване #14262 @03f24e7b95 (route_unlisted запазва причината си, когато find_session е отказана; влак 4 преглед H1) в нишка влак 4</li>
+<li>661f6142a9 fix(thread): поддържайте чакането на задържане въведено като вид DeliveryWait</li>
+<li>03f24e7b95 fix(thread): повторно запитване на паркиран ред, че find_session не може да отговори, запазва отказа route_unlisted (#14240, #14237)</li>
+<li>87ca154da0 Обединяване на dev (нишка влак 4 база abfb5be796) в fix/14240-parked-live-row-wake</li>
+<li>687f713c98 fix(thread): форматиране на обединените източници (fmt проверка)</li>
+<li>1274b936b7 промени (14285): опишете причините за отказ на отговор</li>
+<li>ac5518433b скучна работа (пакети): задаване на бюджета на omo.js към нишковия влак 4 горно измерване + 4 KiB</li>
+<li>c3ef1bb639 fix(thread): отговор на подател на друго устройство назовава защо не може да разреши; not_found само когато устройството отговори (#14280)</li>
+<li>a38e758afe docs(changes): сгънете фрагментите от 4 члена на нишката в 14284.md</li>
+<li>a8810d9cd7 chore(train): Задайте A regen в горната част на нишката 4 (dev abfb5be796)</li>
+<li>d4e215d2b6 Сливане origin/dev след кацане на влак 3 (omo#14248); запазва генерираните от разработчиците файлове (правило за членове на train-4)</li>
+<li>370df06ac2 Обединяване #14279 (host_unavailable наименува устройствата, които са отговорили (#14270)) в нишка влак 4</li>
+<li>441ed2d662 Обединяване #14265 (препращане на нишката client typebox в компилираното време за изпълнение, Поправки #14204) в нишка 4</li>
+<li>30fef8946f Обединяване #14264 (по-старият курсор отговаря на cursor_stale, поправки #14180) в нишка 4</li>
+<li>721643b7b4 Обединяване #14263 (обвързано устройство за изпращане на отговор-маршрут на нишка, прочетено от бюджета за повикване, Поправки #14226) във влак от нишки 4</li>
+<li>acea172939 Обединяване #14262 (изпращане до паркирана нишка в списъка на живо, пита отново притежателя и го събужда, Поправки #14240) във влак от нишки 4</li>
+<li>0c2b029251 Обединяване #14261 (отказ на thread_create нито с подкана, нито с нишка, Поправки #14050) в нишка 4</li>
+<li>aa89df6eef Обединяване #14254 (изтичането на прикачване на пул задържано четене взема часовника на порта (#14252)) във влак от нишки 4</li>
+<li>9feaea2164 Обединяване #14281 (тест (дистанционно): неутрален етикет на устройство за закрепване) в нишка 4</li>
+<li>e05caa1402 fix(thread): thread_read показва текст за грешка на доставчика вместо [] (#14278)</li>
+<li>57e70f712e Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/remote-tui-neutral-fixture-label</li>
+<li>1f4aa0783d fix(thread): повторното отваряне запазва името на нишката и прилага име, дадено при повторно отваряне (#14274)</li>
+<li>df5b237a09 скучна работа (промени): фрагмент за #14281</li>
+<li>70d3e049d9 тест (дистанционен): неутрален етикет на устройството за закрепване</li>
+<li>1750fac7f0 fix(thread): host_unavailable за идентификатор на незадържана сесия именува устройствата, които са отговорили (#14270)</li>
+<li>3ce9c69c30 fix(thread): намиране на файл на затворена нишка на който и да е двигател, изброен от устройството, когато основният предхожда find_session (#14271)</li>
+<li>7e8bb66404 fix(thread): a route_unlisted retry обявява доставката си веднъж и запазва своето маркиране (#14240 преглед L)</li>
+<li>11d3aa5e7a документи (промени): фрагмент за #14265</li>
+<li>d788725d2e fix(binary): inline typebox в нишката client sidecar, така че CLI да може да го зареди (#14204)</li>
+<li>782cddd4fa docs(changes): фрагментът на промяната за #14264 (#14180)</li>
+<li>bc840d3b8d docs(changes): фрагментът на промяната за #14263 (#14226)</li>
+<li>ee3e6e6631 docs(changes): фрагментът за промяна за #14262 (#14240)</li>
+<li>6b1e23fc08 документи (промени): фрагментът на промяната за #14261 (#14050)</li>
+<li>3abe6eef08 fix(thread): по-стар входен курсор отговаря cursor_stale; подсказката CLI наименува по-стари съобщения (#14180)</li>
+<li>2a6081fce4 fix(thread): обвързаното устройство за маршрутизиране на отговор на thread_send, прочетено от бюджета за повикване (#14226)</li>
+<li>7ee82346a0 fix(thread): изпращане до жива изброена нишка, нейният паркиран хост пита повторно притежателя и го събужда (#14240)</li>
+<li>c9d2531d61 fix(thread): отказ на празна подкана thread_create, която отваря празна нишка без име (#14050)</li>
+<li>b0475d7e49 fix(update): приемане на завършени директории на версията, спиране на жив инсталатор, премахване на остатъците, регенериране на обвивката (#12022)</li>
+<li>61fe785b4e тест (omo-native): няма времеви изчаквания за всеки тест във вградения двоичен тест (тресчотка за влакна)</li>
+<li>6a2ac890f6 документи (промени): добавете #14256 фрагмент</li>
+<li>9baf96c592 fix(thread): приемете gateway_schema_too_new отказ на разработчиците; разширете го до първата подкана на thread_create и CLI SDK (#13927)</li>
+<li>87f6974991 fix(update): актуализиране на оформлението на стартера на omo-версии на PATH (#12022)</li>
+<li>d88ea391cf test(omo-native): създава вградения двоичен файл точно както прави атестацията на сесията на g13 (#14253)</li>
+<li>e7d344cbbe документи (промени): фрагмент за #14255</li>
+<li>84effb77f9 fix(omo-native): прехвърляне на session-of-pid към двигателя непроменен; вграден двоичен тест и предпазител на двигателя (#14253)</li>
+<li>19c47579ee test(thread): изтичането на задържаното четене на пула за прикачване отнема часовника на порта; 10-минутната граница е тествана (#14252)</li>
+<li>461c5eb37b Сгънете LOW за преглед (#14235) във въведения клон за отказ на схема</li>
+<li>ca3f177bf9 Сливане origin/dev след изрязването на 5.1.78: запазване на отказа на въведената схема чрез рефактора thread_create</li>
+<li>98e43971ff fix(thread): преглед на LOWs на въведения отказ на схема - документи, коментари и директен ред SDK (#14228)</li>
+<li>6f3cc6687d fix(thread): повърхността на CLI картографира твърде нова схема на магазин, въведена също (#13927)</li>
+<li>bf7d86b082 fix(thread): схема на магазина, по-нова от този двоичен файл, отказва въвеждане, а не вътрешна_грешка (#13927)</li>
+<li>8a33a8cc12 Сливане origin/dev (630a673483) в клона; регенерирайте пакети веднъж</li>
+<li>50bd9de79a скучна работа (изграждане): регенериране на пакети след сливане на dev</li>
+<li>c68a49838b Обединяване на dev в rt/13972-inbound-nextaction</li>
+<li>dd39f65d83 chore(build): регенериране на пакети след сливане на dev</li>
+<li>cfc010c259 chore(build): регенериране на пакети след сливане на dev</li>
+<li>3923bec08b Обединяване на клон за дистанционно проследяване 'origin/dev' в oms/13994</li>
+<li>468731137a Обединяване на клон за дистанционно проследяване 'origin/dev' в oms/13975</li>
+<li>705e90609a chore(bundles): регенерирайте omo.js на #13972 aea22da461 с входящите следващи действия на този PR</li>
+<li>96908fd5d8 Обединяване на клон 'rt/13942-nextaction' в rt/13972-inbound-nextaction</li>
+<li>ff9df399bb docs(changes): именувайте фрагмента за #13994, присвоения номер GitHub</li>
+<li>b4f841607a fix(thread): следващи действия на конектора за binding_inactive и неподдържан входящ</li>
+<li>19e4ad0395 Обединете origin/dev в rt/local-engine-msg</li>
+<li>aa853d5d5e fix(remote): именувайте двигателя на това устройство за всяка повреда на локално прикачване, а не само за липсваща</li>
+<li>e65136461f fix(remote): наименувайте двигателя на това устройство, а не услугата на устройството, когато нито един локален двигател не отговаря на следване или прикачване</li>
+<li>9ec48be09a fix(rpc): анулирана навигация/редактиране на разширение също не се прилага (#13940 преглед L1)</li>
+<li>001ed063d5 fix(rpc): неприлага се само резултат „отказано“; резултатите от успеха на двигателя остават обслужвани (#13940 преглед M1)</li>
+<li>7b57b6d4cf fix(rpc): отговор с неприложен резултат не се обслужва локално (unload_session е различна, #13940 преглед)</li>
+<li>a5ad485347 fix(rpc): таблицата за паритет показва неприложен резултат на отговор (unload_session отказан, #13895 преглед)</li>
+<li>9cb68fcc1d документи (промени): #13895 фрагмент посочва само числата, които таблицата за паритет показва (113 от 128, 15 изключени, 36 небезопасни за сондиране редове)</li>
+<li>3a0d95b7f3 docs(changes): #13895 фрагмент дава измереното разделяне на сонди за безобидна форма (23 отказани, 13 без операция)</li>
+<li>f2872231ca docs(changes): #13895 фрагмент посочва точно какво е измерено (113 от 128; 15 connection_local изключени; 36 в безвредна форма)</li>
+<li>0e226a1c6b Обединяване на клон 'dev' в rpc-relay-parity-measured</li>
+<li>e1786637b5 документи (промени): фрагмент за #13895</li>
+<li>ac13d3cd33 Обединяване на клон 'dev' в rpc-relay-parity-measured</li>
+<li>42aaa91280 test(rpc): измерен паритет локално срещу реле за всеки RPC метод на двигателя (#13478)</li>
+<li>b4fe844da5 fix(service-auth): запазване на discardedOf module-private (knip: неизползван експорт)</li>
+<li>8be0c2da91 документи (промени): #13640 фрагмент следва защитената миграция</li>
+<li>43ac5e5094 fix(service-auth): никога не позволявайте на файла със състоянието на Linux да замени друго влизане в системата за ключове (преглед #13640)</li>
+<li>c2c3c96672 fix(service-auth): сгънете #13642 преглед LOWs</li>
+<li>af4c05cb9e скучна работа (промени): фрагмент за #13642</li>
+<li>c95af80b53 fix(service-auth): всяко излизане оттегля щифта за синхронизиране на акаунта, от който излиза (#12308, #12384, #12383)</li>
+<li>ceb42baa9d документи (промени): фрагмент за #13640</li>
+<li>5e6cf60e49 fix(service-auth): запазване на влизането в Linux в частен държавен файл, когато не съществува Secret Service</li>
+<li>94d2eadbcb docs(changelog): запис на Kibitzer tool_result корекция на висене</li>
+<li>4b17f5e408 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/13074-kibitzer-hook-never-blocks</li>
+<li>7c075f26f0 Обединяване на клон за дистанционно проследяване 'origin/dev' в fix/13074-kibitzer-hook-never-blocks</li>
+<li>a0b8b79abe fix(memory): куката Kibitzer tool_result започва извикване на доставка, без да я изчаква (#13074)</li>
+<li>5f45c8f713 тест (памет): доставка за извикване на Kibitzer, която никога не се установява, не трябва да задържа куката PostToolUse (#13074)</li>
+<li>4d5d721cd6 добавя changelog фрагмент за #11624</li>
+<li>558ba29e11 сливане origin/dev в fix/11621-infra-retry-in-memory-journal</li>
+<li>923105d30e test(dag): задържане на хранилището в паметта към договора за хранилище на файлове</li>
+<li>a335412bb8 test(dag): регистрирайте случаите на инфра-повторен опит в паметта</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.81</code> · 2026-11-21 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.81">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.82"> <span class="k">← Следваща</span> <span class="t">v5.1.82</span> </a> <a href="/releases/oh-my-openagent/5.1.79"> <span class="k">Предишен →</span> <span class="t">v5.1.79</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.81" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">На тази страница</summary> <nav> <a href="#" class="lv3">Променен</a><a href="#" class="lv3">Поправено</a><a href="#" class="lv3">Добавено</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81" aria-current="true"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/bg/releases/oh-my-openagent" class="mono rail-all"> Вижте всички 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

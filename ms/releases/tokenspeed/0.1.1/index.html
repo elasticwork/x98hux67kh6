@@ -1,0 +1,836 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.1 — STAGS NextStack</title><meta name="description" content="Docker: lightseekorg/tokenspeed:0.1.1 (linux/amd64, linux/arm64)."><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/tokenspeed/0.1.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.1 — STAGS NextStack"><meta property="og:description" content="Docker: lightseekorg/tokenspeed:0.1.1 (linux/amd64, linux/arm64)."><meta property="og:url" content="https://www.stags.cn/ms/releases/tokenspeed/0.1.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/tokenspeed/0.1.1/#article","headline":"tokenspeed v0.1.1 release notes","datePublished":"2026-10-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.1/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/tokenspeed">tokenspeed</a> </nav> <h1 class="detail-title"> <span class="p">tokenspeed</span> v0.1.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>9045 perkataan · 42 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--patch">te</span> <span><span class="k">Diterbitkan</span>Oct 6, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span class="k">Sumber</span>lightseekorg/tokenspeed </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tokenspeed/0.1.1/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/tokenspeed/0.1.1/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>tokenspeed v0.1.1</h1>
+<p>Versi komponen dwimingguan
+| Pakej | Versi |
+| --- | --- |
+| tokenspeed-mla | <a href="https://pypi.org/project/tokenspeed-mla/0.2.16/">0.2.16</a> |
+| tokenspeed-scheduler | <a href="https://pypi.org/project/tokenspeed-scheduler/0.1.25/">0.1.25</a> |
+| tokenspeed-kernel-amd | <a href="https://pypi.org/project/tokenspeed-kernel-amd/0.1.4/">0.1.4</a> |
+| tokenspeed-kernel | <a href="https://pypi.org/project/tokenspeed-kernel/0.1.4/">0.1.4</a> |
+| tokenspeed | <a href="https://pypi.org/project/tokenspeed/0.1.1/">0.1.1</a> |
+Docker: <a href="https://hub.docker.com/r/lightseekorg/tokenspeed/tags?name=0.1.1">lightseekorg/tokenspeed:0.1.1</a> (linux/amd64, linux/arm64).
+Indeks pip stabil: <a href="https://lightseek.org/whl/cu129/">cu129</a>, <a href="https://lightseek.org/whl/cu130/">cu130</a>, <a href="https://lightseek.org/whl/rocm7.2/">rocm7.2</a>.</p>
+<ul>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-v0.1.4">tokenspeed-kernel-amd-v0.1.4</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-v0.1.1">tokenspeed-v0.1.1</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-cu129">tokenspeed-kernel-v0.1.4-cu129</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-cu130">tokenspeed-kernel-v0.1.4-cu130</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-rocm72">tokenspeed-kernel-v0.1.4-rocm72</a>
+Penerbitan dijalankan:</li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37412589581">release-tokenspeed-kernel-amd.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37413284083">release-tokenspeed-kernel.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37416762252">release-tokenspeed-kernel-rocm.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37417436996">release-pypi.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37417593750">publish-release-docker.yml</a></li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>betulkan: gunakan kedudukan global untuk perhatian siaran DP oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/786</li>
+<li>ci: tambah penyerahan tugas Slurm Pyxis manual oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/796</li>
+<li>ci: prefetch pemberat pusat pemeriksaan Inkling oleh @zhyncs dalam https://github.com/lightseekorg/tokenspeed/pull/799</li>
+<li>prestasi: sokong EAGLE3.1 untuk Deepseek EAGLE MLA / Kimi K2.7 Kod oleh @Dogacel dalam https://github.com/lightseekorg/tokenspeed/pull/795</li>
+<li>ci: tambah PR-aware Slurm pemilihan tugas oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/800</li>
+<li>ci: kemas kini penghantaran aliran kerja oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/802</li>
+<li>fix(ci): asingkan kerja Slurm daripada arahan fail Actions oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/803</li>
+<li>feat(profile): Pautkan VizTracer ke skop CPU Proton oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/740</li>
+<li>bina(deps): memerlukan tokenspeed-mooncake 0.3.12.post20260725 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/807</li>
+<li>fix(ci): lanjutkan tamat masa permulaan enjin Kimi oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/806</li>
+<li>fix(ci): pastikan ringkasan Slurm boleh dibaca oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/805</li>
+<li>fix(runtime): menyokong tangkapan DFlash incremental untuk Kimi oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/797</li>
+<li>fix(ci): kira semula port ujian untuk mengelakkan konflik port oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/808</li>
+<li>ci: tambah pilihan YAML Slurm dispatch oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/809</li>
+<li>fix(qwen3.5): benarkan MTP dikuantisasi oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/777</li>
+<li>fix(ci): lulus konfigurasi pemikiran melalui setiap permintaan oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/810</li>
+<li>betulkan(komunikasi): peruntukkan penimbal mem simetri amd rsag di luar mod inferens oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/794</li>
+<li>dokumen: gunakan URL imej README mutlak oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/813</li>
+<li>ujian(komunikasi): tambah ujian untuk alloc_symm helper oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/812</li>
+<li>fix(ci): batalkan ujian PR fork selepas dekat dengan @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/814</li>
+<li>fix(ci): sebutkan log pembatalan PR dengan selamat oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/815</li>
+<li>Kemas kini versi smg oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/816</li>
+<li>ci: dayakan binaan cache KV rata untuk tugas GPT-OSS oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/801</li>
+<li>fix(ci): langkau pemasangan apt jika pkg sudah dipasang oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/817</li>
+<li>betulkan(berbilang nod): mengeraskan pelaksanaan berbilang nod Qwen3.5 oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/780</li>
+<li>docs(kimi-k3): tambah resipi penggunaan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/821</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/823</li>
+<li>feat(kimi-k3): integrasikan sokongan Kimi K3 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/822</li>
+<li>Kemas kini pakej SMG oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/824</li>
+<li>perf(kernel): mengoptimumkan gluon gfx950 DSA top-k pilihan kernel oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/782</li>
+<li>tugas (firasat): betulkan konfigurasi berkod keras, betulkan dan daftar ujian unit oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/827</li>
+<li>perf(m3): elakkan penyegerakan D2H setiap lapisan dalam praisi MSA oleh @FlamingoPg dalam https://github.com/lightseekorg/tokenspeed/pull/819</li>
+<li>fix(kimi-k3): floor chunked_prefill_size kepada butiran halaman snapshot nyata oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/830</li>
+<li>ci: kemas kini pelari GPU lalai oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/832</li>
+<li>prestasi: prefetch pemuatan berat pendikit dan dayakannya secara lalai oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/833</li>
+<li>fix(ci): batalkan kerja Slurm dengan penghantaran dijalankan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/836</li>
+<li>fix(glm5.2): dsa dengan cache bf16 kv pada amd by @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/835</li>
+<li>perf(allreduce): hanya cross-nod allreduce gunakan nccl. oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/838</li>
+<li>feat(rl): versi berat setem pada respons penjanaan oleh @HJSang dalam https://github.com/lightseekorg/tokenspeed/pull/672</li>
+<li>fix(kimi-k3): lengkapkan Lamport AR satu tangkapan pada penghujung norma terpendam … oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/842</li>
+<li>refactor: pemilikan seq_lens bahagian belakang dan betulkan dsv3 oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/840</li>
+<li>[AMD] Tambahkan sokongan awal untuk penyahkod GFX1250 Gluon MHA yang disalurkan oleh @adityakankariya dalam https://github.com/lightseekorg/tokenspeed/pull/746</li>
+<li>perf(router): dayakan topk kunci yang dibungkus untuk nvidia oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/844</li>
+<li>fix(kimi3): betulkan AMD KDA safe gate oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/847</li>
+<li>perf(m3): dayakan graf CUDA praisi + pembersihan inti gelung draf EAGLE3 oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/837</li>
+<li>feat: jenga dua peringkat peruntukan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/804</li>
+<li>Kemas kini pakej SMG dan FlashKDA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/848</li>
+<li>perf(loader): langkau serpihan safetensors tanpa pemberat MTP oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/849</li>
+<li>ci(kimi-k3): tambahkan 8-GPU TP8/EP8 AIME26 eval dan 4k/1k tugas perf oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/843</li>
+<li>Asingkan saiz halaman logik dan kernel untuk Flat cache oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/851</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/855</li>
+<li>ci: tambahkan pembatalan larian aliran kerja oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/856</li>
+<li>refactor(kimi-k3): gantikan sidecar tokenspeed-situ dengan flashinfer asli SiTU MoE oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/852</li>
+<li>build(deps): kemas kini xgrammar kepada 0.2.3 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/859</li>
+<li>ci(b200v2): paksa apt untuk menggunakan IPv4 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/862</li>
+<li>fix(executor): pemanasan praisi max-chunk yang bersemangat — membetulkan OOM peningkatan flashinfer oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/863</li>
+<li>Kemas kini pin pakej SMG kepada post20260731 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/867</li>
+<li>bina: kemas kini tokenspeed-mla pergantungan FFI TVM oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/871</li>
+<li>bina: kemas kini FlashInfer kepada 0.6.16 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/869</li>
+<li>fix(flatkv): selesaikan kebuluran nyahkod dan ranap jadual halaman penggubal oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/850</li>
+<li>tugas (m3): penggubal M3 lalai untuk mendapat perhatian oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/875</li>
+<li>prestasi: tambahkan pemuatan cache DeepSeek V4 L2 KV dan pengoptimuman perf. oleh @SimonCqk dalam https://github.com/lightseekorg/tokenspeed/pull/620</li>
+<li>ci: kemas kini imej pelari Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/874</li>
+<li>[AMD] gunakan Gluon untuk penyahkod KDA oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/868</li>
+<li>prestasi: meningkatkan kebolehgunaan berbilang nod oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/873</li>
+<li>feat(pd): benarkan FlatKV Prefill/Decode dengan num_lcm_blocks yang berbeza oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/881</li>
+<li>feat(ci): strim kemajuan tugasan Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/882</li>
+<li>refactor(kernel): susun inti amd gluon berdasarkan generasi oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/880</li>
+<li>ci: tambah aliran kerja 2 peringkat oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/883</li>
+<li>feat: wire flashinfer autotuner oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/820</li>
+<li>fix(ci): jelaskan asal sasaran Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/886</li>
+<li>refactor(runtime): jadikan ForwardContext bebas tensor (pulihkan &quot;Jangan mengandungi Tensor&quot;)' oleh @rjzhb dalam https://github.com/lightseekorg/tokenspeed/pull/745</li>
+<li>fix(ci): pembersihan pekerja teragih terikat oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/887</li>
+<li>betulkan: semua-kurangkan pemasaan taktik autotala merentas peringkat oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/884</li>
+<li>Kembalikan &quot;refactor(runtime): buat ForwardContext tensor-free&quot; oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/890</li>
+<li>tugas: bersihkan pemanasan praisi max-chunk yang bersemangat oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/885</li>
+<li>kernel: alih keluar sokongan gfx942 buat masa ini oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/889</li>
+<li>Kemas kini versi tokenspeed-deepep oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/892</li>
+<li>Kemas kini CI oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/894</li>
+<li>Betulkan penghantaran CI oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/895</li>
+<li>Kemas kini CI oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/896</li>
+<li>feat(DeepEP): sokong fp8 deepep path oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/872</li>
+<li>ci: terus hantar pilihan YAML lengkap oleh @zhyncs dalam https://github.com/lightseekorg/tokenspeed/pull/898</li>
+<li>Kemas kini versi SMG oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/899</li>
+<li>perf(kimi-k3): sapu semula jadual taktik MoE untuk flashinfer 0.6.16, amaran pada jadual lapuk oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/902</li>
+<li>Kimi K3 menyokong berat dummy oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/906</li>
+<li>Alih keluar laluan cache Radix dan satukan pengendalian cache masa jalan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/864</li>
+<li>Bump tokenspeed-scheduler ke 0.1.4 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/903</li>
+<li>perf(comm): MNNVL menggabungkan all-reduce (satu pukulan + dua pukulan) untuk TP nod silang oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/860</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/908</li>
+<li>perf(kimi-k3): asingkan cache taktik mengikut versi cuDNN oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/907</li>
+<li>fix(k3): dapatkan pembungkusan halaman Kimi-K3 KDA daripada saiz pesawat MLA oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/909</li>
+<li>betulkan(pd): praisi pagar batalkan sebelum keluaran cache oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/912</li>
+<li>perf(fp8): memperkemas DeepEP menyahkod laluan panas oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/910</li>
+<li>feat(enjin): tambah mod ZMQ msgpack untuk pemanduan penjadual SMG terus oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/897</li>
+<li>feat(amd): tambahkan inti GFX1250 Gluon MLA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/877</li>
+<li>Kemas kini pin pakej SMG kepada post20260803 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/917</li>
+<li>feat(kernel): menyokong penyahkod Gluon MLA kumpulan kecil oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/793</li>
+<li>perf(multimodal): mengoptimumkan penyediaan Qwen3.5 M-RoPE oleh @yechank-nvidia dalam https://github.com/lightseekorg/tokenspeed/pull/608</li>
+<li>tugas (kimi-k3): berkhidmat pada GB200 -- pembungkusan LCM, terbitan lapisan, kda la… oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/876</li>
+<li>perf(kimi-k3): panaskan bentuk penanda aras 4k oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/921</li>
+<li>fix(ci): alihkan port PD 1p1d dari lalai Grafana Aloi oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/922</li>
+<li>bina(deps): memerlukan tokenspeed-mooncake 0.3.12.post20260803 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/920</li>
+<li>deps: bump kernel TRTLLM ke 1.3.0.post20260803 oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/870</li>
+<li>fix(ci): betulkan dir tidak kosong pada pembersihan dir kerja gb200 oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/916</li>
+<li>feat(perf): dayakan cache FA3 FP8 KV dan praisi FlashInfer GDN pada SM90 oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/911</li>
+<li>perf(kimi-k3): dayakan praisi fp8 untuk nope mla oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/923</li>
+<li>feat(dspark): Tambahkan sokongan DSpark oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/829</li>
+<li>Kemas kini(dokumen &amp; konfigurasi): Tambahkan Qwen3.8-max dalam resipi model dan kemas kini konfigurasi lalai oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/927</li>
+<li>refactor(cache): menyatukan semua kumpulan KV pada laluan pengalamatan LCM oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/930</li>
+<li>tugas(cache): mudahkan kumpulan cache oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/929</li>
+<li>fix(ci): kemas kini nama metrik ringkasan EvalScope oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/932</li>
+<li>fix(qwen3.5): sokong nisbah bukan pow2 dalam fused_qkvzba_split_reshape_cat_contiguous path oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/928</li>
+<li>betulkan(cache): migrasi resipi lengkap merentas model CI oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/934</li>
+<li>refactor: tulis semula kernel triton moe oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/914</li>
+<li>fix(ci): stabilkan metrik perf Kimi K3 oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/935</li>
+<li>fix(prefill cudagraph): get disable graph padding for prefill cudagraph by @nperrin-fr in https://github.com/lightseekorg/tokenspeed/pull/936</li>
+<li>fix(ci): stabilkan ujian agen GB200 oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/939</li>
+<li>feat(amd): praisi GFX950 Gluon KDA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/918</li>
+<li>Kemas kini pin pakej SMG ke post20260805 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/938</li>
+<li>perf(multimodal): panaskan pengekod sebelum saiz cache KV oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/933</li>
+<li>feat(qwen3.5): menyokong konfigurasi teks sahaja qwen3.5 oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/828</li>
+<li>fix(comm): get MNNVL buffer pada probe fabrik peruntukan sebenar oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/925</li>
+<li>perf(kimi-k3): penghantar cublas dispatch, berkumpul MoE-join reduce by @dongjiyingdjy in https://github.com/lightseekorg/tokenspeed/pull/926</li>
+<li>fix(mla): stabilkan kompilasi topeng penyahkod SM103 oleh @dishengbin dalam https://github.com/lightseekorg/tokenspeed/pull/941</li>
+<li>Bump versi tokenspeed-mla ke 0.2.3 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/942</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.3 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/943</li>
+<li>dokumen: tambah resipi qwen3.8-27B oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/945</li>
+<li>perf(moe): dayakan PDL dan gabungkan penghalaan softmax top-k oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/944</li>
+<li>Sumber tunggal spesifikasi cache Refactor/kv oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/949</li>
+<li>tugas: baiki lint oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/952</li>
+<li>dokumen: kemas kini tokenspeed-kernel-amd readme oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/951</li>
+<li>feat(amd): port gfx950 Gluon KDA kernels to gfx1250 by @Yu-Zhewen in https://github.com/lightseekorg/tokenspeed/pull/931</li>
+<li>fix(eagle3): kosongkan baris draf halaman jadual melepasi kumpulan semasa oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/955</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/956</li>
+<li>fix(k3): betulkan eagle3 untuk kimi k3 oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/958</li>
+<li>Tambahkan penyahkodan DeepSeek V4 DSpark dan lengkapkan sokongan main semula Flat KV oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/940</li>
+<li>prestasi(komunikasi): mengoptimumkan biji vanila amd rsag oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/937</li>
+<li>perf(multimodal): mengoptimumkan pengangkutan input SHM oleh @yechank-nvidia dalam https://github.com/lightseekorg/tokenspeed/pull/610</li>
+<li>perf(kernel): gabungkan penghalaan MoE kumpulan tunggal oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/954</li>
+<li>fix(kda): pangkas input graf praisi empuk oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/969</li>
+<li>feat(dspark): selesaikan pelaksanaan draf Kimi K3 oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/924</li>
+<li>fix(ci): pin quack-kernels 0.6.1 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/971</li>
+<li>tugas: tambah --disable-autotune pelayan bendera oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/972</li>
+<li>fix(msa): tentukan cLSE sebelum pengawal varlen dinamik digabungkan oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/970</li>
+<li>deps: bersihkan kebergantungan tokenspeed-kernel oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/967</li>
+<li>perf(kimi3): menggabungkan peringkat penyahkod MLA semantik oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/919</li>
+<li>feat(amd): tambah sokongan FP8 yang hilang untuk Gluon MHA dan MLA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/953</li>
+<li>tugas: pindahkan pekerja PD CI dari HTTP ke gRPC oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/963</li>
+<li>ci: lumpuhkan ujian PR b300 secara lalai oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/973</li>
+<li>feat(cache): satukan draf KV ke dalam kumpulan cache sasaran — satu pelan, … oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/974</li>
+<li>tugas: betulkan lint oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/975</li>
+<li>Tindakan/perhatian pembersihan kod mati oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/978</li>
+<li>tugas: lepaskan import expand_page_table yang tidak digunakan dalam mla.py oleh @towillwu dalam https://github.com/lightseekorg/tokenspeed/pull/985</li>
+<li>Betulkan regresi cache draf bersatu oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/979</li>
+<li>chore(comm): alih keluar hujung belakang all-reduce tersuai mati oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/991</li>
+<li>fix(mla): lumpuhkan rangkaian PDL praisi yang tidak selamat oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/990</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.4 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/993</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.4 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/994</li>
+<li>perf: Optimumkan unjuran input Kimi K3 MoE dan penyahkod token rendah oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/878</li>
+<li>ci: pasangkan obor pada pelari mi355 ci oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/989</li>
+<li>feat(K3): Sokong K3 On H200 oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/995</li>
+<li>refactor(inkling): keadaan sconv cincin dengan kegigihan dalam kernel dan pusat pemeriksaan spekulatif yang diterbitkan oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/996</li>
+<li>fix(kernel): tambahkan tunggu PDL yang hilang pada kernel kuantum tali MLA oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1000</li>
+<li>fix(ci): gunakan CUTLASS untuk draf GB200 MoE oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1003</li>
+<li>betulkan isu PDL dalam kernel MLA FP16 oleh @dishengbin dalam https://github.com/lightseekorg/tokenspeed/pull/1005</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.5 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1006</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.5 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1007</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1009</li>
+<li>fix(ci): muatkan set data EvalScope daripada Hugging Face oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1010</li>
+<li>chore(mla): mengisytiharkan kumpulan cache penuh_perhatian semasa pembinaan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1008</li>
+<li>ujian(kernel): alihkan ujian unit AMD di bawah tokenspeed-kernel oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1004</li>
+<li>fix(ci): gunakan ModelScope GPQA untuk PR fork oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1013</li>
+<li>perf(multimodal): mengoptimumkan pengangkutan ciri silang nod oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/999</li>
+<li>dokumen: jelaskan garis panduan import dan hak cipta oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1014</li>
+<li>feat(amd): tambahkan biji gfx1250 Gluon DSA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/964</li>
+<li>feat(cache): tambah cache L2 bersatu dan dekod penarikan balik oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1002</li>
+<li>betulkan(tatabahasa): bina bahagian belakang tatabahasa di bawah skip_tokenizer_init oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1028</li>
+<li>betulkan: longgokan teras pada moe untuk gpt-oss gfx1250 oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1027</li>
+<li>Bump TokenSpeed Scheduler ke 0.1.5 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1029</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.5 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1030</li>
+<li>Sematkan bahagian hadapan cuDNN untuk cache taktik FlashInfer oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/1033</li>
+<li>pembersihan(amd): drop dead gfx950 mxfp4 menyahkod titik masuk dan laluan warp-GEMV oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1021</li>
+<li>perf(gfx950): berhenti menggunakan atom FP32 untuk gabungan SiTU MoE peringkat-2 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1019</li>
+<li>Pulihkan cache sambungan obor GB200 daripada kunci lapuk oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1035</li>
+<li>Betulkan perlumbaan pergantungan pita persediaan oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1042</li>
+<li>ci: langkau ujian GPU vendor yang tidak berkaitan berdasarkan fail yang diubah oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1039</li>
+<li>Tingkatkan masa jalan PyTorch kepada 2.13 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1044</li>
+<li>feat(inkling): pusat pemeriksaan sconov berhalaman untuk draf MTP + kernel sconov bersatu disatukan oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1040</li>
+<li>[ci][stability] Stabilkan pengawal prestasi Qwen3.5 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1043</li>
+<li>kernel: sokong mxfp4 moe pada corong oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1045</li>
+<li>perf(deepseek-v4): meluaskan pelancaran mampat jarang pada SM100 oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1026</li>
+<li>docs(qwen3.8): kemas kini laluan model oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1047</li>
+<li>docs(qwen3.8): kemas kini disampaikan nama model oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1049</li>
+<li>feat(cache): menyokong main semula awalan untuk DSpark pusat pemeriksaan yang sama oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1025</li>
+<li>docs(qwen3.8): kemas kini tajuk model oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1050</li>
+<li>feat(deepseek-v4): jalankan DeepSeek-V4-Flash pada Hopper (pengindeks SM90 FP8 + DSpark) oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1048</li>
+<li>fix(k3): pulihkan paparan cache DSpark pada arena bersatu oleh @jhinpan dalam https://github.com/lightseekorg/tokenspeed/pull/1012</li>
+<li>betulkan(kernel): jaga muatan cache Gluon MLA yang besar oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1054</li>
+<li>Kemas kini pin pakej tokenspeed-smg oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1055</li>
+<li>fix(k3): pelancaran attnres terlebih dahulu dan sertai oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1056</li>
+<li>perf(kernel): mempercepatkan perhatian GLM FP8 DSA oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1053</li>
+<li>perf(kernel): mempercepatkan pemarkahan GLM DSA oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1052</li>
+<li>refactor(penjadual): memudahkan penghantaran keadaan acara oleh @HarryWu99 dalam https://github.com/lightseekorg/tokenspeed/pull/1061</li>
+<li>gaya(penjadual): format semula empat fail dengan format clang oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1067</li>
+<li>chore(cudagraph): tangkap decode graf saiz kumpulan terbesar dahulu oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1065</li>
+<li>betulkan(masa jalan): aliran tambahan graf hangat sebelum ditangkap oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1069</li>
+<li>Bump TokenSpeed Scheduler ke 0.1.6 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1071</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.6 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1072</li>
+<li>perf(kernel): mempercepatkan pemarkahan GLM DSA pada gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1063</li>
+<li>perf(kimi3): menggabungkan unjuran norma MoE dan kolektif oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1038</li>
+<li>refactor(amd): belah gfx950 mxfp4 menyahkod kernel oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1020</li>
+<li>perf(amd): port gabungan MLA ke GFX1250 serta beberapa pengoptimuman lain oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1070</li>
+<li>perf(kernel): mempercepatkan perhatian GFX1250 FP8 DSA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1064</li>
+<li>perf(kimi3): menggabungkan unjuran dan kolektif AttnRes oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/959</li>
+<li>feat(runtime): berkongsi coretan kernel per-op melalui kolam ruang kerja oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1073</li>
+<li>feat(zmq): kedudukan selari data atas wayar msgpack oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1046</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.9.0.post20260813 / 0.4.14.post20260813 / 0.8.0.post20260813 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1074</li>
+<li>perf(deepseek-v4): menstabilkan kernel meja rata merentas geometri masa jalan oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1076</li>
+<li>feat(kimi-k3): menyokong pengumpulan token EP silang DP oleh @sjqgogogogo dalam https://github.com/lightseekorg/tokenspeed/pull/1060</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1078</li>
+<li>perf(kvcache): jadikan muat naik jadual julat zero_byte_ranges tidak disekat oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1085</li>
+<li>perf(kimi-k3): simpan kumpulan kecil nyahkod AMD pada satu aliran oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1084</li>
+<li>perf(dsa): fius pengurangan kepala pemarkahan-pertanyaan oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1082</li>
+<li>refactor(runtime): bahagikan bahagian belakang perhatian KDA kepada subkelas oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1087</li>
+<li>feat(ci): menyokong penghantaran Slurm berbilang nod oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1091</li>
+<li>betulkan(cli): peruntukkan port metrik get laluan tepat sebelum bertelur oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1090</li>
+<li>perf(kernel): belah gfx950 DSA menyahkod merentas baris KV oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1088</li>
+<li>perf(kimi3): fius graf AttnRes berkelompok pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1089</li>
+<li>refactor(mla): alih keluar cawangan vendor daripada MLA oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1092</li>
+<li>Kemas kini nama Qwen3.8-27B-FP8 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1093</li>
+<li>chore(ci): gunakan trtllm_moe untuk draf GB200 MoE oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1094</li>
+<li>fix(deepseek-v4): hormati dtype pusat pemeriksaan pakar yang dihalakan oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1095</li>
+<li>refactor(amd): belah gfx950 mxfp4 fused.py ke dalam fused/ subpackage oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1024</li>
+<li>perf(k3): latent moe multicast tail oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/957</li>
+<li>refactor(pd): menyatukan kontrak berhalaman-cache merentas model dan mod pemindahan oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1057</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.9.0.post20260814 / 0.4.14.post20260814 / 0.8.0.post20260814 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1098</li>
+<li>perf(amd): tune GFX1250 unjuran nyahkod MLA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1099</li>
+<li>prestasi (spesifikasi): MTP berbilang lapisan berlabuh sempadan oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1080</li>
+<li>perf(amd): menala kernel praisi GFX1250 DSA dan KDA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1101</li>
+<li>perf(kimi3): fius teras penyahkod KDA oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1086</li>
+<li>perf(kernel): tambahkan laluan penyahkod MoE gfx1250 MXFP4 oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1100</li>
+<li>Kemas kini tokenspeed-smg kepada 1.9.0.post20260815 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1103</li>
+<li>Bump TokenSpeed Scheduler ke 0.1.7 oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1104</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.7 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1105</li>
+<li>perf(k3): lipat unjuran ekor pendam ke dalam epilog pengurangan dan kumpulkan penimbal simetrinya oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1102</li>
+<li>betulkan(spesifikasi): kekalkan draf lokasi pratulis KV oleh @zhyncs dalam https://github.com/lightseekorg/tokenspeed/pull/1107</li>
+<li>ci(kimi-k3): muat semula MI35x perf baseline oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1109</li>
+<li>perf(kda): berikan setiap program penyahkod keseluruhan dimensi nilai oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1113</li>
+<li>prestasi: tambah Qwen3.5 GDN ReplaySSM oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1096</li>
+<li>perf(inkling): hapuskan setiap langkah elementwise/salin kernel pada laluan penyahkod oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1110</li>
+<li>refactor(pd): jelaskan pemilikan kontrak pemindahan cache oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1108</li>
+<li>betulkan(penjadual): utamakan penyerahan praisi berkelompok oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1112</li>
+<li>fix(hf): muatkan metadata daripada syot kilat yang diselesaikan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1114</li>
+<li>perf(v4): elakkan penyegerakan hos praisi oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1115</li>
+<li>refactor(cache): satu saluran paip bagi setiap keluarga model — lapisan, kumpulan, pek, ikat oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1117</li>
+<li>perf(kimi3): lipat pemuktamadkan KPM ke dalam ekor pendam multicast (+ ekstrak lapisan kom K3) oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1062</li>
+<li>perf(v4): elakkan penyegerakan bongkah praisi DSpark oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1116</li>
+<li>perf(amd): port split-K DSA menyahkod kepada gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1123</li>
+<li>perf(amd): port menggabungkan penyahkod KDA kepada gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1124</li>
+<li>fix(comm): berhenti memaksa laluan NVLS dan cuMem NCCL dimatikan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1127</li>
+<li>feat(quant): tambahkan sokongan pengkuantitian dalam talian fp8 mengikut blok oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1097</li>
+<li>ci(kimi-k3): bersenam DSpark di pintu AIME26 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1121</li>
+<li>deps: bump kernel TRTLLM ke 1.3.0.post20260817 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1126</li>
+<li>betulkan garis masa dp oleh @sjqgogogogo dalam https://github.com/lightseekorg/tokenspeed/pull/1122</li>
+<li>ci: sokong GB300 Slurm dispatch oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1130</li>
+<li>ci: jalankan Kimi K3 pada dua nod GB300 Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1131</li>
+<li>ci: kongsi GB300 Slurm dispatchers oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1148</li>
+<li>betulkan(sampel): import Diri daripada typing_extensions oleh @Awshesh12 dalam https://github.com/lightseekorg/tokenspeed/pull/1149</li>
+<li>ci: bertolak ansur dengan perakaunan Slurm yang ditangguhkan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1143</li>
+<li>ci(inkling): tukar Inkling CI daripada GSM8K kepada AIME25 oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1150</li>
+<li>Sokong nvidia/Kimi-K3-NVFP4: ModelOpt FP8_PB_WO perhatian + NVFP4 SiTU MoE oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1128</li>
+<li>perf(kda): majukan hos cu_seqlens ke pembungkus praisi CuteDSL oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1120</li>
+<li>perf(kimi3): elakkan salinan KDA QKV yang dibungkus oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1129</li>
+<li>ci: gunakan label pelari GB300 eksplisit oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1151</li>
+<li>perf(cache): sparsify dan belanjakan cache keadaan Kimi-K3 oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1147</li>
+<li>perf(kda): gunakan unjuran penyahkod berjalur oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1133</li>
+<li>feat(loader): tambah pemuat berat InstantTensor, ikut serta hanya oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1153</li>
+<li>ci: muatkan pemberat Kimi GB300 daripada RAID tempatan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1155</li>
+<li>perf(mla): bina pertanyaan FP8 dan tulis KV terpendam dalam satu pelancaran oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1136</li>
+<li>perf(kda): lipat RMSNorm berpagar ke dalam penyahkod megafuse NVIDIA oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1154</li>
+<li>ci: sahkan perubahan penghantar GB300 sebelum digabungkan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1158</li>
+<li>ci: batalkan larian utama GB300 yang lapuk oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1160</li>
+<li>ci: tambah GB300 dua nod AIME26 get untuk K3-NVFP4 dan K3-NVFP4+DSpark oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1159</li>
+<li>refactor(kda): tidak membenarkan Tiada hos melanjutkan panjang — naikkan dan bukannya sandaran senyap oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1161</li>
+<li>feat(kda): tayangan semula yang bersemangat komited untuk pengesahan sasaran spekulatif oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1156</li>
+<li>Bump TokenSpeed Scheduler ke 0.1.8 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1163</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.8 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1164</li>
+<li>Bump setuptools ke 83.0.0 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1166</li>
+<li>perf(k3): laluan menyahkod GEMV setiap bentuk oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1157</li>
+<li>betulkan(perhatian): elakkan limpahan alamat Triton oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1171</li>
+<li>tugas (graf): hantar enable_cudagraph_gc ke konteks tangkapan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1177</li>
+<li>Alih keluar CachePoolSpec.layer_group_ids; dapatkan kumpulan negeri daripada rancangan oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1178</li>
+<li>perf(k3): ll bf16 penghala GEMM oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1179</li>
+<li>perf(gfx950): gunakan keadaan berulang V-major untuk KDA oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1176</li>
+<li>perf(k3): halakan keseluruhan tetingkap pengesahan melalui top-k yang dibungkus oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1184</li>
+<li>perf(gemm): lanjutkan unjuran Kimi AttnRes kepada M4 oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1134</li>
+<li>betulkan(kernel): angkat penutup kepala setiap blok merge_state dengan jubin gridDim.y oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1185</li>
+<li>refactor(rl): keluarkan APIs pemindahan berat RL yang tidak digunakan, satukan pada satah kawalan tunggal oleh @HJSang dalam https://github.com/lightseekorg/tokenspeed/pull/1183</li>
+<li>betulkan(ujian kernel): langkau ujian penghantaran multitoken kimi3 yang ditala NVIDIA pada AMD oleh @HJSang dalam https://github.com/lightseekorg/tokenspeed/pull/1188</li>
+<li>perf(attn_res): kernel bercantum NVIDIA dalam talian-v2 + menggabungkan susunan semula beban dengan PDL oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1186</li>
+<li>ujian(attn_res): pariti PDL get pada Hopper+ oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1189</li>
+<li>ci: tambah manual K3 DSpark vision evals oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1165</li>
+<li>feat(m3): sokong M3 + DSpark oleh @yweng0828 dalam https://github.com/lightseekorg/tokenspeed/pull/1190</li>
+<li>perf(gfx1250): port strided KDA decode dan menggabungkan AttnRes oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1192</li>
+<li>perf(k3): tingkatkan penggunaan semula awalan keadaan berulang oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1173</li>
+<li>perf(kernel): saiz gfx1250 MoE menyahkod saiz jubin mengikut beban pakar oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1194</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.9.0.post20260821 / 0.4.14.post20260821 / 0.8.0.post20260821 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1195</li>
+<li>fix(kernel): Betulkan pemarkahan DSA dan tambahkan kernel cache standard GFX950 oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1196</li>
+<li>feat(moe): Jadual taktik flashinfer Kimi-K3 GB200 EP1/TP16 oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1191</li>
+<li>fix(runtime): sirikan pertanyaan beban serentak oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1197</li>
+<li>betulkan(kernel): kembali untuk pembungkusan MLA FP8 KV oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1199</li>
+<li>ci: cache roda jauh yang disahkan pada Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1202</li>
+<li>ci: alihkan penanda aras Kimi K3 ke MI350 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1203</li>
+<li>perf(metadata): menggabungkan lokasi tulis halaman dan perluasan jadual halaman oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1198</li>
+<li>perf(gemm): halakan unjuran penyahkod K3 yang tidak dihalakan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1200</li>
+<li>fix(runtime): buat memuatkan pertanyaan pembatalan-selamat oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1206</li>
+<li>betulkan(cli): lumpuhkan pemantauan beban smg secara lalai oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1205</li>
+<li>Bump TokenSpeed Scheduler ke 0.1.9 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1207</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.9 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1208</li>
+<li>feat(kimi-k3): sediakan draf DSpark (fc_norm + AttnRes tap) oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1031</li>
+<li>perf(kda): v-major nyahkod dan bahagikan megafusi pengesahan untuk NVIDIA oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1204</li>
+<li>tugas: keluarkan sisa binaan cache KV rata oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1212</li>
+<li>perf(metadata): menggabungkan metadata KDA pusingan spekulatif ke dalam satu pelancaran oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1209</li>
+<li>ujian: bangku penyahkod-proses agen kimi-k3 oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1187</li>
+<li>prestasi(masa jalan): tolak petikan muatkan penjadual oleh @slin1237 dalam https://github.com/lightseekorg/tokenspeed/pull/1210</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.9.0.post20260823 / 0.4.14.post20260823 / 0.8.0.post20260823 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1213</li>
+<li>perf(k3): lanjutkan gabungan latent-tail ke M64 dengan split collective oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1174</li>
+<li>prestasi(masa jalan): saluran paip ketulan praisi + pemfaktor semula kohesi gelung acara oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1214</li>
+<li>perf(kda): saiz komit berkumpulan dilancarkan daripada grid yang sebenarnya... oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1217</li>
+<li>perf(kda): luaskan blok pengesahan di mana grid tidak dapat mengisi mesin dengan @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1220</li>
+<li>perf(attn_res): keluarkan had token Blackwell 16K oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1219</li>
+<li>perf(amd): alihkan gfx1250 KDA praisi/nyahkod ke V-major oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1215</li>
+<li>feat(deepseek-v4): tambah sokongan AMD MI350 oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1201</li>
+<li>refactor(masa jalan): selesaikan pemisahan satah kawalan / satah data oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1224</li>
+<li>ci(k3): berikan Slurm aime26 gate belanjawan tetingkap konteksnya yang dibenarkan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1225</li>
+<li>perf(metadata): gosok ekor input empuk dalam satu pelancaran oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1218</li>
+<li>perf(gfx1250): langkau topeng sebab pada jubin praisi MLA yang boleh dilihat sepenuhnya oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1230</li>
+<li>perf(kimi3): menala unjuran terpendam kumpulan kecil oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1135</li>
+<li>feat(mla): berkhidmat kepada penggubal blok dari bahagian belakang MLA CuteDSL oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1222</li>
+<li>perf(comm): hantar MNNVL all-reduce pada trafik satu pukulan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1234</li>
+<li>refactor(cli): keluarkan bangku ts oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1236</li>
+<li>ujian(kimi-k3): Bangku simulasi pengasingan PD (pd_sim) oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1216</li>
+<li>dokumen: dokumen dasar maklumat PR awam oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1237</li>
+<li>tugas: lepaskan penggantian cache-dir masa import dalam kernel kilat rel_mha oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1241</li>
+<li>tugas(kimi-k3): gunakan TokenSpeed MLA untuk penggubal ejen oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1242</li>
+<li>ci: kurangkan masa untuk aliran kerja perf gpt-oss oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1247</li>
+<li>feat(amd): sediakan gfx950 SiTU praisi oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1137</li>
+<li>ci: cuba semula pemasangan apt dependency oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1248</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.0.post20260825 / 0.4.15.post20260825 / 0.9.0.post20260825 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1250</li>
+<li>Kemas kini tokenspeed-mooncake kepada 0.3.13.post20260825 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1252</li>
+<li>perf(kda): pakar gfx950 mengesahkan dan memainkan semula kernel oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1249</li>
+<li>feat(amd): tambah teras gfx950 A8W4 SiTU oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1138</li>
+<li>betulkan: bendera pdl masa jalan wayar ke semua kernel oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1238</li>
+<li>fix(kda): pilih kernel main semula berkumpulan pada NVIDIA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1253</li>
+<li>perf(gemm): lulus skala K-major asli ke GEMM skala blok FlashInfer FP8 oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1254</li>
+<li>dokumen: tambah resipi model Qwen3.8-Flash-Next oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1256</li>
+<li>doc: betulkan resipi qwen3.8-flash-next oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1258</li>
+<li>dokumen(glm-5.3-flash): tambah resipi model oleh @FlamingoPg dalam https://github.com/lightseekorg/tokenspeed/pull/1261</li>
+<li>Kemas kini pautan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1264</li>
+<li>Kemas kini model oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1265</li>
+<li>perf(masa jalan): pemberitahuan permintaan saluran paip oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1262</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1267</li>
+<li>fix(cache): sokong attention-DP untuk Kimi-K3 dengan mendapatkan pembungkusan MLA daripada saiz keadaan KDA oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1152</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.0.post20260827 / 0.4.16.post20260827 / 0.9.1.post20260827 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1268</li>
+<li>prestasi: tambah sokongan Qwen3.8-flash-next oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1257</li>
+<li>perf(comm): satu ruang kerja gabungan yang dikongsi bagi setiap kumpulan menyajikan pengurangan biasa oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1266</li>
+<li>perf(sampel): siasat NVLS untuk argmax yang diedarkan dan draf melalui… oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1269</li>
+<li>feat(dp): pin meminta kedudukan perhatian-DP melalui data_parallel_rank oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1245</li>
+<li>perf(glm5): guna semula pelan praisi DSA merentas lapisan pengindeks oleh @XucSh dalam https://github.com/lightseekorg/tokenspeed/pull/1240</li>
+<li>feat(moe): pilih gfx950 TP A8W4 SiTU oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1139</li>
+<li>perf(kimi-k3): pilih penghalaan SiTU mengikut fasa hadapan oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1263</li>
+<li>ci(amd): tambah simulator rocJITsu MI450 yang dihoskan oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1246</li>
+<li>perf(kimi-k3): tala kecil-M MoE nyahkod oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1140</li>
+<li>fix(kimi3): panaskan aliran tambahan KPM sebelum tangkapan graf oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1270</li>
+<li>perf(comm): tambahkan pengurangan langsung pengeluar dua peringkat oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1141</li>
+<li>feat(deepseek-v4): menyokong pengindeks fp4 dan ep pada amd oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1251</li>
+<li>perf(k3): pilih jubin moe berkumpulan mengikut laluan yang dijangkakan setiap pakar pada gfx950 oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1272</li>
+<li>fix(runtime): tolak sumber segera yang samar-samar oleh @ShiroKSH dalam https://github.com/lightseekorg/tokenspeed/pull/854</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1273</li>
+<li>refactor(enjin): satah kawalan pemegang peranti; penjadual tarik balik dan pemberian pusingan sama oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1239</li>
+<li>docs(glm-5.3): tambah resipi model oleh @FlamingoPg dalam https://github.com/lightseekorg/tokenspeed/pull/1275</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260828 / 0.4.16.post20260828 / 0.9.1.post20260828 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1274</li>
+<li>refactor(penjadual): tingkah laku PD utama pada peranan; Pembersihan keadaan PD dan perbendaharaan kata oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1279</li>
+<li>feat(kda): tambahkan gfx1250 gabungan pengesahan spekulatif dan kernel main semula berkumpulan oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1282</li>
+<li>fix(L2): menyokong cache L2 untuk qwen3.8-flash-next oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1278</li>
+<li>perf(comm): lanjutkan AttnRes bercantum melalui M16 oleh @panditsa dalam https://github.com/lightseekorg/tokenspeed/pull/1142</li>
+<li>feat(amd): sokong Gluon MLA untuk Kimi K3 EAGLE3 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1286</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260829 / 0.4.16.post20260829 / 0.9.1.post20260829 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1285</li>
+<li>ci(kimi-k3): tutup TP8/EP1 pada gfx950 dengan pencetus manual oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1283</li>
+<li>betulkan(masa jalan): langkau pemanasan tangkapan graf CUPTI pada AMD oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1287</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1288</li>
+<li>ci: betulkan cache tokenizer kimi k3 perf oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1289</li>
+<li>fix(moe): biarkan penghala top-k Kimi-K3 sigmoid menggunakan PDL oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1291</li>
+<li>perf(gemm): simpan GB300 pada skala blok FP8 major MN-major tanpa salinan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1290</li>
+<li>perf(dspark): unjurkan keseluruhan blok cadangan dalam satu GEMM oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1292</li>
+<li>ci: jalankan Kimi K3 vision evals setiap malam oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1280</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260830 / 0.4.16.post20260830 / 0.9.1.post20260830 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1293</li>
+<li>ci(amd): bump rocJITsu ke ROCm/rocm-systems@79f87b82 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1295</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.10 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1297</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.10 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1298</li>
+<li>feat(npu): sokong qwen3-0.6B pada pendakian oleh @chenhongluo dalam https://github.com/lightseekorg/tokenspeed/pull/1281</li>
+<li>perf(k3): tamatkan ekor MoE bercantum pada kelebihan keuntungannya, bukan kapasitinya oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1300</li>
+<li>Tingkatkan FlashInfer kepada 0.6.18 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1294</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.6 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1303</li>
+<li>Kemas kini kebergantungan pakej FFI dan CUDA TVM oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1304</li>
+<li>refactor(config): komposit AttnConfig — bekas seluruh model + spesifikasi komponen setiap mekanisme oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1296</li>
+<li>Kemas kini tokenspeed-deepgemm kepada 2.6.1.post20260827 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1307</li>
+<li>ci: kekalkan lalai Slurm pada GB300 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1308</li>
+<li>dokumen: Betulkan kata-kata dan tingkatkan pemformatan imej dalam README oleh @Inference1 dalam https://github.com/lightseekorg/tokenspeed/pull/1310</li>
+<li>ci: tambah aliran kerja B300 Kimi K3 DeepSWE oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1306</li>
+<li>ci(amd): bump rocJITsu ke ROCm/rocm-systems@2ab62717 dan tingkatkan tamat masa oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1309</li>
+<li>feat(moe): tambah sokongan gfx1250 MXFP4 SiTU oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1313</li>
+<li>ci: trust kod tokenizer Kimi K3 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1315</li>
+<li>refactor: kemas kini penamaan kernel perhatian oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1316</li>
+<li>betulkan(cli): jauhkan port ts-serve yang diperuntukkan secara automatik daripada julat fana oleh @HJSang dalam https://github.com/lightseekorg/tokenspeed/pull/1312</li>
+<li>feat(gemm): tambahkan bf16 bentuk linear padat ll bf16 gemm oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1276</li>
+<li>ci: laluan simulasi MI455 kepada pelari yang dihoskan sendiri oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1319</li>
+<li>perf(l2): kurangkan pemindahan cache Hos dan overhed penjadualan oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1325</li>
+<li>ci: jadikan kerja Kimi-K3 TP8/EP1 boleh dihantar oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1327</li>
+<li>perf(k3): nyahkod get, QA laluan GEMV dan FlashInfer 0.6.18 tala semula oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1318</li>
+<li>perf(k3): mengoptimumkan penjadualan ekor MoE terpendam dan dimuktamadkan oleh @chenht2022 dalam https://github.com/lightseekorg/tokenspeed/pull/1324</li>
+<li>perf(k3): mengoptimumkan praisi MXFP4 MoE pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1328</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.11 oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1333</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.11 oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1334</li>
+<li>perf(amd): luaskan jubin M praisi gfx1250 MHA kepada 256 baris dengan 8 ledingan oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1332</li>
+<li>betulkan(graf praisi): tangkap untuk sasaran MLA yang terikat pada kontrak Cache oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1301</li>
+<li>betulkan(enjin): hentikan pemprofilan tanpa pertemuan sebelah peranti oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1331</li>
+<li>perf(kimi3): biarkan ekor MoE menyertai pengurangannya tanpa lorong oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1330</li>
+<li>perf(kimi3): elakkan kompilasi AttnRes khusus bentuk oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1336</li>
+<li>perf(k3): masa taktik KPM menyapu mengikut main semula graf dan meratakannya pada autotala oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1338</li>
+<li>fix(moe): pad serpihan pakar NVFP4 untuk TRT-LLM oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1322</li>
+<li>dokumen: betulkan laluan cd README bangku agen kimi_k2.5 oleh @fuergaosi233 dalam https://github.com/lightseekorg/tokenspeed/pull/1340</li>
+<li>perf(qwen4): mengoptimumkan kernel sisa berpagar dan PDL oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1323</li>
+<li>ci: betulkan akses masa jalan DeepSWE B300 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1317</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260901 / 0.4.16.post20260901 / 0.9.1.post20260901 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1344</li>
+<li>betulkan(profil): buat ikut serta memanaskan tangkapan graf CUPTI oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1348</li>
+<li>perf(gemm): Konfigurasi GEMV kurus 256-bit untuk bentuk penyahkod yang diukur oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1349</li>
+<li>perf(k3): fius penyediaan praisi MLA pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1351</li>
+<li>perf(kimi3): pengendalian langkah AttnRes dinamik port ke gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1352</li>
+<li>ujian(amd): tutup kedua-dua bentuk jubin praisi gfx1250 oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1337</li>
+<li>perf(amd): port penjaring DSA cache standard ke gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1354</li>
+<li>perf(amd): hardcode potongan penghunian praisi gfx1250 oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1357</li>
+<li>perf(kimi-k3): unjurkan penghala, dihalakan terpendam dan gerbang kongsi/ke atas bersama-sama oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1358</li>
+<li>feat(glm-5.3-flash): tambahkan sokongan siaran hari-0 oleh @FlamingoPg dalam https://github.com/lightseekorg/tokenspeed/pull/1259</li>
+<li>fix(iris): putar slot pementasan one-shot all-reduce oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1356</li>
+<li>Namakan semula modul model DeepSeek V4 NextN oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1364</li>
+<li>Seorang pemain bekerja dengan pemain A oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1367</li>
+<li>Alih keluar sokongan MiniMax M2 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1365</li>
+<li>fix(ci): tetapkan Kimi K3 DSpark perf kepada peringkat model untuk mendayakan larian manual oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1372</li>
+<li>fix(ci): elakkan pengambilan simulator berlebihan oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1378</li>
+<li>perf(topk): optimumkan berterusan radix top-k untuk jujukan panjang oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1366</li>
+<li>perf(k3): optimumkan praisi blok MoE pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1375</li>
+<li>prestasi: tambahkan draf DFlash2 sokongan penyajian oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1211</li>
+<li>refactor(ple): menyusun semula kernel dan mengoptimumkan pelaksanaan qwen4-exp oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1361</li>
+<li>ci(kimi-k3): gunakan EAGLE3 untuk gerbang AMD eval dan perf oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1379</li>
+<li>feat(gemm): tambah w4a16 linear melalui flashinfer cutedsl oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1371</li>
+<li>perf(k3): mempercepatkan pengesahan TP8/EP1 EAGLE3 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1394</li>
+<li>Benarkan penghantaran K8 dengan komitmen oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1395</li>
+<li>refactor(runtime): menyatukan penyahkodan/graf dan laluan pensampelan spec/bukan spesifikasi oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1299</li>
+<li>perf(k3): memperhalusi pemilihan ketepatan KPM oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1397</li>
+<li>tetapkan (penjadual): bankkan blok pertumbuhan setiap kumpulan keadaan syot kilat semasa kemasukan (tempatan dan jauh) oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1400</li>
+<li>perf(qsa): tambah saluran paip CuTe DSL perhatian yang jarang untuk Blackwell oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1398</li>
+<li>ujian: kemas kini bangku agen k3 oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1326</li>
+<li>refactor(amd): keluarkan kod mati daripada biji gluon gfx950/gfx1250 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1402</li>
+<li>ci(amd): jalankan ujian gfx1250 pada kumpulan ujian amd-mi45x-cpu oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1407</li>
+<li>ci(amd): ketatkan tamat masa simulator gfx1250 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1408</li>
+<li>ci(amd): naik rocJITsu ke 056c1cc3 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1391</li>
+<li>betulkan: tukar keutamaan kernel untuk kimi k3 eagle3 nyahkod oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1405</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260906 / 0.4.16.post20260906 / 0.9.1.post20260906 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1409</li>
+<li>ci: kurangkan liputan ujian kernel untuk sim gfx1250 yang dikendalikan oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1406</li>
+<li>refactor(penjadual): bankkan blok pertumbuhan kumpulan negeri pada setiap kemasukan yang menamatkan shaping oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1401</li>
+<li>deps: kemas kini Triton ke post20260906 oleh @antiagainst di https://github.com/lightseekorg/tokenspeed/pull/1410</li>
+<li>perf(pd): bungkus serpihan CachePD dest-contiguous sebelum Mooncake TULIS oleh @staryxchen dalam https://github.com/lightseekorg/tokenspeed/pull/1370</li>
+<li>refactor(kernel-amd): gunakan ruang nama Gluon amd.cdna5 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1411</li>
+<li>fix(dspark): gunakan kumpulan cache sasaran untuk penggubal blok oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1412</li>
+<li>fix(qsa): simpan metadata praisi draf trtllm semasa penyegaran semula nyahkod oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1413</li>
+<li>fix(runtime): pastikan ID output sebaris bebas daripada konteks penyahtoknis oleh @xkkkkkk23 dalam https://github.com/lightseekorg/tokenspeed/pull/1419</li>
+<li>perf(kernel): gunakan tl.const untuk petunjuk baca sahaja dalam kernel AMD oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1424</li>
+<li>betulkan(penjadual): mengelakkan kebuntuan penarikan balik selepas penggunaan rizab oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1422</li>
+<li>Optimumkan pengesahan berhalaman KDA dengan pengeluar berpecah oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1418</li>
+<li>perf(qsa): kurangkan kependaman penyahkod jarang CuTe oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1420</li>
+<li>perf(k3): pecahkan unjuran bawah MoE terpendam mengikut lajur oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1383</li>
+<li>fix(qwen): elakkan rasuah indeks PLE selepas ulangan graf oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1425</li>
+<li>perf(l2): geometri statik, pemindahan blok-id dan bendera H2D satu kernel oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1384</li>
+<li>perf(gfx950): muatkan skala e8m0 padat dalam SiTU menyahkod GEMV oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1426</li>
+<li>refactor(cache): mengikat lapisan perhatian kepada kumpulan cache daripada rancangan oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1415</li>
+<li>perf(dflash2): Optimumkan pelaksanaan dflash2 oleh @yweng0828 dalam https://github.com/lightseekorg/tokenspeed/pull/1399</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.7 oleh @torchspec-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1437</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.7 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1438</li>
+<li>perf(gfx950): kuantiti jubin MXFP4/MXFP8 dengan scaled_downcast oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1442</li>
+<li>perf(amd): Optimumkan GLM-5.3-Flash Penyahkod KPool dan pengendalian ekor oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1429</li>
+<li>perf(gfx950): Optimumkan susun atur keluaran MXFP4 SwiGLU gabungan oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1445</li>
+<li>refactor(cache): sematkan sumber kedai biasa sehingga ACK; perintah strim hanya petikan penarikan balik oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1444</li>
+<li>feat(quant): menyokong modelpt block-fp8 pakar mtp oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1439</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.12 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1447</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1448</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.12 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1449</li>
+<li>perf(comm): mengurangkan besar semua-mengurangkan dalam dua peringkat pada CDNA4 oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1440</li>
+<li>fix(l2): muat naik metadata pada strim tulis; ops cache menamakan strim penerbit mereka oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1450</li>
+<li>refactor(l2): namakan setiap aliran yang diperintahkan oleh pelaksana; tolak operasi cache tanpa pemindahan oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1452</li>
+<li>ujian: kemas kini bangku agenik k3 (disagg bahagian 1) oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1456</li>
+<li>perf(amd): Optimumkan GLM-5.3-Flash pengesahan berulang oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1430</li>
+<li>perf(cache): guna semula praisi MLA menulis merentas penjajaran baris oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1432</li>
+<li>refactor(kernel): gerakkan skrip taktik moe di bawah penanda aras oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1464</li>
+<li>perf(moe): mempercepatkan penghalaan praisi gfx1250 MXFP4 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1463</li>
+<li>fix(kda): kekalkan jadual pelancaran NVIDIA MTP oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1467</li>
+<li>perf(amd): Optimumkan GLM-5.3-Flash DSA nyahkod pada MI350X oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1433</li>
+<li>perf(cache): kurangkan overhed sifar blok cache oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1453</li>
+<li>betulkan(masa jalan): simpan draf praisi lokasi tulis KV oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1441</li>
+<li>perf(moe): port gfx1250 M=1 penyahkod input terpendam oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1462</li>
+<li>ujian(kda): sahkan jadual MTP terhadap pengulangan FP32 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1469</li>
+<li>perf(moe): tambahkan gfx1250 sigmoid gabungan atas-k oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1461</li>
+<li>perf(amd): lanjutkan penyahkod MLA unjuran gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1460</li>
+<li>ujian: tambahkan penanda aras agen DeepSeek V4 Flash oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1428</li>
+<li>perf(v4): kurangkan laluan penyahkod di atas kepala oleh @Xiangyi1996 dalam https://github.com/lightseekorg/tokenspeed/pull/1404</li>
+<li>perf(gdn): alih keluar op obor dan sokong PDL oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1451</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.13 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1472</li>
+<li>refactor(kernel): kumpulan ops sisa oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1470</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.13 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1474</li>
+<li>perf(amd): jadualkan praisi gfx1250 MHA untuk ILP oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1476</li>
+<li>Tingkatkan tamat masa ujian MI455 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1478</li>
+<li>perf(kimi3): tambah unjuran WMMA besar-M gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1458</li>
+<li>refactor(iris): saiz semua-mengurangkan penimbal secara bebas dan memusatkan parameter kernel oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1465</li>
+<li>perf(kimi3): port linear AttnRes separa ke gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1459</li>
+<li>fix(amd): edarkan gfx1250 MXFP4 kumpul/sebarkan indeks merentasi warps oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1455</li>
+<li>ujian(iris): langkau suite komunikasi di luar AMD oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1480</li>
+<li>perf(moe): tambahkan gfx1250 gabungan softmax top-k oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1482</li>
+<li>feat(k3): simpan penimbal Iris sebelum saiz cache KV oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1457</li>
+<li>perf(amd): Optimumkan GLM-5.3-Flash penyahkod MoE pada MI350X oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1434</li>
+<li>perf(amd): Tune kernel pengesahan mHC GLM-5.3-Flash oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1435</li>
+<li>perf(amd): Tune GFX950 TP4 Iris decode all-reduce by @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1436</li>
+<li>ujian: kemas kini deepseek-v4-flash agentic bench oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1481</li>
+<li>perf(amd): alih keluar penghalang blok pakar laluan kecil oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1485</li>
+<li>perf(amd): dayakan GLM-5.3 FP8 praisi padat oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1486</li>
+<li>kernel(refactor): atur ops perhatian menggunakan varian berbeza oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1477</li>
+<li>refactor(cache): mengikat lapisan perhatian kepada kumpulan cache daripada rancangan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1483</li>
+<li>perf(kimi-k3): panjangkan Iris all reduce window untuk moe oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1471</li>
+<li>bina: kemas kini tokenspeed-deepgemm kepada 2.8.0.post20260911 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1491</li>
+<li>fix(comm): hantar one-shot all-reduce pada lebar panggilan oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1488</li>
+<li>Tambahkan aliran kerja CI untuk mencuba semula kes Slurm yang gagal pada komitmen asal oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1494</li>
+<li>perf(amd): mengkhususkan gfx1250 prefill TDM producer warps oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1496</li>
+<li>refactor(execution): tangkap graf CUDA daripada langkah eksplisit oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1493</li>
+<li>Harden PyYAML muat turun apabila mencuba semula Slurm CI oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1497</li>
+<li>betulkan(tatabahasa): tambahkan pemetaan tag struktur penaakulan GLM45 oleh @Dovis01 dalam https://github.com/lightseekorg/tokenspeed/pull/1499</li>
+<li>ci(amd): bump rocm dan rocjitsu untuk gfx1250 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1507</li>
+<li>Tambahkan DeepSeek V4 Gluon perhatian yang jarang oleh @aditithanekar dalam https://github.com/lightseekorg/tokenspeed/pull/1360</li>
+<li>perf(kda): fius penyediaan praisi dan kekalkan susun atur keadaan asli oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1500</li>
+<li>perf(kimi3): tambah gfx1250 small-M WMMA dan row-CTA menyahkod GEMV oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1508</li>
+<li>fix(amd): pilih lebar indeks gfx1250 TDM daripada domain indeks oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1503</li>
+<li>betulkan(deepseek v4): gunakan kepala BF16 LM untuk perhatian DP oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1504</li>
+<li>perf(amd): jadualkan kumpulan kerja praisi kausal paling lama-dahulu oleh @nithinsubbiah dalam https://github.com/lightseekorg/tokenspeed/pull/1505</li>
+<li>ci(amd): Tambahkan penanda aras kernel AMD peringkat pendaftaran CI oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1487</li>
+<li>Kemas kini tokenspeed-flashmla kepada 1.0.0.post20260910 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1501</li>
+<li>perf: merealisasikan pusat pemeriksaan negeri dalam satu praisi ke hadapan oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1502</li>
+<li>perf(amd): tambah perhatian langkau-softmax dengan beban V tertunda dan penjadualan dinamik ke praisi Gluon MHA (gfx950) oleh @hiroaki-amd dalam https://github.com/lightseekorg/tokenspeed/pull/1359</li>
+<li>ci: cuba semula kerja GB300 yang gagal pada utama terkini oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1510</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.14 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1511</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.14 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1513</li>
+<li>perf(mla): tambah penyahkod Q padat ikut serta untuk FP8 dan FP16 oleh @dishengbin dalam https://github.com/lightseekorg/tokenspeed/pull/1512</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.8 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1514</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.8 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1515</li>
+<li>Kemas kini CODEOWNERS oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1516</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1518</li>
+<li>Kemas kini README oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1519</li>
+<li>Bersihkan pilihan ServerArgs yang tidak digunakan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1517</li>
+<li>ci: ujian kernel split oleh vendor dan tapis CI pada subpohon oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1522</li>
+<li>refactor(kernel): alih keluar import mati oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1524</li>
+<li>refactor(kernel): drop mati parameter dan peruntukan oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1526</li>
+<li>perf(k3): melayani pengurangan perhatian daripada kolektif kelajuan token oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1489</li>
+<li>refactor(perhatian): karang Qwen4-Exp QSA dan bahagian belakang PLE oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1416</li>
+<li>prestasi: laporkan setiap permintaan penerimaan spekulatif oleh @Dogacel dalam https://github.com/lightseekorg/tokenspeed/pull/1443</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260913 / 0.4.18.post20260913 / 0.9.1.post20260913 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1530</li>
+<li>betulkan(masa jalan): penimbal input saiz untuk permintaan penyahkod maksimum oleh @grimoire dalam https://github.com/lightseekorg/tokenspeed/pull/1533</li>
+<li>perf(cache): indeks setiap penempatan LCM kumpulan dalam BlockPool dan bukannya mengimbasnya oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1520</li>
+<li>refactor(kernel): gunakan nama fungsi kernel berawalan penyelesaian oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1527</li>
+<li>ujian: berikan ujian masa jalan berdaftar titik masuk supaya CI menjalankannya oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1532</li>
+<li>refactor(penjadual): gantikan simpan kira simpan dengan jawapan yang diperoleh daripada negeri oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1529</li>
+<li>perf(penjadual): Optimumkan peruntukan cache dan imbasan kemasukan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1535</li>
+<li>refactor(config): gantikan _tokenspeed_rope_parameters dengan ignore_keys_at_rope_validation oleh @wtsung dalam https://github.com/lightseekorg/tokenspeed/pull/1521</li>
+<li>feat(amd): dayakan DeepSeek V4 pada gfx1250 dengan Triton mudah alih oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1531</li>
+<li>betulkan: marlin mxfp4 + msa triton oleh @Dogacel dalam https://github.com/lightseekorg/tokenspeed/pull/1537</li>
+<li>refactor(kernel): kemas kini daftar kernel perhatian berasaskan triton oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1538</li>
+<li>betulkan(kimi-k3): pulihkan angka praisi EAGLE3 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1539</li>
+<li>tugas (penjadual): memerlukan hujah eksplisit dalam penjadual APIs oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1540</li>
+<li>refactor(penjadual): Bawa ke hadapan sumber sebagai satu berkas FSM oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1548</li>
+<li>perf(kimi3): port bercantum pek KV MLA terkuantiti kepada gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1551</li>
+<li>refactor(kernel): bersihkan pembungkus pihak ketiga oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1554</li>
+<li>feat(model): menyokong asas deepseek v4.1 flash oleh @XucSh dalam https://github.com/lightseekorg/tokenspeed/pull/1549</li>
+<li>fix(distributed): kembali kepada NCCL apabila RSAG last-dim all-gather melebihi penimbalnya oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1557</li>
+<li>feat(model): menyokong asas deepseek v4.1 flash untuk amd by @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1552</li>
+<li>kernel(refactor): bersihkan kernel pihak ketiga bahagian 2 oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1556</li>
+<li>perf(amd): Port argmax ke gfx1250 dengan saluran paip TDM oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1560</li>
+<li>Alih keluar bahagian belakang praisi binari tokenspeed-mla oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1558</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.9 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1561</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.9 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1562</li>
+<li>Namakan semula cache awalan nyahdayakan bendera kepada --disable-prefix-caching oleh @JamesLim-sy dalam https://github.com/lightseekorg/tokenspeed/pull/1566</li>
+<li>chore(scheduler): tambah Request::IsAnyOf dan gunakan HoldsPages untuk tolok blok aktif oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1572</li>
+<li>ci(amd): tingkatkan rocjitsu ke 9083cc2a dan tutup kes penghala need_scores oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1574</li>
+<li>kembalikan(kimi-k3): pulihkan tetingkap terus pengeluar TP8 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1550</li>
+<li>feat(amd): sokong GLM-5.3 DSA pada gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1570</li>
+<li>feat(kimi-k3): sokong MoE all-to-all untuk perhatian DP oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1563</li>
+<li>feat(dsv41): menyokong input penglihatan oleh @FlamingoPg dalam https://github.com/lightseekorg/tokenspeed/pull/1567</li>
+<li>fix(amd): pastikan operan 32-bit gfx1250 MXFP4 sempit mengikut keperluan TDM oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1578</li>
+<li>prestasi: dayakan pcg untuk DeepSeek V4.1 Flash oleh @XucSh dalam https://github.com/lightseekorg/tokenspeed/pull/1565</li>
+<li>feat(dcp): Tambah DeepSeek V4 menyahkod selari konteks oleh @kangguangli dalam https://github.com/lightseekorg/tokenspeed/pull/1498</li>
+<li>Kemas kini pin SMG dengan GLM-5.3 keserasian tatabahasa Flash oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1581</li>
+<li>refactor(kernel): alih keluar penggunaan triton lalai dan torch.compile oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1579</li>
+<li>tugas: gantikan API kolektif yang telah ditamatkan oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1571</li>
+<li>Tetapkan hujung belakang tatabahasa untuk ut oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1583</li>
+<li>ci(dsv41): tambah deepseek v4.1 flash eval oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1580</li>
+<li>perf(amd): luaskan SiTU warp-decode terikat untuk meliputi lebar penyahkod spekulatif oleh @nirvedhmeshram dalam https://github.com/lightseekorg/tokenspeed/pull/1598</li>
+<li>perf(hipersambungan): fius sisa berpagar kernel oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1542</li>
+<li>perf(sampling): alih keluar menyekat salinan H2D pada laluan pensampelan oleh @Dovis01 dalam https://github.com/lightseekorg/tokenspeed/pull/1586</li>
+<li>perf(mla): saluran paip FP8 praisi pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1596</li>
+<li>prestasi(penjadual): main semula terhad untuk kumpulan cache tetingkap gelongsor boleh main semula oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1593</li>
+<li>dokumen: tentukan sokongan perkakasan dan liputan model NPU oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1600</li>
+<li>feat(v41): SWA bounded replay dan CED decoder menyempitkan oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1594</li>
+<li>feat(dsv41): menyokong pengasingan praisi/nyahkod asas dengan DSpark untuk DeepSeek V4.1 Flash oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1595</li>
+<li>perf(k3): laksanakan lamport bebas halangan iris all reduce untuk M kecil oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1541</li>
+<li>perf(comms): tulis iris berperingkat pengurangan dua peringkat di tempat oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1543</li>
+<li>fix(scheduler): terbitkan pusat pemeriksaan negeri terhadap sempadan yang dikira tepat oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1597</li>
+<li>betulkan (penjadual): kemas kini argumen sempadan ujian ulangan terhad oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1604</li>
+<li>ci: tutup DeepSeek V4.1 Flash PD pada GB300 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1603</li>
+<li>feat(comms): laksanakan iris push fused ar+attnres+rmsnorm by @efric in https://github.com/lightseekorg/tokenspeed/pull/1544</li>
+<li>refactor(dsv41): kekalkan betul-betul tetingkap perhatian dan pasangan pemampat oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1611</li>
+<li>ci(amd-kernel): Inti penanda aras dengan cache sejuk secara lalai dan bersihkan dokumen oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1573</li>
+<li>perf(perhatian): langkau jubin praisi tetingkap gelongsor bertopeng sepenuhnya oleh @yechank-nvidia dalam https://github.com/lightseekorg/tokenspeed/pull/1559</li>
+<li>refactor(dsv4): mengekalkan tetingkap keadaan pemampat yang dibaca oleh kernel oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1612</li>
+<li>refactor(cache): mengisytiharkan kumpulan boleh dimainkan semula dengan bendera dan bukannya tetingkap kedua oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1614</li>
+<li>fix(pd): sebarkan penggunaan hit cache awalan untuk menyahkod respons oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1615</li>
+<li>refactor(cache): memerlukan setiap spec kumpulan cache untuk menyatakan boleh dimainkan semula oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1617</li>
+<li>refactor(cache): miliki model kapasiti saiz kolam dalam penjadual C++ oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1618</li>
+<li>perf(kimi-k3): pilih Iris menyatu tolak AR+attnres+rmsnorm melalui M=16 oleh @efric dalam https://github.com/lightseekorg/tokenspeed/pull/1545</li>
+<li>refactor(penjadual): bahagikan GroupDemand kepada tahap setiap kumpulan dan kemajuan setiap permintaan oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1621</li>
+<li>docs(kernel-amd): gerakkan ops README di bawah pakej Python oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1625</li>
+<li>perf(amd): fius gfx1250 MXFP4 MoE operand dimuatkan dengan TDM separa oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1622</li>
+<li>feat(amd): tambah gluon DSV4.1 perhatian terpilih dan praisi padat oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1619</li>
+<li>Tambahkan AGENTS.override.md ke .gitignore oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1628</li>
+<li>feat(amd): tambah gfx1250 DSV4 Gluon nyahkod oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1620</li>
+<li>perf(moe): mempercepatkan sekatan pakar MXFP8 SiTU pada gfx950 oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1602</li>
+<li>perf(perhatian): fius GDN dan PLE sahkan keadaan dilakukan oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1616</li>
+<li>fix(moe): hantarkan pengapit SwiGLU ke flashinfer cutlass fp8 MoE pada sm90 by @Dovis01 dalam https://github.com/lightseekorg/tokenspeed/pull/1630</li>
+<li>ci: simpan manual penilaian Flash DeepSeek V4 bukan DCP oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1632</li>
+<li>perf(PDL): tingkatkan pertindihan PDL dalam GDN, baki berpagar dan QSA oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1536</li>
+<li>feat(kimi-k3): tambahkan NVFP4 MegaMoE dan ikut serta autotala oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1635</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260918 / 0.4.18.post20260918 / 0.9.1.post20260918 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1637</li>
+<li>perf: tangkap praisi KDA dalam graf CUDA dan betulkan padding penghalaan NVFP4 MoE oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1569</li>
+<li>perf(dsv41): Optimumkan DeepSeek V4.1-flash pada H20 oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1636</li>
+<li>feat(kimi-k3): sokong Hopper PD dengan DeepEP dan DSpark oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1634</li>
+<li>feat(kimi-k3): fius proj terpendam terpendam dengan NVFP4 kuantiti oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1638</li>
+<li>ujian: betulkan semakan CI kernel merentas platform oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1642</li>
+<li>ci(amd): tutup biji gfx1250 Gluon yang hilang pada simu oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1631</li>
+<li>refactor: wujudkan garis panduan pengekodan dan mudahkan akses atribut oleh @syuoni dalam https://github.com/lightseekorg/tokenspeed/pull/1640</li>
+<li>fix(longcat): pilih penghalaan pakar SwiGLU yang diprakira oleh @nv-yna dalam https://github.com/lightseekorg/tokenspeed/pull/1582</li>
+<li>perf(kernel-amd): drop gl.barrier() memanggil pengkompil yang sudah dipancarkan oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1627</li>
+<li>Tambah pengindeks teratas gfx1250 Gluon DSV4 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1643</li>
+<li>betulkan(perhatian): jadikan pengalamatan keadaan pusat pemeriksaan jelas oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1629</li>
+<li>bina: resipi pemasangan sumber CUDA 12.9 dan cache kernel sedar rantaian alat oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1633</li>
+<li>feat(amd): tambahkan pengindeks gluon DSV4.1 CSA2 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1623</li>
+<li>prestasi: tambah bahagian belakang GEMM padat TRT-LLM CuTe-DSL FP8 oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1639</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.19 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1645</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.19 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1646</li>
+<li>fix(kernel): hormati had pengapit SwiGLU dalam Marlin MXFP4 MoE oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1647</li>
+<li>feat(cache): pulihkan Mooncake Store L3 pada utama semasa oleh @stmatengss dalam https://github.com/lightseekorg/tokenspeed/pull/1587</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.20 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1648</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.20 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1649</li>
+<li>Kemas kini pin tokenspeed-smg* kepada 1.10.1.post20260920 / 0.4.18.post20260920 / 0.9.1.post20260920 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1650</li>
+<li>dokumen: jelaskan aliran kerja keluaran penjadual kelajuan token oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1653</li>
+<li>perf(amd): tambah gfx950 MXFP8 Gluon GEMM oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1655</li>
+<li>refactor(kernel): drop tag dan SelectionObjective daripada pemilihan kernel oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1654</li>
+<li>deps: kemas kini versi vendor Triton minimum kepada post20260920 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1656</li>
+<li>ci: tambah aliran kerja keluaran tokenspeed-mla oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1657</li>
+<li>Kemas kini TokenSpeed MLA kepada 0.2.10 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1658</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.10 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1659</li>
+<li>Tingkatkan Obor kepada 2.14 dan muat semula kebergantungan CUDA asli oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1661</li>
+<li>perf(dsv41): kongsi jadual penyahkod asli merentas lapisan dalam ke hadapan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1663</li>
+<li>perf(dsv41): jalankan perhatian tetingkap draf DSpark pada selected_attention oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1660</li>
+<li>refactor(kernel): satukan ciri bentuk masalah GEMM oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1667</li>
+<li>Naik taraf AMD Torch kepada 2.14 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1662</li>
+<li>fix(mla): dayakan penyediaan FP8 untuk gluon oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1672</li>
+<li>perf(moe): FlashInfer CUTLASS MXFP4 pakar pada Hopper (W4A16 auto, W4A8 ikut serta) + V4.1 pembaikan log oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1664</li>
+<li>ujian: sediakan konteks peranti untuk semakan kitaran hayat penutupan oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1681</li>
+<li>fix(ci): lanjutkan belanjawan token Kimi EAGLE3 AIME25 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1684</li>
+<li>ci: mengekalkan rekod penilaian ketepatan NVIDIA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1675</li>
+<li>fix(ci): menghuraikan metrik penanda aras konteks panjang semasa oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1673</li>
+<li>perf(dsv41): pilih baris indeks semula daripada kumpulan calon yang dipadatkan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1683</li>
+<li>perf(dsv41): gabungkan kuantisasi pertanyaan indeks FP8 ke dalam satu kernel oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1685</li>
+<li>perf(dsv41): gabungkan prolog penyahkod DSpark, draf ekor dan penyegerakan pensampel ke dalam beberapa pelancaran oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1686</li>
+<li>fix(dspark): baca sauh pensampel blok melalui langkah mereka oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1695</li>
+<li>perf(amd): tambahkan inti unjuran nyahkod gfx1250 MXFP8 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1680</li>
+<li>tugas: alih keluar cutedsl daripada kebergantungan pihak ketiga oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1696</li>
+<li>test(dspark): draf mesti mengikut barisnya apabila kelompok penyahkod diubah suai oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1698</li>
+<li>ci: tambah ulasan kod Claude pada org-k8s-runner-cpu oleh @XinyueZhang369 dalam https://github.com/lightseekorg/tokenspeed/pull/1700</li>
+<li>refactor(kernel): namakan kernel Gluon selepas pendaftarannya oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1678</li>
+<li>refactor(kernel): memangkas pengesahan penanda aras ke sempadan trust oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1671</li>
+<li>ci: terima huraian permintaan tarik fleksibel oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1704</li>
+<li>prestasi(penjadual): simpan permintaan potongan negeri biasa-setempat oleh @dongjiyingdjy dalam https://github.com/lightseekorg/tokenspeed/pull/1585</li>
+<li>perf(amd): penanda aras gfx950 MXFP8 GEMM oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1703</li>
+<li>betulkan(kernel): keluarkan tampung deepgemm BF16 JIT oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1702</li>
+<li>refactor(kernel): satukan ciri pemilihan perhatian oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1699</li>
+<li>ci(kernel): mengurangkan masa jalan ujian padding laluan B200 oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1708</li>
+<li>perf(amd): Daftar gfx950 Gluon prefill projection GEMM cases by @antiagainst in https://github.com/lightseekorg/tokenspeed/pull/1705</li>
+<li>Tambahkan kependaman rendah CUDA Lamport all-to-all untuk empat kumpulan GPU oleh @byshiue dalam https://github.com/lightseekorg/tokenspeed/pull/1690</li>
+<li>perf(perhatian): kongsi jubin skor QSA merentas baris pertanyaan oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1676</li>
+<li>perf(dsv41): skor hanya kumpulan calon pada Hopper dengan pengindeks jarang DSL CuTe oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1689</li>
+<li>ci: jalankan ujian empat GPU Qwen pada GB200 Slurm oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1712</li>
+<li>fix(qwen3.5 moe): shard Qwen berkongsi pakar mengenai kumpulan pengurangan MoE oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1713</li>
+<li>bina: tingkatkan FlashInfer kepada 0.7.0 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1714</li>
+<li>fix(ci): halang penggantian syot kilat Slurm serentak oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1717</li>
+<li>feat(pd): tangkap graf CUDA praisi pada peranan praisi oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1715</li>
+<li>fix(dsv41): berhenti menyusun semula penjaring indeks jarang bagi setiap bahagian praisi oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1719</li>
+<li>perf(kimi3): kurangkan skor AttnRes dalam FP32 pada AMD oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1716</li>
+<li>ci(amd-kernel): Tambah GLM 5.3 Flash Penanda Aras Kernel KDA oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1692</li>
+<li>refactor(cache): ekstrak cangkuk L3 dan ketatkan keserasian cache oleh @stmatengss dalam https://github.com/lightseekorg/tokenspeed/pull/1668</li>
+<li>perf(moe): langkau jubin pengurangan stage2 berlapik oleh @qedawkins dalam https://github.com/lightseekorg/tokenspeed/pull/1724</li>
+<li>ci: alihkan penilaian GB300 Kimi K3 TP8 ke setiap malam oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1726</li>
+<li>feat(amd): tambahkan kernel unjuran praisi Kimi K3 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1711</li>
+<li>perf(kimi3): potong pas tambahan dan pelancaran bersaiz kecil daripada praisi gfx1250 oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1720</li>
+<li>refactor(kernel): bersihkan dsv4 mega moe apis oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1701</li>
+<li>ci(amd-kernel): Tambah GLM 5.3 Flash DSA Kernel Tanda Aras oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1721</li>
+<li>refactor(kernel): keluarkan penghala topk pek dsv4 oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1709</li>
+<li>prestasi (kernel): Sokong penyahkod DCP MLA berjalin blok oleh @wzhao18 dalam https://github.com/lightseekorg/tokenspeed/pull/1694</li>
+<li>refactor(mla): lepaskan kernel pengembangan lokasi tulis dan jadual halaman yang tidak dirujuk oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1727</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.11 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1728</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.11 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1729</li>
+<li>ujian(attnres): lancarkan lengan biasa ujian pariti gabungan PDL tanpa PDL oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1730</li>
+<li>perf(perhatian): menala jubin CuTe QSA dan pementasan KV tak segerak oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1677</li>
+<li>feat: support tp shard on MoE shared expert by @byshiue in https://github.com/lightseekorg/tokenspeed/pull/1652</li>
+<li>Tingkatkan tokenspeed-deepgemm kepada 2.8.0.post20260923 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1731</li>
+<li>refactor(kernel): alihkan kernel berkaitan top-k selepas moe_topk api oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1706</li>
+<li>ci(amd-kernel): Tambah GLM 5.3 Flash MoE Kernel Tanda Aras oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1723</li>
+<li>perf(kernel): wayar PDL ke dalam inti Triton pengaktifan oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1691</li>
+<li>betulkan (penanda aras): gunakan moe_topk untuk penghalaan sigmoid oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1743</li>
+<li>ci: tingkatkan langkauan untuk penyelesaian dan ujian khusus vendor oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1738</li>
+<li>fix(ci): benarkan penanda aras yang berjaya dengan garis dasar yang rosak oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1744</li>
+<li>perf(amd): berikan bit warp ganti gfx1250 MXFP4 decode kepada N oleh @jerryyin dalam https://github.com/lightseekorg/tokenspeed/pull/1641</li>
+<li>ci(amd-kernel): Kumpulan penanda aras DeepSeek V4.1 MXFP8 GEMM mengikut model oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1742</li>
+<li>Naik taraf kebergantungan kernel DSL dan CUDA CuTe oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1733</li>
+<li>Tambah NVIDIA GPU CI untuk DeepGEMM dan FlashMLA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1745</li>
+<li>perf(hipersambungan): fius batch campuran HC sehingga 256 baris oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1679</li>
+<li>Dayakan MLA pada GPU NVIDIA semasa oleh @dishengbin dalam https://github.com/lightseekorg/tokenspeed/pull/1734</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.12 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1750</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.12 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1751</li>
+<li>ci: penanda aras Kimi-K3 EAGLE3 dengan TP8 EP1 pada 50K/500 C16 oleh @raikonenfnu dalam https://github.com/lightseekorg/tokenspeed/pull/1740</li>
+<li>ci: memendekkan nama aliran kerja GB200 dan GB300 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1752</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.2.21 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1753</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.21 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1754</li>
+<li>ci: keluarkan qwen35 amd ci oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1756</li>
+<li>ci: Kemas kini simulasi MI450 kepada ROCm 10.2 setiap malam oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1757</li>
+<li>perf(kernel): lebih suka taktik tile-32 FlashInfer untuk Qwen3.8 MoE oleh @tuanzhangCS dalam https://github.com/lightseekorg/tokenspeed/pull/1749</li>
+<li>Kemas kini pin keluaran DeepGEMM dan FlashMLA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1759</li>
+<li>ci: Lumpuhkan cache simulator MI450 usang oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1758</li>
+<li>feat(ple): menyokong qwen3.8-flash-next PLE offloading oleh @minedec dalam https://github.com/lightseekorg/tokenspeed/pull/1362</li>
+<li>Hadkan perubahan CI YAML sahaja kepada matriks tugas mereka oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1762</li>
+<li>perf(kernel): Tambahkan lantai split-KV pilihan pada penyahkod MLA oleh @wzhao18 dalam https://github.com/lightseekorg/tokenspeed/pull/1693</li>
+<li>Kemas kini tokenspeed-mla kepada 0.2.13 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1764</li>
+<li>Kemas kini MLA tokenspeed-kernel kepada 0.2.13 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1765</li>
+<li>ci: Betulkan MI450 simulator CPU terlebih langganan oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1775</li>
+<li>tugas (kernel): kemas kini tokenspeed-trtllm-kernel kepada 1.3.0.post20260924 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1777</li>
+<li>ci(amd-kernel): Tambah Penanda Aras Kimi K3 MoE Kernel oleh @Max191 dalam https://github.com/lightseekorg/tokenspeed/pull/1725</li>
+<li>feat(dcp): menyokong GPU MLA dan DSA menyahkod konteks selari oleh @OftenDream dalam https://github.com/lightseekorg/tokenspeed/pull/1718</li>
+<li>Kembangkan liputan ujian perpustakaan GPU NVIDIA oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1782</li>
+<li>perf(amd): Optimumkan input terpendam Kimi K3 pada gfx950 oleh @antiagainst dalam https://github.com/lightseekorg/tokenspeed/pull/1776</li>
+<li>ci: hidupkan dspark untuk dsv4.1 ci oleh @borontion dalam https://github.com/lightseekorg/tokenspeed/pull/1748</li>
+<li>fix(dcp): gunakan pembetulan ketepatan ulasan #1718 oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1784</li>
+<li>Tambahkan rujukan semakan kod C++ dan Python oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1786</li>
+<li>Betulkan amaran kemas-kemas tokenspeed-scheduler oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1787</li>
+<li>Kemas kini Penjadual TokenSpeed ​​ke 0.1.22 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1788</li>
+<li>Tingkatkan Penjadual TokenSpeed ​​ke 0.1.22 oleh @lightseek-bot dalam https://github.com/lightseekorg/tokenspeed/pull/1789</li>
+<li>perf(dsv41): hentikan penyusunan semula compressor_metadata pada setiap bahagian praisi oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1794</li>
+<li>feat(dsa): pilih baris teratas pada Hopper dengan kernel Cute DSL DeepSelect oleh @FC-Li dalam https://github.com/lightseekorg/tokenspeed/pull/1737</li>
+<li>betulkan(penjadual): selaraskan peristiwa cache KV di longkang dan bukannya pertengahan kemasukan oleh @wangbo981016 dalam https://github.com/lightseekorg/tokenspeed/pull/1773</li>
+<li>feat(memory): simpan kumpulan graf CUDA dalam bajet cache KV oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1509</li>
+<li>perf(kimi3): tambahkan kernel input pendam gfx1250 dan luaskan jubin GEMM-M besar oleh @Yu-Zhewen dalam https://github.com/lightseekorg/tokenspeed/pull/1739</li>
+<li>prestasi(perhatian): biarkan pengindeks PLE dan QSA Qwen4-Exp mengambil kumpulan pengganti oleh @nperrin-fr dalam https://github.com/lightseekorg/tokenspeed/pull/1797
+Release note dipendekkan; lihat changelog penuh untuk semua perubahan.
+<strong>Changelog Penuh</strong>: https://github.com/lightseekorg/tokenspeed/compare/v0.1.0...v0.1.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/lightseekorg/tokenspeed">lightseekorg/tokenspeed</a> · <code>v0.1.1</code> · 2026-10-06 · <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.1">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/tokenspeed/0.1.0"> <span class="k">Sebelumnya →</span> <span class="t">v0.1.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.1" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span>lightseekorg/tokenspeed</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/tokenspeed/0.1.1" aria-current="true"> <span class="v">v0.1.1</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/tokenspeed/0.1.0"> <span class="v">v0.1.0</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/ms/releases/tokenspeed" class="mono rail-all"> Lihat semua 2 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

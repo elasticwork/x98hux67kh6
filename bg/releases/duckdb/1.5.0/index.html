@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.5.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Variegata' after the paradise shelduck Tadorna Variegata, also known as the paradise duck, a species of Shelduck (a group of goose-like ducks), endemic to New Zealand."><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/duckdb/1.5.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.5.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Variegata' after the paradise shelduck Tadorna Variegata, also known as the paradise duck, a species of Shelduck (a group of goose-like ducks), endemic to New Zealand."><meta property="og:url" content="https://www.stags.cn/bg/releases/duckdb/1.5.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/duckdb/1.5.0/#article","headline":"duckdb v1.5.0 release notes","datePublished":"2026-03-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/duckdb/1.5.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.5.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.5.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.5.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.5.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.5.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.5.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.5.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.5.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.5.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.5.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.5.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.5.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.5.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.5.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.5.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.5.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.5.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.5.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.5.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.5.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.5.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.5.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.5.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.5.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.5.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.5.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.5.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.5.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.5.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.5.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.5.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.5.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.5.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.5.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v1.5.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>6350 думи · 29 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--minor">второстепенен</span> <span><span class="k">Публикувано</span>Mar 9, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">Източник</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/1.5.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/duckdb/1.5.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>duckdb v1.5.0</h1>
+<p>Тази версия на DuckDB е наречена „Variegata“ на името на райската патица Tadorna Variegata, известна още като райска патица, вид Shelduck (група гъши подобни на патици), ендемичен за Нова Зеландия.
+Моля, вижте също публикацията в блога за съобщение: https://duckdb.org/2026/03/09/announcing-duckdb-150.html</p>
+<h2>Какво се промени</h2>
+<ul>
+<li>Оптимизирайте ПОСЛЕДНИЯ агрегат за итерация назад в рамките на партиди от @xe-nvdk</li>
+<li>Разрешаване на потребителски тип със схема, дефинирана да има граници на масив от @Dtenwolde в https://github.com/duckdb/duckdb/pull/18342</li>
+<li>Премахване на нечувствителен към регистъра знак от граматическите файлове от @Dtenwolde в https://github.com/duckdb/duckdb/pull/18948</li>
+<li>Коригирайте съобщение за грешка на функцията query() за PIVOT изрази без изрични IN клаузи от @shivampr в https://github.com/duckdb/duckdb/pull/18900</li>
+<li>Обединете v1.4-andium в main от @c-herrewijn в https://github.com/duckdb/duckdb/pull/18952</li>
+<li>[Dev] Малко леко почистване на кода в <code>RemoveUnusedColumns::VisitOperator</code> от @Tishj в https://github.com/duckdb/duckdb/pull/18964</li>
+<li>Поддържа преименуване на база данни - ALTER DATABASE &lt;&gt; RENAME TO &lt;&gt; от @abramk в https://github.com/duckdb/duckdb/pull/18970</li>
+<li>V1.4 andium от @Mytherin в https://github.com/duckdb/duckdb/pull/18982</li>
+<li>Коригиране на уникалността на ID на полето за промяна на база данни от @abramk в https://github.com/duckdb/duckdb/pull/18988</li>
+<li>Коригирайте предупрежденията за неизползвани променливи от @mlafeldt в https://github.com/duckdb/duckdb/pull/18913</li>
+<li>Избягвайте добавянето на TupleDataChunkPart само с един ред. от @lance5401 в https://github.com/duckdb/duckdb/pull/18904</li>
+<li>Малка корекция за ColumnDataAllocator::ColumnDataAllocator от @baolinhuang в https://github.com/duckdb/duckdb/pull/18990</li>
+<li>Поправки за ALTER DATABASE - използвайте рамка за сериализация и поправете стрингификация на идентификатори от @Mytherin в https://github.com/duckdb/duckdb/pull/18994</li>
+<li>Очаквани грешки 2053 от @hmeriann в https://github.com/duckdb/duckdb/pull/18960</li>
+<li>Коригирайте семантиката на съюза в рекурсивни CTE от @cryoEncryp в https://github.com/duckdb/duckdb/pull/19017</li>
+<li>Многофайлов <code>parquet_metadata</code> и паралелизъм на приятели от @J-Meyers в https://github.com/duckdb/duckdb/pull/18854</li>
+<li>[Оптимизиране] използвайте StorageLock за CompressionFunction от @baolinhuang в https://github.com/duckdb/duckdb/pull/19028</li>
+<li>Актуализации на граматиката на PEG от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19031</li>
+<li>Преработете регистрацията на функцията за компресиране, за да избегнете захващане на ключалки от @Mytherin в https://github.com/duckdb/duckdb/pull/19045</li>
+<li>Обединете v1.4 в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19048</li>
+<li>[C-API] по подразбиране добавя претоварване при конфликт при регистриране на функции от @Maxxen в https://github.com/duckdb/duckdb/pull/19036</li>
+<li>Унищожаване на групи редове паралелно от @Mytherin в https://github.com/duckdb/duckdb/pull/19053</li>
+<li>Превключване на качване на основно разширение към специални идентификационни данни от @hannes в https://github.com/duckdb/duckdb/pull/19060</li>
+<li>CI: Увеличете времето за изчакване на стария бот до 1 година от @szarnyasg в https://github.com/duckdb/duckdb/pull/19000</li>
+<li>Връщане на „задаване на стойност по подразбиране на MAIN_BRANCH_VERSIONING на false“ от @c-herrewijn в https://github.com/duckdb/duckdb/pull/19057</li>
+<li>Коригиране на натоварването на разширение от @dentiny в https://github.com/duckdb/duckdb/pull/19079</li>
+<li>Променете името на кофата за разширения на ядрото от @hannes в https://github.com/duckdb/duckdb/pull/19082</li>
+<li>Обединете v1.4 в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19098</li>
+<li>Разрешаване на замяна на директория за изграждане на разширение от @Mytherin в https://github.com/duckdb/duckdb/pull/19110</li>
+<li>Пропуснете сериализирането на row_start в DataPointer при насочване към най-новото хранилище от @Mytherin в https://github.com/duckdb/duckdb/pull/19111</li>
+<li>[C-API] Първоначална поддръжка за достъп до файлова система от @Maxxen в https://github.com/duckdb/duckdb/pull/19086</li>
+<li>Преработете операторите <code>UNION (ALL)</code> (<code>SetOperationNode</code>/<code>LogicalSetOperation</code>/<code>PhysicalUnion</code>), за да имате множество деца от @Mytherin в https://github.com/duckdb/duckdb/pull/19109</li>
+<li>филтър за натискане надолу, когато правите напречно или странично съединяване с unnest от @DinosL в https://github.com/duckdb/duckdb/pull/19085</li>
+<li>Коригирайте нечестиво взаимодействие между <code>CREATE VIEW</code> и <code>CTE</code> дефиниции от @kryonix в https://github.com/duckdb/duckdb/pull/19116</li>
+<li>Добавете поддръжка за <code>read_duckdb</code> - функция, която позволява четене / глобиране на файлове с база данни DuckDB от @Mytherin в https://github.com/duckdb/duckdb/pull/19108</li>
+<li>Коригиране на правописна грешка от @szarnyasg в https://github.com/duckdb/duckdb/pull/19130</li>
+<li>корекция: проверка на дълбочината на дървото и изравняване на dep присъединяване за потребителско разширение на оператора от @Wal8800 в https://github.com/duckdb/duckdb/pull/19094</li>
+<li>По време на оптимистично писане, съберете N групи редове и ги пишете едновременно колона по една от @Mytherin в https://github.com/duckdb/duckdb/pull/19118</li>
+<li>Премахване на неизползван код от @szarnyasg в https://github.com/duckdb/duckdb/pull/19134</li>
+<li>Добавете поддръжка за късна материализация и натискане на филтър към read_duckdb от @Mytherin в https://github.com/duckdb/duckdb/pull/19145</li>
+<li>Преместете предварителното извличане на блок за съхранение към опция вместо печене при тестване по време на ALTERNATIVE_VERIFY + добавете тестова конфигурация за тази опция от @Mytherin в https://github.com/duckdb/duckdb/pull/19146</li>
+<li>Представете <code>parser_override_function_t</code> от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19126</li>
+<li>Извършване на дедупликация въз основа на join_keys при изграждане на ht от @tianjq16 в https://github.com/duckdb/duckdb/pull/19097</li>
+<li>Отпечатайте помощ за stdout от @staticlibs в https://github.com/duckdb/duckdb/pull/19170</li>
+<li>Проверка на регистрацията на файловата система от @dentiny в https://github.com/duckdb/duckdb/pull/19168</li>
+<li>Коригиране на липсващ заместващ код за сканиране за CTE от @kryonix в https://github.com/duckdb/duckdb/pull/19159</li>
+<li>Правилно зададено начало на ред в повторение на WAL от @Mytherin в https://github.com/duckdb/duckdb/pull/19192</li>
+<li>Използвайте <code>PartialBlockManager</code> за колона, вместо да споделяте един върху цялата група редове от @Mytherin в https://github.com/duckdb/duckdb/pull/19194</li>
+<li>Вътрешен #5380: AsOf Join Pipeline от @hawkfish в https://github.com/duckdb/duckdb/pull/19169</li>
+<li>Напречно и странично съединяване надолу с unnest или json - актуализация от @DinosL в https://github.com/duckdb/duckdb/pull/19152</li>
+<li>Липсващи съобщения за грешка за тестови случаи от @hmeriann в https://github.com/duckdb/duckdb/pull/19129</li>
+<li>[Профилиране] Преместете <code>EXTRA_INFO</code> в картата на показателите от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19124</li>
+<li>Елиминиране на общ подплан от @lnkuiper в https://github.com/duckdb/duckdb/pull/19080</li>
+<li><code>GEOMETRY</code> Преработка: Част 1 - Логически тип от @Maxxen в https://github.com/duckdb/duckdb/pull/19136</li>
+<li>[Паркет] Внедрете (нераздробена) <code>VARIANT</code> поддръжка за <code>COPY TO</code> паркет от @Tishj в https://github.com/duckdb/duckdb/pull/19125</li>
+<li>Добавяне на още липсващи съобщения за грешка към тестови случаи от @hmeriann в https://github.com/duckdb/duckdb/pull/19210</li>
+<li>[CI] - Коригирайте неуспешната работа на <code>Extension updating test</code> NightlyTests, като почистите малко място в бегача от @hmeriann в https://github.com/duckdb/duckdb/pull/19214</li>
+<li>Непоследователна обработка на точка и запетая от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19199</li>
+<li>Вътрешен #5383: Сортиране на присъединяване към диапазон от @hawkfish в https://github.com/duckdb/duckdb/pull/19174</li>
+<li>[Профилиране] Добавяне на QueryContext към повече функции за четения от @maiadegraaf в https://github.com/duckdb/duckdb/pull/18726</li>
+<li>Обединете v1.4-andium в main от @Maxxen в https://github.com/duckdb/duckdb/pull/19225</li>
+<li>[обвивка] Коригирайте синтактичния анализ на тилда за оператор .once от @dentiny в https://github.com/duckdb/duckdb/pull/19254</li>
+<li>Частично премахване на BoundQueryNode - накарайте Bind директно да излъчва BoundStatement от @Mytherin в https://github.com/duckdb/duckdb/pull/19289</li>
+<li>Почистване на свързващо вещество от @Mytherin в https://github.com/duckdb/duckdb/pull/19293</li>
+<li>тест: добавете тест за CREATE TABLE с <code>my_schema.my_enum[]</code> от @NickCrews в https://github.com/duckdb/duckdb/pull/19296</li>
+<li>Коригирайте неуловено изключение в test_empty_profiling_settings.test от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19286</li>
+<li><code>GEOMETRY</code> Преработка: Част 2 - Статистика от @Maxxen в https://github.com/duckdb/duckdb/pull/19203</li>
+<li>Вътрешен #5380: AsOf преобразуване на сортиране от @hawkfish в https://github.com/duckdb/duckdb/pull/19278</li>
+<li>Добавяне на опция за включване към отмяна на анализатора от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19181</li>
+<li>Премахнете BoundTableRef и направете обвързването на TableRef директно да върне BoundStatement от @Mytherin в https://github.com/duckdb/duckdb/pull/19294</li>
+<li>Пренаписване на групирани функции за прозорец Top-N към агрегации от @d-justen в https://github.com/duckdb/duckdb/pull/19280</li>
+<li>Извършвайте оптимистични четения, докато запълвате пропуски в CachingFileSystem от @carlopi в https://github.com/duckdb/duckdb/pull/19122</li>
+<li>Издание #19027: AsOf Join Predicates от @hawkfish в https://github.com/duckdb/duckdb/pull/19316</li>
+<li>Активиране на повторно използване на експериментални метаданни по подразбиране от @Mytherin в https://github.com/duckdb/duckdb/pull/19317</li>
+<li>Binder: Почистване на BoundQueryNode от @Mytherin в https://github.com/duckdb/duckdb/pull/19322</li>
+<li>Премахнете стария код за сортиране от @lnkuiper в https://github.com/duckdb/duckdb/pull/19321</li>
+<li>[Parquet] Внедряване на раздробена <code>VARIANT</code> поддръжка за COPY TO parket от @Tishj в https://github.com/duckdb/duckdb/pull/19219</li>
+<li>Обединете andium в main от @Tishj в https://github.com/duckdb/duckdb/pull/19325</li>
+<li>[C API] Изложете броя на колоните и типа за описание на таблицата от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19334</li>
+<li>Преместете sqllogic кода python в специалното хранилище от @Tishj в https://github.com/duckdb/duckdb/pull/19340</li>
+<li>Binder: Преработете начина, по който работят наборните операции, така че да можем да използваме стандартния поток на обвързване от @Mytherin в https://github.com/duckdb/duckdb/pull/19342</li>
+<li>Преработете CTE обвързването: премахнете CTENode и обвържете CommonTableExpressionMap директно вместо това от @Mytherin в https://github.com/duckdb/duckdb/pull/19351</li>
+<li>Избягвайте да съхранявате споделен ptr към ClientContext в QueryContext от @Mytherin в https://github.com/duckdb/duckdb/pull/19353</li>
+<li>Вътрешен #6190: AsOf Threading от @hawkfish в https://github.com/duckdb/duckdb/pull/19328</li>
+<li>[Индекси] Индекси, управлявани от буфер, част 4: Сегментни манипулатори за основния лист от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19303</li>
+<li>Осигурете макроси за принудително утвърждаване от @dentiny в https://github.com/duckdb/duckdb/pull/19212</li>
+<li>Резултат от анализ на PEG трансформатор от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19229</li>
+<li>Разрешаване * НЕ ПОДОБНО НА 'модел' от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19232</li>
+<li>[C API] Подобряване на документацията за списъчни вектори от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19349</li>
+<li>Направете Binding CTEs мързеливи и други CTE свързващи рефактори от @Mytherin в https://github.com/duckdb/duckdb/pull/19372</li>
+<li>Вътрешен #6210: IEJoin Threading от @hawkfish в https://github.com/duckdb/duckdb/pull/19361</li>
+<li>[CI] Преместете два тестови случая от duckdb-httpfs repo от @hmeriann в https://github.com/duckdb/duckdb/pull/19368</li>
+<li>[C API] Актуализация на подвеждащото „използвайте вместо това“ от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19371</li>
+<li>Активиране на -Wtype-limits предупреждение и коригиране на предупреждения от @hannes в https://github.com/duckdb/duckdb/pull/19382</li>
+<li>[Профилиране] Добавяне на показатели за ATTACH / CHECKPOINT / WAL повторение от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19367</li>
+<li>Актуализирайте шаблона за проблем от @szarnyasg в https://github.com/duckdb/duckdb/pull/19384</li>
+<li>Не изграждам imdb през цялото време от @hannes в https://github.com/duckdb/duckdb/pull/19388</li>
+<li>CSV Reader: направете реконструкцията на линията да се справя с buffer_pos == buffer_size от @Mytherin в https://github.com/duckdb/duckdb/pull/19390</li>
+<li>[Dev] <code>variant_extract</code> Корекция на копиране на BindData от @Tishj в https://github.com/duckdb/duckdb/pull/19394</li>
+<li>[Dev] Добавете <code>VARIANT</code> посетителски клас от @Tishj в https://github.com/duckdb/duckdb/pull/19387</li>
+<li>Превключете RowVersionManager към използване на FixedSizeAllocator от @Mytherin в https://github.com/duckdb/duckdb/pull/19392</li>
+<li>[Профилиране][CAPI] Добавете тест за профилиране на допълнителен елемент от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19383</li>
+<li>Изявление за използване за трансформатор на PEG Parser от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19302</li>
+<li><code>old_transactions</code> вече не е необходим от @Captain32 в https://github.com/duckdb/duckdb/pull/19381</li>
+<li>Добавете нулева поддръжка за TopNWindowElimination правило от @d-justen в https://github.com/duckdb/duckdb/pull/19370</li>
+<li>Използвайте константни препратки в varargs за изключения от @maiadegraaf в https://github.com/duckdb/duckdb/pull/18723</li>
+<li>Обединете v1.4-andium в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19402</li>
+<li>[Вариант] Внедрете логика на операциите за сравнение за колони Variant от @Tishj в https://github.com/duckdb/duckdb/pull/19337</li>
+<li>Внедрете <code>std::allocator</code>, който използва <code>ArenaAllocator</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/19412</li>
+<li>[CI] Правилен път на файла в тестов случай от @hmeriann в https://github.com/duckdb/duckdb/pull/19429</li>
+<li>[C API] Пач C API документация за напредъка на заявката от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19430</li>
+<li>Коригира грешката на командата <code>.dump</code> с <code>ROLLBACK</code> при изхвърляне на таблици в схеми, които не са по подразбиране. от @shivampr в https://github.com/duckdb/duckdb/pull/19363</li>
+<li>[C API] Разширете документацията около генерирането на заглавки от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19433</li>
+<li>Вътрешен #6270: Коригиране на малки двоични резервни стойности за arg_min/max_nulls_last от @d-justen в https://github.com/duckdb/duckdb/pull/19434</li>
+<li>Обединете v1.4 в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19438</li>
+<li>Изявление SET за PEG трансформатор от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19320</li>
+<li>Добавете DuckDB::String към оператори от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19423</li>
+<li>Направете кешираните хешове безопасни за нишката и излъчвайте речникови вектори от Perfect Hash Join от @lnkuiper в https://github.com/duckdb/duckdb/pull/19332</li>
+<li>поправка: направете нишката <code>GetCachedHashes</code> безопасна от @0ax1 в https://github.com/duckdb/duckdb/pull/19274</li>
+<li>[Профилиране] Активиране на показателите за повторение ATTACH / CHECKPOINT / WAL по подразбиране от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19436</li>
+<li>Актуализиране/опростяване на шаблон за проблем от @szarnyasg в https://github.com/duckdb/duckdb/pull/19442</li>
+<li>Преместете FORCE_ASYNC_SINK_SOURCE от Nightly към Main от @carlopi в https://github.com/duckdb/duckdb/pull/19452</li>
+<li>Коригирайте виртуални колони С ОРДИНАЛНОСТ от @niykko в https://github.com/duckdb/duckdb/pull/19315</li>
+<li>Вътрешен #6196: AsOf префикс сравнения от @hawkfish в https://github.com/duckdb/duckdb/pull/19456</li>
+<li>Добавете безопасна опашка и deque от @dentiny в https://github.com/duckdb/duckdb/pull/19273</li>
+<li>:gift_heart: <code>duckdb</code> вече има своя <code>endoflife.date</code> страница :hourglass_flowing_sand: от @adriens в https://github.com/duckdb/duckdb/pull/19450</li>
+<li>Коригирайте текста в README от @lnkuiper в https://github.com/duckdb/duckdb/pull/19462</li>
+<li>[C-API] Добавете поддръжка за дефиниране на опции за конфигурация (настройки) от @Maxxen в https://github.com/duckdb/duckdb/pull/19473</li>
+<li>Вътрешен #6196: AsOf префикс сравнения от @hawkfish в https://github.com/duckdb/duckdb/pull/19466</li>
+<li>Вътрешен #6196: AsOf префикс сравнения от @hawkfish в https://github.com/duckdb/duckdb/pull/19484</li>
+<li>[TPCH] коригира <code>load.sql</code> за създаване на валидни тестови данни от @hmeriann в https://github.com/duckdb/duckdb/pull/19441</li>
+<li>[минорен] Добавете тип каталог към изключение от @dentiny в https://github.com/duckdb/duckdb/pull/19488</li>
+<li><code>GEOMETRY</code> Преработка: Част 3 - Филтър надолу от @Maxxen в https://github.com/duckdb/duckdb/pull/19439</li>
+<li>[малък] Предупреждения за компилация на тест за адрес от @dentiny в https://github.com/duckdb/duckdb/pull/19492</li>
+<li>Коригиране на проблем #17941: Криптично съобщение за грешка при изпускане на част от колона на уникално ограничение.  от @arjanssuri в https://github.com/duckdb/duckdb/pull/19465</li>
+<li>[Оптимизатор] Поддържа нормализация на постоянен ред от @doublefish5106 в https://github.com/duckdb/duckdb/pull/19494</li>
+<li>Използвайте късна материализация в TopNWindowElimination Optimizer от @d-justen в https://github.com/duckdb/duckdb/pull/19463</li>
+<li>Вътрешен #6326: AsOf Присъединете се към копиране от @hawkfish в https://github.com/duckdb/duckdb/pull/19505</li>
+<li>[swift] коригира преобразуването на микросекунди в секунди от @kokluch в https://github.com/duckdb/duckdb/pull/19486</li>
+<li>Коригиране на грешка при инициализиране на std::vector за имена на колони в ADBC API от @CurtHagenlocher в https://github.com/duckdb/duckdb/pull/19444</li>
+<li>Премахнете празните редове в началото на кодовите блокове от @lnkuiper в https://github.com/duckdb/duckdb/pull/19519</li>
+<li>Обединете v1.4 в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19528</li>
+<li>Коригиране на неуспешно сканиране за замяна на python от @evertlammerts в https://github.com/duckdb/duckdb/pull/19509</li>
+<li>Добавя функция <code>parquet_full_metadata</code> от @J-Meyers в https://github.com/duckdb/duckdb/pull/19148</li>
+<li>[Профилиране] Добавяне на показатели WAL_REPLAY_ENTRY_COUNT и COMMIT_WRITE_WAL_LATENCY от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19524</li>
+<li>Конвертирайте CLI, за да използвате C++ API, и премахнете обвивките на sqlite API от @Mytherin в https://github.com/duckdb/duckdb/pull/19536</li>
+<li>Добавяне на име на изданието за 1.5 от @hannes в https://github.com/duckdb/duckdb/pull/19540</li>
+<li>CLI: Генерирайте &quot;.help&quot; меню от списъка с команди и добавете подчертаване на синтаксиса към .help от @Mytherin в https://github.com/duckdb/duckdb/pull/19542</li>
+<li>CLI: Рефакторинг на параметрите на командния ред в структура, подобна на MetadataCommands, и добавяне на по-добри грешки + подчертаване на синтаксиса от @Mytherin в https://github.com/duckdb/duckdb/pull/19544</li>
+<li>Изтриване на израз и асоциативност на израза за PEG трансформатор от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19507</li>
+<li>Прикачете изявление за PEG трансформатор от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19460</li>
+<li>Увеличете таблицата API <code>function</code> чрез контекст, съхранен в обект <code>AsyncResult</code> от @carlopi в https://github.com/duckdb/duckdb/pull/19422</li>
+<li>Добавете поддръжка за разширение COLUMNS() към DISTINCT ON от @shivampr в https://github.com/duckdb/duckdb/pull/19550</li>
+<li>Запазване на рекурсивни имена на колони unnest от @DinosL в https://github.com/duckdb/duckdb/pull/19310</li>
+<li>Добавя структурен вариант към <code>regexp_extract_all</code> от @J-Meyers в https://github.com/duckdb/duckdb/pull/19078</li>
+<li>CLI: Направете резултата от последната заявка за запитване чрез токена <code>_</code> от @Mytherin в https://github.com/duckdb/duckdb/pull/19553</li>
+<li>CLI: преработете .import за използване на вградени четци от @Mytherin в https://github.com/duckdb/duckdb/pull/19563</li>
+<li>Отчита се и блокираното време в очакване на заключването в BLOCKED_THREADS_TIME от @carlopi в https://github.com/duckdb/duckdb/pull/19547</li>
+<li>Променете <code>format_version</code> на <code>2</code>, когато посочите <code>V2</code> за <code>PARQUET_VERSION</code> от @koron в https://github.com/duckdb/duckdb/pull/18855</li>
+<li>Поправка: list_concat(NULL) връща NULL от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19565</li>
+<li>CLI: Повече рефакторинг на шел кода, премахване на глобални променливи и разделяне на команди в отделни файлове от @Mytherin в https://github.com/duckdb/duckdb/pull/19568</li>
+<li>По-голямо отместване в topn оптимизатора от @ZENOTME в https://github.com/duckdb/duckdb/pull/19561</li>
+<li>Коригиране на проблем #19487: array_to_string в празен списък връща NULL вместо празен низ от @arjanssuri в https://github.com/duckdb/duckdb/pull/19548</li>
+<li>CLI: Добавете поддръжка за динамични подкани от @Mytherin в https://github.com/duckdb/duckdb/pull/19579</li>
+<li>Сканиране на група редове по поръчка от @d-justen в https://github.com/duckdb/duckdb/pull/19537</li>
+<li>Добавени липсващи проверки на код за връщане за ADBC тестови случаи от @hannes в https://github.com/duckdb/duckdb/pull/19576</li>
+<li>CLI: Направете дисплея на начален текст конфигурируем с помощта на .startup_text от @Mytherin в https://github.com/duckdb/duckdb/pull/19584</li>
+<li>CLI: Уеднаквяване на целия цветен код за подчертаване, добавяне на поддръжка за разширени (8-битови) цветове и добавяне на команда <code>.display_colors</code> от @Mytherin в https://github.com/duckdb/duckdb/pull/19587</li>
+<li>Заменете остарялата заглавка &lt;ctgmath&gt; с @krlmlr в https://github.com/duckdb/duckdb/pull/19602</li>
+<li>const-safe: Добавете обработка на const за list_entry_t от @krlmlr в https://github.com/duckdb/duckdb/pull/19603</li>
+<li>Коригирайте неинициализиран физически_тип в конструктора за преместване от @krlmlr в https://github.com/duckdb/duckdb/pull/19604</li>
+<li>Коригирайте неинициализираната променлива в проследяването на прогреса на много файлове от @krlmlr в https://github.com/duckdb/duckdb/pull/19597</li>
+<li>Коригиране на неинициализирани членове в конструктора на CachedFile от @krlmlr в https://github.com/duckdb/duckdb/pull/19598</li>
+<li>Коригиране на неинициализирани членове в HashJoinGlobalSourceState от @krlmlr в https://github.com/duckdb/duckdb/pull/19599</li>
+<li>[C API] Генериране на описание, отхвърлено и use_instead за функционални групи от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19586</li>
+<li>Обединете <code>v1.4-andium</code> в main от @carlopi в https://github.com/duckdb/duckdb/pull/19589</li>
+<li>CLI: Сортирайте <code>.display_colors</code> по група / нюанс / осветеност по @Mytherin в https://github.com/duckdb/duckdb/pull/19610</li>
+<li>Използвайте std::remove_cv за извличане на идентификатор на физически тип от @dentiny в https://github.com/duckdb/duckdb/pull/19614</li>
+<li>[C-API] Първоначална поддръжка за дефиниране на <code>COPY</code> функции от @Maxxen в https://github.com/duckdb/duckdb/pull/19186</li>
+<li>Приложете <code>RemoveUnusedColumns</code> по-долу в таблицата в изходящите функции от @geoffxy в https://github.com/duckdb/duckdb/pull/19474</li>
+<li>Коригирайте неинициализиран член sorted_tuples от @krlmlr в https://github.com/duckdb/duckdb/pull/19593</li>
+<li>Оптимизация за сравнение на масиви от @EslamAhmed171 в https://github.com/duckdb/duckdb/pull/19591</li>
+<li>Python SQLLogicTest - показва резултатите в последователен ред от @DinosL в https://github.com/duckdb/duckdb/pull/19562</li>
+<li>Добавете липсващо описание, за да копирате CAPI от @lnkuiper в https://github.com/duckdb/duckdb/pull/19617</li>
+<li>Ускорете компресията на речника и DICT_FSST, като замените std::unordered_map с PrimitiveDictionary от @yan-alex в https://github.com/duckdb/duckdb/pull/19577</li>
+<li>CLI: Показване на предложения за автоматично попълване, когато преминавате през тях от @Mytherin в https://github.com/duckdb/duckdb/pull/19626</li>
+<li>Разрешаване на Таблица <code>function</code> да се включи за връщане на произволни комбинации от [0, output.size()] x [HAVE_MORE_OUTPUT, FINISHED] от @carlopi в https://github.com/duckdb/duckdb/pull/19566</li>
+<li>Добавете трансформатор на Mermaid Flowchart за EXPLAIN изход от @tobilg в https://github.com/duckdb/duckdb/pull/19581</li>
+<li>Добавете режим на възстановяване към опциите на <code>ATTACH</code> и активирайте режима <code>NO_WAL</code> от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19612</li>
+<li>подвиг: добавете --sql опция към <code>.open</code> в cli client от @hello-world-bfree в https://github.com/duckdb/duckdb/pull/19445</li>
+<li>[ART] Красив принтер + Проверка от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19558</li>
+<li>Вътрешен #6341: AsOf Parallelism от @hawkfish в https://github.com/duckdb/duckdb/pull/19605</li>
+<li>Добавяне на функции за прозорци към <code>duckdb_functions</code> от @Tishj в https://github.com/duckdb/duckdb/pull/19532</li>
+<li>CLI: Коригирайте изобразяването на курсора в многоредов режим на редактиране от @Mytherin в https://github.com/duckdb/duckdb/pull/19649</li>
+<li>CLI: Нетърпеливо отваряне на база данни също, ако не съществува от @Mytherin в https://github.com/duckdb/duckdb/pull/19627</li>
+<li>CLI: Направете лентата за напредъка конфигурируема от @Mytherin в https://github.com/duckdb/duckdb/pull/19650</li>
+<li>Капсулирайте свойствата на <code>BaseScalarFunction</code> от @Maxxen в https://github.com/duckdb/duckdb/pull/19632</li>
+<li>Резултати от заявка, управлявана от буфер от @lnkuiper в https://github.com/duckdb/duckdb/pull/19437</li>
+<li>[ART] Итеративен итератор от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19521</li>
+<li>Грешка по време на изпълнение на CI Fuzzer от @DinosL в https://github.com/duckdb/duckdb/pull/19630</li>
+<li>Защитен печат за bignum от @krlmlr в https://github.com/duckdb/duckdb/pull/19600</li>
+<li>Не съкращавайте имената на тестовете до 80 знака от @JelteF в https://github.com/duckdb/duckdb/pull/19642</li>
+<li>[Parquet] Излъчва <code>VARIANT</code> от колони Parquet VARIANT, вместо JSON от @Tishj в https://github.com/duckdb/duckdb/pull/18996</li>
+<li>CLI: Накарайте Linenoise да работи на Windows от @Mytherin в https://github.com/duckdb/duckdb/pull/19659</li>
+<li>Проблем #19499: HashedSort Сортиране на памет от @hawkfish в https://github.com/duckdb/duckdb/pull/19664</li>
+<li>Коригиране на неправилно изчисление на дяла поради липсващ vector_type от @tianjq16 в https://github.com/duckdb/duckdb/pull/19638</li>
+<li>CLI - съхранявайте действието само като символ, за да избегнете оплаквания от дезинфектант от @Mytherin в https://github.com/duckdb/duckdb/pull/19679</li>
+<li>Обединете v1.4 в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19670</li>
+<li>Още интеграция на <code>arena_stl_allocator</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/19677</li>
+<li>Коригиране на специфични за z/OS проблеми от @DNikolaevAtRocket в https://github.com/duckdb/duckdb/pull/19641</li>
+<li>CLI - Добавете поддръжка на пейджинг за изход от @Mytherin в https://github.com/duckdb/duckdb/pull/19676</li>
+<li><code>GEOMETRY</code> Преработка: Част 4 - Fixup Parquet Extension + Add Arrow Support от @Maxxen в https://github.com/duckdb/duckdb/pull/19476</li>
+<li>SegmentTree: преместете <code>next</code> и <code>index</code> извън SegmentBase и в SegmentNode от @Mytherin в https://github.com/duckdb/duckdb/pull/19686</li>
+<li>Добавете метод <code>Clear</code> към <code>BaseAppender</code> от @EtgarDev в https://github.com/duckdb/duckdb/pull/19623</li>
+<li>Обработка на краен случай за оптимизация на date_trunc от @rcurtin в https://github.com/duckdb/duckdb/pull/19628</li>
+<li>коригиране на контролни точки на файлове, които не съществуват от @dioptre в https://github.com/duckdb/duckdb/pull/19344</li>
+<li>Поправка: Коригиране на правописни грешки в коментари и съобщения за грешка от @feichai0017 в https://github.com/duckdb/duckdb/pull/19257</li>
+<li>Коригирайте предупрежденията на компилатора за <code>main</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/19690</li>
+<li>Проблем #19499: HashedSort Сортиране на памет от @hawkfish в https://github.com/duckdb/duckdb/pull/19687</li>
+<li>Вътрешен #6519: HashedSort Memory Footprint от @hawkfish в https://github.com/duckdb/duckdb/pull/19702</li>
+<li>Коригиране на LENGTH(NULL) с GROUP BY NULL обвързващ проблем от @shivampr в https://github.com/duckdb/duckdb/pull/19269</li>
+<li>Нов тип EXTENSION_RELATION от @krlmlr в https://github.com/duckdb/duckdb/pull/19596</li>
+<li>масивът се пресича от @krleonid в https://github.com/duckdb/duckdb/pull/19667</li>
+<li>Вътрешен #6341: AsOf Deadlock от @hawkfish в https://github.com/duckdb/duckdb/pull/19705</li>
+<li>Добавете опции за това как невалидният utf-8 трябва да се обработва в <code>decode()</code> от @casperhart в https://github.com/duckdb/duckdb/pull/18168</li>
+<li>Подобрения на <code>CommonSubplan</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/19710</li>
+<li>Корекция #18653: премахване на ненужния delim_join от @flashmouse в https://github.com/duckdb/duckdb/pull/19235</li>
+<li>Вътрешен #6523: AsOf обработка на изключения от @hawkfish в https://github.com/duckdb/duckdb/pull/19703</li>
+<li>CLI: Рефакторинг на BoxRenderer, добавяне на поддръжка за обвиване за големи стойности и добавяне на красиво отпечатване/осветяване за вложени типове, JSON и вариант от @Mytherin в https://github.com/duckdb/duckdb/pull/19721</li>
+<li>Коригиране на изтегляне на празни резултати за ANTI присъединявания от @feichai0017 в https://github.com/duckdb/duckdb/pull/19701</li>
+<li>търсете активни свързващи елементи в свързващия елемент на таблична функция по време на колона за свързване… от @Damon07 в https://github.com/duckdb/duckdb/pull/14486</li>
+<li>Преместете логиката на форматиране за тестове и бенчмаркове в самостоятелен скрипт от @adsharma в https://github.com/duckdb/duckdb/pull/17350</li>
+<li>Изключване на групи редове в Top-N заявки от @d-justen в https://github.com/duckdb/duckdb/pull/19655</li>
+<li>коригиране на грешка в скрипта generate_grammar от @OrangieLou в https://github.com/duckdb/duckdb/pull/19751</li>
+<li>Вътрешен #4490: DENSE_RANK Изпълнение от @hawkfish в https://github.com/duckdb/duckdb/pull/19757</li>
+<li>Вътрешен #6521: HashedSort Scan Lock от @hawkfish в https://github.com/duckdb/duckdb/pull/19758</li>
+<li>Проблем #19647: Разпределители на постоянен прозорец от @hawkfish в https://github.com/duckdb/duckdb/pull/19752</li>
+<li>BoxRenderer: Коригирайте изобразяването на празни резултати от @Mytherin в https://github.com/duckdb/duckdb/pull/19746</li>
+<li>Bump ducklake main от @J-Meyers в https://github.com/duckdb/duckdb/pull/19756</li>
+<li>Коригиране на инициализация, когато всички стойности са <code>NULL</code> в <code>SMALLER_BINARY</code> агрегиране от @DinosL в https://github.com/duckdb/duckdb/pull/19755</li>
+<li>Почистете неизползваните заглавки в <code>parser/</code> и подпапки от @Schwarf в https://github.com/duckdb/duckdb/pull/18422</li>
+<li>Поправка #17251: Елиминиране на дубликати след операция на набор, използвайки set sema… от @tianjq16 в https://github.com/duckdb/duckdb/pull/17267</li>
+<li>Прилагане на елиминиране на външно присъединяване от @flashmouse в https://github.com/duckdb/duckdb/pull/18043</li>
+<li>[C-API] Добавете поддръжка за търсене на запис в каталог от @Maxxen в https://github.com/duckdb/duckdb/pull/19684</li>
+<li>Добавете <code>Stats</code> API към интерфейсите на файловата система от @dentiny в https://github.com/duckdb/duckdb/pull/19743</li>
+<li>Добавете скаларна функция за заспиване от @krleonid в https://github.com/duckdb/duckdb/pull/19736</li>
+<li>Добавете праг на паметта за изтриване за appender, за да предотвратите OOM от @p1p1bear в https://github.com/duckdb/duckdb/pull/19007</li>
+<li>добавете команда debug и debug_skip от @samansmink в https://github.com/duckdb/duckdb/pull/18472</li>
+<li>Съхранение: Премахнете <code>start</code> от RowGroup, ColumnData и ColumnSegment и преработете начина, по който <code>start</code> е дефиниран в <code>ColumnSegmentTree</code> от @Mytherin в https://github.com/duckdb/duckdb/pull/19761</li>
+<li>Добавете Seek() към TupleDataCollection за оптимизиране на IEJoin от @EslamAhmed171 в https://github.com/duckdb/duckdb/pull/19753</li>
+<li>Коригирайте теста за подрязване на TopN от @d-justen в https://github.com/duckdb/duckdb/pull/19768</li>
+<li>Поддръжка на тръби за четене с <code>read_text</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/19765</li>
+<li>Поддръжка на динамичен филтър TopN за NULLS FIRST от @feichai0017 в https://github.com/duckdb/duckdb/pull/19744</li>
+<li>fix(#18481): Избягвайте да презаписвате конфигурацията на secret_directory чрез нейната стойност по подразбиране от @quentingodeau в https://github.com/duckdb/duckdb/pull/19448</li>
+<li>Промяна на стратегията по подразбиране за debug_physical_table_scan_execution_strategy от @carlopi в https://github.com/duckdb/duckdb/pull/19778</li>
+<li>Коригиране на основни проблеми с големия ред от @DNikolaevAtRocket в https://github.com/duckdb/duckdb/pull/19748</li>
+<li>Деактивирайте функцията <code>sleep()</code>, ако DuckDB не е компилиран с нишки от @lnkuiper в https://github.com/duckdb/duckdb/pull/19783</li>
+<li>Премахване на неизползван параметър от стрелката от @pdet в https://github.com/duckdb/duckdb/pull/19784</li>
+<li>Разпределител на блокове от @lnkuiper в https://github.com/duckdb/duckdb/pull/19678</li>
+<li>Обединете v1.4-andium в main от @Mytherin в https://github.com/duckdb/duckdb/pull/19771</li>
+<li>CLI: Добавете изобразяване на метаданни на таблица и използвайте това изобразяване за <code>.tables</code> и <code>DESCRIBE</code> заявки от @Mytherin в https://github.com/duckdb/duckdb/pull/19792</li>
+<li>CLI: Подобрете изобразяването на масива, като вече не добавяте нови редове след всеки запис в масива, освен ако няма сложни обекти в масива от @Mytherin в https://github.com/duckdb/duckdb/pull/19795</li>
+<li>CLI: За <code>.tables</code> - групирайте таблици по база данни/схема и изобразете името на базата данни и схемата на таблиците като заглавка над таблиците от @Mytherin в https://github.com/duckdb/duckdb/pull/19798</li>
+<li>Пропуснете теста block_allocator_memory.test на 32-битови платформи от @carlopi в https://github.com/duckdb/duckdb/pull/19794</li>
+<li>[ADBC] Коригиране на грешка в StatementGetParameterSchema, когато не са зададени параметри от @amoeba в https://github.com/duckdb/duckdb/pull/19790</li>
+<li>Посочете споделена опция за изтриване на windows от @dentiny в https://github.com/duckdb/duckdb/pull/19782</li>
+<li>Коригирайте теста за нестабилен сън от @krleonid в https://github.com/duckdb/duckdb/pull/19803</li>
+<li>Вътрешен #6541: Използване на Window ArenaAllocator от @hawkfish в https://github.com/duckdb/duckdb/pull/19770</li>
+<li>CLI: Няколко подобрения на автоматичното довършване, карат автоматичното довършване да се държи по-скоро като <code>zsh</code> от @Mytherin в https://github.com/duckdb/duckdb/pull/19805</li>
+<li>[Профилиране] Разделете COMMIT_WRITE_WAL_LATENCY на COMMIT_LOCAL_STORAGE_LATENCY и WRITE_TO_WAL_LATENCY от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19808</li>
+<li>Преместете GetData като GetDataInternal и използвайте GetData като обвивка от @carlopi в https://github.com/duckdb/duckdb/pull/19791</li>
+<li>[swift] поправка предупреждения на компилатора за остаряло @_implementationOnly от @kokluch в https://github.com/duckdb/duckdb/pull/19800</li>
+<li>CLI: Заглушаване на грешките при автоматично завършване вместо излизане от @Mytherin в https://github.com/duckdb/duckdb/pull/19813</li>
+<li>Случайни малки гниди от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19828</li>
+<li>Добавете тест към списъка с изключения от @Maxxen в https://github.com/duckdb/duckdb/pull/19827</li>
+<li>Създайте изявление за PEG Transformer от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19807</li>
+<li>Добавете метод <code>struct_keys</code> към StructVector от @EtgarDev в https://github.com/duckdb/duckdb/pull/19673</li>
+<li>[Dev] Забрана на агрегатите, използвани в дъщерния израз TRY от @Tishj в https://github.com/duckdb/duckdb/pull/16285</li>
+<li>Почистване на CI от @Mytherin в https://github.com/duckdb/duckdb/pull/19840</li>
+<li>Коригиране на позиционно сканиране и възстановяване на изпълнител на задача от @carlopi в https://github.com/duckdb/duckdb/pull/19825</li>
+<li>[CLI] коригира последователност escaping за клавишни комбинации със стрелки ctrl/alt от @tobwen в https://github.com/duckdb/duckdb/pull/19261</li>
+<li>Активиране на макроси в DuckLake от @pdet в https://github.com/duckdb/duckdb/pull/19836</li>
+<li>Накарайте RowGroup::Checkpoint и ColumnData::Checkpoint да генерират нова RowGroup/ColumnData - вместо да ги поставяте на място от @Mytherin в https://github.com/duckdb/duckdb/pull/19843</li>
+<li>Коригиране на неправилни резултати с оператор NOT EXISTS и IS DISTINCT FROM (#19680) от @henry8128 в https://github.com/duckdb/duckdb/pull/19811</li>
+<li>#6429 Roaring Booleans от @yan-alex в https://github.com/duckdb/duckdb/pull/19785</li>
+<li><code>GEOMETRY</code> Преработване: Част 4 - Стъпка 2 - Регулирайте функциите за преобразуване на WKB от @Maxxen в https://github.com/duckdb/duckdb/pull/19848</li>
+<li>Вътрешен #6607: IEJoin Заключване на задачи от @hawkfish в https://github.com/duckdb/duckdb/pull/19852</li>
+<li>Добавете TOTAL_MEMORY_ALLOCATED показател за профилиране от @krleonid в https://github.com/duckdb/duckdb/pull/19834</li>
+<li>Изтриване на неизползван размер на заглавката на блок от @ccfelius в https://github.com/duckdb/duckdb/pull/19855</li>
+<li>[CAPI] Изложете основно персонализирано хранилище на регистрационни файлове на CAPI от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19810</li>
+<li>Разрешете четенията да се изпълняват едновременно, докато друга връзка е контролна точка от @Mytherin в https://github.com/duckdb/duckdb/pull/19867</li>
+<li>CLI: Разрешаване на поддръжка за мишка clicks в Linenoise - натискането на Ctrl+Q позволява да се използва една мишка-click за промяна на позицията на курсора от @Mytherin в https://github.com/duckdb/duckdb/pull/19869</li>
+<li>Добавяне на референтна поддръжка за псевдоним (<code>alias.&lt;name&gt;</code>) от @EtgarDev в https://github.com/duckdb/duckdb/pull/19747</li>
+<li>[Компресиране] Коригиране на съществуваща и нова грешка в компресията на Roaring от @Tishj в https://github.com/duckdb/duckdb/pull/19878</li>
+<li>Скрипт за шаблон на PEG Transformer от @Dtenwolde в https://github.com/duckdb/duckdb/pull/19812</li>
+<li>[Тестване][Dev] Разширете тестовете, обхванати от <code>storage_compatibility</code> тестовата конфигурация от @Tishj в https://github.com/duckdb/duckdb/pull/19860</li>
+<li>[swift] декодира булев примитивен тип от @kokluch в https://github.com/duckdb/duckdb/pull/19890</li>
+<li>[Parquet] Внедрете автоматично раздробяване за <code>VARIANT</code> колони в COPY TO parket от @Tishj в https://github.com/duckdb/duckdb/pull/19336</li>
+<li>Подрязване на отместване за заявки за страниране от @d-justen в https://github.com/duckdb/duckdb/pull/19806</li>
+<li>Вътрешен #6568: Рефакторинг на SortStrategy от @hawkfish в https://github.com/duckdb/duckdb/pull/19814</li>
+<li>Помощник за сканиране на филтър за хеш присъединяване от @feichai0017 в https://github.com/duckdb/duckdb/pull/19802</li>
+<li>[Оптимизатор] Коригирайте оценките на кардиналността, които се губят чрез <code>struct_extract</code> изрази от @Tishj в https://github.com/duckdb/duckdb/pull/19829</li>
+<li>[Dev] Коригиране на грешка при твърдение в <code>AlterType</code> от @Tishj в https://github.com/duckdb/duckdb/pull/19850</li>
+<li>Вътрешен #6653: Конструкция на WindowExpression от @hawkfish в https://github.com/duckdb/duckdb/pull/19885</li>
+<li>Коригирайте вложени повиквания sleep_ms и добавете тестове от @krleonid в https://github.com/duckdb/duckdb/pull/19837</li>
+<li>поправка: направете row_start optional_idx в <code>PartitionStatistics</code> от @rustyconover в https://github.com/duckdb/duckdb/pull/19903</li>
+<li>CLI: Рефакторинг на кода за изобразяване на обвивката, преместване на всичко в <code>ShellRenderer</code> и извършване на различни корекции от @Mytherin в https://github.com/duckdb/duckdb/pull/19897</li>
+<li>[Съхранение] Внедрете съхранение за колони VARIANT от @Tishj в https://github.com/duckdb/duckdb/pull/19674</li>
+<li>Капсулиране на скаларни/агрегирани функции за обратно извикване от @Maxxen в https://github.com/duckdb/duckdb/pull/19707</li>
+<li>Обединяване V1.4 -&gt; Основно от @pdet в https://github.com/duckdb/duckdb/pull/19876</li>
+<li>Контролна точка: предотвратява добавянето на блокове към <code>free_list</code>, които все още се използват от едновременни четци от @Mytherin в https://github.com/duckdb/duckdb/pull/19928</li>
+<li>Обединяване V1.4 -&gt; Основно от @pdet в https://github.com/duckdb/duckdb/pull/19935</li>
+<li>Избягвайте нетърпеливо хващане на ключалката на контролната точка, когато извършвате вмъквания, вместо това вземете споделена ключалка на маса от @Mytherin в https://github.com/duckdb/duckdb/pull/19937</li>
+<li>[Checkpoint] Пълно пренаписване на статистиките на Checkpoint от @Tishj в https://github.com/duckdb/duckdb/pull/19932</li>
+<li>поправка: актуализиране на сборни документи относно комбинирането, добавяне на охранители около извикването на обратно извикване на комбиниране. от @rustyconover в https://github.com/duckdb/duckdb/pull/19938</li>
+<li>[Wal]ReplayDelete на партиди вместо на редове от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19904</li>
+<li>CheckZonemapSegments: повторете филтрите, след това скочете по-нататък от @carlopi в https://github.com/duckdb/duckdb/pull/19865</li>
+<li>Tweak Relation::Query() от @krlmlr в https://github.com/duckdb/duckdb/pull/19594</li>
+<li>Още TASK_EXECUTOR включване от @carlopi в https://github.com/duckdb/duckdb/pull/19940</li>
+<li>[Статистика] <code>has_no_null</code> вече не се инициализира на true в <code>BaseStatistics::CreateEmpty</code> от @Tishj в https://github.com/duckdb/duckdb/pull/19948</li>
+<li>[Статистика] Подобрете класа <code>VariantStats</code>, за да поддържате сливане и по-добра визуализация от @Tishj в https://github.com/duckdb/duckdb/pull/19950</li>
+<li>Обработка на празно име на таблица при CREATE от @yan-alex в https://github.com/duckdb/duckdb/pull/19955</li>
+<li>Коригирайте ColumnAliasBinder от @d-justen в https://github.com/duckdb/duckdb/pull/19956</li>
+<li>CLI: Добавете поддръжка за тъмен / светъл режим, който се открива автоматично от @Mytherin в https://github.com/duckdb/duckdb/pull/19985</li>
+<li>CLI: Променете върнатата стойност от <code>-1</code> на <code>false</code> в <code>TryGetBackgroundColor</code> от @c8ef в https://github.com/duckdb/duckdb/pull/19992</li>
+<li>CLI: Напълно унифициране на изобразяването на резултатите и коригиране на автоматичния пейджър режим от @Mytherin в https://github.com/duckdb/duckdb/pull/19988</li>
+<li>Добавяне на търсене на псевдоним на разширение в GetDatabaseType от @tomas-karnagel в https://github.com/duckdb/duckdb/pull/19980</li>
+<li>CLI: Различни поправки за автоматично завършване от @Mytherin в https://github.com/duckdb/duckdb/pull/19995</li>
+<li>ALP некомпресиран режим от @yan-alex в https://github.com/duckdb/duckdb/pull/19902</li>
+<li>Деактивирайте теста за разпределение на блокове на не-64-битови от @lnkuiper в https://github.com/duckdb/duckdb/pull/19999</li>
+<li>Добавете коментари към кода за оценка на кардиналността от @Tmonster в https://github.com/duckdb/duckdb/pull/19973</li>
+<li>[поправка] ClientBufferManager::Pin също така да разпространява контекст, когато е наличен от @carlopi в https://github.com/duckdb/duckdb/pull/19986</li>
+<li>Странично предаване на информация за присъединявания с помощта на Bloom Filters от @gropaul в https://github.com/duckdb/duckdb/pull/19502</li>
+<li>Не изисквайте icu, освен ако разширението не е активирано от @dg0yt в https://github.com/duckdb/duckdb/pull/19963</li>
+<li>Добавяне на z/OS поддръжка за разпределител на блокове от @DNikolaevAtRocket в https://github.com/duckdb/duckdb/pull/19977</li>
+<li>Добавяне на вторична директория за разширение за мениджъри на пакети от @xhochy в https://github.com/duckdb/duckdb/pull/17499</li>
+<li>#15867 - Направете възможно скриването на заявка в изхода за профилиране, като зададете показателя <code>query_name</code> на false.  от @ormandi в https://github.com/duckdb/duckdb/pull/15870</li>
+<li>Вътрешен #6607: IEJoin Заключване на задачи от @hawkfish в https://github.com/duckdb/duckdb/pull/20028</li>
+<li>Корекция #19984: не трябва да се използва отделна информация за външна таблица, за да се елиминира присъединяването от @flashmouse в https://github.com/duckdb/duckdb/pull/20023</li>
+<li>поправка: позволява на функциите за вход/изход на таблица да показват дали поддържат паралелизъм от @rustyconover в https://github.com/duckdb/duckdb/pull/19951</li>
+<li>Корекция #20029: приемете &quot;\e\&quot; като последователност за прекратяване и добавете изчакване към TryGetBackgroundColor от @Mytherin в https://github.com/duckdb/duckdb/pull/20042</li>
+<li>Корекция #20034: правилно преместване на корелирани колони за мързеливи CTE от @Mytherin в https://github.com/duckdb/duckdb/pull/20038</li>
+<li>Пропускане на група редове с филтър Bloom от @lnkuiper в https://github.com/duckdb/duckdb/pull/20035</li>
+<li>CLI: Оптимизирайте и изчистете кода за изобразяване на резултатите от @Mytherin в https://github.com/duckdb/duckdb/pull/20021</li>
+<li>коригиране на промяна на преименуване на таблица / промяна на временна таблица, губеща временен флаг от @diwu-sf в https://github.com/duckdb/duckdb/pull/20011</li>
+<li>Подобряване на съобщението за грешка в каталога за липсващи схеми от @krleonid в https://github.com/duckdb/duckdb/pull/19922</li>
+<li>feat(adbc): частична поддръжка на ADBC 1.1.0 от @eitsupi в https://github.com/duckdb/duckdb/pull/19833</li>
+<li>[Профилиране] Генерирайте повече метричен код и добавете метрични подгрупи от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19483</li>
+<li>Съвместима с файловата система обвивка за <code>CachingFileSystem</code> от @dentiny в https://github.com/duckdb/duckdb/pull/19972</li>
+<li>#Fix 18158: Доставяне на информация за дъщерна колона от @flashmouse в https://github.com/duckdb/duckdb/pull/18327</li>
+<li>Разрешаване на едновременни ангажименти, докато се изпълнява контролна точка от @Mytherin в https://github.com/duckdb/duckdb/pull/20052</li>
+<li>CLI: Подобрете изобразяването на широки стойности и подобрете автоматичното довършване от @Mytherin в https://github.com/duckdb/duckdb/pull/20074</li>
+<li>Контролна точка: Разрешете вакуумиране на редове за таблици, които имат индекси, ако вакуумът не промени редовете от @Mytherin в https://github.com/duckdb/duckdb/pull/20073</li>
+<li>Нетърпеливо изпълнение на мин./макс. агрегати на статистика от @d-justen в https://github.com/duckdb/duckdb/pull/19906</li>
+<li>Късно свързване на разширение от @hannes в https://github.com/duckdb/duckdb/pull/19369</li>
+<li>ADBC: Задаване на грешка при добавяне на данни в Ingest() от @kou в https://github.com/duckdb/duckdb/pull/19991</li>
+<li>Не извеждайте грешка при разрешение по време на свързване, когато LocalFileSystem е деактивиран от @JelteF в https://github.com/duckdb/duckdb/pull/20077</li>
+<li>Добавяне на функция <code>struct_values</code> за връщане на стойности на полета на STRUCT от @EtgarDev в https://github.com/duckdb/duckdb/pull/19968</li>
+<li><code>TupleDataCollection</code> + <code>MemoryTag</code> корекция от @lnkuiper в https://github.com/duckdb/duckdb/pull/20089</li>
+<li>Активирайте поддръжката на четец на Parquet за равномерно криптирани файлове на Parquet, написани от Arrow C++ API от @ccfelius в https://github.com/duckdb/duckdb/pull/20046</li>
+<li>Коригиране на изходни и bin директории към корена на duckdb от @evertlammerts в https://github.com/duckdb/duckdb/pull/20088</li>
+<li>Позволете на CTE да излъчват NULL типове от @Mytherin в https://github.com/duckdb/duckdb/pull/20097</li>
+<li>Промяна на цветовете за подчертаване на CLI и рендирането на съобщение за грешка от @Mytherin в https://github.com/duckdb/duckdb/pull/20099</li>
+<li>Булева корекция на FetchRow от @yan-alex в https://github.com/duckdb/duckdb/pull/20101</li>
+<li>Коригиране на условието за състезание в частично сливане от @lnkuiper в https://github.com/duckdb/duckdb/pull/20059</li>
+<li>Подобрете натискане на филтъра за присъединяване за условия на клауза ON от @EslamAhmed171 в https://github.com/duckdb/duckdb/pull/19888</li>
+<li>Обединяване V1.4 -&gt; Основно от @pdet в https://github.com/duckdb/duckdb/pull/20111</li>
+<li>Коригиране на синтактичен анализ на низове, цитирани в долари на различни места от @JelteF в https://github.com/duckdb/duckdb/pull/20121</li>
+<li>Не попълвайте автоматично в низове, цитирани в долари от @JelteF в https://github.com/duckdb/duckdb/pull/20122</li>
+<li>Коригиране на неуспешен паралелен тест от @Mytherin в https://github.com/duckdb/duckdb/pull/20129</li>
+<li>Коригирайте проверката на прекомерно нетърпеливи ограничения при наличие на първични ключове/уникални ограничения от @Mytherin в https://github.com/duckdb/duckdb/pull/20119</li>
+<li>Когато скъсявате колони в BoxRenderer, избягвайте прилагането на минималната ширина на колоната два пъти от @Mytherin в https://github.com/duckdb/duckdb/pull/20126</li>
+<li>Унифициране на поведението на преименуване на колони на CTE с други места в системата от @kryonix в https://github.com/duckdb/duckdb/pull/20116</li>
+<li>Коригиране на векторни размери CI от @lnkuiper в https://github.com/duckdb/duckdb/pull/20130</li>
+<li>[Регистриране] Добавяне на твърдения за тип LogType от @maiadegraaf в https://github.com/duckdb/duckdb/pull/20064</li>
+<li>[Профилиране] Проверете дали файловият тип, зададен от <code>profiling_output</code>, съответства на изходния тип от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19946</li>
+<li>Добавете флаг за използване на предварително изградена статична библиотека от @hannes в https://github.com/duckdb/duckdb/pull/20092</li>
+<li>Създайте Shell Log Storage за отпечатване на предупреждения в CLI от @maiadegraaf в https://github.com/duckdb/duckdb/pull/19974</li>
+<li>[Doc] Добавяне на ccache в секцията за изграждане на допринасящ документ от @dentiny в https://github.com/duckdb/duckdb/pull/20139</li>
+<li>Коригирайте живота на колоната за DISTINCT ON от @feichai0017 в https://github.com/duckdb/duckdb/pull/19786</li>
+<li>документация за работен процес на корекция на разширение от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19905</li>
+<li>Арт красиви опции за принтер от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/20079</li>
+<li>подвиг: добавете <code>OperatorOrder()</code> към функциите на таблицата, за да посочите нуждите за поръчка. от @rustyconover в https://github.com/duckdb/duckdb/pull/19954</li>
+<li>Вътрешен #6777: IEJoin Unified L1/2 от @hawkfish в https://github.com/duckdb/duckdb/pull/20083</li>
+<li>корекция: грешка при връзката на linux с множество дефиниции на LogicalType::VARCHAR в <code>shell_renderer.cpp</code> от @rustyconover в https://github.com/duckdb/duckdb/pull/20096</li>
+<li>Премахнете индиректността на показалеца в ExtensionAccess от @staticlibs в https://github.com/duckdb/duckdb/pull/19529</li>
+<li>[Dev] Коригиране на грешка на <code>extension_entries.hpp</code> на main от @Tishj в https://github.com/duckdb/duckdb/pull/20138</li>
+<li>[Dev] Коригиране на неуспешен паралелен тест (последващо действие) от @Tishj в https://github.com/duckdb/duckdb/pull/20140</li>
+<li>HashCSVStateMachineConfig за връщане на hash_t от @carlopi в https://github.com/duckdb/duckdb/pull/20137</li>
+<li>Осигурете опция за деактивиране на валидирането на кеша от @dentiny в https://github.com/duckdb/duckdb/pull/19886</li>
+<li>Паралелен деструктор <code>TupleDataCollection</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/20159</li>
+<li>Вътрешен #6778: IEJoin Parallel L1/L2 от @hawkfish в https://github.com/duckdb/duckdb/pull/20152</li>
+<li>Разрешаване на едновременни вмъквания в таблици с индекси, докато се проверява от @Mytherin в https://github.com/duckdb/duckdb/pull/20160</li>
+<li>Връщане на понижаване на linux toolchain от @hannes в https://github.com/duckdb/duckdb/pull/20170</li>
+<li>Не излизайте от shell при Ctrl+C от @staticlibs в https://github.com/duckdb/duckdb/pull/20155</li>
+<li>CLI: Няколко корекции/подобрения на рендиране от @Mytherin в https://github.com/duckdb/duckdb/pull/20175</li>
+<li>поправка: премахване на допълнително пространство в GetName() за PhysicalTableScan в изхода на профайлъра от @rustyconover в https://github.com/duckdb/duckdb/pull/20179</li>
+<li>Вътрешен #6779: 64-битови обхвати се присъединяват от @hawkfish в https://github.com/duckdb/duckdb/pull/20176</li>
+<li>Още подобрения на <code>CommonSubplanOptimizer</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/20168</li>
+<li>Профилиране: Коригирайте rows_scanned от @d-justen в https://github.com/duckdb/duckdb/pull/20161</li>
+<li>[Оптимизатор] Почистете точката на пресичане от <code>ColumnIndex</code> -&gt; <code>StorageIndex</code> от @Tishj в https://github.com/duckdb/duckdb/pull/20087</li>
+<li>Проблем #19629: Тип на връщане DATE_TRUNC от @hawkfish в https://github.com/duckdb/duckdb/pull/20120</li>
+<li>Преминете към macos-latest за по-нов компилатор от @hannes в https://github.com/duckdb/duckdb/pull/20169</li>
+<li>[минорен] Избягвайте разделянето на 0 за доклад за напредъка на json от @dentiny в https://github.com/duckdb/duckdb/pull/20196</li>
+<li>Разрешаване на късна материализация за паркет в TopNWindowElimination от @d-justen в https://github.com/duckdb/duckdb/pull/20066</li>
+<li>Свържете статично библиотеката за изпълнение на MSVC от @staticlibs в https://github.com/duckdb/duckdb/pull/19415</li>
+<li>коригиране на ci run - „няма останало място на устройството“ от @c-herrewijn в https://github.com/duckdb/duckdb/pull/20203</li>
+<li>поправка: опростете логиката чрез премахване на празен else клон от @darion-yaphet в https://github.com/duckdb/duckdb/pull/20184</li>
+<li>поправка: опростете откриването на платформа в CMakeLists.txt от @darion-yaphet в https://github.com/duckdb/duckdb/pull/20183</li>
+<li>Добавете вътрешен макрос days_in_month за извличане на броя дни в месеца от @ArNine в https://github.com/duckdb/duckdb/pull/20180</li>
+<li>Коригиране на опита за прехвърляне на вариант към несъвместими типове структури от @wmTJc9IK0Q в https://github.com/duckdb/duckdb/pull/20211</li>
+<li>корекция: добавяне на схема и каталог към сканиране на таблица, обяснение на изхода от @rustyconover в https://github.com/duckdb/duckdb/pull/20181</li>
+<li>подвиг: добавете имена на файлове към MultiFileDynamicToString от @rustyconover в https://github.com/duckdb/duckdb/pull/20182</li>
+<li>[C-API] Добавяне на поддръжка за локални състояния на скаларни функции от @Maxxen в https://github.com/duckdb/duckdb/pull/20109</li>
+<li>CLI: Добавете <code>.last</code>, за да изобразите повторно последния резултат от заявката и направете няколко (производителност) подобрения на <code>.mode duckbox</code> от @Mytherin в https://github.com/duckdb/duckdb/pull/20223</li>
+<li>Хвърлете изключение, ако има несъответствие на ARTKey от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/20225</li>
+<li>Коригирайте въвеждането на обвивката на Windows: коригирайте буферирането на променливите и реда на знаците от @EslamAhmed171 в https://github.com/duckdb/duckdb/pull/20217</li>
+<li>[малък] Предупреждения за компилиране на адреси от @dentiny в https://github.com/duckdb/duckdb/pull/20213</li>
+<li>Преработете PhysicalCreateIndex и въведете абстракция за изграждане на индекс от @ccfelius в https://github.com/duckdb/duckdb/pull/20158</li>
+<li>Рефакторинг на <code>PhysicalCreateIndex</code> и въвеждане на абстракция за изграждане на индекс от @Maxxen в https://github.com/duckdb/duckdb/pull/19461</li>
+<li>Вътрешен #6837: Поточно предаване IGNORE NULLS от @hawkfish в https://github.com/duckdb/duckdb/pull/20226</li>
+<li>[Оптимизатор] Натиснете <code>struct_extract</code> израз надолу към хранилището. от @Tishj в https://github.com/duckdb/duckdb/pull/20063</li>
+<li>Удобен калъф SWITCH от @Dtenwolde в https://github.com/duckdb/duckdb/pull/20001</li>
+<li>Паралелен деструктор <code>SortedRunMerger</code> от @lnkuiper в https://github.com/duckdb/duckdb/pull/20200</li>
+<li>Вътрешен #6462: Внедрете AGO Macro от @hawkfish в https://github.com/duckdb/duckdb/pull/20228</li>
+<li>Не извиквайте UnregisterBlock от деструктор от @staticlibs в https://github.com/duckdb/duckdb/pull/20242</li>
+<li>[минорен] Обърнете внимание на повече предупреждения за компилиране от @dentiny в https://github.com/duckdb/duckdb/pull/20232</li>
+<li>Активирайте повторно aws тестове от @Tmonster в https://github.com/duckdb/duckdb/pull/20249</li>
+<li>Коригиране на грешно съобщение за грешка при добавяне на първичен ключ към изглед (#20239) от @ArNine в https://github.com/duckdb/duckdb/pull/20253</li>
+<li>Коригирайте последното условие за състезание на паралелен деструктор (надяваме се) от @lnkuiper в https://github.com/duckdb/duckdb/pull/20251</li>
+<li>[Оптимизатор] Пускане на CAST израз върху struct_extract от @Tishj в https://github.com/duckdb/duckdb/pull/20250</li>
+<li>[ART] Дръжки за префикс от @artjomPlaunov в https://github.com/duckdb/duckdb/pull/19658</li>
+<li>Поправка: Вътрешна грешка на ограничението CHECK при АКТУАЛИЗАЦИЯ с липсващи колони (#20199) от @AestheticAkhmad в https://github.com/duckdb/duckdb/pull/20243</li>
+<li>Вътрешен #6462: Внедряване на макрос AGO от @hawkfish в https://github.com/duckdb/duckdb/pull/20257</li>
+<li>подвиг: запазване на опциите ATTACH и връщане чрез duckdb_databases() от @rustyconover в https://github.com/duckdb/duckdb/pull/20186</li>
+<li>поддържа четене на паркетни файлове с празни групи от @achille-roussel в https://github.com/duckdb/duckdb/pull/20135</li>
+<li>Преместване на контролни точки извън прикачения деструктор на база данни от @taniabogatsch в https://github.com/duckdb/duckdb/pull/19930</li>
+<li>Проблем #20076: Внедрете CountWindowElimination Logic от @hawkfish в https://github.com/duckdb/duckdb/pull/20273</li>
+<li>Малки поправки на python от @c-herrewijn в https://github.com/duckdb/duckdb/pull/20269</li>
+<li>Коригиране на concat(null) грешка от @d-justen в https://github.com/duckdb/duckdb/pull/20266</li>
+<li>Big-endian пачове (FSST, стрелка, типове, md5) от @DNikolaevAtRocket в https://github.com/duckdb/duckdb/pull/20237</li>
+<li>Обединете <code>v1.4-andium</code> в <code>main</code> от @carlopi в https://github.com/duckdb/duckdb/pull/20231</li>
+<li>Разрешаване на едновременни изтривания при проверка от @Mytherin в https://github.com/duckdb/duckdb/pull/20286</li>
+<li>Правилно обработване на изрази по подразбиране в WAL, когато правите <code>ALTER TABLE ... ADD COLUMN ... DEFAULT ... </code> от @yan-alex в https://github.com/duckdb/duckdb/pull/20224</li>
+<li>[Коригиране] Използвайте текущата схема и каталог по време на създаване на данни за TPCH и TPCDS от @taniabogatsch в https://github.com/duckdb/duckdb/pull/20290</li>
+<li>peg grammar: първо стартирайте правило от @jraymakers в https://github.com/duckdb/duckdb/pull/20275</li>
+<li>return_stats за булево и числово (128 бита) по време на копиране от @aykut-bozkurt в https://github.com/duckdb/duckdb/pull/20222</li>
+<li>Поправки, повдигнати от cppcheck от @carlopi в https://github.com/duckdb/duckdb/pull/20323</li>
+<li>Поправка на QueryProfiler::GetBytesRead и написана от @carlopi в https://github.com/duckdb/duckdb/pull/20318</li>
+<li>Вътрешен #6974: Самосъединяване на файлове на прозорец от @hawkfish в https://github.com/duckdb/duckdb/pull/20317</li>
+<li>Вътрешен #6999: Window TopN сравнения от @hawkfish в https://github.com/duckdb/duckdb/pull/20316</li>
+<li>Вътрешен #6943: Почистване на кода на IEJoin от @hawkfish в https://github.com/duckdb/duckdb/pull/20315</li>
+<li>Използвайте нетърпеливо минимално/максимално агрегиране на паркетни статистики от @d-justen в https://github.com/duckdb/duckdb/pull/20301</li>
+<li>c-api: добавяне на out_file срещу NULL проверка от @ProjectMutilation в https://github.com/duckdb/duckdb/pull/20303</li>
+<li>Прилагане на LRU кеш към метаданни за паркет от @dentiny в https://github.com/duckdb/duckdb/pull/20157</li>
+<li>[Профилиране] Добавяне на макрос duckdb_profiling_settings() от @maiadegraaf в https://github.com/duckdb/duckdb/pull/20234</li>
+<li>Коригирайте някои предупреждения на компилатора за apple clang 17 от @hannes в https://github.com/duckdb/duckdb/pull/20337</li>
+<li>feat(adbc): поддържайте uri опцията на ADBC 1.1.0 от @eitsupi в https://github.com/duckdb/duckdb/pull/20312</li>
+<li>feat(adbc): поддръжка на <code>ADBC_INFO_DRIVER_ADBC_VERSION</code> (ново в ADBC 1.1.0) от @eitsupi в https://github.com/duckdb/duckdb/pull/20344</li>
+<li><code>GEOMETRY</code> Преработка: Част 5 - Поддръжка на координатна референтна система от @Maxxen в https://github.com/duckdb/duckdb/pull/20143</li>
+<li>Премахнете две ненужни тестови изключения от @yan-alex в https://github.com/duckdb/duckdb/pull/20347</li>
+<li>Запазване на главни букви в името на DB файл в Windows от @staticlibs в https://github.com/duckdb/duckdb/pull/20298</li>
+<li>Филтър за поддръжка на нетърпеливи агрегати от @flashmouse в https://github.com/duckdb/duckdb/pull/20198</li>
+<li>[Профилиране] Добавяне на функция за таблица enable_profiling() от @maiadegraaf в https://github.com/duckdb/duckdb/pull/20151</li>
+<li>Поправка: Потенциален неочакван резултат при използване на TRY Expression #20006 от @AestheticAkhmad в https://github.com/duckdb/duckdb/pull/20238</li>
+<li>Корекция #20308: Добавено обвързване на сортиране към условията за присъединяване от @gemy26 в https://github.com/duckdb/duckdb/pull/20349</li>
+<li>Вземете остарял PR 19271 от @lnkuiper в https://github.com/duckdb/duckdb/pull/20359</li>
+<li>Поддържа четене на <code>FIXED_LEN_BYTE_ARRAY</code> полета с <code>DELTA_BYTE_ARRAY</code> кодиране от @arouel в https://github.com/duckdb/duckdb/pull/20270</li>
+<li>Parquet: Попълнете полето column_orders и го изложете в parquet_file_metadata от @lasanaka-jumptrading в https://github.com/duckdb/duckdb/pull/20241</li>
+<li>Добавете RemoveFiles към FileSystem от @utay в https://github.com/duckdb/duckdb/pull/20333</li>
+<li>Извършване на почистване, когато функцията <code>COPY</code> хвърля грешка от @yan-alex в https://github.com/duckdb/duckdb/pull/20345</li>
+<li>Вземете остарял PR 19268 от @lnkuiper в https://github.com/duckdb/duckdb/pull/20358</li>
+<li>CachingOperator: обработва също ORDERED и помислете за размяна на парчета от @carlopi в https://github.com/duckdb/duckdb/pull/20259</li>
+<li>Fix binder: обработка на грешки с over in where вътре в подзаявка от @Pranav2612000 в https://github.com/duckdb/duckdb/pull/20310</li>
+<li>Добавете проверка за прекъсване към изпълнението на оптимизатора от @EtgarDev в https://github.com/duckdb/duckdb/pull/20377</li>
+<li>Извън основните тестове от @lnkuiper в https://github.com/duckdb/duckdb/pull/20383</li>
+<li>Използвайте съвместим с напред std::shuffle от @philippmd в https://github.com/duckdb/duckdb/pull/20395</li>
+<li>коригирайте компилация с FORCE_QUERY_LOG=1 от @zhanglei1949 в https://github.com/duckdb/duckdb/pull/20387</li>
+<li>[минор] Коригирайте няколко предупреждения за компилация от @dentiny в https://github.com/duckdb/duckdb/pull/20385</li>
+<li>Добавяне на функция <code>parse_formatted_bytes</code> за анализиране на четим от човека размер на байта от @EtgarDev в https://github.com/duckdb/duckdb/pull/20107</li>
+<li>Коригиране на проблем #20187: Коригиране на обобщено несъответствие на PIVOT за диапазони &gt;=21 от @gemy26 в https://github.com/duckdb/duckdb/pull/20272</li>
+<li>Коригирайте кеширащата файлова система <code>CanSeek</code> от @dentiny в https://github.com/duckdb/duckdb/pull/20330</li>
+<li>Подобрете съвместимостта на скрипта за формат в Windows чрез @xuboying в https://github.com/duckdb/duckdb/pull/20398</li>
+<li>Добавете начин за пропускане на проверките на версията в scripts/format.py от @carlopi в https://github.com/duckdb/duckdb/pull/20388</li>
+<li>Коригиране на функционална верига в qualify (#20233) от @ArNine в https://github.com/duckdb/duckdb/pull/20262</li>
+<li>Коригирайте <code>concat(null) is null</code> return false, трябва да е true (проблем: #20306) от @ArNine в https://github.com/duckdb/duckdb/pull/20320</li>
+<li>Поправки на NightlyTests от @lnkuiper в https://github.com/duckdb/duckdb/pull/20408</li>
+<li>Почистване на хранилището: премахнете неизползваните заглавки и коригирайте преходните включвания от @Schwarf в https://github.com/duckdb/duckdb/pull/20407</li>
+<li>Избягвайте чести контролни точки, задействани от оптимистични вмъквания от @Captain32 в https://github.com/duckdb/duckdb/pull/20336</li>
+<li>Няма намерен каталог Нощна тестова корекция от @ccfelius в https://github.com/duckdb/duckdb/pull/20409</li>
+<li>Поддръжка на TIME_NS + стрелка от @pdet в https://github.com/duckdb/duckdb/pull/20361</li>
+<li>feat(adbc): подкрепете експерименталната опция <code>adbc.ingest.target_catalog</code> и подобрете разрешаването на имената при поглъщане от @eitsupi в https://github.com/duckdb/duckdb/pull/20369</li>
+<li>Коригиране на разпространението на инструмента за отваряне на файлове от @dentiny в https://github.com/duckdb/duckdb/pull/20414</li>
+<li>Почистване на RowGroup Сканирайте кода и накарайте BoundIndex::Delete да изведе грешка, ако редовете не присъстват в индекса от @Mytherin в https://github.com/duckdb/duckdb/pull/20430</li>
+<li>[Оптимизатор] Поддържа НЕ елиминиране от @doublefish5106 в https://github.com/duckdb/duckdb/pull/20394</li>
+<li>JSON Reader: изход от цикъла на сканиране, ако сме открили грешка, която все още не можем да хвърлим от @Mytherin в https://github.com/duckdb/duckdb/pull/20434</li>
+<li>Обединяване V1.4 -&gt; Основно от @pdet в https://github.com/duckdb/duckdb/pull/20350</li>
+<li>Вътрешен #6975: Вътрешно самосъединяване на прозорец от @hawkfish в https://github.com/duckdb/duckdb/pull/20459</li>
+<li>Проблем #20413: ASOF произволни предикати от @hawkfish в https://github.com/duckdb/duckdb/pull/20456</li>
+<li>[C API] Разкрива функцията за присвояване на безопасен низ от @taniabogatsch в https://github.com/duckdb/duckdb/pull/20467</li>
+<li>Вътрешен #6976: Предикат за самосъединяване на прозорец от @hawkfish в https://github.com/duckdb/duckdb/pull/20473</li>
+<li>CMake: експортирайте също duckdb_generated_extension_loader от @carlopi в https://github.com/duckdb/duckdb/pull/20449</li>
+<li>Собствена работа: обединете обратно основното в v1.5-variegata от @carlopi в https://github.com/duckdb/duckdb/pull/20469</li>
+<li>add_third_party(skiplist) в CMake от най-високо ниво от @carlopi в https://github.com/duckdb/duckdb/pull/20494</li>
+<li>Добавете схеми на ПОКАЗВАНЕ от @c-herrewijn в https://github.com/duckdb/duckdb/pull/20492</li>
+<li>[SQLLogicTest] Добавете оператора <code>CONTINUE</code> от @Tishj в https://github.com/duckdb/duckdb/pull/20489</li>
+<li>Премахване на fs ограничението: OVERWRITE не се поддържа за отдалечени файлови системи от @carlopi в https://github.com/duckdb/duckdb/pull/20487</li>
+<li>[Шифроване] Добавяне на случаен IV и етикет за криптиране на canary от @ccfelius в https://github.com/duckdb/duckdb/pull/20208</li>
+<li>[Оптимизатор] Натиснете надолу <code>variant_extract</code> + хвърляне в слоя за съхранение от @Tishj в https://github.com/duckdb/duckdb/pull/20268</li>
+<li>Вътрешен #6977: Window Self-Join Aggregate от @hawkfish в https://github.com/duckdb/duckdb/pull/20497
+<strong>Пълен Changelog</strong>: https://github.com/duckdb/duckdb/compare/v1.4.4...v1.5.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a> · <code>v1.5.0</code> · 2026-03-09 · <a href="https://github.com/duckdb/duckdb/releases/tag/v1.5.0">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/1.5.1"> <span class="k">← Следваща</span> <span class="t">v1.5.1</span> </a> <a href="/releases/duckdb/1.4.4"> <span class="k">Предишен →</span> <span class="t">v1.4.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.5.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/bg/releases/duckdb" class="mono rail-all"> Вижте всички 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

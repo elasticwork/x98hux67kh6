@@ -1,0 +1,947 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>worldmonitor v2.10.0 — STAGS NextStack</title><meta name="description" content="chore(release): automate desktop release train (#6586) · docs(sources): reconcile provider and host counts (#6582) · docs: publish panel implementation count (#6584)"><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/worldmonitor/2.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="worldmonitor v2.10.0 — STAGS NextStack"><meta property="og:description" content="chore(release): automate desktop release train (#6586) · docs(sources): reconcile provider and host counts (#6582) · docs: publish panel implementation count (#6584)"><meta property="og:url" content="https://www.stags.cn/bg/releases/worldmonitor/2.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/worldmonitor/2.10.0/#article","headline":"worldmonitor v2.10.0 release notes","datePublished":"2026-09-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/koala73/worldmonitor"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/worldmonitor/2.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/worldmonitor/worldmonitor_v2.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/worldmonitor/2.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/worldmonitor/2.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/worldmonitor/2.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/worldmonitor/2.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/worldmonitor/2.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/worldmonitor/2.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/worldmonitor/2.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/worldmonitor/2.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/worldmonitor/2.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/worldmonitor/2.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/worldmonitor/2.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/worldmonitor/2.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/worldmonitor/2.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/worldmonitor/2.10.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/worldmonitor/2.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/worldmonitor/2.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/worldmonitor/2.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/worldmonitor/2.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/worldmonitor/2.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/worldmonitor/2.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/worldmonitor/2.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/worldmonitor/2.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/worldmonitor/2.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/worldmonitor/2.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/worldmonitor/2.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/worldmonitor/2.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/worldmonitor/2.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/worldmonitor/2.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/worldmonitor/2.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/worldmonitor/2.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/worldmonitor/2.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/worldmonitor/2.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/worldmonitor/2.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/worldmonitor">worldmonitor</a> </nav> <h1 class="detail-title"> <span class="p">worldmonitor</span> v2.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>11033 думи · 51 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--minor">второстепенен</span> <span><span class="k">Публикувано</span>Sep 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener"> <span class="k">Източник</span>koala73/worldmonitor </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/worldmonitor/2.10.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/worldmonitor/2.10.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>worldmonitor v2.10.0</h1>
+<h2>Какво се промени</h2>
+<ul>
+<li>chore(release): автоматизирайте влака за освобождаване на работния плот (#6586)</li>
+<li>документи (източници): съгласуване на броя на доставчика и хоста (#6582)</li>
+<li>документи: брой внедряване на панел за публикуване (#6584)</li>
+<li>поправка (лиценз): поставете заглавието на AGPL първо за откриване (#6576) (#6583)</li>
+<li>поправка (документи): точка Mintlify OpenAPI изтегляне в реален пакет (#6578)</li>
+<li>поправка (лиценз): излагане на AGPL текст на скенери (#6576) (#6579)</li>
+<li>документи (за): актуализация на броя на звездите GitHub (#6580)</li>
+<li>fix(panels): доставя данни за зареждане на панели, които се монтират след преминаването (#6567)</li>
+<li>fix(resilience): неуспешно затваряне при неправилно формирани смесени входове (#6570)</li>
+<li>fix(resilience): направете празнините в чифтовете на целия индекс видими CI (#6572)</li>
+<li>fix(resilience): активирайте експозицията на финансовата система безопасно (#6568)</li>
+<li>fix(resilience): сравнете резултатите от приемането, а не конфигурацията на портата (#6566)</li>
+<li>fix(seeders): seed-bundle-resilience отлага всеки раздел завинаги — бюджетът на #6531 е под времето за изчакване+отсрочка на всеки раздел (#6564)</li>
+<li>fix(sentry): допуска всеки хост, обслужващ приложения, до входа за поглъщане на allowUrls (#6565)</li>
+<li>fix(csp-filter): потискане на крайната точка на поднабора на Google Fonts /l/font (TR кръг 7) (#6560)</li>
+<li>fix(sentry): анонимният скок на батут е '?' по време на изпълнение, не '' (#6554)</li>
+<li>fix(railway): спрете имейлите за одобрение за възстановяване и повторете неуспехите (#6551)</li>
+<li>feat(i18n): добавя локал на традиционен китайски (zh-TW) (#6546)</li>
+<li>feat(i18n): Добавете поддръжка на суахили език (#5406)</li>
+<li>feat(webmcp): изложете безопасни контроли на таблото за управление на живо (#6516)</li>
+<li>fix(sentry-triage): изпъкнали OCC конфликтни стада + Y4 отвор за трамплинна врата (#6547)</li>
+<li>ci: нека валидаторът на артефакт на приемане да работи на PR, който го ангажира (#6544)</li>
+<li>преработване (пазари): един класификатор на стабилни монети вместо три копия (#6541)</li>
+<li>документи (устойчивост): ангажиране на артефакта за приемане след обръщане на образованието (#6460) (#6542)</li>
+<li>постижение (устойчивост): поглъщане на хранителни запаси на USDA и излагане на запаси за използване (#6531)</li>
+<li>fix(resilience): обусловете премията за интегриране на fin-sys върху родителското разнообразие (#6529)</li>
+<li>постижение (мониторинг на компанията): запечатване на попечителството за офлайн прогнозиране (#6534)</li>
+<li>feat(data): акции за производство и обработка на минерали (USGS MCS / BGS) (#6527)</li>
+<li>постижение: зависимости на системата преди полет вместо неуспешно изграждане по средата (#6387)</li>
+<li>fix(railway): обвързано съгласуване на вентилатор и четене на доказателства (#6539)</li>
+<li>коригиране (композиране): споделена тайна на кабелно реле (#6540)</li>
+<li>подвиг (военни): добавете отбранителна индустриална интелигентност (#6536)</li>
+<li>feat(markets): съпоставете обема на новините с възвръщаемостта на пазара (#6530)</li>
+<li>fix(ops): публикуване на Railway drift като независима проверка (#6533)</li>
+<li>поправка (устойчивост): деблокиране на улавяне на приемане на образование (#6532)</li>
+<li>fix(auth): възстановяване на четлив входен текст в Clerk modal (#6535)</li>
+<li>fix(ops): накарайте алармата за разгръщане-дрифт на железопътната линия да носи сигнал (#6141) (#6522)</li>
+<li>fix(resilience): активирайте приписването на не-DRS дълг (#6526)</li>
+<li>fix(ci): невалидни състояния на портата за застояло разполагане (#6525)</li>
+<li>fix(railway): поддържайте достъпно защитено възстановяване (#6524)</li>
+<li>fix(docs): поправете прекъсването на разгръщането на Mintlify и мъхът, който го е пропуснал (#6521)</li>
+<li>поправка (източници): изисква изрично оттегляне на доставчика (#6514)</li>
+<li>документи (платформа): добавете ръководство за оценка на клиента (#6518)</li>
+<li>fix(resilience): спира отсъствието от точкуване като сила (#6515)</li>
+<li>поправка (поглъщане): публикуване на начални метаданни за военни бази (#6471)</li>
+<li>поправка (устойчивост): възстановяване на кохорта за здравословно образование (#6517)</li>
+<li>поправка (източници): показват четливи имена на доставчици (#6512)</li>
+<li>fix(ci): възстановяване на вратата за разгръщане от грешки на API (#6513)</li>
+<li>поправка (източници): публикуване на пълен каталог на доставчика (#6509)</li>
+<li>fix(resilience): спира преходна грешка при четене на seed-meta от фалшифициране на мъртъв производител (#6503)</li>
+<li>ci(e2e): качване на следи на Playwright, когато variant-smoke-full се провали (#6496) (#6497)</li>
+<li>поправка (добре дошли): спрете вътрешните CTAs да секат партньорски кодове и пазете всеки път до плащане (#6493) (#6504)</li>
+<li>chore(gitignore): игнорирайте public/sources/ и обвържете правилото с компилацията (#6498) (#6506)</li>
+<li>документи (решения): улавяне на самосравняващата се форма на повреда на портата (#6487) (#6502)</li>
+<li>поправка (източници): нека вратата за отклонение на приписването да види отклонението на референтния код (#6487) (#6499)</li>
+<li>документи (openapi): документ за проверка на таксуването 503 + ForbiddenError.code при затворени операции (#5496)</li>
+<li>fix(sentry): филтриране на рунд-6 TR пакет-CDN уеб шрифтове (unpkg, jsDelivr) (#6495)</li>
+<li>docs(company-monitoring): премахване на искове за одобрение на доставчик (#6494)</li>
+<li>тест (мониторинг на компанията): добавете запечатана порта за куриране на доказателства (#6488)</li>
+<li>docs(usage-errors): направете Retry-After авторитетен над графика за отлагане (#6485)</li>
+<li>подвиг (устойчивост): активирайте образователното измерение (#6460) (#6473)</li>
+<li>документи (източници): каталог на домейн-сегментирани източници на данни + /източници маркетингова страница (#6491) (#6492)</li>
+<li>fix(energy): позволете на ключовете за държава на IEA да реекспортират seededAt и дайте на теста на охраната приспособление, което може да се провали (#6489) (#6490)</li>
+<li>fix(feeds): насочете Tuoi Tre към неговия каноничен хост, така че Feed Validation да спре да блокира публикуването на новини-здраве (#6484) (#6486)</li>
+<li>fix(premium): спазване на повторната проверка на таксуването 503 на премиум RPC (#6482)</li>
+<li>ops(webmcp): регистрирайте произхода на таблото за управление и наложете защитните врати (#6465)</li>
+<li>fix(ci): оставете монитора след сливането да оцелее след миг и назовете истинската причина (#6479) (#6481)</li>
+<li>fix(railway): оставете кучето-пазач да стане червено, опитайте отново да преминете към пътя за четене и спрете похода по-рано (#6474) (#6478)</li>
+<li>fix(markets): поръчайте таймерите за извличане на пропуски, така че нашето собствено прекъсване никога да не е по вина на доставчика (#6468) (#6476)</li>
+<li>fix(convex): преименувайте admission-snapshot, така че производственият тласък да е законен (#6480)</li>
+<li>feat(компания-мониторинг): класифициране и допускане на материални въздействия (#6470)</li>
+<li>docs(railway): коригирайте три претенции, изпратени с корекцията на пагинацията (#6477)</li>
+<li>docs(resilience): запис на приемане на проба за образование и неговите две капани за четене (#6472)</li>
+<li>fix(railway): watchdog никога не пагинира — GitHub пренаписва следващите връзки към пътя на ID на хранилището (#6378) (#6469)</li>
+<li>fix(health): регистрирайте сондата за образованиеAttainment + образователни порти за предварително обръщане (#6452, #6460) (#6467)</li>
+<li>ops(resilience): регистрирайте здравната сонда за EducationAttainment (#6452) (#6464)</li>
+<li>fix(resilience): financialSystemExposure обръща класирането — изпълними калибриращи портове, след това пренастройката (#6459) (#6463)</li>
+<li>feat(company-monitoring): нормализиране на кандидатите за доказателство с обхват (#6457)</li>
+<li>fix(sentry): деградация на груповия ограничител по режим на повреда, а не по маршрут (#6454) (#6458)</li>
+<li>fix(sidecar): извличане на RSS само за IPv6 (#6456)</li>
+<li>fix(rate-limit): потвърдете CF edge-proof капаци /api/* и предупредете, когато спре (#6435)</li>
+<li>fix(rate-limit): измерва RPC с обратен геокод на шлюза при 60/мин (#6451)</li>
+<li>fix(feeds): премахване на мъртвия YC Blog издател-семеен етикет (#6455)</li>
+<li>feat(resilience): добавете образователно измерение flag-dark към индекса за устойчивост на страната (#6450)</li>
+<li>fix(feeds): възстановяване на източниците само на сървъра в таблото за управление (#6444)</li>
+<li>fix(brief): портите за потвърждение броят семействата на издателите, а не етикетите на емисиите (#6443)</li>
+<li>fix(ui): втвърдяване на мащабирането на шрифта на панела (#6453)</li>
+<li>feat(company-monitoring): приемане на проверени X публикации (#6424)</li>
+<li>поправка: изискване на прекъсвания на сондата за изтичане на здравето (#6392)</li>
+<li>feat(ui): добавете глобално мащабиране и мащабиране на шрифтове за всеки панел (#6445)</li>
+<li>поправка (поглъщане): възстановяване на списъка с потребителски цени в GB около търговците на дребно, които могат да се изтеглят (#6358) (#6442)</li>
+<li>feat(mcp): изложете потвърждението на историята на агентите (#4925 елемент 3) (#6421)</li>
+<li>feat(company-monitoring): добавяне на ограничено кохортно откриване на Exa (#6404)</li>
+<li>fix(alerts): дават сигнали за пик на ключови думи за източниците, заглавията и връзките, които те вече притежават (#6414) (#6433)</li>
+<li>chore(ci): игнорирайте генерираните пакети с кошове в крайните проверки (#5926)</li>
+<li>ops(ci): аларма за неуспешни производствени внедрявания след сливане (#6376) (#6406)</li>
+<li>поправка (api): ограничаване на скоростта на трите неохраняеми публични проксита (#6234) (#6412)</li>
+<li>fix(session): спиране на една изпусната заявка за монетен двор, затъмняване на анонимно сърфиране (#6413)</li>
+<li>поправка (настройки): запазване на проверката на плана в очакване чрез повторни опити за удостоверяване (#6423)</li>
+<li>fix(sentry): разделяне на Cloudflare edge 5xx от origin 5xx чрез пръстов отпечатък (#6370) (#6409)</li>
+<li>fix(analytics): направете Umami retention tick commit и го оразмерете за тома (#6375) (#6407)</li>
+<li>fix(sentry): поправете правилото за шрифт alicdn и филтрирайте кръглите 5 TR инжектори (#6408)</li>
+<li>поправка (пазари): втвърдяване на Hyperliquid и FRED живи данни (#6339)</li>
+<li>fix(rate-limit): спиране на тестовия контекст прекъсване на състезанието за решение (#6236) (#6405)</li>
+<li>fix(gdelt-intel): споделете един валидатор на клеймо за време между пътеките за извличане и изправност (#5858) (#6044)</li>
+<li>ops(railway): маркирайте планирания работник за мониторинг на компанията, така че приложението за пост-#6397 да може да се изпълнява (#6402) (#6403)</li>
+<li>коригиране (поглъщане): публикация за втвърдяване на позата на театъра (#6401)</li>
+<li>fix(energy): спиране на една отсъстваща страна от задържане на набора от данни JODI (#6395) (#6400)</li>
+<li>поправка (поглъщане): отхвърлете публикуването на празна поза на театъра (#6393)</li>
+<li>fix(settings): приложете превключвателите на източника към таблото за управление на живо при затваряне (#6380) (#6399)</li>
+<li>fix(analytics): съдете здравето на колектора спрямо неговата собствена базова линия вместо фиксиран 0.5 (#6026) (#6041)</li>
+<li>fix(railway): подравняване на разгръщане на затваряния с входове за изграждане (#6397)</li>
+<li>поправка (поглъщане): толериране на ограничена загуба на търговец на дребно на потребителски цени (#6394)</li>
+<li>постижение (мониторинг на компанията): добавете трайна оркестрация на сканиране (#6386)</li>
+<li>fix(ci): пагиниране на четене на проверките на вратата за разгръщане (основна причина за #6389) (#6391)</li>
+<li>fix(intel): спиране на подаването на нови редове за подправяне на редове в трите братски подканващи блока (#5881) (#5897)</li>
+<li>test(e2e): изчакайте повторен опит за влошено дайджест (#5899)</li>
+<li>fix(ci): поддържа портата за разгръщане, публикуваща състояние, когато необходимият списък е дълъг (#6389) (#6390)</li>
+<li>поправка: заглушаване на плаващото обещание в пътя за излизане от моментна снимка на възпроизвеждане (#5968)</li>
+<li>поправка (корелация): четене на въведените данни за втвърдяване на сеялката (#6385)</li>
+<li>ops(monitor): потвърждаване на осемте частично покритие на потребителските цени срещу проблеми със собственика (#6363)</li>
+<li>корекция (аналитика): запазвайте предупрежденията за съхранение на Umami нефатални (#6384)</li>
+<li>fix(monitor): наблюдавайте най-новата затворена основна ревизия, вместо да се провалите при нерешена глава (#6374)</li>
+<li>fix(dashboard): приложете настройките на панела без презареждане (#6379) (#6382)</li>
+<li>feat(markets): упълномощаване на верига доставчик на котировки Finnhub+AV (#6304) (#6350)</li>
+<li>fix(convex): спре помощник за тест с една точка от неуспех при всяко изпъкнало разгръщане (#6232 проследяване) (#6373)</li>
+<li>поправка (железопътна линия): прекъсване на съгласуване на ограда с лизинг (#6326) (#6326)</li>
+<li>feat(company-monitoring): добавяне на ограничено портфолио onboarding (#6232)</li>
+<li>тест (мониторинг на компанията): добавете прогресивно сляпо оценяване на резултатите (#6219)</li>
+<li>fix(railway): добавете контролна равнина за възстановяване на съгласуване (#6325)</li>
+<li>feat(mcp): разкривайте търговските потоци на СТО на агенти, назовавайте причините за колапс на покритието (#6323) (#6353)</li>
+<li>fix(sentry): филтрирайте двата уеб шрифта на разширението, които все още доминират в TR (проследяване на #6371) (#6372)</li>
+<li>корекция (аналитика): деблокиране на монитора за съхранение на Umami (#6354)</li>
+<li>feat(markets): добавете таблицата с котировки в RUB като трети раздел на FX панел (#6231) (#6352)</li>
+<li>fix(trade): обслужва всеки поддържан прозорец с тарифни тенденции и назовава това, което е непокрито (#6316) (#6349)</li>
+<li>fix(sentry): стеснете правилата на CSP до наблюдавани подписи и поправете празен предпазител (последване на #6369) (#6371)</li>
+<li>тест: заменете проверките за изпълнение с покритие на поведението (#6368)</li>
+<li>fix(sentry): филтрирайте CSP инжекторите, които доминират в TR/J0, и затворете две празнини във формат (#6369)</li>
+<li>fix(payments): изпратете имейла за добре дошли до текущия адрес за вход на акаунта (#6335) (#6364)</li>
+<li>поправка: деблокиране на плащането на хоста API и съживяване на два мъртви iOS филтъра (#6365)</li>
+<li>fix(observability): спиране на две страници без грешки на ниво грешка на Sentry (#6351)</li>
+<li>fix(entitlements): поправете модела на собственост на безплатен слой, доставен в #6345 (#6346)</li>
+<li>fix(insights): посочете коя редакционна врата е отхвърлила световната кратка информация (#5947) (#6342)</li>
+<li>fix(entitlements): възстановяване на всички предпочитания, притежавани от безплатни нива (#6345)</li>
+<li>fix(china): възстановяване на изданията на Japan MOD от незавършени котви (#6344)</li>
+<li>fix(consumer-prices): възстановяване на екстракция с контрол на доказателства за осемте частични пазара (#6182) (#6343)</li>
+<li>поправка (api): класифицира пресечените изпъкнали отговорни тела като преходни (#6340)</li>
+<li>постижение: добавете визуално персонализиране на списъка за наблюдение на борсата/пазара (#1881)</li>
+<li>тест (ci): елиминиране на наблюдаваното време и люспи на приспособлението (#6327)</li>
+<li>поправка (панели): прехвърляне на собствеността върху портала при всяко потребителско превключване (преглед P1) (#6338)</li>
+<li>fix(panels): спиране на ограничението за броя на свободните нива като еднопосочна врата (#6337)</li>
+<li>chore(trade): премахване на моста за прекъсване на търговския поток v1 (#6315) (#6329)</li>
+<li>fix(payments): изпращайте имейли от жизнения цикъл до имейла за влизане в акаунта, а не до псевдонима за плащане (#6330) (#6336)</li>
+<li>fix(sentry): именувайте световно кратки порти за отхвърляне, изпуснете мутиран CSP шум (#6333)</li>
+<li>поправка (китай): спиране на повторното зареждане на превъртане от трептене на коридора и панелите за сегашно излъчване (#6328)</li>
+<li>fix(markets): възстановяване на параметризирани заявки за криптовалута (#6320)</li>
+<li>fix(markets): доставя котировки за персонализирани символи в списъка за наблюдение (#6318)</li>
+<li>fix(trade): обслужване на всеки поддържан прозорец на търговския поток и име на това, което е разкрито (#6309) (#6322)</li>
+<li>fix(rss): запазване на остарели емисии чрез повреди нагоре (#6312)</li>
+<li>поправка (пазари): почитайте филтрите за монети за стабилни монети и възстановявайте персонализирани идентификатори (#6317)</li>
+<li>perf(тестове): прекъсване на неактивни чакания и излишен анализ в единица + дим CI (#6324)</li>
+<li>fix(markets): възстановяване на параметризирани заявки за котировки на стоки (#6307) (#6314)</li>
+<li>fix(maritime): спира AIS релето да поддържа собствен IP блок нагоре (#6313)</li>
+<li>поправка (новини): приоритизирайте китайските емисии преди крайния срок за дайджест (#6311)</li>
+<li>fix(consumer-prices): приписване на загуба на покритие на ограничена причина за повреда (#6301)</li>
+<li>docs(health): закачете публикувания /api/health брой ключове към системния регистър (#6300) (#6303)</li>
+<li>fix(china): повторете Япония MOD празен индекс чрез прокси (#6302)</li>
+<li>fix(railway): класифицира непровизираните сеялки според плана (#6278)</li>
+<li>test(build-guards): направете dist-gated skip изрично чрез WM_EXPECT_BUILT_OUTPUT (#6284)</li>
+<li>fix(health): спиране на грешка на производителя от маскиране на изчезнал ключ за данни (#6263) (#6299)</li>
+<li>chore(deps): изместване на postgres от 17-alpine на 18-alpine (#6293)</li>
+<li>feat(i18n): дайте на преводача подкана към речника на домейна на продукта (#6295)</li>
+<li>fix(webmcp): мигриране на инструменти към document.modelContext (#6292)</li>
+<li>fix(analytics): запазване на времето за изчакване на колектора (#6088)</li>
+<li>i18n(de): коригирайте неправилно преведените термини на домейна и попълнете немския локал (#6294)</li>
+<li>fix(markets): обвързани пазарни последици LLM пропуска вместо тревожно за всеки (#6259) (#6266)</li>
+<li>поправка (сигурност): корекция js-yaml и спиране на съветите нагоре по веригата, блокиращи PR (#6298)</li>
+<li>fix(consumer-prices): ремонт на мъртва резервна екстракция и бързи изфабрикувани цени (#6270)</li>
+<li>fix(markets): възстановяване на секторните ETF оценки чрез завъртане на прокси изхода (#6290)</li>
+<li>рефактор (китай): оттегляне на изходния хоп на Vercel edge от сеялката за разкриване на SZSE (#6274)</li>
+<li>fix(weather): втвърдете предпазителите за разкриване само за САЩ от прегледа #6269 (#6276)</li>
+<li>fix(weather): класирайте сигналите за NWS по тежест преди 50-те капачки (#6277)</li>
+<li>fix(military): семена остаряла моментна снимка на полета през полето за нормализиране (#6291)</li>
+<li>fix(mcp): прикачете и двете причини за грешка на източника към get_airspace грешка (#6085) (#6283)</li>
+<li>fix(military): обвързан остарял кеш за възстановяване на полети (#6287)</li>
+<li>feat(avioation): резервиране на ADS-B без ключ — adsb.lol първичен, blind-spot gap-fill, ODbL приписване (#6273)</li>
+<li>поправка (seeders): възстановяване на отхвърлени Redis публикации (#6286)</li>
+<li>поправка (авиация): пропускане на изроден блок bbox за заявки само за icao24 (#6275)</li>
+<li>fix(military): отхвърляне на командни грешки Upstash (#6258)</li>
+<li>поправка (военни): предоставяне на глобално покритие на полети на таблото (#6261)</li>
+<li>поправка (китай): повторете преходните извличания на NBS, така че един миг на сокет да не може да застарее календара за издаване (#6264)</li>
+<li>fix(maritime): обвързаният AIS се свързва отново и докладва влошено здраве (#6268)</li>
+<li>fix(worktree): път на куките за самовъзстановяване при натискане (#6285)</li>
+<li>fix(rate-limit): неуспешни пазарни маршрути на платени доставчици (#6260)</li>
+<li>fix(procurement): запазване на SAM sieding на достъпен IPv4 (#6265)</li>
+<li>скучна работа (worktree): проверка на инсталацията на зависимост (#6131)</li>
+<li>ci: добавете генериран файл drift gate за bootstrap-tier-keys (#6282)</li>
+<li>ops (железопътна линия): подрязва възстановеното потискане на дрейфа на умами и спира изтичането на празна базова линия (#6064) (#6281)</li>
+<li>поправка: разкриване на покритие за метеорологични предупреждения само за САЩ (#6269)</li>
+<li>тест (военен): затворете три пропуска в твърденията в пакета за изчакване на OpenSky (#6241) (#6255)</li>
+<li>fix(military): запазване на времето за изчакване на OpenSky 429, така че сеялката да спре повторното задействане (#6241) (#6252)</li>
+<li>feat(markets): включване на FX панел върху осиротелия fx:yoy семе (#6199) (#6226)</li>
+<li>fix(docs): използвайте MDX коментари за генерираните маркери за приписване (#6251)</li>
+<li>fix(architecture): затворете четирите отклонения от златен стандарт (#6235) (#6239)</li>
+<li>fix(military): една глобална OpenSky заявка на изпълнение — 86% → 43% от дневната кредитна квота (#6222) (#6244)</li>
+<li>feat(markets): покажете основния курс на CBR в раздела Централни банки (#6202)</li>
+<li>документи (източници): одит на описа на приписването нагоре (#6250)</li>
+<li>perf(inp): изрежете /работа на времето за взаимодействие на таблото и поправете показанието (#6221)</li>
+<li>fix(seed): запазва споделения резервен произход на FX (#6233)</li>
+<li>feat(railway): дайте на всичките 41 регистрационни услуги точно затваряне на пътя за наблюдение (#6204) (#6218)</li>
+<li>fix(railway): съгласуване при завършване на Deploy Gate и аларма на тих флот (#6203) (#6216)</li>
+<li>fix(seo): направете обяснителя на категория първо отговор (#6217)</li>
+<li>fix(seed-utils): спрете да опитвате отново Retry-After изпълнението не може да изчака (#6110) (#6215)</li>
+<li>fix(brief-gates): спрете да маркирате обикновено съществително в началото на изречение, което източникът вече съдържа (#6109) (#6201)</li>
+<li>fix(seo): пълен набор от структурирани данни (#6207)</li>
+<li>fix(railway): неуспешно затваряне на частична история на флота (#6206)</li>
+<li>feat(china): seed Stock Connect оборот на север + маржин баланс от SSE/SZSE (#6190)</li>
+<li>feat(company-monitoring): дефинирайте договор за тъмна услуга (#6188)</li>
+<li>тест (мониторинг на компанията): договор за замразяване на жизнеспособността и оценка (#6186)</li>
+<li>fix(markets): поддържайте преиграните секторни оценки безопасни, честни и с възможност за опресняване (#6197)</li>
+<li>fix(mcp): публикуване на activationUnknown в кеша (#6198)</li>
+<li>документи (корелация): запис #5991 RRF решение (#6079)</li>
+<li>fix(consumer-prices): възстановяване на частично извличане на търговци на дребно (#6185)</li>
+<li>feat(markets): добавете курсове на Bank of Russia RUB + CBR key rate seeder (#6154) (#6187)</li>
+<li>поправка (авиация): запазване на кредитния бюджет на OpenSky (#6196)</li>
+<li>ops (железопътна линия): задействайте разгръщането на сеялката от CI и преценете отклонението срещу затварянето на услугата (#6142) (#6151)</li>
+<li>fix(health): благодат за активиране на свежест на обвързано съдържание (#6152)</li>
+<li>корекция (пазари): стабилизиране на покритието за оценка на сектора (#6183)</li>
+<li>fix(portwatch): повторете преходните ограничения на скоростта на ArcGIS (#6184)</li>
+<li>поправка (client): запазване на наслагвания на карта върху фалшив контекст на WebGL + натискане на име 400s (#6194)</li>
+<li>fix(payments): улавяне на Dodo събития, които не могат да бъдат приписвани, вместо повторен опит за щурм (#6191)</li>
+<li>тест (пазари за прогнози): часовник за изтичане на фиксатора (#6195)</li>
+<li>ops(analytics): активиране на Umami 90-дневно задържане (#6148) (#6189)</li>
+<li>ci(proto): налагане на критични промени в работния процес (#6147)</li>
+<li>feat(desktop): потвърждаване на плащането в връщащия браузър (#6136)</li>
+<li>fix(review): възстановява защитата на резултата от предаването на работния плот, отпаднала при повторното базиране (#5911, #6120) (#6145)</li>
+<li>fix(seeders): накарайте всяка железопътна входна точка да обяви, че е приключила (#6144)</li>
+<li>feat(ops): откриване, когато железопътна услуга не изпълнява обединения комит (#6143)</li>
+<li>fix(desktop): мигриране на останалите връзки към споделения инструмент за отваряне (#6137)</li>
+<li>fix(desktop): ангажирайте освобождаващия влак към един превключващ двоичен файл (#5908) (#6124)</li>
+<li>fix(mcp): кратка информация за земния свят в заложени прозрения (#6134)</li>
+<li>fix(insights): не разделяйте краткото ръководство на акроним, който носи неговото цитиране (#5947) (#6119)</li>
+<li>скучна работа (верига за доставки): повишете FlowEstimate.source до затворен списък (#6101) (#6122)</li>
+<li>fix(health): разширява бюджета за свежест на съдържанието на PortWatch (#6135)</li>
+<li>fix(selfhost): разрешаване на произхода на Docker LLM през SSRF предпазител с кош (#6130)</li>
+<li>поправка (здраве): повърхностен военен глад по средата на публикуването (#6132)</li>
+<li>harden(health): третира нечетлив маркер за активиране като неизвестен, непотвърден-отсъстващ (#6095) (#6117)</li>
+<li>fix(sentry-triage): пет реални проблема в плащания, анализи, копиране на сесии и филтри за срив (#6129)</li>
+<li>поправка (сигурност): изчистване на неизправности при одит на зависимостта на производството (#6140)</li>
+<li>fix(military): спиране на seed-military-flights, сриващи се при всяко изпълнение (#6128)</li>
+<li>поправка (сигурност): разширение на скоба за изпъкване след GHSA-rgw5-rvv9-x895 (#6118) (#6123)</li>
+<li>поправка (военни): капачка Wingbits подробности за самолети (#6099)</li>
+<li>fix(квота): отделни ограничения на AI на таблото за управление от MCP (#6105)</li>
+<li>корекция (панели): хидратиране на късно монтирани панели за дейност на хъб (#6100)</li>
+<li>fix(mcp): старее #6080 fixture guard на часовника на съдържанието, а не наследения резервен (#6080) (#6096)</li>
+<li>корекция (навигация): запазване на връзките към варианти на таблото (#6098)</li>
+<li>fix(china-nowcast): публикуване на наблюдавана промяна в търсенето на енергия в Китай (#6067) (#6081)</li>
+<li>ops(relay): приписване на публикациите за театрална поза на действителния им източник (#5945) (#6092)</li>
+<li>fix(mcp): подравнете обвивката за свежест с измерението за свежест на съдържанието на PortWatch (#6080) (#6094)</li>
+<li>fix(ops): съгласуване на дрейфа на конфигурацията на железопътната линия (#6091)</li>
+<li>fix(markets): възстановяване на идентичността на оценката на ETF за резюмета на Yahoo (#6090)</li>
+<li>fix(china-nowcast): запазване на сравнима история на коридора (#6083)</li>
+<li>fix(china-nowcast): наименувайте честно всяко изключване на CCFI и неуспешно затваряне при недатирани наблюдения (#6066) (#6077)</li>
+<li>поправка (китай): отделна свежест на съдържанието на PortWatch и здравословни групи в покритието на решенията (#6060) (#6073)</li>
+<li>скучна работа (верига за доставки): декларирайте полетата за промяна на периода на CCFI на ShippingIndex (#6078) (#6084)</li>
+<li>поправка (китай): приемете потвърждение на коридора от същия издател (#6076)</li>
+<li>feat(търсене): изграждане на интелигентна командна палуба (#5971)</li>
+<li>fix(china-nowcast): публикува насочена промяна на периода на CCFI (#6066) (#6074)</li>
+<li>fix(health): обвързва прозореца за разгръщане на покритието на потребителските цени (#6059) (#6075)</li>
+<li>fix(feeds): прилагане на пълни географски класификации (#6072)</li>
+<li>fix(health): пенсиониране на изтекли омекотявания при поискване (#6071)</li>
+<li>поправка (хидратация): обработка на свитъците на контейнера на таблото (#5894)</li>
+<li>поправка (новини): опресняване на изтекли постоянни RSS отговори (#6069)</li>
+<li>поправка (уеб камери): поставете 2x2 стена на къси прозорци (#6065)</li>
+<li>fix(economic): приемете пълна партида FRED с макро стрес (#6062)</li>
+<li>fix(ui): нормализиране на стила на таблото за управление на Китай (#6063)</li>
+<li>поправка (прозрения): направете справочника за четене (#6061)</li>
+<li>fix(analytics): обвързва изчакването за придобиване на пула umami, така че претоварването се проваля бързо (#6057)</li>
+<li>feat(feeds): P3 — Канада + Арктически/Северни източници за сигурност (#5960) (#6054)</li>
+<li>fix(map): gate CMD+K заключени премиум слоеве за безплатни потребители (#6045) (#6049)</li>
+<li>fix(map): използвайте hasPremiumAccess за премиум gating на GlobeMap (#6050)</li>
+<li>fix(seo): завъртете отхвърления от Bing ключ www IndexNow (#6055) (#6056)</li>
+<li>feat(i18n): добавете украински (uk) локал + усилване на езика за UA емисии (#6052)</li>
+<li>поправка (преглед): констатации за преглед на адресния код за предварително зададени театрални настройки (#6023)</li>
+<li>fix(analytics): възстановяване на записите на umami session_data и гейт на изображението на сонда за запис по време на изпълнение (#6051)</li>
+<li>поправка (поглъщане): повторни опити на свързания доставчик и излагане на покритие (#6022)</li>
+<li>fix(digest): обвържете жизнения цикъл на повторното четене-моментна снимка и го докажете (#6039)</li>
+<li>fix(map): скриване на превключвателя на залез iranAttacks от SVG/мобилен избор (#6048)</li>
+<li>fix(feeds): съгласуване на договори за регионално внедряване (#6031)</li>
+<li>документи: подравняване на публично копие с изведени от кода бройки — CII 31 Tier-1, 55 безплатни слоя, 41 MCP инструмента (#5488)</li>
+<li>feat(bootstrap): прекъснете бавното обществено ниво към KV обслужване (етап 1, #5338) (#6035)</li>
+<li>fix(digest): дневникът за повторение на страницата чете и закотвя отново капачките към реалния лимит на Upstash (#6033)</li>
+<li>fix(analytics): елиминиране на надпреварата за запис на сесия на Umami (#6034)</li>
+<li>поправка (плащания): поглъщане на Dodo checkout 429s с ограничен повторен опит, повторен опит на pin SDK е изключен (#6027) (#6032)</li>
+<li>fix(insights): позволете на потенциален клиент да цитира всяка история, от която черпи обединено твърдение (#6030)</li>
+<li>поправка (преглед): втвърдете портала за гео покритие срещу грешки при тихо преминаване (#6029)</li>
+<li>fix(china): възстановяване на Japan MOD чрез началната страница на японския съвместен щаб (#5904) (#6013)</li>
+<li>поправка (новини): премахване на дубликат преди ограничаване на обобщените заглавия (#5969)</li>
+<li>fix(bootstrap): оцеляване на iframes в пясъчна среда, съпоставяне на обвивки за извличане на псевдоними (#6028)</li>
+<li>тест (емисии): здравен одит на географско покритие спрямо географски ключови държави (#5957) (#5999)</li>
+<li>feat(feeds): добавете стратегически тегла по подразбиране отделно от усилването на локала (#5958) (#6000)</li>
+<li>feat(correlation): добавете поетапни режими на корелация по време на изпълнение (#6020)</li>
+<li>fix(insights): възстановява световен кратък синтез чрез резервиране на потвърден водещ слот (#5947) (#6019)</li>
+<li>fix(markets): възстановяване на пълното покритие на секторната оценка (#5997)</li>
+<li>fix(analytics): обобщено здраве на колектора между потребителите (#5998)</li>
+<li>feat(feeds): P1 — Африка дълбочина отвъд Нигерия (Хорн, ДРК, Западна Африка) (#5980)</li>
+<li>fix(analytics): втвърдяване на приемането на пътя за запис на колектор Umami (#5996)</li>
+<li>корекция (аналитика): предупреждения за колектор без касова врата 200 на агрегатни етажи (#5978) (#5979)</li>
+<li>feat(feeds): P1 — Пакет съседи от източния фланг (Румъния, Балтика, Турция Черно море) (#5952) (#5975)</li>
+<li>feat(feeds): P1 — Индо-Тихоокеански пропуски (основен поток на Тайван, Пакистан, сигурност в Югоизточна Азия) (#5954) (#5977)</li>
+<li>feat(feeds): P1 — театрални пакети за Кавказ, Централна Азия, Беларус/Молдова (#5953) (#5976)</li>
+<li>fix(widgets): запазване на персонализирани панели при удостоверяване и опресняване в облак (#5924)</li>
+<li>feat(feeds): P1 — пакет за дълбочина на Украйна (местни институции + ежедневна оценка на първа линия) (#5951) (#5972)</li>
+<li>fix(analytics): предупреждение само при неуспешен запис на колектор (#5974)</li>
+<li>операции (поглъщане): ограничение на авиацията/RSS и излагане на частично покритие на потребителските цени (#5970)</li>
+<li>feat(feeds): документиране и налагане на UA/RU EN баланс по подразбиране (#5950) (#5966)</li>
+<li>feat(feeds): активиране по подразбиране на източници на първа линия Украйна/Полша за EN (#5949) (#5963)</li>
+<li>fix(analytics): валидиране на едновременен запис на колектор (#5964)</li>
+<li>fix(markets): възстановяване на обогатяването на оценката на сектора след Yahoo 401 (#5962)</li>
+<li>fix(insights): запазване на свежестта при отхвърляне на синтез (#5947) (#5965)</li>
+<li>feat(growth): измерване на предаванията от съдържание към продукт (#5944)</li>
+<li>fix(ops): синхронизиране на пътеки за наблюдение на seed-conflict-intel Railway с GDELT групов регистър на договори (#5961)</li>
+<li>Комит за сливане от fork</li>
+<li>feat(growth): опериране на цикъла на доказателства за видимост на AI (#5940)</li>
+<li>Комит за сливане от fork</li>
+<li>fix(seo): налагане на пълни мета описания (#5943)</li>
+<li>feat(mobile): добавете първична навигация за емисии (#5244)</li>
+<li>fix(auth): компенсира Clerk token кеша за client изкривяване на часовника (#5938)</li>
+<li>test(auth): втвърдяване на регресия при изтичане на Clerk (#5937) (#5942)</li>
+<li>fix(seo): добавяне и валидиране на описания на набори от данни (#5941)</li>
+<li>fix(auth): отхвърлете резервен резервен Clerk след превключване на сесия (#5937)</li>
+<li>fix(ci): замени невалидния щифт за действия с SHA за извършване, към който се разрешава (#5925)</li>
+<li>fix(desktop-build): прехвърлете client VITE_ env на компилациите на Tauri и проверете неговата пълнота (#5905) (#5919)</li>
+<li>fix(pro): изложете H1 в статичен HTML на страница (#5939)</li>
+<li>fix(mcp): изложете новини за стоки на агенти (#5914)</li>
+<li>тест (китай): pin Japan MOD Cloudflare резервен договор (#5917)</li>
+<li>fix(markets): възстановяване на обогатяването на оценката на сектора (#5918)</li>
+<li>поправка (сигурност): бутнете таури до 2.11.5 и излезте от консултативния етаж (#5518) (#5934)</li>
+<li>fix(seo): затворете пропуските в покритието на картата на сайта и IndexNow (#5936)</li>
+<li>fix(seed): възстановяване на свежестта на санкциите на OFAC (#5927)</li>
+<li>поправка (пазари): аларма за празни пулове за прогнозиране (#5916)</li>
+<li>fix(auth): запазва токена на Clerk, когато принудителното му опресняване е неуспешно (#5933)</li>
+<li>документи: документирайте последните функции за разузнаване и таксуване (#5913)</li>
+<li>epic(десктоп): установете базова линия за паритет и drift gates (#5902) (#5915)</li>
+<li>docs(mcp): пазарни категории за прогнозиране на документи (#5898)</li>
+<li>Повърхностен акаунт и фактуриране в едно потребителско меню (#5901)</li>
+<li>i18n: превежда 88 нови низа във всичките 23 оставащи локали (#5882)</li>
+<li>fix(sentry): потиска SnapTube WebView bridge JSON.parse noise (#5900)</li>
+<li>fix(cross-source-signals): разопаковайте семенните пликове и подравнете екстракторите с техните писатели (#5870) (#5896)</li>
+<li>fix(premium): наблюдава десинхронизиране на правата (#5879)</li>
+<li>refactor(gating): разделен панел-gating.ts по порта (#5813) (#5893)</li>
+<li>fix(news): завъртане на ограничен прозорец за емисии на персонализирана категория и показване на покритието на източника (#5873) (#5887)</li>
+<li>fix(china): разграничете недостъпността на групата за вземане на решения (#5891)</li>
+<li>fix(intel): спиране на подаването на нови редове за изковаване на редове във всеки блок за подкана на анализатор (#5857) (#5884)</li>
+<li>fix(entitlements): налагане на декларирани експортни формати (#5880)</li>
+<li>fix(news): спиране на влошен 200 дайджест от отравяне на последния добър кеш (#5877) (#5883)</li>
+<li>fix(news): проверка на кеширани класификационни стойности (#5553)</li>
+<li>fix(finance): извлечете сблъсъка на новините/панела с данни и ключовете, така че да се създават новини за стоки (#5871) (#5888)</li>
+<li>fix(ops): подрязва възстановеното потискане на свежестта gdeltIntel (#5770) (#5867)</li>
+<li>fix(markets): класифицира всеки пазар за прогнози в точно един пул (#5733) (#5872)</li>
+<li>fix(wildfire): ограничаване на полезния товар на каноничните пожари под ограничението за публикуване от 5MB (#5866) (#5869)</li>
+<li>fix(news): спиране на 19 неограничени извличания на rss-прокси и удвоеното зареждане на новини (#5376) (#5878)</li>
+<li>ci: прикачете атестации за произход и SBOM към публикуваното изображение (#5788)</li>
+<li>fix(widgets): блокиране преди изтегляне в персонализирана пясъчна среда на джаджи (#5760)</li>
+<li>fix(gdelt): преместване на потребителите към един групов материализатор (#5863)</li>
+<li>fix(ml): спиране на кеширането на отхвърлено обещание за зареждане на модел за цялата сесия (#5678)</li>
+<li>тест (mcp-grant): добавете спецификация на Playwright E2E за /mcp-grant страница за съгласие (#5658)</li>
+<li>преработване (технически събития): премахване на мъртвото стесняване от пътя за попълване на кеша (#5834)</li>
+<li>корекция (самостоятелно хостване): поддръжка на опционални AIS и Windows сеялки (#5799)</li>
+<li>fix(gdelt): завъртете темите на seed-gdelt-intel при последен опит, така че един оскъден успех на DOC да спре монополизирането (#5848) (#5859)</li>
+<li>fix(checkout): запазване на отговорите на доставчика 429 от край до край (#5862)</li>
+<li>документи (Китай): документирайте пълното покритие на данните (#5860)</li>
+<li>fix(intel): четене на материализирани GDELT теми от Redis в chat-analyst (#5850) (#5856)</li>
+<li>fix(llm-health): карантинни модели, които доставчикът отхвърля, вместо да ги опитва отново при всяко повикване (#4949) (#5458)</li>
+<li>корекция (сигурност): рязък удар &gt;=0.35.0 в сайт на блог (GHSA-f88m-g3jw-g9cj, HIGH) (#5477)</li>
+<li>fix(conflict): направете масовия експорт на GDELT основен и понижете DOC сканирането на страната до резервен (#5849) (#5855)</li>
+<li>fix(pro): неуспешно затваряне при защита на презареждане на права (#5853)</li>
+<li>документи (агенти): изясняване на органа за заявка за изтегляне (#5854)</li>
+<li>fix(china): затворете SZSE прокси повторен опит и пропуски в диагностиката на край (#5839)</li>
+<li>fix(auth): толерира малко изкривяване на Clerk JWT часовника (#5832)</li>
+<li>fix(consumer-prices): пропускайте неправдоподобни преместители като анализиращи артефакти (#5445) (#5461)</li>
+<li>fix(pro): предотвратяване на цикли за презареждане на права след плащане (#5846)</li>
+<li>постижение (ценообразуване): 3 месеца безплатно за всеки годишен план + API Business Annual SKU (#5845)</li>
+<li>fix(proxy): съпоставяне на Decodo curl-крайна точка пренаписване без значение на главни и малки букви (#5847)</li>
+<li>ci(gate): дайте на всяко задание за промени различно име за проверка (#5822) (#5842)</li>
+<li>fix(ci): възстановяване на детерминистични главни тестове (#5840)</li>
+<li>постижение (пазар): съчетайте основите в рейтинга на анализирания запас (#5598)</li>
+<li>корекция (преглед): нормализиране на хост Decodo преди откриване на лепкав порт (#5837)</li>
+<li>fix(pro): спиране на мигането на банера за надграждане за потребители на Pro (#5836)</li>
+<li>fix(correlation): потискане на изолирани предупреждения за бавно изпълнение (#5835)</li>
+<li>поправка (китай): разнообразете изходите на SZSE прокси (#5833)</li>
+<li>fix(tech-events): кеширане на най-широкия полезен товар при резервен старт при студен старт (#5427) (#5603)</li>
+<li>fix(gdelt): намаляване на разклонителя за поглъщане с ограничена скорост (#5830)</li>
+<li>ci(gate): изисква всяко задание на затворения работен поток, а не само test.yml (#5402) (#5825)</li>
+<li>test(mcp): отхвърлете допълнителни заявки за разузнаване (#5831)</li>
+<li>fix(hooks): поправете споделения абсолютен core.hooksPath вместо предупреждение (#5810) (#5824)</li>
+<li>документи (api): политика за публикуване на версии и отхвърляне (#5827)</li>
+<li>тест (mcp): pin intel история POST поверителност на тялото (#5821)</li>
+<li>fix(ci): запазване на статуса на врата API поръчка (#5828)</li>
+<li>fix(ci): търсене на статус на портата с страници (#5826)</li>
+<li>i18n(hi): превежда 90 наскоро добавени низове в функциите на таблото (#5778)</li>
+<li>fix(ci): валидиране на контекста на токена на железопътния проект (#5816)</li>
+<li>fix(health): пенсиониране на изключение за възстановяване на тарифите за доставка (#5784)</li>
+<li>поправка: обединяване на GED Candidate освобождаване към годишната база на UCDP, вместо да се изследва само годишно (#5796)</li>
+<li>fix(ops): неуспешно затваряне при отклонение при приемане (#5802)</li>
+<li>fix(sentry): приписване на събития към разгърнати компилации (#5815)</li>
+<li>fix(premium): спиране на изобразяването на неуспешно търсене и излязъл обаждащ се като &quot;безплатен план&quot; (#5619) (#5779)</li>
+<li>fix(hooks): спира кеша на зеленото дърво, удостоверяващ дърво, което портите никога не са изпълнявали (#5800) (#5809)</li>
+<li>fix(dashboard): гейт възпроизвеждане на права, а не мъртво поле Clerk (#5812)</li>
+<li>fix(mcp): запазване на конфликтни събития в рамките на изходния бюджет (#5807)</li>
+<li>корекция (конфликт): връщане към официални моментни снимки на HAPI (#5806)</li>
+<li>тест (документи): изход на /api/bootstrap Cache-Control стойности, публикувани от документите (#5794) (#5808)</li>
+<li>fix(portwatch): направете възстановяването на активността на порта конвергентно (#5804)</li>
+<li>поправка (китай): изисква продължително възстановяване на SZSE (#5803)</li>
+<li>fix(gdelt): свързано възстановяване при поглъщане (#5805)</li>
+<li>feat(market): изведете под-резултат за LLM новинарски настроения при анализ на акциите (#5656)</li>
+<li>feat(market): добавете анализ на риска за всяка акция към анализа на акциите (#5649)</li>
+<li>поправка (известия): ръководството отказа да насочва потребителите към настройките на браузъра (#5764)</li>
+<li>fix(hooks): насочване tests/dom/ към vitest вместо към node:test runner (#5795) (#5801)</li>
+<li>fix(china): добавете ограничен резервен резервен ръб на SZSE (#5786)</li>
+<li>test(checkout): затваряне на пропуски в покритие #5380 — тест за идемпотентност с фалшиво преминаване, връщане назад на webhook, граници (#5606)</li>
+<li>fix(bootstrap): спира ръба да отговаря на невалиден ключ от кеш за топло време (#5386) (#5791)</li>
+<li>поправка (сигурност): укрепване на контакта и валидиране на локална тайна (#5787)</li>
+<li>fix(intel): дайте на поглъщането на историята траен здравен сигнал (#5736) (#5792)</li>
+<li>fix(session): възстановяване, когато бисквитките не могат да се запазят (#5798)</li>
+<li>fix(ops): пенсиониране на възстановено изключение за покритие в Китай (#5785)</li>
+<li>sec(intel): определя позицията на untrusted-текст и добавя път на прибиране (#5743) (#5781)</li>
+<li>fix(seed): отхвърляне на ACLED събития без стабилни идентификатори (#5783)</li>
+<li>fix(china): класифицирайте целевия блок на Япония MOD proxy (#5776)</li>
+<li>поправка (api-ключове): толериране на преходни състезания за удостоверяване (#5780)</li>
+<li>fix(scripts): разпознаване на регулярен израз, предшестван от ключова дума, в stripJsComments (#5763)</li>
+<li>поправка: декодиране на HTML обекти точно веднъж, репо-широко (#5436) (#5754)</li>
+<li>fix(auth): обвързан кеш на токена на Clerk от собственото изтичане на токена (#5753)</li>
+<li>fix(checkout): обработка на create-checkout 200, чието тяло няма да анализира (#5761)</li>
+<li>sec(seed): спира импортирането на сеялка от зареждане на производствени идентификационни данни (#5767) (#5775)</li>
+<li>fix(ops): налагане на оперативно приемане на поглъщане (#5756)</li>
+<li>feat(mcp): изложете композитите за анализ от страна на client като MCP инструменти (#5696) (#5739)</li>
+<li>fix(test): спиране на гниенето на макро приспособлението на Китай на календарна дата (#5762) (#5765)</li>
+<li>feat(intel): корпоративно разузнаване — документи на SEC EDGAR, 8-K материални събития, изненади на печалбите, реално обогатяване на компанията (#5695) (#5738)</li>
+<li>fix(boot): справяне с отхвърлянето на предварително зареждане на вариантния лист със стилове (#5758)</li>
+<li>feat(intel): историческа разузнавателна памет — семантично търсене, времеви линии и съвпадение на прецеденти (#5737)</li>
+<li>fix(prefs): сериализиране на записи на предпочитания в облака (#5755)</li>
+<li>feat(mcp): помощни програми за разузнаване на NLP по заявка - класифициране, извличане на обекти, новинарски клъстери, пикове на ключови думи (#5734)</li>
+<li>feat(forecast): семейство геополитически залагания — дългосрочен пазарен дял (#5735)</li>
+<li>fix(pro): спира мигането на банера за надграждане за потребители с право (#5728) (#5751)</li>
+<li>корекция (проучване): отхвърляне на непълно ежедневно покритие (#5746)</li>
+<li>поправка (документи): подравнете API мета описанията с времето на изпълнение (#5750)</li>
+<li>fix(analytics): проверка на записите на колектора и повторен опит за идентичност (#5748)</li>
+<li>fix(seo): изпратете apex MCP URL чрез IndexNow (#5749)</li>
+<li>fix(seo): разширяване на обхождащите мета описания (#5747)</li>
+<li>поправка: gitignore docker-compose.override.yml и secrets/ (#5725)</li>
+<li>fix(auth): избягване на отрицателно кеширане на преходни грешки на потребителския ключ (#5599)</li>
+<li>fix(seed): възстановяване на GDELT времева линия възстановяване (#5719)</li>
+<li>постижение (изследване): Доклад за транзита през Ормузкия пролив — подкрепен от източници изследователски пилот (#5668) (#5721)</li>
+<li>поправка (китай): повторете преходни грешки на SZSE прокси (#5722)</li>
+<li>fix(health): обвързани влошени маркери на източника (#5717)</li>
+<li>fix(test): изолиране на плитък Git fixture (#5732)</li>
+<li>fix(china): класифициране на Japan MOD прокси грешки (#5718)</li>
+<li>корекция (конфликт): възстановяване на HAPI от изходни бот блокове (#5720)</li>
+<li>документи (юридически): изяснете незадължителното приписване на World Monitor (#5716)</li>
+<li>fix(seo): генериране на истинска свежест на карта на сайта (#5711)</li>
+<li>feat(growth): установете SEO и AI-citation scorecard (#5709)</li>
+<li>fix(rate-limit): изолирайте платените обаждащи се от споделени IP кофи (#5708)</li>
+<li>тест (китай): заключване на тихо разкриване на здравословна семантика (#5710)</li>
+<li>документи (юридически): изясняване на нивата на лицензи за абонамент (#5702)</li>
+<li>chore(mcp): сгънете MCP-edge и gateway Pro-MCP порти в server/_shared/pro-mcp-gate.ts (#5659)</li>
+<li>подвиг (ценообразуване): намалете Pro Business до $49.99/месец и $499/година (#5688)</li>
+<li>fix(session): разграничете изпусната бисквитка от отхвърлена (#5687)</li>
+<li>perf(globe): броене на обвързан HTML маркер и инструмент на полето (#5368) (#5371)</li>
+<li>fix(e2e): опитайте отново веднъж в CI, така че грешка в протокола на Playwright да спре да зачервява портите (#5686)</li>
+<li>fix(bootstrap): спиране на ключовете, които не са при поискване, по публичния път без идентификационни данни (#5683)</li>
+<li>fix(session): обхватът на прекъсванията на wm-сесията към неуспешния маршрут (#5674) (#5677)</li>
+<li>fix(session): маркирайте маршрута на мъртва сесия и спрете премиум 401s да го убиват (#5674) (#5680)</li>
+<li>поправка (правомощия): почитайте ролята на Clerk Pro в портите JSON (#5650)</li>
+<li>fix(entitlements): завършете проверката на таксуването (#5661)</li>
+<li>feat(welcome): добавете навигация в блога и често задавани въпроси за Palantir (#5681)</li>
+<li>test(gates): DOM-поведенческо покритие за ExportGateControl, цикъла на PDF click, resolveGateAction и заключеното известие на PanelTabBar (#5660)</li>
+<li>chore(i18n): опресняване на всичките 24 /pro локализации за преструктуриране на ценообразуването + спиране на английски копиране безшумно гниещи преводи (#5655)</li>
+<li>feat(onboarding): търсене на повърхностни команди в Pro настройка</li>
+<li>тест (seo): съгласувайте ценовите твърдения с видимите повърхности</li>
+<li>fix(csp): повторно синхронизиране на хешовете на script-src с регенерирания вграден JSON-LD</li>
+<li>fix(ci): премахване на остаряла претенция за статистика за копиране на обхождане
+– Отзиви за PR преглед на адреса (#5676)</li>
+<li>fix(seo): замяна на предварително изобразено съдържание само за обхождане</li>
+<li>fix(comtrade): прилагане на договори за CI и квоти</li>
+<li>поправка (китай): възстановяване на Япония MOD чрез резервен прокси (#5657)</li>
+<li>fix(i18n): спрете да рекламирате алтернативи на локал на заявка</li>
+<li>поправка (китай): прокси SZSE разкрития след директен отказ (#5651)</li>
+<li>скучна работа (китай): дайте зъби за проверка на паритета на решението (#5643) (#5648)</li>
+<li>fix(seo): генериране на канонични публични факти за продукта (#5672)</li>
+<li>скучна работа (китай): схеми за дедупиране на произход OpenAPI (#5647)</li>
+<li>docs(comtrade): запишете проверения Railway cron, вместо да го приемате</li>
+<li>fix(a11y): добавяне на видими за фокус индикатори за контроли на настройките (#5059) (#5522)</li>
+<li>fix(comtrade): композирайте периодичните стратегии, обвързаната квота и покритието</li>
+<li>fix(hooks): използвайте PR base ref за предпазител за предварителни ангажименти (#5670)</li>
+<li>fix(blog): проследяване на преобразувания на каноничен хост (#5662)</li>
+<li>fix(blog): преобразуване на продукт на атрибут clicks</li>
+<li>fix(comtrade): връщане към предходен период за докладващ, ограничаване на квотата за заявка</li>
+<li>fix(review): коригирайте целта на JSDoc и дайте тестови зъби на бюджета на Comtrade</li>
+<li>поправка (документи): преизчисляване на статистики за второ основно сливане (178 компонента, 209 услуги)</li>
+<li>постижение (ценообразуване): добавете истински идентификатори на продукти на Dodo за Pro Business</li>
+<li>feat(china): композирайте сигнали за паритет на решения (#5639)</li>
+<li>fix(data): възстановяване на хуманитарна помощ, Китай и покритие на PortWatch (#5640)</li>
+<li>fix(comtrade): възстановяване на двустранната непрекъснатост на приемане на HS4</li>
+<li>поправка (активиране): втвърдете притежанието на резултатите от ден 0 (#5638)</li>
+<li>корекция (правомощия): спиране на новите покупки на Pro, получаване на 15 минути счупено Pro (#5600) (#5623)</li>
+<li>feat(activation): запис на резултатите от активирането ден-0 от страна на сървъра (#5621) (#5626)</li>
+<li>feat(market): присъединете предстоящите печалби към анализ на запасите (#5636)</li>
+<li>feat(china): добавете устойчива на непрозрачност активност на момента (#5631)</li>
+<li>документи (решения): улавяне на прекъсването на npm регистъра, което тихо зачерви портата за сигурност (#5637)</li>
+<li>docs(concepts): правилен запис на семейство в плана — вратите на нивата са прагове</li>
+<li>документи (решения): комбинирайте урока за квота за клас на удостоверение и план за семейство</li>
+<li>fix(docs): преизчисляване на статистиката на обединеното дърво (176 компонента, 207 услуги)</li>
+<li>корекция (преглед): затваряне на изтичане на квота на OAuth от ниво API + повторен опит на сондата + изскачане на остарялост</li>
+<li>refactor(gates): консолидиране на кръстосано дублиране на единици от опростения проход</li>
+<li>fix(export): разширяване на среза на прозореца на съдържанието на хоста за печат с резервния член на документа</li>
+<li>тест(документи): актуализирайте щифта с указания за лицензен ключ за формулировката Pro Business</li>
+<li>документи (ценообразуване): съгласувайте всяка повърхност с новата стълба на нива и експортиране</li>
+<li>feat(pro): преструктуриране на страницата за ценообразуване — заглавка на ос Personal/Commercial, корпоративна лента, мрежа с пет колони; възстановява публичен/проф</li>
+<li>постижение (ценообразуване): Pro Business става публично достояние — копие на каталог, и двете огледала, v3 кеш ключ (7 сайта), защита на паритета на лицензния чип, документи за ценообразуване</li>
+<li>feat(табло за управление): шапка на раздела за план с видима заключена контрола за добавяне - Безплатно 3 / Pro 10 / Pro Business 25, само за създаване, с фактуриране</li>
+<li>feat(export): зависимо от права експортиране с видимо заключено състояние, CTAs с фактуриране и отчет за PDF данни</li>
+<li>feat(activation): направете кохортата за отказ четлива, а не само записана (#5617) (#5630)</li>
+<li>feat(billing): Pro Business lifecycle — споделено професионално семейство за плащане с отделяне на надстройка, насочвано копиране 409, имейл за добре дошли, активиране на ден 0</li>
+<li>fix(mcp): Приспособлението за квота за настройки отчита ограничение за разрешен план — 250 за Pro Business, неограничено за Enterprise, client normalizer вече не принуждава null/0 до 50</li>
+<li>feat(activation): запишете стъпка, блокирана от браузъра, в собствената си трайна кофа (#5617) (#5629)</li>
+<li>поправка (обобщаване): спиране на регистрирането на „Всички доставчици са неуспешни“ за declined-by-design вериги (#5377) (#5605)</li>
+<li>поправка (военни): втвърдете публикацията за дейността през пролива (#5627)</li>
+<li>fix(ci): спиране на прекъсване на npm регистъра от безшумно зачервяване на вратата за сигурност (#5628)</li>
+<li>feat(mcp): управлявана от план дневна квота за про-семейни обаждащи се — 250/ден Pro Business, null=неограничено, user_key остава 50</li>
+<li>feat(billing): Основа на професионалния бизнес каталог — поле за право на dataExport, двойни записи PLAN_PRECEDENCE, резервен каталог resolvePlanKey</li>
+<li>feat(china): композирайте контролни кули на регионални логистични коридори (#5593)</li>
+<li>документи (активиране): улавяне на обучението в задънена улица с отказано разрешение (#5609) (#5624)</li>
+<li>корекция (настройки): скоба недостъпен раздел MCP (#5625)</li>
+<li>fix(premium): спрете изобразяването на 403 като „Изисква се Pro — надграждане“, когато client казва Pro (#5608) (#5618)</li>
+<li>fix(activation): насочване на отказано разрешение за натискане към блокирано състояние (#5609) (#5615)</li>
+<li>fix(pro): точка активиране стъпка 3 при MCP Clients, а не API upsell (#5607) (#5613)</li>
+<li>fix(military): спиране на срива на сеялката през пролива при всяко публикуване (#5616)</li>
+<li>feat(china): добавете официални сигнали за разкриване на обмен (#5594)</li>
+<li>корекция (китай): втвърдяване на поглъщането на правила (#5610)</li>
+<li>feat(china): добавете официален макрофинансов импулс (#5597)</li>
+<li>feat(china): приемане на официални събития за прилагане на политиката (#5595)</li>
+<li>подвиг (военни): добавете базова линия за активност през пролива (#5596)</li>
+<li>документи: добавете японски README (#5410)</li>
+<li>feat(markets): разширяема диаграма на цените на терминала + fix(dev): OpenSky прокси път (#5459)</li>
+<li>fix(sidecar): освобождаване на семафора за извличане нагоре по веригата при блокирани/скъсени отговори (#5489)</li>
+<li>feat(provenance): добавете договор за сигнал за решение (#5592)</li>
+<li>поправка (активиране): проследяване на резултатите от земя на главния (#5590)</li>
+<li>fix(observability): откриване на тихи блокове за улавяне в одита на покритието на Sentry (#5586)</li>
+<li>поправка: липсва регистър на Breaking Defense intel източник (#5405)</li>
+<li>feat(business-seats): добавете покани за професионално място с домейн за API Business (#5563)</li>
+<li>feat(activation): вградени неактивирани потребители от първия цикъл Pro (#5564)</li>
+<li>fix(seo): предварителни обхождащи сесии на живо (#5589)</li>
+<li>feat(market): добавете структурирани основи + панел към анализ на запасите (#5467)</li>
+<li>perf(market): обслужвайте лентата с цени на живо от нивото на кеша „на живо“ (#5465)</li>
+<li>поправка (rss-прокси): запазване на оригиналната грешка/отговор, когато релейните резервни хвърляния (#5464)</li>
+<li>корекция (произход): изискват изрични класификации на емисии (#5571)</li>
+<li>тест: защита на цените на Pro JSON-LD срещу отклонение в каталога (#5451)</li>
+<li>поправка (сигурност): препоръки за разширяване на скоби за базова линия (#5572)</li>
+<li>fix(conflict): коригирайте хуманитарния тръбопровод — HAPI дросел за всеки идентификатор, не IP (#5554) (#5568)</li>
+<li>подвиг (мониторинг): проверявайте колектора за анализ на Umami на всеки 15 минути (#5565) (#5567)</li>
+<li>документи: правилно покритие на CII държава (#5511)</li>
+<li>рефактор (прогноза): извличане на товарач за сетълмент на пазара (#5566)</li>
+<li>документи (архитектура): съгласуване на предупредителни документи с кабелни производители (#5513)</li>
+<li>fix(header): запазване на входа видимо на настолни компютри със средна ширина (#5557)</li>
+<li>постижение (прогноза): Фаза 2 — LLM ансамбъл + срезове за калибриране на пазара на прогнози/FRED (#5525) (#5526)</li>
+<li>fix(news): fail-closed източник източник по подразбиране (#5390) (#5556)</li>
+<li>fix(deps): прехвърляне на postcss към 8.5.18+ за изчистване на GHSA-r28c-9q8g-f849 (#5562)</li>
+<li>perf(gates): коригиране на остаряла доставка на кука + пакетна проверка на esbuild + инкрементален tsc (таймаути за натискане) (#5558)</li>
+<li>feat(seo): затваряне на пропуски в одита на обхождащия се корпус — социални мета, псевдоними на имена, trust връзки, частично изобразяване на риска (#5555)</li>
+<li>постижение (ценообразуване): API Начално преименуване + разделяне на търговския лиценз + 5 Pro места в Business ($299.99) (#5552)</li>
+<li>feat(seo): добавяне на обхождащи инструменти за разузнаване на живо (#5546)</li>
+<li>fix(_crypto): неуспешно затваряне при неправилно формирани входове за удостоверяване (#5550)</li>
+<li>корекция (подновяема): замяна на твърдо кодиран резервен вариант с последно известни добри данни (#5551)</li>
+<li>feat(activation): day-0 pro активиране onboarding interstitial (#5534)</li>
+<li>fix(seo): не позволява на роботите за суров текст да извличат &quot;WWorld Monitor&quot; Преместване на декоративната маркировка &quot;W&quot; от вградения текст към CSS ::after псевдоелемент. Извличането на необработен текстово съдържание вече дава „World Monitor“ вместо „WWorld Monitor“. Визуалният вид, достъпното име и отпечатъкът на първата боя са непроменени — ::after наследява същия размер на шрифта и цвят от .skeleton-brand-mark. Добавя фокусирани регресионни тестове в deploy-config.test.mjs, като твърди: - Суровият текст не съдържа &quot;WWorld&quot; - Обхватът на маркировката на марката няма текстово съдържание - &quot;W&quot; се изобразява чрез CSS съдържание Поправки #5541 (#5549)</li>
+<li>поправка (docker): запазване на удостоверяването на повикващия за локални MCP заявки (#5537)</li>
+<li>поправка (docker): запазване на удостоверяването на повикващия за локални MCP заявки (#5492)</li>
+<li>feat(i18n): Hoàn thiện bản dịch tiếng Việt (vi.json) (#5539)</li>
+<li>fix(routing): пренасочване на цените към канонична секция (#5548)</li>
+<li>fix(payments): мъртъв писмо удостоверени неправилно формирани webhooks вместо 401 (#5547)</li>
+<li>fix(giving): разкриване на публикуван бенчмарк произход (#5540)</li>
+<li>fix(payments): запазване на неуспешни Dodo webhook инциденти (#5533)</li>
+<li>Комит за сливане от fork</li>
+<li>тест (bootstrap): покриване на границите на вземане на проби от DebugBear (#5545)</li>
+<li>fix(seo): премахнете неподдържаната директива за schemamap robots (#5544)</li>
+<li>скучна работа (bootstrap): прекратяване на експеримента с R2 произход (вземане на проби от DebugBear + KTD7 no-go) (#5536)</li>
+<li>fix(payments): възстановяване на пътя за повторно активиране на изтекъл абонат (#5532)</li>
+<li>поправка (сигурност): бум намирам пътя към 9.7.0 — GHSA-c96f-x56v-gq3h (HTTP/2 DDoS) (#5527)</li>
+<li>feat(api): прилагане на продадената дневна граница + информативна горна граница 429 (#4635) (#4684)</li>
+<li>fix(forecast): разширяване на благодатта за уреждане на EIA (#5524)</li>
+<li>fix(global-tenders): разпределете бюджета за заявка на SAM.gov, спрете да опитвате отново 429s (#5444) (#5457)</li>
+<li>fix(auth): затворете #5379 adversarial sweep — изчерпване на ресурсите, корупция в състоянието, пропуски в правата на MCP и инертния пакет на живо (#5385)</li>
+<li>fix(auth): пазете кратките откази на Pro от възстановяване на сесия (#5516)</li>
+<li>поправка (python-sdk): избягвайте литерали за тайно сканиране (#5486)</li>
+<li>поправка (mcp): маршрутът се извлича чрез каноничен API (#5517)</li>
+<li>fix(notification-channels): обвързано convexRelay() с 15s таймаут (#5485)</li>
+<li>docs(solutions): съединение #4771 обучение - грешка в семантиката на покритието + i18n shell конвенция (#5495)</li>
+<li>ux(плащания): подновяване/изтекли състояния с фактуриране вместо обща надстройка CTA (#4771) (#5494)</li>
+<li>feat(начална страница): връзка Статия за позициониране на Palantir (#5491)</li>
+<li>fix(auth): уважение към текущия API достъп по време на проверки за подновяване (#5490)</li>
+<li>fix(seed-gdelt-intel): влошаване на грешките в счетоводството вместо срив; времева линия на мащаба на изчакване TTL; включване на content-age (#5478) (#5481)</li>
+<li>ci(deploy-gate): опитайте отново анкетата за проверка, преди да публикувате „чакащ“ терминал (#5479) (#5482)</li>
+<li>fix(payments): разграничете преходната грешка при търсене на права от потвърдения отказ (#5483)</li>
+<li>feat(blog): укрепване на откриваемостта на SEO и AI (#5475)</li>
+<li>поправка (плащания): проверете отново Dodo преди отказ на остарял абонамент (#5447)</li>
+<li>документи (блог): изясняване на позиционирането на WorldMonitor и Palantir (#5480)</li>
+<li>feat(agent-readiness): рекламирайте SDKs в изгледа на агент + начална страница rel=алтернативен указател (orank рунд 2) (#5476)</li>
+<li>feat(agent-readiness): sandbox, docs-MCP JSON-RPC грешки, schemamap, модулен llms.txt (orank кръг) (#5469)</li>
+<li>fix(content): заменете заглавните карти на блога с изображения на продукти (#5452)</li>
+<li>feat(blog): поддръжка на фиксиран пост; закачете публикацията на Palantir в горната част на индекса (#5446)</li>
+<li>документи (решения): трислойна програма за изваждане на кеш за продуктовия каталог на живо (#5422)</li>
+<li>подвиг (съдържание): разписки кръг — пренаписване на Palantir публикация, отпечатване на истинската карта с резултати, радиация на живо + записи на търгове (#5443)</li>
+<li>Актуализирайте публикацията в блога до 6 табла за управление, поправете броя на вариантите и добавете Energy … (#5408)</li>
+<li>fix(seed-utils): повторете преходните мигания на Redis по пътя за четене + мета операции за прескачане на пътя (#5437) (#5438)</li>
+<li>fix(feed-digest): декодиране и последно, така че RSS елементите да не се декодират два пъти (#5432)</li>
+<li>fix(deps): изчистване на sharp + fast-xml-parser високи съвети, redding audit-lockfile на всички PR (#5423) (#5424)</li>
+<li>fix(rss-proxy): премахване на мъртвия rsshub.app от разрешените списъци (#5414)</li>
+<li>поправка (ценообразуване): извикайте „Лиценз / ключ API включен“ на ниво API Starter (#5419)</li>
+<li>feat(content): 13 публикации в блогове — недокументирани функции (търгове, санкции, авиация, радиация, табло за управление на енергията…) + позициониране „not Palantir“ (#5403)</li>
+<li>fix(deps): изчистване на нови високи съвети за зареждане на одит-lockfile на всички PR (#5417) (#5418)</li>
+<li>fix(seed-research): изолиране на arXiv категории + повторен опит + TTL, така че единичен миг да не може да изпразни prod (#5409) (#5413)</li>
+<li>test(pro): защита на бюджета за критичен път за ангажираната /pro компилация (#5396) (#5397)</li>
+<li>тест (rss-прокси): свързване на тестов файл в CI, заключване на SSRF/auth/rate-limit предпазители, коригиране на релейна www-толерантност (#5378) (#5399)</li>
+<li>chore(lint): успокояване на промотираните правила на биома 2.4.9 в скриптовете/ (деблокира всички PR) (#5400)</li>
+<li>поправка (аналитика): поглъщане на отхвърлянето на маяка Umami, изтичащо към Sentry (#5393)</li>
+<li>fix(deps): изчистване на предупреждения за DoS с висока степен на сериозност, които не успяват да преминат през вратата за проверка на сигурността (#5395)</li>
+<li>fix(mcp): направете GET /mcp четим за обхождане и коригирайте ключа за кеша за откриване (#5382)</li>
+<li>документи (решения): улавяне на две многократно използвани обучения от прехода на KV (#5338) (#5383)</li>
+<li>fix(auth): проследяване на #5369 - коригиране на Infinity-exp тест и нулиране на изтекло време за изчакване (#5370)</li>
+<li>fix(checkout): повторете преходни грешки при създаване-чекиране веднъж с Idempotency-Key (WORLDMONITOR-Q4) (#5374)</li>
+<li>fix(auth): противопоставяне - изчерпване на ресурсите, валидиране на граници, тест на двоен договор (#5369)</li>
+<li>fix(sentry): потискане на нулева рамка 'Unexpected token' SyntaxErrors от инжектирани скриптове (#5367)</li>
+<li>поправка (известия): прилагане на обхвата на държавата еднакво във всички категории предупреждения (#5359) (#5366)</li>
+<li>документи (решения): помощната сеялка Redis записва срив при изчакване на Upstash (#5365)</li>
+<li>fix(seed-utils): повторете преходни грешки Redis в writeExtraKey / extendExistingTtl (#5364)</li>
+<li>документи (bootstrap): финализиране на U-K3 доказателства с чисто 24-часово потвърждение (#5338) (#5363)</li>
+<li>документи (решения): Филтриране на шума на Sentry със стробиране на стека и съпоставяне на подпис (#5361)</li>
+<li>fix(sentry): потискане на неуспешното зареждане на Clerk UI и шума на фетч-обвивката на разширението (#5360)</li>
+<li>feat(bootstrap): обслужване на обществено ниво от KV чрез Работника (U-K4, #5338) (#5357)</li>
+<li>документи (решения): desktop-CLS жертва срещу преместване обучение + речник за монтиране на панел (#5332) (#5356)</li>
+<li>i18n(it): пълен превод на италиански — превод оставащ непреведен… (#5349)</li>
+<li>test(dom): покритие на дезинфектант и строителни договори (#5348)</li>
+<li>fix(seo): обхват на проксито на документите на Mintlify към www + пренасочване без префикс /api-reference/* (#5345) (#5347)</li>
+<li>feat(bootstrap): включете измерването на KV сянка (U-K3 gate, #5338) (#5342)</li>
+<li>perf(cls): резервни слотове за решетка за панели от непосредствено ниво - обвивка на горните 8 монтажа (#5332) (#5344)</li>
+<li>feat(bootstrap): Workers KV обслужващ път — запис на издател + измерване на сянка (U-K1, U-K2, #5338) (#5341)</li>
+<li>fix(brief): улавяне на водени от продължителността исторически обяснители (#5340)</li>
+<li>perf(bootstrap): запис на съществуваща Redis латентност (#5339)</li>
+<li>feat(cls): приписване на преместване по време на смяна — именувайте какво е нараснало, а не какво се е преместило (#5332) (#5336)</li>
+<li>fix(comtrade): възстановяване на класификатора за преглед на HS (#5337)</li>
+<li>fix(brief): изключете исторически обяснители (#5335)</li>
+<li>perf(cls): закачете винаги пълни панели към детерминирани височини на редове (#5332) (#5333)</li>
+<li>fix(forecast): пенсиониране на наследени инфраструктурни каскадни прогнози (#5334)</li>
+<li>fix(bootstrap): запазва R2 RUM CORS заглавки на ръба (#5331)</li>
+<li>документи (решения): комбинирайте #5300 lever-test learning + seed CONCEPTS.md (#5329)</li>
+<li>fix(bootstrap): запазва R2 произход RUM на Vercel (#5328)</li>
+<li>fix(forecast): present() наблюдава 0 (не NaN) при отсъствие — регресия на VOID-rate (#5327)</li>
+<li>fix(bootstrap): график R2 shadow работа на Vercel (#5326)</li>
+<li>perf(bootstrap): подгответе измерено разпространение на R2 произход (#5325)</li>
+<li>поправка (китай): индекс на начална страна от ais реле (#5324)</li>
+<li>поправка (новини): проверете покритието на източника в Китай по локал (#5323)</li>
+<li>fix(health): откриване на изчезнали компактни проекции (#5322)</li>
+<li>perf(seeders): спиране на засяването на шума от преобразуване на float64 в пазарните искри (#5300) (#5319)</li>
+<li>тест (seeders): одитирайте extraKey TTLs — и поправете откритата проекция на горски пожар (#5320)</li>
+<li>поправка (китай): запазване на одитния кеш на индекса на страната, подкрепен от железниците (#5318)</li>
+<li>тест (сеялки): закрепете инварианта TTL-outlives-staleness в целия флот (#5317)</li>
+<li>поправка (прогнози): ключът на таблото за управление изпрати 11,5MB сееща следа, а не проекция (#5311) (#5315)</li>
+<li>корекция (китай): втвърдяване на договорите за одит на покритие (#5314)</li>
+<li>feat(mcp): добавете инструмент за възможности за обществени поръчки (#5312)</li>
+<li>perf(forecasts): подайте на таблото за управление прогнозния СПИСЪК, а не досиетата (#5300) (#5311)</li>
+<li>поправка (китай): пълен договор за одит на покритие (#5313)</li>
+<li>perf(bootstrap): служи на UCDP като проекция на таблото за управление, а не 2000 необработени събития (#5300) (#5305)</li>
+<li>perf(bootstrap): спиране на доставката на ключове от 17 нива без четене на client (#5300) (#5308)</li>
+<li>fix(seeders): поглъща преходно мигане на нежния източник вместо да издава предупреждение за здравето (#5310)</li>
+<li>perf(bootstrap): служи за термична ескалация като изглед с размер на таблото, а не целия часовник (#5300) (#5303)</li>
+<li>perf(bootstrap): направете cyberThreats ключ при поискване вместо бавно ниво на товари (#5300) (#5302)</li>
+<li>fix(seeders): дайте на ACLED конфликтния ключ TTL, който надживява портата му за остарялост (#5309)</li>
+<li>perf(health): сервирайте ?compact=1 от компактна моментна снимка на присъдата (#5300) (#5307)</li>
+<li>fix(forecast): дайте на DeepSeek-Flash маршрутизирането, за което винаги се предполага изчакване (#5304)</li>
+<li>feat(china): добавете специално резюме за страната (#5297)</li>
+<li>поправка (естествено): правилно HKO здраве и резервен вятър от циклон (#5298)</li>
+<li>документи (решения): заснемане на три проверени обучения от сесията/здравната сесия 2026-07-14 (#5306)</li>
+<li>feat(procurement): филтриране по отношение на технологията и документиран блокер на AusTender (#5286) (#5299)</li>
+<li>fix(health): спрете да класифицирате неконфигуриран незадължителен източник като SEED_ERROR (#5295)</li>
+<li>feat(natural): добавете атрибут на Тихоокеанския циклон (#5296)</li>
+<li>feat(china): добавяне на текущ макрос и освобождаване на календарно покритие (#5294)</li>
+<li>fix(sentry): затворете две преди да изпратите празнини, възстановявайки известния шум от трета страна (#5293)</li>
+<li>fix(railway): предотвратяване на пропуснати внедрявания на сеялка (#5292)</li>
+<li>fix(seeders): възстановяване на патенти за защита чрез USPTO ODP (#5284)</li>
+<li>fix(feeds): заобикаляне на цикъла за пренасочване на природата (#5291)</li>
+<li>fix(seeders): спиране на цикъла на срив на seed-conflict-intel, когато няма използваем източник (#5256) (#5290)</li>
+<li>feat(china): добавете здравна основа за покритие (#5283)</li>
+<li>feat(china): задълбочаване на стратегическата търговия и енергийното покритие (#5282)</li>
+<li>feat(china): задълбочаване на пазарите и отразяването на новините в сървъра (#5281)</li>
+<li>feat(china): разширяване на авиацията и безопасна идентификация на PLA (#5280)</li>
+<li>fix(seeders): декларирайте papaparse + fast-xml-parser в скриптове/пакет.json (#5266 регресия) (#5289)</li>
+<li>поправка (api): премахване на инжектирания от рутер ?rpc=, така че публичните RPC URL адреси са CDN-екранирани (#5285) (#5287)</li>
+<li>feat(procurement): добавете глобална търгова интелигентност (#5266)</li>
+<li>fix(e2e): толериране на отделни димни отговори (#5267)</li>
+<li>fix(wildfire): пакет компактор с железопътна сеялка (#5270)</li>
+<li>корекция (конфликт): възстановяване на безключов резервен GDELT (#5269)</li>
+<li>поправка (сигурност): консолидиране на остатъците от втвърдяване по време на работа (#5260)</li>
+<li>fix(seeders): неуспешен повторен опит, когато последните добри ключове са изчезнали (#5258)</li>
+<li>perf(llm): изрязана DeepSeek Flash stall tail (#5257)</li>
+<li>perf(redis): щит остатъчен изход от таблото за управление (#5263)</li>
+<li>perf(здраве): memoize Redis verdict sweep (#5262)</li>
+<li>документи: добавете китайски README (#5265)</li>
+<li>fix(globe): предпазва OrbitControls от смесени сривове на мишка+тъчпойнтер (#5252)</li>
+<li>fix(health): измерване на ключове за данни, въведени в списък с LLEN, не STRLEN (#5254)</li>
+<li>fix(session): разграничете причините за мъртво възстановяване (#5253)</li>
+<li>perf(bootstrap): възстановяване на CDN кеша за четене на нива (#5249) (#5250)</li>
+<li>документи: коригиране на непоследователни тирета em и сричкопренасяне в реално време (#5248)</li>
+<li>fix(sentry): пропускане на client-синтезирани сесии-деградирани 503s (#5245) (#5247)</li>
+<li>постижение (прогноза): бързо разрешаващи залози на цените на стоките — ускорител Gate-1 (#5233) (#5243)</li>
+<li>поправка (сигурност): втвърдете Turnstile client IP идентичност (#5241)</li>
+<li>корекция (сигурност): втвърдяване на client-ip доказателство за сравнение (#5242)</li>
+<li>fix(seeders): извлича client-ip.ts без зависимости, така че usage.ts спира да изтегля @upstash в контейнери за сеялки (#5231) (#5236)</li>
+<li>подвиг (прогноза): двигател на шаблон за залагане + енергиен пилот (Фаза 1, #5233) (#5238)</li>
+<li>постижение (прогноза): мостове на честността — истинско умение Brier + парапет на фуния (Фаза 0, #5233) (#5237)</li>
+<li>поправка (телеметрия): използване на атрибут за проверени clients (#5229)</li>
+<li>fix(seo): рекламирайте локализирана карта на сайта на документи (#5226)</li>
+<li>поправка (разузнаване): ограничаване на приспадане-ситуация на LLM бюджет под ръба на тавана (#5225)</li>
+<li>документи (i18n): разширяване на описания за SEO на китайски (#5223)</li>
+<li>fix(auth): потискане на мъртви анонимни сесии повторни бури (#5219)</li>
+<li>поправка (сигурност): втвърдяване на границите за регистрация на webhook (#5218)</li>
+<li>документи (i18n): повторно синхронизиране на 87 zh-Hans страници към текущия английски (#5215) (#5222)</li>
+<li>perf(mobile): разделена вълна с дълга задача след хидратация (#5220)</li>
+<li>fix(sentry): потискане на h5player userscript frame-src CSP шум (#5221)</li>
+<li>документи: подобряване на SEO заглавия и описания за zh превод (#5217)</li>
+<li>поправка: поправяне на повредени връзки в zh превод (#5216)</li>
+<li>fix(rate-limit): изолиране на платени сумирани обаждащи се (#5212)</li>
+<li>fix(boot): толерира блокирано съхранение на браузъра (#5211)</li>
+<li>feat(docs): добавете китайски (zh-Hans) превод при пълен паритет (#5214)</li>
+<li>fix(convex): наложете Pro gate на канали за уведомяване (#5210)</li>
+<li>fix(cls): създайте #mapSection вече свит за кохортата свита карта (#5159) (#5205)</li>
+<li>fix(build): съвместно локализиране на ResilienceWidget в panels-intel chunk (#5203) (#5204)</li>
+<li>perf(map): гейт наслагване counter-scale var записва при реална промяна на мащаба (#5080 срез 2) (#5202)</li>
+<li>документи: подобряване на SEO заглавия за MCP приложения и страници за преглед (#5200)</li>
+<li>feat(mcp-apps): разширяване на интерактивния набор от джаджи 5 → 10 (#4956) (#5199)</li>
+<li>fix(risk): направете каноничния CII единственият източник на продукти (#5197)</li>
+<li>fix(forecast): разрешаване на преценени записи от доказателства за краен срок (#5196)</li>
+<li>fix(brief): отхвърлете съкратената проза защо има значение (#5184)</li>
+<li>документи: подобряване на SEO заглавието за страница с лиценз (#5182)</li>
+<li>поправка (накратко): променяйте прозата защо има значение на анализатора (#5175)</li>
+<li>fix(docs): обяснете как да намерите и замените API ключове (#5181)</li>
+<li>документи (юридически): задаване на управляващото законодателство на ОАЕ, изясняване на възстановяванията, наземен оператор в Дубай (#5180)</li>
+<li>документи: затегнете SEO метаданните на страниците About, Privacy и Terms (#5179)</li>
+<li>fix(homepage): насочете WIRED цитат към глобалното издание на wired.com (#5178)</li>
+<li>feat(docs): добавете страници Информация, Поверителност и Условия trust (#5177)</li>
+<li>поправка: изясняване на реалния БВП на МВФ в местната валута (#4072)</li>
+<li>документи: коригиране на печатна грешка и escape pipe в таблицата с тръбопроводи (#5176)</li>
+<li>поправка (добре дошли): изчезва Wikidata QID от началната страница sameAs (#5174)</li>
+<li>perf(търсене): отлагане на населението на мобилния лист след първото рисуване (#5167)</li>
+<li>fix(a11y): възстановяване на контраста на тага на Intel Feed (#5172)</li>
+<li>perf(mobile): работа на панела на профила и предварително кеширане на шрифта (#5173)</li>
+<li>fix(cls): запазва отпечатъка за зареждане на свита карта (#5161)</li>
+<li>поправка (добре дошли): поддържа изчистване на наследени корени (#5164)</li>
+<li>Коригиране на бъгове за съвместимост с Windows / CRLF и тестов пакет (#4358)</li>
+<li>feat(airlines): Добавете автоматизиран скрипт за генериране на кодове на ICAO-IATA (#4309)</li>
+<li>ci(потребителски-цени): стартирайте vitest пакет (#5154)</li>
+<li>корекция (изпъкнал): предпазни тела на заявка за обект JSON (#5156)</li>
+<li>fix(edge): позволете по-дълги корпоративни wm_ ключове през bot gate (#5155)</li>
+<li>документи: деактивиране на HTML обекти във вграден код (#5152)</li>
+<li>документи: затегнете индикатори и описание на сигнали под 160 знака (#5151)</li>
+<li>поправка (документи): предотвратяване на вътрешното отклонение при публикуване на план (#5149)</li>
+<li>fix(matcher): не третирайте липсващата категория като точно съвпадение на категория (#5139)</li>
+<li>fix(observability): филтър Floot automation + DebugBear-wrapped fetch Sentry noise (#5143)</li>
+<li>fix(forecast): прекласифициране на спецификациите за броя на вълненията към преценени (#5091) (#5142)</li>
+<li>поправка: правилна глаголна форма &quot;изтичане&quot; в документ за настолно приложение (#5146)</li>
+<li>поправка: поправяне на счупени връзки, маркирани от mint broken-links (#5144)</li>
+<li>документи: стегнете SEO описанията в 71 страници до 130-160 знака (#5145)</li>
+<li>chore(deps): бум действия/github-скрипт от 7.0.1 до 9.0.0 (#5122)</li>
+<li>скучна работа (deps): ударни действия/настройка - преминаване от 5.6.0 към 6.5.0 (#5118)</li>
+<li>fix(seed): time-box seed-conflict-intel GDELT резервно почистване, за да пасне на крайния срок за извличане (#5140) (#5141)</li>
+<li>chore(deps): бум действия/плащане от 4.3.1 до 6.0.3 (#5121)</li>
+<li>chore(deps): бум docker/build-push-action от 7.0.0 до 7.2.0 (#5120)</li>
+<li>chore(deps): бум възел в /consumer-prices-core (#5117)</li>
+<li>perf(cls): извадете банера в кеширан режим от потока, за да спрете натискането на колона (#4580) (#5137)</li>
+<li>fix(forecast): прекласифициране на спецификациите за броя на конфликти/ucdp_zone към преценени (#5136) (#5138)</li>
+<li>fix(forecast): връщане към GDELT за конфликтни събития, когато ACLED кредитите липсват (#5099) (#5134)</li>
+<li>perf(cls): фиксирайте скелета на мобилното зареждане към реалния отпечатък на картата (#4580) (#5133)</li>
+<li>perf(observability): примерна полева телеметрия от жизненоважна мрежа за намаляване на обема на Sentry ~80% (#5132)</li>
+<li>perf(lcp): рисуване, кеширано World Brief при изграждане на панел (#4890) (#5130)</li>
+<li>корекция (табло за управление): стабилизиране на склонното към CLS дълбоко гмуркане (#5124)</li>
+<li>fix(lcp): поле за етикет LCP елемент за избор (#5123)</li>
+<li>fix(forecast): втвърдяване на съвпадението на ключови думи за симулация (#5128)</li>
+<li>тест (прогноза): заключване на видимостта на здравето на ACLED (#5127)</li>
+<li>скучна работа (perf-tooling): втвърдяване на следите за взаимодействие на оста на изобразяване (#5125)</li>
+<li>fix(seed): не се срива seed-conflict-intel, когато ACLED кредитите липсват (#5126)</li>
+<li>fix(pro): събирайте DebugBear RUM на маркетингови страници (#5116)</li>
+<li>fix(forecast): калибрирайте вероятностите на детектора (#5107)</li>
+<li>тест (прогноза): затегнете твърденията за избор на симулация (#5112)</li>
+<li>fix(forecast): повърхностни безшумни пропуски във входната емисия на прогноза (#5109)</li>
+<li>корекция (табло за управление): намаляване на работата по представяне на мобилна карта (#5111)</li>
+<li>корекция (прогноза): пазете котви за калибриране на пазара (#5105)</li>
+<li>fix(forecast): неуспешно ACLED семе, когато първичното захранване не е налично (#5106)</li>
+<li>fix(forecast): втвърдяване на стробиране на симулация на театър (#5108)</li>
+<li>fix(sentry): потискане на Firefox host-suffixed NetworkError за DebugBear RUM beacon (#5110)</li>
+<li>fix(forecast): налагане на покритие за публикуване с твърда резолюция (#5096)</li>
+<li>fix(forecast): възстановяване на FRED макро сигнали (#5104)</li>
+<li>поправка (frontend): втвърдяване на мързеливото зареждане и метаданни на таблото за управление (#5089)</li>
+<li>feat(api): IETF RateLimit заглавки + проверима подписана извадка за уеб кукичка (orank използваемост) (#5095)</li>
+<li>perf(табло за управление): добавете проследяване на оста на изобразяване на мобилно докосване (#5088)</li>
+<li>fix(rum): wire lcp web-vitals докладване (#5090)</li>
+<li>fix(forecast): разрешаване на преценени прогнозни резултати (#5087)</li>
+<li>fix(forecast): използвайте емисии за разделителна способност на ACLED за твърди преброявания (#5085)</li>
+<li>perf(edge): cache apex→www 301 + посочване на публикувани човешки връзки на www (#5081) (#5086)</li>
+<li>поправка (api): охлаждане на Finnhub символ-търсене 429s (#5082)</li>
+<li>perf(wildfire): капачка полезен товар на арматурното табло (#5083)</li>
+<li>fix(relay): спиране на двойното TLS обвиване на OpenSky прокси извличане (#5074) (#5084)</li>
+<li>Коригиране на прогнозно покритие с твърда резолюция (#5072)</li>
+<li>fix(seeders): не сривайте пакет, когато член се провали грациозно (#5077) (#5078)</li>
+<li>perf(forecast): изрязване на архивирани терминални записи от книгата за разрешаване на проблеми (#5067) (#5073)</li>
+<li>Коригирайте възстановяването на жизнения цикъл на SPA (#5064)</li>
+<li>Коригиране на дрейфа на метаданните за здравето на сеялката (#5071)</li>
+<li>поправка (авиация): избягвайте кеширането на недостъпни данни за полети (#5070)</li>
+<li>Коригиране на RPC кеш договор без съхраняване (#5068)</li>
+<li>Harden Convex състезания за жизнен цикъл на права (#5065)</li>
+<li>тест (новини): стабилизиране на приписването на избора на пълнота (#5069)</li>
+<li>Коригиране на проверки на състоянието на контейнера: IPv6/localhost + път на сонда с удостоверяване (#5051)</li>
+<li>fix(forecast): избягване на остарели резолюции на броя на UCDP (#5063)</li>
+<li>поправка (docker): проверка на здравето без ключ + свързване на UCDP_ACCESS_TOKEN в ais-relay env (#5052)</li>
+<li>perf(map): изрязване на входно забавяне на INP — вериги за възстановяване на защитата, заявка за задържане на газта, тежък ангажимент за график на добива (#5042) (#5045)</li>
+<li>perf(dashboard/INP): насочване на flashLocation през геометричния кеш на основната карта (#5049) (#5050)</li>
+<li>fix(checkout): тихи активни абонаментни блокове (#5048)</li>
+<li>feat(corpus): направете страниците на chokepoint/country полезни + дълбока връзка към картата на живо (#5044)</li>
+<li>feat(billing): самообслужване Starter→Business API ъпгрейд (#4634) (#4672)</li>
+<li>feat(api): добавете жизнен цикъл на известия за ограничение на плана (#4648)</li>
+<li>поправка (новини): запазване на дайджест студени компилации при крайно изчакване (#5047)</li>
+<li>perf(onboarding): отлагане на предварително зададено автоматично отваряне на мисия до празен ход след рисуване (#5046)</li>
+<li>feat(content): добавете обхождащ се статичен корпус (#5041)</li>
+<li>fix(digest): префикс история-песен чете в визуализации (#5040)</li>
+<li>docs(mcp): работен процес на излагане на крайна точка на документ (#5039)</li>
+<li>feat(agent-skills): разширяване на каталога с транш 4 рецепти (#5033)</li>
+<li>feat(mcp-apps): интерактивно табло за управление — 4 нови ui:// джаджи (#4959) (#5035)</li>
+<li>perf(map): пропускане на скрит мащабиране SVG маркер DOM (#5036)</li>
+<li>fix(seed-economy): обвързан FRED извлича паралелност под крайния срок от 240s (#5037) (#5038)</li>
+<li>Последващи действия за уведомяване за списък за наблюдение (#5034)</li>
+<li>поправка (плащания): напомняне за темпове Повторно изпращане под ограничението от 10 req/s (#5032)</li>
+<li>постижения (пазари): маркиране на тикер при поглъщане, осведоменост за пазарните часове, предупреждения за история в списъка за наблюдение (#4922) (#5031)</li>
+<li>perf(pro): запазете анимацията на сигналните ленти извън оформлението (#5028)</li>
+<li>корекция (тръбопровод): втвърдяване на AIS реле Upstash откриване, маскиране на Redis кредити, добавяне на EVALSHA-без ограничение на скоростта резервно (#5025)</li>
+<li>feat(forecast): добавете книга за разделителна способност и карта с резултати (#5024)</li>
+<li>поправка (известия): неуспешно отваряне при дедупиране на SETNX грешки (#5026)</li>
+<li>fix(forecast): втвърдяване на резултатите от симулацията (#5027)</li>
+<li>perf(pro): разделяне на @sentry на собствено кеширащо парче (#5019) (#5020)</li>
+<li>perf(map): маршрут на геометрията на контейнера за път за зареждане през кеша за преоразмеряване (#5017) (#5022)</li>
+<li>chore(aeo): страници за откриване на ресурси за разработчици с марка (#5023)</li>
+<li>chore(perf): премахване на остарели protomaps.github.io dns-prefetch (#5016) (#5021)</li>
+<li>perf(страници): неизменно /про кеширане на активи, мързелив преглед + Turnstile при поискване, корици на WebP блогове (#5013) (#5015)</li>
+<li>feat(agents): Ключова директория за удостоверяване на Web Bot + /agent/auth WWW-Authenticate предизвикателство (orank) (#5009)</li>
+<li>поправка (прогноза): изменение на емисиите на спецификация на разделителната способност — съизмерим брой на хоризонта + разрешими доставки/gps прозорци (#5010) (#5012)</li>
+<li>fix(health): не се съхранява в отговора на компактния статус, така че мониторите за непрекъсната работа никога не четат остаряла присъда (#5008)</li>
+<li>feat(forecast): договор за разрешимост — спецификация за разделителна способност, която може да се провери от машината за прогноза (#4976) (#5004)</li>
+<li>fix(forecast): резервен бюджет за изпълнение за цялата верига на доставчика, така че market_implications' groq back-back не е блокиран (#4978 проследяване) (#5003)</li>
+<li>feat(content): публикация за сравнение на безплатно срещу платено + коригиране на страница с често задавани въпроси JSON-LD (#4998, #5001) (#5002)</li>
+<li>fix(seo): самоканонизирайте табла за управление на вариантни поддомейни + канонични заглавки на връзки за .md страници на карта на сайта (#4996, #4999) (#5000)</li>
+<li>fix(seo): възстановяване на WIRED/2M+ мета описание — синхронизиране на VARIANT_META.full с ръчно настроен index.html + защита от отклонение (#5005) (#5006)</li>
+<li>fix(seed-bigmac): паралелизиране на EXA цикъл за 50 държави, за да се спрат сривове за 240s-краен срок (#4994) (#4995)</li>
+<li>feat(llm): никога не обслужвайте изводи на OpenRouter от хоствани в Китай доставчици (#4993)</li>
+<li>поправка (плащания): съгласуване на пропуснатите подновявания на Dodo (#4794)</li>
+<li>fix(portwatch): приоритизирайте никога некеширани страни в капачката за студено извличане, така че покритието да достигне 174 (здраве COVERAGE_PARTIAL) (#4992)</li>
+<li>perf(brief): насочване whyMatters към deepseek-v4-flash, отделяне от нивото на разсъждение (#4983 проследяване) (#4991)</li>
+<li>feat(payments): съгласуване на заседнали чакащи плащания (#4795)</li>
+<li>fix(fred): тръбопровод партида семена чете (#4989)</li>
+<li>поправка (известия): обединяване на повтарящи се събития за предупреждение (#4985)</li>
+<li>fix(gpsjam): възстановяване на безплатния източник gpsjam.org, оттегляне на зависимостта от квотата на Wingbits (#4987)</li>
+<li>feat(iran-events): флаг-гейт на целия домейн на Iran-events, по подразбиране ИЗКЛЮЧЕНО (залез след края на войната) (#4982)</li>
+<li>fix(middleware): спрете бот-гейтинга /favico/* — публичните активи на марката трябва да могат да се четат от света (#4988)</li>
+<li>fix(llm): разсъждение за кратки кратки етапи — v4-pro празно съдържание 80% (#4983) (#4984)</li>
+<li>fix(forecast): спиране на фалшива SEED_ERROR, когато market_implications е лишен от споделения бюджет за изпълнение на LLM (#4978) (#4980)</li>
+<li>fix(widget): запазване на Pro widget HTML при презареждания (#4981)</li>
+<li>docs(mcp): mcp-remote bridge setup + Cloudflare apex-redirect exemption contract (#4951)</li>
+<li>fix(llm): закрепване на региони на двата незакрепени LLM крайни маршрута + тела за грешка на доставчика на журнал (#4944 U7) (#4966)</li>
+<li>feat(llm): основна верига към OpenRouter DeepSeek V4 Flash + втвърдяване на изходна форма (#4944 U1+U2) (#4950)</li>
+<li>feat(llm): разказвателни нива на сеялка към DeepSeek V4 Flash; pin вероятностно свързани критични_сигнали (#4944 U6) (#4977)</li>
+<li>feat(telemetry): llm_call събития за транспортите на телеметрия-dark seed (#4944 U5) (#4954)</li>
+<li>fix(pricing): премахване на фантомната претенция &quot;XLSX експорт&quot; от API Business (#4974) (#4975)</li>
+<li>fix(forecast): стабилни идентификатори на семантичен слот за военни и държавни прогнози (#4933) (#4973)</li>
+<li>feat(ценообразуване): публикуване на бизнес ниво API — видимо, с цена, самообслужване (#4945) (#4946)</li>
+<li>feat(analytics): възстановяване на Umami на каноничен www хост + събития във фунията за плащане от край до край (#4931) (#4934)</li>
+<li>feat(billing): dunning + winback имейл цикъл за неуспешни плащания и анулации (#4932) (#4935)</li>
+<li>fix(forecast): неограничени вероятни предпазители — NaN вече не може да влезе или да закотви гръбнака на вероятността (#4933) (#4969)</li>
+<li>fix(feeds): enablelist war.gov + thenationalnews.com + trumpstruth.org — деблокиране на активиране на фийд-здраве (#4970) (#4971)</li>
+<li>feat(ux): постоянно състояние на четене — НОВИТЕ етикети преживяват презареждане (#4923, част a) (#4926)</li>
+<li>постижения (пазари): действителни данни за макропечат, печалби в дневния кратък преглед, финансово понижаване (#4922) (#4929)</li>
+<li>feat(brief): краткият договор — топ-8 синтез, проверени цитати, вход в режим на прилагане, споделено заземяване (#4921) (#4928)</li>
+<li>feat(news): измерване на пълнотата — здравословно състояние на емисия с безшумни нули, книга за покритие + произход, GDELT показател за извикване (#4920) (#4927)</li>
+<li>feat(news): услуга за унифицирана история-идентификация — една дефиниция на подобие за групиране, дедупиране, потвърждение (#4919) (#4924)</li>
+<li>fix(forecast): съвпадение на термини на границата на думата - спиране на фалшивите положителни резултати за подниз на страната, които повреждат вероятностите (#4933) (#4939)</li>
+<li>feat(content): речник на глобалното разузнаване — 20 страници с определени термини, които могат да се обхождат (#4960) (#4968)</li>
+<li>feat(agent-readiness): рекламирайте MCP сървъра на живи документи + реален /agent.txt (#4958) (#4964)</li>
+<li>feat(agent-readiness): тристепенна политика за AI-crawler в robots.txt + real /agents.md (#4952) (#4955)</li>
+<li>fix(sentry): CSP шумови филтри — Doubao KaTeX шрифтове, инжектирани Google Fonts CSS, доставчици на рамка за филтър за съдържание (#4942) (#4943)</li>
+<li>feat(ci): MCP дим на живо — 6-часова анонимна стриктна client разходка на продукт (apex+www) — #4937/#4938 регресионна мрежа (#4941)</li>
+<li>fix(mcp): обслужва ping + подкани/* + logging/setLevel анонимно — gated 401 увисва Claude Desktop чрез mcp-remote (#4937) (#4940)</li>
+<li>скучна работа (дайджест): повторно използване на предишна проза на плика при неналежащи отметки за композиране (#4917) (#4918)</li>
+<li>chore(llm): cache-identity churn batch 2 — summary pair-dedup v7, пазарно кратко контекстно квантуване, прогнозен промпт-хеш кеш, whyMatters v8 кръстосано четене (#4914) (#4916)</li>
+<li>fix(summarization): entitlement-gate the summarize provider chain — спре anon 401 flood + 3x fan-out (#4913) (#4915)</li>
+<li>скучна работа (llm): регионална хигиена — наративен промпт-хеш кеш + кратко ограничение на бюджета за повторен опит (#4911)</li>
+<li>fix(health-freshness): проверявайте отново всяка анкета — пренаписването на CF браузър-TTL би осцилирало синтезираните-OK източници до остарели (#4910) (#4912)</li>
+<li>скучна работа (дайджест): обърнете BRIEF_WHY_MATTERS_SHADOW, за да се включите — по подразбиране удвоени разходи за близнаци (#4909)</li>
+<li>perf(health): свиване на разходите за проучване на здравето — компактно здраве на CDN-кеша, 5-минутен ритъм, отложена първа хидратация на празен ход (#4907) (#4908)</li>
+<li>feat(observability): излъчване на llm_call събития от callForecastLLM — пътят на сеялка #4901 е пропуснат (#4906)</li>
+<li>fix(health-freshness): четене на безключовата компактна здравна крайна точка — спиране на еднократното наводнение 401 на минута (#4902) (#4905)</li>
+<li>fix(intelligence): стоп ISO stopword-кодове (IN/US/AT/NO) прекомерно съвпадение на споделено кратко заземяване (#4904)</li>
+<li>perf(CLS): класове за изместване на поле на атрибут — hiddenAtLoad/scrollY/viewport env на CLS отчети (#4580) (#4903)</li>
+<li>feat(observability): излъчва събития за използване на llm_call от всеки LLM път от страна на сървъра (#4901)</li>
+<li>perf(forecasts): input-hash cache guard за market_implications LLM етап (#4900)</li>
+<li>perf(pwa): пазете кориците на OG на блога извън SW предкеша на таблото (#4891) (#4899)</li>
+<li>fix(intelligence): споделяне на anon country-brief кеша за държава+език — спиране на хеширането на контекста на повикващия в ключа (#4898)</li>
+<li>perf(map): импулсни анимации на маркера за времева кутия — установяване на статично след 6s (#4669) (#4897)
+<strong>Пълен Changelog</strong>: https://github.com/koala73/worldmonitor/compare/sdk/go/v0.1.1...v2.10.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/koala73/worldmonitor">koala73/worldmonitor</a> · <code>v2.10.0</code> · 2026-09-08 · <a href="https://github.com/koala73/worldmonitor/releases/tag/v2.10.0">издаване нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/worldmonitor/2.11.0"> <span class="k">← Следваща</span> <span class="t">v2.11.0</span> </a> <a href="/releases/worldmonitor/2.5.23"> <span class="k">Предишен →</span> <span class="t">v2.5.23</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/koala73/worldmonitor/releases/tag/v2.10.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener"> <span>koala73/worldmonitor</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/worldmonitor/2.11.8"> <span class="v">v2.11.8</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.7"> <span class="v">v2.11.7</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.6"> <span class="v">v2.11.6</span> <span class="d">26-10-25</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.4"> <span class="v">v2.11.4</span> <span class="d">26-10-24</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.3"> <span class="v">v2.11.3</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.2"> <span class="v">v2.11.2</span> <span class="d">26-10-20</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-10-16</span> </a> </li> </ul> <a href="/bg/releases/worldmonitor" class="mono rail-all"> Вижте всички 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

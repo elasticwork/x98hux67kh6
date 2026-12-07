@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>codex rust-v0.162.0 — STAGS NextStack</title><meta name="description" content="Add tools for creating and listing managed Git worktrees from trusted local projects when the worktrees feature is enabled. (#50148)"><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/codex/rust-v0.162.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="codex rust-v0.162.0 — STAGS NextStack"><meta property="og:description" content="Add tools for creating and listing managed Git worktrees from trusted local projects when the worktrees feature is enabled. (#50148)"><meta property="og:url" content="https://www.stags.cn/ms/releases/codex/rust-v0.162.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/codex/rust-v0.162.0/#article","headline":"codex rust-v0.162.0 release notes","datePublished":"2026-10-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/openai/codex"},"opinion":"重度 TUI 或自定义 provider 可升；其余可跳过"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/codex/rust-v0.162.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/codex/codex_rust-v0.162.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/codex/rust-v0.162.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/codex/rust-v0.162.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/codex/rust-v0.162.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/codex/rust-v0.162.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/codex/rust-v0.162.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/codex/rust-v0.162.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/codex/rust-v0.162.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/codex/rust-v0.162.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/codex/rust-v0.162.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/codex/rust-v0.162.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/codex/rust-v0.162.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/codex/rust-v0.162.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/codex/rust-v0.162.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/codex/rust-v0.162.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/codex/rust-v0.162.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/codex/rust-v0.162.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/codex/rust-v0.162.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/codex/rust-v0.162.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/codex/rust-v0.162.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/codex/rust-v0.162.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/codex/rust-v0.162.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/codex/rust-v0.162.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/codex/rust-v0.162.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/codex/rust-v0.162.0/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/codex/rust-v0.162.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/codex/rust-v0.162.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/codex/rust-v0.162.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/codex/rust-v0.162.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/codex/rust-v0.162.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/codex/rust-v0.162.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/codex/rust-v0.162.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/codex/rust-v0.162.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/codex/rust-v0.162.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/codex">codex</a> </nav> <h1 class="detail-title"> <span class="p">codex</span> rust-v0.162.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>3020 perkataan · 14 min baca</span>  <span class="by-mode mode-analysis">STAGS analysis</span> </div> <div class="detail-meta"> <span class="chip chip--release">lepaskan</span> <span><span class="k">Diterbitkan</span>Oct 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span class="k">Sumber</span>openai/codex </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/codex/rust-v0.162.0/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/codex/rust-v0.162.0/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Keputusan naik taraf</h2> <span class="verdict-level level-schedule">Jadualkan apabila sesuai</span> </div> <p class="verdict-text">重度 TUI 或自定义 provider 可升；其余可跳过</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang patut ambil berat</span> <span class="verdict-tags"> <span class="tag">重度TUI</span><span class="tag">自定义provider</span><span class="tag">Code Mode</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Nota risiko</span> <span>无破坏性变更</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>codex rust-v0.162.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Kualiti hayat aliran kerja TUI</strong> — Kumpulan terbesar yang berhadapan dengan pengguna: alatan untuk mencipta/menyenaraikan pokok kerja Git terurus daripada projek tempatan trusted apabila ciri pokok kerja didayakan (#50148), penyematan tugas Pusat Perintah dengan <code>p</code> serta kumpulan Pin yang dikongsi (#51500), transkrip melalui salinan/navigasi blok ZZZZ baharu Tetapan <code>tui.mouse_scroll_speed</code> (#50434, #50215, #50209) dan URL boleh clickable dalam pengepala kelulusan, soalan, gesaan MCP, amaran, sepanduk dan gesaan pengesahan—termasuk pautan yang merentasi baris (#51439–#51458). Jika anda tinggal di TUI, ini sahaja mewajarkan peningkatan.</li>
+<li><strong>Kotak pasir dan pengerasan merentas platform</strong> — Permulaan kotak pasir Linux kini bertolak ansur dengan berbilang fail yang dinafikan, menolak laksana binaan kotak pasir boleh tulis daripada <code>PATH</code> dan menghentikan konfigurasi ripgrep daripada melemahkan topeng nafi-glob (#50059, #51211, #51407, #51527); Akses huruf pemacu Windows 10 dipulihkan dan kebenaran suhu kotak pasir sepadan dengan persekitaran kanak-kanak (#51511, #51512); <code>apply_patch</code> mengekalkan penghujung CRLF tanpa syarat tanpa ikut serta (#51203); dan kegagalan Respons/WebSocket yang boleh dicuba semula menghormati pelayan <code>Retry-After</code> (#50418, #51440). Penolakan boleh laksana boleh tulis ialah pengetatan keselamatan yang disengajakan—perhatikan jika anda bergantung pada binari bubblewrap tersuai pada <code>PATH</code>.</li>
+<li><strong>Peluasan ikut serta untuk pengguna kuasa</strong> — Penyedia serasi Respons Tersuai kini boleh mengisytiharkan akses web langsung dan pemadatan jauh melalui penggantian keupayaan (#50459), dan Mod Kod memperoleh pembantu penstriman penyelesaian janji JavaScript (#51126) serta penemuan alat berperingkat ikut serta (#51209). Ini membuka kunci keupayaan sebenar jika anda menjalankan pembekal tersuai atau bersandar pada automasi Mod Kod, tetapi ia adalah khusus dan tidak pecah; orang lain boleh mengabaikan mereka.</li>
+<li><strong>Pembetulan pengedaran Windows</strong> — Keluaran Windows kini menghantar pemasang PowerShell yang ditandatangani (#51158), pengesahan checksum arkib ditetapkan apabila laluan modul PowerShell 7 hadir (#51257), dan keluaran/prakeluaran stabil yang lebih lama tidak lagi boleh menyeret sasaran muat turun stabil yang lebih baharu atau alias pemasang ke belakang (#51186). Relevan terutamanya kepada pengguna Windows dan IT melancarkan pemasang; pengawal penuding pelepas adalah pembaikan yang senyap tetapi penting di sini.</li>
+<li><strong>Keputusan naik taraf</strong> — Tiada perubahan melanggar atau langkah migrasi yang diperlukan dipanggil, dan ini jelas sekali bukan tanpa operasi/teg semula—terdapat kerja besar yang dihadapi pengguna. Naik taraf jika anda pengguna TUI yang berat, gunakan pembekal tersuai atau Mod Kod, atau telah digigit oleh kotak pasir Linux/Windows atau isu pemasang. Jika anda hanya menjalankan ejen asas menghidupkan platform yang stabil dan tiada satu pun di atas digunakan, ini adalah kemas kini tambahan yang selamat tetapi pilihan yang boleh anda langkau.</li>
+</ul>
+<h2>Ciri Baharu</h2>
+<ul>
+<li>Tambahkan alatan untuk mencipta dan menyenaraikan pokok kerja Git terurus daripada projek tempatan trusted apabila ciri pokok kerja didayakan. (#50148)</li>
+<li>Semat tugas dalam Pusat Perintah ejen dengan <code>p</code> dan simpannya dalam kumpulan Disemat yang dikongsi apabila disokong oleh pelayan. (#51500)</li>
+<li>Navigasi dan salin blok transkrip dengan <code>/copy</code>, gunakan <code>Ctrl+Insert</code> untuk menyalin pilihan dan tala penatalan roda tetikus dengan <code>tui.mouse_scroll_speed</code>. (#50434, #50215, #50209)</li>
+<li>Jadikan URL clickable dalam pengepala kelulusan, soalan, gesaan MCP, amaran, sepanduk dan gesaan pengesahan, termasuk apabila pautan melintasi baris. (#51439, #51449, #51450, #51451, #51452, #51458)</li>
+<li>Konfigurasikan akses web langsung dan keupayaan pemadatan jauh untuk pembekal model serasi Respons tersuai. (#50459)</li>
+<li>Tambah pembantu JavaScript untuk menstrimkan hasil janji apabila mereka selesai, serta carian alat kedudukan ikut serta dalam Mod Kod. (#51126, #51209)</li>
+</ul>
+<h2>Pembetulan Pepijat</h2>
+<ul>
+<li>Hormati model pelayan dan lalai ringkasan alasan untuk urutan TUI baharu sambil mengekalkan penggantian pelancaran yang jelas. (#50013, #50811, #50913)</li>
+<li>Kekalkan penghujung talian CRLF sedia ada dalam kemas kini <code>apply_patch</code> tanpa memerlukan ikut serta. (#51203)</li>
+<li>Betulkan permulaan kotak pasir Linux dengan berbilang fail yang dinafikan, tolak boleh laksana binaan kotak pasir boleh tulis dan pastikan konfigurasi ripgrep daripada melemahkan topeng nafi-glob. (#50059, #51211, #51407, #51527)</li>
+<li>Pulihkan akses fail huruf pemacu biasa pada Windows 10 dan padankan keizinan suhu kotak pasir Windows dengan persekitaran proses kanak-kanak. (#51511, #51512)</li>
+<li>Nasihat pelayan <code>Retry-After</code> Honor untuk Respons boleh cuba semula dan kegagalan WebSocket. (#50418, #51440)</li>
+<li>Betulkan pengesahan checksum arkib apabila memasang melalui Windows PowerShell dengan laluan modul PowerShell 7 hadir. (#51257)</li>
+</ul>
+<h2>Kerja-kerja</h2>
+<ul>
+<li>Terbitkan pemasang PowerShell yang ditandatangani dengan keluaran Windows. (#51158)</li>
+<li>Pastikan keluaran stabil dan prakeluaran lama daripada menggantikan sasaran muat turun stabil atau alias pemasang yang lebih baharu. (#51186, #51425)</li>
+</ul>
+<h2>Changelog</h2>
+<p>Changelog penuh: https://github.com/openai/codex/compare/rust-v0.161.0...rust-v0.162.0</p>
+<ul>
+<li>#50013 Model pelayan Honor lalai apabila memulakan urutan TUI baharu @etraut-openai</li>
+<li>#50018 Gunakan pembantu selamat deskriptor untuk lekapan ujian boleh laku @jif-oai</li>
+<li>#50019 Lindungi keputusan penjaga kunci API daripada pemajuan persekitaran @swastik-oai</li>
+<li>#50026 Kekalkan sekatan pengguna dalam konteks serahan Guardian @jif-oai</li>
+<li>#50035 Ikuti penomboran alat MCP dalam mod protokol lama @jif-oai</li>
+<li>#50039 Simpan transkrip Cari hasil yang boleh dibaca selepas menutup pertanyaan @fcoury-oai</li>
+<li>#50045 Simpan transkrip Cari peluasan skop kepada perlawanan semasa @fcoury-oai</li>
+<li>#50046 Stabilkan kekunci cache binaan suara Windows merentas pemasangan semula alat @anp-oai</li>
+<li>#50050 Pastikan pemalam dan syot kilat kemahiran merangkumi setiap langkah @sayan-oai</li>
+<li>#50052 Kekalkan konteks soalan dalam draf jawapan TUI yang dipulihkan @imac-oai</li>
+<li>#50054 Semak penapisan anggaran token terus pada pelanggan pengesanan @tamird</li>
+<li>#50058 Tingkatkan pengikatan Windows kepada <code>windows-sys</code> 0.61.2 @tamird</li>
+<li>#50059 Betulkan permulaan kotak pasir Linux dengan berbilang fail yang dinafikan @yuzhu-oai</li>
+<li>#50066 Tambah pengangkutan Keputusan bersempadan untuk klasifikasi perbandingan Guardian @swastik-oai</li>
+<li>#50082 Dayakan warisan alat dinamik untuk subagen V2 baru @ke-oai</li>
+<li>#50083 Tambahkan carian terbalik bernombor untuk lampiran benang @joeytrasatti-openai</li>
+<li>#50087 Simpan mel ejen beratur sepanjang sesi pengusiran @jif-oai</li>
+<li>#50093 Halang pembekal arahan dikongsi daripada mewakilkan kepada diri mereka sendiri @bryanashley</li>
+<li>#50094 Tambahkan carian pemilik lampiran pada pelayan aplikasi @joeytrasatti-openai</li>
+<li>#50099 Tambahkan perbandingan Keputusan ikut serta untuk Guardian V2 @swastik-oai</li>
+<li>#50105 Satukan logik pengaki komposer sembang dalam <code>footer_state</code> @imac-oai</li>
+<li>#50109 Pastikan gesaan skrin penuh dihadkan dan boleh ditatal @imac-oai</li>
+<li>#50112 Memusatkan glif pemuatan TUI dan penjadualan bingkai @imac-oai</li>
+<li>#50113 Tambahkan gRPC client asli untuk resume thread awan dan lampirkan @bc-openai</li>
+<li>#50128 Dedahkan model yang dipilih untuk langkah seterusnya selekoh larian @sayan-oai</li>
+<li>#50129 Kekalkan pembolehubah persekitaran Windows untuk pelayan MCP jauh @aidanv-oai</li>
+<li>#50131 Tambahkan diagnostik JSON ikut serta untuk terowong TCP @richardopenai</li>
+<li>#50140 Gunakan katalog kebenaran pelayan untuk pintasan kebenaran TUI @etraut-openai</li>
+<li>#50148 Tambahkan alatan worktree terurus pada TUI @bc-openai</li>
+<li>#50162 Fail dalam penerbangan terikat dibuka dalam pelayan eksekutif @anp-oai</li>
+<li>#50166 Tingkatkan <code>age</code> kepada 0.12.1 dan alih keluar pengecualian nasihat usang @michaelm-openai</li>
+<li>#50177 Dayakan penstriman fail boleh tulis dalam exec-server @anp-oai</li>
+<li>#50183 Tambahkan <code>dots</code> untuk mengeluarkan panduan pelabel @etraut-openai</li>
+<li>#50189 Gantikan pengecualian Figma OAuth dengan Mercado Pago @mzeng-openai</li>
+<li>#50199 Pulihkan e-mel akaun dalam <code>/status</code> selepas kemas kini akaun @etraut-openai</li>
+<li>#50200 Laporkan mod TUI yang dikonfigurasikan dalam <code>codex doctor</code> @etraut-openai</li>
+<li>#50207 Keluarkan jadual Markdown yang stabil ke dalam skrol balik semasa penstriman @etraut-openai</li>
+<li>#50209 Jadikan kelajuan tatal transkrip tetikus boleh dikonfigurasikan @etraut-openai</li>
+<li>#50215 Sokong Ctrl+Insert untuk menyalin pilihan TUI @etraut-openai</li>
+<li>#50216 Gunakan editor teks kongsi untuk menamakan semula tugas pusat arahan @bc-openai</li>
+<li>#50219 Kuar pilihan tmux terikat pada satu saat @etraut-openai</li>
+<li>#50273 Perjanjian Rekod Penjaga V2 Keputusan dan metrik kependaman @swastik-oai</li>
+<li>#50339 Tambahkan liputan hujung ke hujung untuk penguatkuasaan keadaan kotak pasir MCP @bolinfest</li>
+<li>#50345 Pastikan pemilih subagen konsisten dengan keadaan arkib benang @etraut-openai</li>
+<li>#50348 Matikan alat kawalan jauh automatik menyambung semula dengan jitter @cooper-oai</li>
+<li>#50354 Langkau subpokok yang tidak berkaitan semasa konfigurasi alias normalisasi @btraut-openai</li>
+<li>#50359 Berikan gaya ANSI dalam mesej sistem cangkuk TUI @etraut-openai</li>
+<li>#50360 Alih keluar mesej awal daripada acara konfigurasi sesi @owenlin0</li>
+<li>#50375 Gunakan tajuk terminal ASCII yang boleh dicetak di bawah Skrin GNU @imac-oai</li>
+<li>#50380 Betulkan pemunggahan benang selepas terputus sambungan semasa permulaan MCP @yuzhu-oai</li>
+<li>#50384 Benarkan ikut serta dalam 16 halaman kod ARM64 KiB untuk tandatangan macOS @chess-oai</li>
+<li>#50389 Honor mengkonfigurasi ikatan kekunci sebelum navigasi transkrip @etraut-openai</li>
+<li>#50396 Hormati pengikatan kelui untuk kekunci halaman transkrip @bc-openai</li>
+<li>#50402 Satukan output pelaksanaan arahan ke dalam <code>aggregated_output</code> @owenlin0</li>
+<li>#50416 Jelaskan pilihan worktree Git untuk perbualan baharu dan bercabang @bc-openai</li>
+<li>#50418 Honor Cuba Semula-Selepas pengepala dalam acara Respons yang gagal @anp-oai</li>
+<li>#50427 Cap berterusan output arahan dalam sejarah bernombor pada 64 KiB @owenlin0</li>
+<li>#50431 Kekalkan hiperpautan terminal dalam pratonton gambaran keseluruhan ejen @bc-openai</li>
+<li>#50433 Benarkan akaun kunci API menggunakan Daybreak dalam TUI @etraut-openai</li>
+<li>#50434 Tambahkan pilihan salinan papan kekunci pada transkrip milik @bc-openai</li>
+<li>#50435 Teruskan definisi alat tambahan dalam sejarah pelancaran @pakrym-oai</li>
+<li>#50437 Tambahkan perintah CLI untuk menyahpasang kotak pasir Windows lama @chess-oai</li>
+<li>#50441 Sokong item respons tertib dalam kemas kini konteks negara dunia @pakrym-oai</li>
+<li>#50442 Kekalkan jumlah USD asli dalam respons penggunaan rangkaian @asohrabi-oai</li>
+<li>#50443 Stabilkan ujian perkhidmatan mod kod masa jeda @seanh-oai</li>
+<li>#50445 Tegaskan bahawa hanya panggilan alat langsung memancarkan peristiwa pemasaan @seanh-oai</li>
+<li>#50446 Himpunkan lampiran pelancaran ke dalam arkib tar gzip @dkovalenko-oai</li>
+<li>#50447 Alih keluar gerbang keupayaan pembekal untuk ruang nama alat @pakrym-oai</li>
+<li>#50454 Ukur pengurangan saiz kegigihan pelancaran @owenlin0</li>
+<li>#50458 Potong keputusan MCP bersaiz besar dalam sejarah benang bernombor @owenlin0</li>
+<li>#50459 Tambah penggantian keupayaan untuk pembekal model tersuai @celia-oai</li>
+<li>#50462 Isi pratonton urutan daripada input tugas yang diwakilkan @bc-openai</li>
+<li>#50464 Tambahkan bendera ciri <code>incremental_tools</code> @pakrym-oai</li>
+<li>#50465 Cuba semula gangguan pengesahan pendaftaran dan pelaksana jitter menyambung semula @apanasenko-oai</li>
+<li>#50467 Salin pilihan transkrip sebagai teks literal sambil mengekalkan HTML kaya @fcoury-oai</li>
+<li>#50470 Akaun untuk overhed JSON apabila memotong hasil alat MCP @owenlin0</li>
+<li>#50472 Dayakan peringkat perkhidmatan Ultrafast untuk model Amazon Bedrock Astra @celia-oai</li>
+<li>#50477 Gunakan topi keluaran lalai pelayan aplikasi untuk arahan ruang kerja TUI @etraut-openai</li>
+<li>#50480 Langkau pemuatan konfigurasi terurus untuk penyegaran kotak pasir Windows berdaftar @zm-oai</li>
+<li>#50499 Sertakan pemasang stderr dalam kegagalan kemas kini daemon @etraut-openai</li>
+<li>#50503 Gunakan Enter untuk menerima transkrip Cari hasil dan Escape untuk membatalkan @fcoury-oai</li>
+<li>#50504 Pusat pengesahan TUI atas tirai latar @bc-openai yang dikekalkan</li>
+<li>#50505 Pastikan pemilihan Pusat Perintah bersebelahan selepas penyingkiran tugas @bc-openai</li>
+<li>#50507 Rekod diagnostik hentian perkhidmatan kotak pasir Windows @zm-oai</li>
+<li>#50510 Memerlukan pengakuan bimbingan GovCloud selepas persediaan Bedrock @jackz100</li>
+<li>#50516 Tambahkan liputan senario untuk pemeliharaan konteks <code>/compact</code> jauh @pakrym-oai</li>
+<li>#50525 Tolak kunci TUI yang tidak diketahui dalam pengesahan konfigurasi yang ketat @etraut-openai</li>
+<li>#50531 Kekalkan ekor transkrip masa nyata sebelum penutupan tanpa inferens @guinness-oai</li>
+<li>#50536 Pastikan jenis MCP kongsi stabil dalam huraian eksec Mod Kod @aibrahim-oai</li>
+<li>#50540 Hantar kemas kini katalog alat tambahan dalam Responses Lite @pakrym-oai</li>
+<li>#50546 Pastikan pembantu sumber MCP tersedia dalam mod kod @aibrahim-oai</li>
+<li>#50555 Langkau permulaan auto daemon untuk rumah WSL yang dipasang pada Windows @etraut-openai</li>
+<li>#50558 Elakkan membaca direktori semasa semasa menyelesaikan laluan mutlak @etraut-openai</li>
+<li>#50559 Bezakan identiti keluaran daemon daripada kandungan boleh laku @etraut-openai</li>
+<li>#50562 Pastikan panduan penemuan alat Mod Kod stabil merentas perubahan katalog @aibrahim-oai</li>
+<li>#50564 Benarkan pemilihan transkrip dan penyalinan sementara modal bawah dibuka @etraut-openai</li>
+<li>#50687 Simpan alat pihak ketiga ditangguhkan dalam Mod Kod yang ketat Sahaja @aibrahim-oai</li>
+<li>#50695 Kekalkan label pautan Markdown tempatan dalam TUI @bc-openai</li>
+<li>#50700 Biarkan pengangkutan mencipta direktori soket kawalan jauh Windows @etraut-openai</li>
+<li>#50720 Nyahkod jujukan Shift+Enter yang dipetakan Terminal Windows @bc-openai</li>
+<li>#50727 Tunjukkan model dan usaha penaakulan berhampiran bahagian atas butiran tugas @etraut-openai</li>
+<li>#50741 Pastikan alat yang disokong persekitaran terdedah merentasi perubahan kesediaan @won-openai</li>
+<li>#50756 Tunjukkan arahan slash yang tidak tersedia apabila dicari dalam perbualan sampingan @bc-openai</li>
+<li>#50764 Benarkan <code>/archive</code> semasa belokan sedang berjalan @bc-openai</li>
+<li>#50781 Hadkan pemberitahuan permulaan MCP TUI kepada rangkaian milik @etraut-openai</li>
+<li>#50782 Cuba semula penerbitan keluaran daemon Windows pada kunci fail sementara @etraut-openai</li>
+<li>#50786 Ingat kumpulan Pusat Perintah merentas pelancaran @bc-openai</li>
+<li>#50788 Buka arahan slash daripada draf kosong dalam mod Normal Vim @bc-openai</li>
+<li>#50802 Kembali ke mklink apabila kemas kini simpang daemon Windows dinafikan @etraut-openai</li>
+<li>#50803 Gunakan daemon terurus untuk pelancaran kawalan jauh yang layak @etraut-openai</li>
+<li>#50804 Kekalkan pesanan kitaran hayat semakan pada kegagalan @etraut-openai</li>
+<li>#50808 Pangkas syot kilat TUI dan satukan ujian tingkah laku @etraut-openai</li>
+<li>#50811 Ringkasan alasan pelayan Honor lalai dalam urutan TUI baharu @etraut-openai</li>
+<li>#50913 Gunakan lalai model pelayan untuk permulaan baharu TUI yang disambungkan @etraut-openai</li>
+<li>#50940 Pulihkan keadaan ACL deny-read Windows yang rosak dengan selamat @zm-oai</li>
+<li>#50962 Pendedahan alat persekitaran stabil gerbang di belakang bendera ciri @aibrahim-oai</li>
+<li>#50964 Jejaki perubahan alat inferens seterusnya analitik @aibrahim-oai</li>
+<li>#50977 Asingkan pengesanan dalam ujian penangguhan alat pihak ketiga yang ketat @alishobeiri-oai</li>
+<li>#51061 Ujian kesinambungan Penjaga Pintu pada tangkapan permintaan pengelas @jif-oai</li>
+<li>#51063 Hormati pembatalan terlebih dahulu sebelum memulakan perwakilan Codex @jif-oai</li>
+<li>#51064 Abaikan respons muat semula lapuk dalam ujian gambaran keseluruhan ejen @jif-oai</li>
+<li>#51065 Scope Guardian V2 masa tindak balas kepada pensampelan syot kilat @swastik-oai</li>
+<li>#51067 Gunakan konteks langkah pengeluaran untuk ulasan elisitasi MCP Guardian @jif-oai</li>
+<li>#51070 Kekalkan konteks alat trusted dalam permintaan Keputusan Penjaga @swastik-oai</li>
+<li>#51117 Pasang konteks penuh dalam sejarah penggantian pemadatan @pakrym-oai</li>
+<li>#51119 Jelaskan kemas kini ruang nama alat tambahan dalam Responses Lite @akira-oai</li>
+<li>#51126 Tambahkan pembantu penstriman penyelesaian janji ke mod kod @cconger</li>
+<li>#51133 Benarkan Keputusan Penjaga kembali kepada <code>OPENAI_API_KEY</code> @swastik-oai</li>
+<li>#51137 Pulihkan ulasan Penjaga dari pusat pemeriksaan ibu bapa @felixxia-oai</li>
+<li>#51139 Paksa sesi Guardian baharu untuk pemulihan pusat pemeriksaan ibu bapa @felixxia-oai</li>
+<li>#51140 Asingkan bendera pemulihan pusat pemeriksaan Guardian setiap percubaan semakan @felixxia-oai</li>
+<li>#51156 Hantar arahan asas sebagai mesej input Respons @pakrym-oai</li>
+<li>#51157 Kuatkuasakan kemahiran persekitaran yang diperlukan sebelum inferens model @anp-oai</li>
+<li>#51158 Tandatangani pemasang PowerShell dalam keluaran Windows @chess-oai</li>
+<li>#51184 Alih keluar pembolehan benang Guardian usang daripada ujian @felixxia-oai</li>
+<li>#51185 Cuba semula kegagalan kemasukan sesi mod kod gRPC sementara @cassirer-openai</li>
+<li>#51186 Elakkan penunjuk keluaran stabil daripada bergerak ke belakang @andrewgu-oai</li>
+<li>#51188 Catat arahan asas dalam sejarah alat tambahan @pakrym-oai</li>
+<li>#51191 Bersihkan fail kunci permulaan soket kawalan pelayan aplikasi Unix @etraut-openai</li>
+<li>#51192 Tunggu SIGCONT apabila menyambung semula TUI @etraut-openai</li>
+<li>#51193 Uji arkib urutan sebelum pusingan pertama @btraut-openai</li>
+<li>#51194 Tambahkan pengepala permintaan sambungan penyemak imbas pada keperluan konfigurasi @jn-openai</li>
+<li>#51198 Benarkan binaan keluaran serentak sambil membuat penerbitan bersiri @andrewgu-oai</li>
+<li>#51200 Tingkatkan Bazel kepada 9.2.0 dan muat semula fail kunci modul @anp-oai</li>
+<li>#51202 Bezakan penyingkiran ruang nama dalam kemas kini alat tambahan @akira-oai</li>
+<li>#51203 Jadikan apply_patch mengekalkan hujung baris tanpa syarat @charliemarsh-oai</li>
+<li>#51206 Rekod analitik permulaan untuk subagen yang disambung semula @peilin-openai</li>
+<li>#51207 Gate CLI Kawalan dan pemilihan Daybreak di sebalik ciri ikut serta @julee-oai</li>
+<li>#51209 Tambahkan penemuan alat berperingkat pada mod kod JavaScript @zamoshchin-openai</li>
+<li>#51211 Tolak boleh laku bungkus gelembung kotak pasir daripada PATH @viyatb-oai</li>
+<li>#51215 Ukur saiz katalog alat MCP mentah dalam telemetri @owenlin0</li>
+<li>#51217 Kekalkan sasaran semakan dan metadata kesinambungan salah jajaran skop @yunhan-wei</li>
+<li>#51220 Hormati keutamaan temporaliti metrik OTLP @daniel-oai</li>
+<li>#51221 Asingkan permintaan persekitaran daripada pilihan masa jalan @anp-oai</li>
+<li>#51223 Alih keluar metadata templat personaliti lama @rhan-oai</li>
+<li>#51230 Jadikan penomboran carian sesi stabil dan laporkan kegagalan penyenaraian @etraut-openai</li>
+<li>#51235 Alih keluar label model lalai daripada pemilih model TUI @etraut-openai</li>
+<li>#51241 Tambah fasa mesej jawapan separa @rb-oai</li>
+<li>#51249 Kendalikan sebahagian jawapan secara konsisten merentas aliran kerja ejen @rb-oai</li>
+<li>#51253 Kuatkuasakan dasar Pantas dan Ultra Pantas secara bebas @dpatel-oai</li>
+<li>#51256 Mulakan perkhidmatan kotak pasir Windows semasa persediaan Teras berdaftar @zm-oai</li>
+<li>#51257 Betulkan pengesahan checksum pemasang di bawah Windows PowerShell @zm-oai</li>
+<li>#51260 Kendalikan sebahagian jawapan dalam penghalaan masa nyata dan carian benang @rb-oai</li>
+<li>#51329 Keluarkan garpu subagen separa sejarah @jif-oai</li>
+<li>#51330 Ukur jumlah tempoh keputusan kelulusan Penjaga @jif-oai</li>
+<li>#51331 Jejaki hasil penghantaran keputusan sub-ejen @jif-oai</li>
+<li>#51332 Catat tempoh menunggu berbilang ejen mengikut hasil @jif-oai</li>
+<li>#51333 Rakam versi berbilang ejen seterusnya analitik @jif-oai</li>
+<li>#51334 Kira gangguan had penafian Penjaga dalam telemetri @jif-oai</li>
+<li>#51335 Kemas kini gambar kerjasama untuk arahan garpu sejarah penuh @jif-oai</li>
+<li>#51347 Ukur penggunaan syot kilat shell dan masa tunggu setiap arahan @jif-oai</li>
+<li>#51350 Benarkan syot kilat cangkerang yang lebih besar apabila memainkan semula daripada fail @jif-oai</li>
+<li>#51355 Tambah diagnostik terhad untuk kegagalan pembiakan ejen @jif-oai</li>
+<li>#51378 Pastikan kolam Guardian v2 WebSocket hangat dengan pengisian semula serentak @jif-oai</li>
+<li>#51391 Buat URL dalam tajuk soalan tak segerak clickable @charliemarsh-oai</li>
+<li>#51396 Biarkan skor berisiko rendah lewat selesai menunggu ulasan Guardian @jif-oai</li>
+<li>#51400 Cegah markah Guardian kemudian daripada mengeluarkan ulasan yang belum selesai sebelum ini @jif-oai</li>
+<li>#51402 Kekalkan atribusi giliran merentasi pemulihan dan pemadatan @eddie-openai</li>
+<li>#51407 Lindungi carian ripgrep semasa pembinaan kotak pasir Linux @viyatb-oai</li>
+<li>#51411 Sekat tekanan tampal imej berulang dalam terminal lama @etraut-openai</li>
+<li>#51415 Dedahkan dan kekalkan keturunan giliran merentas pelayan aplikasi @eddie-openai</li>
+<li>#51419 Simpan atribusi giliran apabila mel beratur membangkitkan tidur yang tahan lama @eddie-openai</li>
+<li>#51420 Selesaikan pemunggahan benang terbiar selepas penutupan perlahan @jif-oai</li>
+<li>#51421 Sertakan ID giliran akar dalam panggilan alat Apps milik hos @eddie-openai</li>
+<li>#51422 Terima permintaan persekitaran di benang dan pusingkan sempadan tetapan @anp-oai</li>
+<li>#51425 Langkau penerbitan alias pemasang stabil untuk prakeluaran @zsol-openai</li>
+<li>#51426 Alih keluar penggantian Bazel JVM untuk binaan suara Windows ARM64 @anp-oai</li>
+<li>#51427 Halang bangun yang tidak sah daripada memulakan belokan @jif-oai</li>
+<li>#51433 Tunjukkan mesej status cangkuk sebagai tajuk dalam pelayar cangkuk @abhinav-oai</li>
+<li>#51439 Kekalkan URL clickable dalam pengepala kelulusan TUI @charliemarsh-oai</li>
+<li>#51440 Honor Retry-After dalam acara ralat WebSocket @anp-oai</li>
+<li>#51441 Betulkan ujian penyepaduan teras untuk giliran dikemas kini APIs @anp-oai</li>
+<li>#51449 Jadikan URL clickable dalam soalan input pengguna TUI @charliemarsh-oai</li>
+<li>#51450 Jadikan URL clickable dalam gesaan elisitasi MCP @charliemarsh-oai</li>
+<li>#51451 Buat URL dalam pemapar amaran TUI clickable @charliemarsh-oai</li>
+<li>#51452 Jadikan URL sepanduk clickable merentasi baris berbalut @charliemarsh-oai</li>
+<li>#51457 Kekalkan hiperpautan penggunaan status apabila URL membungkus @charliemarsh-oai</li>
+<li>#51458 Jadikan URL clickable dalam gesaan pengesahan pengguna @charliemarsh-oai</li>
+<li>#51459 Simpan pautan bantuan yang dibungkus dalam gesaan kotak pasir Windows @charliemarsh-oai</li>
+<li>#51460 Cuba semula lampiran jalur sisi masa nyata semasa panggilan sedia ada mengaktifkan @bullman-oai</li>
+<li>#51463 Rekod model yang diselesaikan dan usaha penaakulan dalam aktiviti sub-agen @sdcoffey</li>
+<li>#51465 Tambahkan format transkrip JSON pilihan untuk Guardian @felixxia-oai</li>
+<li>#51466 Simpan rekod transkrip Guardian berstruktur melalui pemulihan bajet @felixxia-oai</li>
+<li>#51467 Simpan log penyerahan berguna tanpa mendedahkan muatan @chess-oai</li>
+<li>#51470 Naikkan had deskriptor fail pelayan aplikasi terurus pada Unix @etraut-openai</li>
+<li>#51471 Kekalkan URL clickable dalam pratonton input belum selesai @charliemarsh-oai</li>
+<li>#51472 Kekalkan URL clickable dalam baris pilihan TUI @charliemarsh-oai</li>
+<li>#51473 Kekalkan destinasi URL dalam butiran cangkuk berbalut @charliemarsh-oai</li>
+<li>#51480 Kekalkan mod pengisytiharan alat merentas tetingkap konteks yang disambung semula @pakrym-oai</li>
+<li>#51482 Gunakan PathUri untuk identiti kemahiran dan padanan laluan @anp-oai</li>
+<li>#51483 Tambahkan diagnostik sambungan pertemuan yang berkorelasi, tanpa kelayakan @alexi-openai</li>
+<li>#51491 Kelaskan pemilikan akar keupayaan pelaksana secara bebas daripada menghurai @stevenlee-oai</li>
+<li>#51492 Alih keluar medan usang daripada konteks giliran berterusan @pakrym-oai</li>
+<li>#51493 Ikat akar keupayaan pada pilihan persekitaran @anp-oai</li>
+<li>#51499 Muatkan sejarah pelancaran pada seorang pekerja penyekat @charliemarsh-oai</li>
+<li>#51500 Tambahkan penyematan tugas bersama ke pusat arahan ejen @etraut-openai</li>
+<li>#51502 Percubaan sambungan geganti terikat dan mengendalikan pong semasa penulisan disekat @alexi-openai</li>
+<li>#51503 Dedahkan persekitaran yang dipilih kepada penyumbang MCP @mtsui-oai</li>
+<li>#51510 Kekalkan tetapan TUI secara langsung apabila muat semula konfigurasi gagal @imac-oai</li>
+<li>#51511 Betulkan Windows 10 drive-letter dibuka untuk operasi sistem fail tidak ikut @zm-oai</li>
+<li>#51512 Jajarkan keizinan suhu kotak pasir Windows dengan persekitaran kanak-kanak @zm-oai</li>
+<li>#51515 Dedahkan laporan kegagalan penutupan pokok ejen terperinci @keitht-openai</li>
+<li>#51517 Lulus niat berterusan urutan kepada muat naik lampiran @kchainani-oai</li>
+<li>#51525 Kekalkan keutamaan CLI MXC dalam konfigurasi pelaksana berbunyi @zm-oai</li>
+<li>#51527 Abaikan konfigurasi ripgrep apabila mengembangkan kotak pasir menafikan glob @viyatb-oai</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/openai/codex">openai/codex</a> · <code>rust-v0.162.0</code> · 2026-10-08 · <a href="https://github.com/openai/codex/releases/tag/rust-v0.162.0">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/codex/rust-v0.162.1"> <span class="k">← Se</span> <span class="t">rust-v0.162.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/openai/codex/releases/tag/rust-v0.162.0" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/openai/codex" target="_blank" rel="noopener"> <span>openai/codex</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Pada halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Ciri Baharu</a><a href="#" class>Pembetulan Pepijat</a><a href="#" class>Kerja-kerja</a><a href="#" class>Changelog</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/codex/rust-v0.171.0"> <span class="v">rust-v0.171.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/codex/rust-v0.170.0"> <span class="v">rust-v0.170.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.1"> <span class="v">rust-v0.169.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/codex/rust-v0.169.0"> <span class="v">rust-v0.169.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.168.0"> <span class="v">rust-v0.168.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.2"> <span class="v">rust-v0.167.2</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.1"> <span class="v">rust-v0.167.1</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/codex/rust-v0.167.0"> <span class="v">rust-v0.167.0</span> <span class="d">26-11-06</span> </a> </li> </ul> <a href="/ms/releases/codex" class="mono rail-all"> Lihat semua 14 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

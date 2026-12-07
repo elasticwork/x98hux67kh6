@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.3.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/duckdb/1.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.3.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Ossivalis' after Bucephala Ossivalis, an ancestor of the Goldeneye duck that lived Millions of years ago."><meta property="og:url" content="https://www.stags.cn/ms/releases/duckdb/1.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/duckdb/1.3.0/#article","headline":"duckdb v1.3.0 release notes","datePublished":"2025-05-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/duckdb/1.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.3.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.3.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.3.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.3.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.3.0/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/duckdb">duckdb</a> </nav> <h1 class="detail-title"> <span class="p">duckdb</span> v1.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>6737 perkataan · 31 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--minor">bawah umur</span> <span><span class="k">Diterbitkan</span>May 21, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span class="k">Sumber</span>duckdb/duckdb </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/duckdb/1.3.0/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/duckdb/1.3.0/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>duckdb v1.3.0</h1>
+<p>Keluaran DuckDB ini dinamakan &quot;Ossivalis&quot; sempena Bucephala Ossivalis, nenek moyang <a href="https://en.wikipedia.org/wiki/Common_goldeneye">itik Goldenyeye</a> yang hidup Berjuta-juta tahun yang lalu.
+Sila rujuk juga catatan blog pengumuman: https://duckdb.org/2025/05/21/announcing-duckdb-130</p>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>V1.2 histrionicus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16070</li>
+<li>V1.2 histrionicus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16072</li>
+<li>unittests: jelaskan direktori ujian selepas setiap ujian oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16053</li>
+<li>Pelari penanda aras: ralat tangkap dan log + tambah sokongan untuk sintaks <code>retry load N</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16054</li>
+<li>Lemparkan ralat apabila arahan yang tidak disokong digunakan dalam gelung serentak oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16009</li>
+<li>Alih keluar definisi sambungan untuk mengelakkan penyusunan semula keseluruhan sistem pada komitmen oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/15955</li>
+<li>Paparkan maklumat skema pangkalan data yang dipilih pada masa ini hanya oleh @ashwaniYDV dalam https://github.com/duckdb/duckdb/pull/15815</li>
+<li>Isu #14366: Purata Selang oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/15864</li>
+<li>Dalaman #2176: Temporal AVG oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/15661</li>
+<li>perbincangan #15981: alih keluar komen mengelirukan dalam &quot;duckdb/tools/shell/shell.cpp&quot; oleh @komainu8 dalam https://github.com/duckdb/duckdb/pull/15984</li>
+<li>Betulkan #15466 Transform LIMIT atau OFFSET terlebih dahulu berdasarkan pesanan yang dinyatakan dalam pernyataan yang disediakan oleh @ashwaniYDV dalam https://github.com/duckdb/duckdb/pull/15484</li>
+<li>Maklumat mod bitpacking oleh @arjenpdevries dalam https://github.com/duckdb/duckdb/pull/15623</li>
+<li>Menghidu Cap Waktu_TZ daripada CSV FIles oleh @pdet dalam https://github.com/duckdb/duckdb/pull/15730</li>
+<li>[no-op] Tambahkan dokumentasi untuk tingkah laku membaca sistem fail oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/15937</li>
+<li>Terima &quot;Auto&quot; sebagai format tarikh/cap masa oleh @pdet dalam https://github.com/duckdb/duckdb/pull/15808</li>
+<li>Pembersihan Parket Reader: Alihkan ColumnReaders untuk memisahkan fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16092</li>
+<li>Pembaca Parket: Alihkan logik penyahkodan ke dalam kelas Penyahkod berasingan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16100</li>
+<li>BundleStaticLibs akan turut dicetuskan oleh InvokeCI oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16107</li>
+<li>Pembaca Parket: Pisahkan penyahkod DeltaLengthByteArray daripada DeltaByteArray, dan baca rentetan dalam cara penstriman oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16105</li>
+<li>Pembaca Kamus Parket: tetapkan nilai NULL sebagai nilai terakhir dalam kamus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16106</li>
+<li>Pembaca Parket: Kongsi ResizeableBuffers merentas penyahkod, dan satukan Plain/PlainReference oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16113</li>
+<li>Menggunakan pelari ARM GitHub untuk Linux CLI yang dibina oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16119</li>
+<li>Pembaca Parket: Laksanakan kaedah Langkau khusus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16117</li>
+<li>Gunakan ColumnSegment::FilterSelection dan SelectionVector untuk menapis dalam imbasan Parket oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16126</li>
+<li>[Dev] Betulkan output (baris panjang &gt; 333 aksara) terpotong dalam shell oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16128</li>
+<li>Penapis jadual penyesuaian: mulakan susunan penapis berdasarkan heuristik oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16127</li>
+<li>Ciri #16044: TimeZone Offset Detik oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16048</li>
+<li>SERTAKAN ATAU GANTIKAN pangkalan data untuk membolehkan pertukaran data baharu. oleh @xevix dalam https://github.com/duckdb/duckdb/pull/15355</li>
+<li>[Dev] Alih keluar <code>upsert_conflict_in_different_chunk.test</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/15980</li>
+<li>[Dev] Selesaikan isu yang berkaitan dengan lajur yang tidak dibungkus dan operator NOT oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/15534</li>
+<li>[Julia] Tambahkan sokongan untuk params yang dinamakan dalam pernyataan yang disediakan oleh @tqml dalam https://github.com/duckdb/duckdb/pull/15621</li>
+<li>Gunakan Penapis Adaptif dalam pembaca Parket oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16133</li>
+<li>Pembaca parket: tolak penapis meja terus ke dalam kamus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16136</li>
+<li>Pembaca parket: Templat biasa - jadikan CHECKED sebagai parameter templat dan gunakan memcpy/langkau pukal apabila membaca/langkau tanpa ditakrifkan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16141</li>
+<li>Pembaca parket: hanya tetapkan entri tidak sah dalam kamus apabila lajur telah ditakrifkan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16144</li>
+<li>Tambahkan uniq_ptr_cast untuk penanda aras yang ditafsirkan. oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/16151</li>
+<li>Semoga membetulkan ci dijalankan oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16150</li>
+<li>Mengalih keluar tugas CI terakhir yang menggunakan persediaan Ubuntu 18 oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16155</li>
+<li>Pembaca Parket: Pisahkan <code>CreateReader</code> kepada dua peringkat berasingan - <code>ParseSchema</code> dan <code>CreateReader</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16161</li>
+<li>Adakan ujian CSV Parellel pada CI sekali lagi oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16164</li>
+<li>[Python][Dev] Tingkatkan versi pybind11 minimum daripada <code>2.6</code> kepada <code>2.9</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16159</li>
+<li>Tambahkan StackTraces ke FatalExceptions oleh @NiclasHaderer dalam https://github.com/duckdb/duckdb/pull/16158</li>
+<li>Seruan kerja semula oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16108</li>
+<li>Menambah cangkuk pra-pengoptimuman untuk DuckDB oleh @NiclasHaderer dalam https://github.com/duckdb/duckdb/pull/16115</li>
+<li>Satukan tingkah laku <code>range</code>/<code>generate_series</code> dengan PostgreSQL oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/15935</li>
+<li>[CI] Elakkan kerja Linux CLI untuk gagal dengan pantas oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16173</li>
+<li>Parket: Tambahkan kaedah Pilih khusus yang boleh digunakan untuk menolak vektor pemilihan ke dalam bacaan @Mytherin dalam https://github.com/duckdb/duckdb/pull/16174</li>
+<li>Unvendor ICU oleh @m-kuhn di https://github.com/duckdb/duckdb/pull/16176</li>
+<li>Pembaca parket: semak kelompok jika penimbal tersedia dalam RLEBpDecoder oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16185</li>
+<li>Pembaca Parket: untuk pengekodan DeltaLengthByteArray, terus rujuk rentetan daripada blok tanpa menyalin oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16186</li>
+<li>nama bersatu untuk sambungan duckdb oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16179</li>
+<li>Hanya padam direktori ujian apabila <code>--test-temp-dir</code> tidak ditentukan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16192</li>
+<li>Betulkan #16163: COLUMNS tidak boleh menganggap pengecam sebagai rentetan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16193</li>
+<li>Pembaca parket: Elakkan menggunakan penapis bloom jika kami menghantar lajur oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16194</li>
+<li>Nilai sniffer cetakan cantik oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16182</li>
+<li>V1.2 histrionicus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16191</li>
+<li>Bump Julia oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16199</li>
+<li>Pastikan sasaran bergantung hadir selepas find_package. oleh @BillyONeal dalam https://github.com/duckdb/duckdb/pull/16197</li>
+<li>Kumpulan Concurrency untuk R dan Wasm oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16201</li>
+<li>Pembersihan Penulis Parket: Alihkan ColumnWriters untuk memisahkan fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16202</li>
+<li>[fix] Gunakan bigobj apabila membina dengan MSVC oleh @m-kuhn dalam https://github.com/duckdb/duckdb/pull/16200</li>
+<li>Tingkatkan prestasi <code>UNNEST/UNPIVOT</code> dengan menggunakan vektor pilihan untuk menyahsarang berbilang senarai sekaligus oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16210</li>
+<li>Tambahkan ungkapan <code>TRY</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/15939</li>
+<li>[Python][Dev] Gantikan sambungan lalai apabila ia ditutup oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16160</li>
+<li>Gunakan jam tetap untuk profiler oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/16198</li>
+<li>Tambahkan memset selari apabila membina jadual gabungan cincang oleh @hehezhou dalam https://github.com/duckdb/duckdb/pull/16172</li>
+<li>Elakkan tanpa perlu menayangkan lajur input operator UNPIVOT dalam UNNEST oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16221</li>
+<li>Gabungan kiri pengoptimuman tolak ke bawah oleh @Damon07 dalam https://github.com/duckdb/duckdb/pull/15881</li>
+<li>Lakukan pushdown Dalam Penapis dalam PyArrow oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16224</li>
+<li>Gunakan _win32 dengan MSVC oleh @cfis dalam https://github.com/duckdb/duckdb/pull/16235</li>
+<li>Betulkan Python 3 nama boleh laku pada Windows oleh @cfis dalam https://github.com/duckdb/duckdb/pull/16236</li>
+<li>Betulkan -std=c++11 oleh @cfis dalam https://github.com/duckdb/duckdb/pull/16237</li>
+<li>Isu #8265: AsOf Nested Loop oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16218</li>
+<li>Sertakan extension_util.hpp dalam libduckdb oleh @mlafeldt dalam https://github.com/duckdb/duckdb/pull/16255</li>
+<li>Umumkan <code>rowid</code> ke dalam konsep lajur maya dan jadikan <code>filename</code> lajur maya dalam pembaca Parket/CSV/JSON oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16248</li>
+<li>Ubah suai ujian histogram untuk menyemak sempadan dengan lebih kabur kerana ujian boleh menjadi tidak konsisten pada platform yang berbeza oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16261</li>
+<li>[Dev] Selesaikan isu dalam ungkapan <code>TRY</code> dengan pengesahan Vektor <code>dictionary_expression</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16262</li>
+<li>[Python Dev] Tambahkan varian yang betul bagi bendera <code>-std=c++11</code> berdasarkan pengkompil (MSVC atau tidak) oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16267</li>
+<li>Betulkan mod pemasangan sambungan null oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/16268</li>
+<li>Sedikit pembersihan. oleh @JasonPunyon dalam https://github.com/duckdb/duckdb/pull/16028</li>
+<li>Tingkatkan prestasi penulis Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16243</li>
+<li>Gabungkan v1.2-histrionicus menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16284</li>
+<li>Banyak yang menuntut semula pembaikan storan oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/15825</li>
+<li>Pengalokasi arena untuk <code>MinMaxN</code> dan langkau <code>NULL</code> apabila mencipta enum oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16246</li>
+<li>Tambahkan pragma untuk memotong storan log duckdb oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/16274</li>
+<li>Beberapa lagi peningkatan prestasi penulis Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16287</li>
+<li>Lakukan duckdb_extract_statements untuk dapat melaksanakan pivot dalam ADBC oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16162</li>
+<li>[Dev] Perbaik/Tambah pengendalian pelarian dalam VARCHAR -&gt; senarai/struktur/peta dan selaraskan tingkah laku oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/15944</li>
+<li>jadikan ValidityMask::RowIsValidUnsafe benar-benar tidak selamat oleh @xuke-hat dalam https://github.com/duckdb/duckdb/pull/16302</li>
+<li>Kerja Semula Pembaca Fail Berbilang: Tambahkan <code>MultiFileReaderFunction</code> yang digunakan untuk membalut pembaca fail tunggal, dan gunakannya untuk pembaca Parket oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16299</li>
+<li>[Python Dev] Tambahkan sokongan untuk rujukan yang layak sepenuhnya dalam kaedah <code>.table(...)</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16291</li>
+<li>[Dev] MultiFileReader - Tambahkan pada <code>column_indexes</code> untuk <code>file_row_number</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16311</li>
+<li>Persembahan pembaca parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16315</li>
+<li>Bump Julia FixedPointDecimals versi pergantungan oleh @mbarbar dalam https://github.com/duckdb/duckdb/pull/16323</li>
+<li>Gabungkan V1.2 histrionicus menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16324</li>
+<li>Tambahkan semantik rekursif baharu (<code>USING KEY</code>) oleh @cryoEncryp dalam https://github.com/duckdb/duckdb/pull/12430</li>
+<li>betulkan: tambah StringStats::SetMaxStringLength oleh @rustyconover dalam https://github.com/duckdb/duckdb/pull/16326</li>
+<li>Betulkan perkaitan WITH USING KEY oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/16330</li>
+<li>Isu #16250: Prestasi Julat Tetingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16320</li>
+<li>Sahkan UTF-8 dalam <code>DeltaLengthByteArrayDecoder</code> dan percepatkannya oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16328</li>
+<li>Tambah tiada sertakan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16342</li>
+<li>[tugas] Tiada ccache untuk OSX Python oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16348</li>
+<li>Linux CLI: mengatasi platform untuk ARM manylinux oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16347</li>
+<li>dokumen: tweak penjelasan median untuk input kardinaliti genap oleh @NickCrews dalam https://github.com/duckdb/duckdb/pull/13726</li>
+<li>[parket] Betulkan penukaran idx_t tersirat kepada int64_t yang dibenderakan oleh clang-tidy oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16368</li>
+<li>Perbaik mesej ralat tentang kegagalan memasang sambungan tempatan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16371</li>
+<li>MAIN_BRANCH_VERSIONING: cawangan utama untuk mendapatkan deskriptor seperti v1.3.0-dev1234 dan bukannya v1.2.1-dev1234 oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16366</li>
+<li>Sifar HT Selari: Tetapkan entri_per_task supaya terdapat 4x lebih tugas daripada utas oleh @gropaul dalam https://github.com/duckdb/duckdb/pull/16301</li>
+<li>Dalaman #2176: RINGKASKAN Jenis Temporal oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16095</li>
+<li>[SwiftRelease CI] ambil tag sebelum menyemak sudah ada tag dengan nama yang sama oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16376</li>
+<li>Tekan Pilih ke dalam ArrayColumnData untuk mengelakkan tatasusunan imbasan yang tidak diperlukan untuk pertanyaan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16356</li>
+<li>Kembalikan &quot;Linux CLI: override platform untuk ARM manylinux&quot; oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16374</li>
+<li>Kerja semula Pembaca CSV: gunakan antara muka MultiFileReaderFunction baharu oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16349</li>
+<li>Tambahkan pengecam sambungan dan transaksi oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/16296</li>
+<li>Tambahkan jenis logik parket 'tidak diketahui' oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16378</li>
+<li>Dalaman #4287: INTERVAL Times DOUBLE oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16386</li>
+<li>pb/penyirian vektor termampat oleh @peterboncz dalam https://github.com/duckdb/duckdb/pull/16066</li>
+<li>Betulkan isu #16377 oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/16391</li>
+<li>Baca sokongan untuk Parquet Float16 oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16395</li>
+<li>VERSI_CAWANGAN_UTAMA: Gunakan juga untuk binaan dan penggabungan Python oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16400</li>
+<li>Fuzzer Fix: Betulkan Purata untuk NULL cast ke TIMESTAMP oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/16394</li>
+<li>[FriendlySQL] Kembangkan fungsi ungkapan COLUMNS Unpacked oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16290</li>
+<li>Python Client: Penukaran Objek Python yang lebih pantas oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16431</li>
+<li>Betulkan #16400 dengan menurunkan SETUPTOOLS_SCM_PRETEND_VERSION dengan betul oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16435</li>
+<li>Isu #16250: Prestasi Julat Tetingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16438</li>
+<li>Gabungkan v1.2-histrionicus menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16439</li>
+<li>MAIN_BRANCH_VERSIONING: Tambahkan juga prefix_version oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16441</li>
+<li>[no-op] Alih keluar fungsi yang tidak digunakan <code>GetValueRefUnsafe</code> oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/16440</li>
+<li>Pembersihan Penggabung Penapis: alihkan tekan ke bawah penapis ke fungsi berasingan, alih keluar kod lama yang diulas oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16443</li>
+<li>[Python] Tambahkan kaedah SQLExpression pada Expression API oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16424</li>
+<li>[Dev] Sebutkan jenis bermasalah dalam UNNEST BinderException oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16429</li>
+<li>Gabungkan v1.2 menjadi utama semula oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16447</li>
+<li>Penggabung Penapis: Benarkan tekan ke bawah rowid untuk penapis DALAM/ATAU dan tekan ke bawah untuk jenis temporal oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16450</li>
+<li>Parket: sentiasa lancarkan benang maksimum jika kami mengimbas berbilang fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16457</li>
+<li>betulkan dokumen fungsi C oleh @yiyuanliu dalam https://github.com/duckdb/duckdb/pull/16357</li>
+<li>Tambahkan TableFilterState untuk melaksanakan penapis jadual oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16461</li>
+<li>Cerminkan perbincangan ke repositori dalaman oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16464</li>
+<li>Kerja semula Pembaca JSON: gunakan antara muka MultiFileReaderFunction baharu oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16477</li>
+<li>Kelajuan mengandungi dengan menggunakan <code>memchr</code> pada setiap lelaran oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16484</li>
+<li>Betulkan kes ralat oleh @Y-- dalam https://github.com/duckdb/duckdb/pull/16494</li>
+<li>Cegah sambungan luar (jika boleh) oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16430</li>
+<li>Gabungkan v1.2 menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16517</li>
+<li>Optimumkan penyahkodan FSST oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16508</li>
+<li>Ekstrak subsistem mengikut nama oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/16226</li>
+<li>Elakkan melemparkan pengecualian (yang kemudiannya ditelan) apabila mengira materialisasi termampat berbanding statistik yang tidak ditetapkan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16532</li>
+<li>Semakan keserasian ke belakang oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16505</li>
+<li>Prefetch pengepala halaman Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16507</li>
+<li>Biarkan GitHub memaparkan fail *.test sebagai SQL oleh @mlafeldt dalam https://github.com/duckdb/duckdb/pull/16534</li>
+<li>Betulkan ADBC untuk memetik nama jadual dan skema dengan betul oleh @CurtHagenlocher dalam https://github.com/duckdb/duckdb/pull/16526</li>
+<li>Lulus <code>ClientContext</code> untuk memulakan katalog, dan menangguhkan pengikatan indeks apabila memainkan semula WAL oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16536</li>
+<li>Benarkan UNITTEST_ROOT_DIRECTORY dikonfigurasikan melalui CMake oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16540</li>
+<li>Dalaman #4347: Minggu Tahun ISO oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16567</li>
+<li>throw() -&gt; noexcept dalam skiplist oleh @r-barnes dalam https://github.com/duckdb/duckdb/pull/16548</li>
+<li>Betulkan <code>test/sql/aggregate/aggregates/histogram_table_function.test</code> untuk lulus Linux CLI (arm64) CI oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16538</li>
+<li>prestasi: alihkan GRANT daripada kata kunci reserved kepada unreserved oleh @stephaniewang526 dalam https://github.com/duckdb/duckdb/pull/16546</li>
+<li>Pelari ujian Python: Elakkan mendayakan pemprofilan apabila melaksanakan perintah mulakan semula oleh @Flogex dalam https://github.com/duckdb/duckdb/pull/16547</li>
+<li>Tambahkan <code>duckdb_prepared_statements</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16541</li>
+<li>[minor] Pastikan pemeriksaan kewarasan jenis bit konsisten oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/16575</li>
+<li>Sokongan CREATE JADUAL SEBAGAI ... TANPA DATA oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16586</li>
+<li>Parket FLOAT16 - tetapkan lakonan oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16580</li>
+<li>keluarkan token tidak sah daripada contoh nanosaat oleh @hamilton dalam https://github.com/duckdb/duckdb/pull/16577</li>
+<li>CrossVersion.yml: Tambahkan v1.2.1, v1.2-histrionicus dan utama oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16576</li>
+<li>Betulkan #16524: DEPENDENT_JOIN mungkin tidak diratakan oleh @flashmouse dalam https://github.com/duckdb/duckdb/pull/16537</li>
+<li>[Julia] Tambahkan sokongan untuk menambahkan jenis Senarai duckdb oleh @era127 dalam https://github.com/duckdb/duckdb/pull/16512</li>
+<li>[PySpark] - Tambahkan fungsi <code>expr</code> oleh @mariotaddeucci dalam https://github.com/duckdb/duckdb/pull/16468</li>
+<li>regex_replace tidak lagi menelan ralat regex oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16380</li>
+<li>Pembersihan Penulis Parket: Pisahkan <code>CreateWriterRecursive</code> kepada dua kaedah, dan gunakan <code>ParquetColumnData</code> untuk penulis juga oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16592</li>
+<li>Bump Julia ke 1.2.1 oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16593</li>
+<li>Mesej ralat penambah yang dipertingkatkan oleh @NiclasHaderer dalam https://github.com/duckdb/duckdb/pull/16599</li>
+<li>Tukar pembolehubah statik menjadi pada tindanan sebaliknya oleh @Y-- dalam https://github.com/duckdb/duckdb/pull/16597</li>
+<li>Tambahkan sokongan untuk <code>RETURN_STATS</code> kepada <code>COPY</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16595</li>
+<li>Mesej ralat yang lebih baik untuk Pengimbas CSV oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16585</li>
+<li>Sokong jenis Enum dalam read_csv - Python oleh @pdet dalam https://github.com/duckdb/duckdb/pull/15710</li>
+<li>Betulkan CI Tidy oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16610</li>
+<li>Tambahkan beberapa fungsi pembantu kecil (<code>QueryResultIterator::IsNull</code> dan hantar ke MultiFileList/Reader oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16611</li>
+<li>Tambahkan sokongan untuk <code>ALTER TABLE tbl SET PARTITIONED BY (key1, key2, ...)</code> dalam tatabahasa oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16612</li>
+<li>Templat isu: teruskan isu UI ke repositori UI oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16619</li>
+<li>[Dev] Jadikan pelbagai pemetaan dalam <code>MultiFileReaderData</code> jenis selamat oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16596</li>
+<li>Bump mbedtls ke 3.6.2 dan sapukan semula tampalan oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16485</li>
+<li>Baca dan Tulis Kompleks Json daripada Jenis Anak Panah oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16385</li>
+<li>Tambahkan sokongan Docker untuk RISC-V CI dengan arahan binaan yang sesuai oleh @mocusez dalam https://github.com/duckdb/duckdb/pull/16549</li>
+<li>Betulkan **kwarg yang hilang dalam adbc_driver_duckdb.dbapi.connect() oleh @davlee1972 dalam https://github.com/duckdb/duckdb/pull/16637</li>
+<li>[Dev] Bersihkan dan betulkan logik penemuan had memori CGroup/cpu oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16608</li>
+<li>Dedahkan <code>Value::ToSQLString()</code> dalam C API oleh @mt-caret dalam https://github.com/duckdb/duckdb/pull/16471</li>
+<li>Tambahkan pengikatan yang hilang untuk json_serialize_sql oleh @liznear dalam https://github.com/duckdb/duckdb/pull/16666</li>
+<li>Jangan cipta topeng kesahan untuk vektor const bukan nol oleh @xuke-hat dalam https://github.com/duckdb/duckdb/pull/16669</li>
+<li>Betulkan #16665: betulkan ralat logik bloom_probe parket multi_reader oleh @flashmouse dalam https://github.com/duckdb/duckdb/pull/16677</li>
+<li>Tambahkan alias pada katalog oleh @c-herrewijn dalam https://github.com/duckdb/duckdb/pull/16600</li>
+<li>Asingkan pemilikan pengendali fizikal daripada pengendali oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/16545</li>
+<li>cmake: betulkan icu luaran oleh @autoantwort dalam https://github.com/duckdb/duckdb/pull/16676</li>
+<li>Panjang aksara dan fungsi tarikh oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16653</li>
+<li>[Dev] Jangan cuba masukkan <code>third_party/mbedtls/VERSION</code> dengan <code>package_build.py</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16683</li>
+<li>Tambahkan <code>-ui</code> ke teks bantuan CLI oleh @akx dalam https://github.com/duckdb/duckdb/pull/16626</li>
+<li>Betulkan alias rujukan lajur yang hilang dalam ReplaceProjectionBindings oleh @Damon07 dalam https://github.com/duckdb/duckdb/pull/16686</li>
+<li>Gabungkan v1.2-histrionicus menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16687</li>
+<li>Betulkan untuk GCC-4.8 oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16690</li>
+<li>Pembaca JSON: jadikan read_position atomic supaya ini boleh dibaca oleh bar kemajuan semasa memproses fail JSON oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16692</li>
+<li>[Julia] menyokong pengikatan untuk vektor oleh @slwu89 dalam https://github.com/duckdb/duckdb/pull/16701</li>
+<li>Jadikan CSV Parser strict_mode=Benar gagal pada gabungan pembatas baris baharu. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/15959</li>
+<li>[pypi] Betulkan logik pembersihan untuk berbilang cawangan oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16634</li>
+<li>Tambahkan sokongan untuk <code>ALTER TABLE tbl SET SORTED BY (key1 DESC, key2, ...)</code> dalam tatabahasa oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16714</li>
+<li>RETURN_STATS: alih keluar footer_offset, dan keluarkan kekunci partition bertulis oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16715</li>
+<li>Sekiranya semua baris kumpulan CSV adalah ralat, kami meneruskan pemprosesan oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16713</li>
+<li>tambah penyelesaian untuk menampal httpfs ext oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/16722</li>
+<li>Laksanakan UUID v7 oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/15819</li>
+<li>Betulkan perjalanan balik jenis bersarang bertali oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16304</li>
+<li>Tambah Maklumkan Aliran Kerja Repositori Luaran oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/16730</li>
+<li>Dedahkan vektor pemilihan dan kaedah Slice kepada C API oleh @joseph-isaacs dalam https://github.com/duckdb/duckdb/pull/16696</li>
+<li>Tambahkan sokongan untuk menjejaki <code>column_size_bytes</code> dan <code>contains_nan</code> dalam RETURN_STATS oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16731</li>
+<li>Tambahkan sokongan untuk pilihan <code>WRITE_EMPTY_FILE</code> kepada <code>COPY</code> - yang membolehkan melangkau menulis fail kosong oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16737</li>
+<li>Penulis Parket: Potong statistik rentetan untuk rentetan besar, dan bukannya ikat jamin menulis statistik oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16736</li>
+<li>Mampatan RLE - bait penjajaran memset kepada sifar apabila menjajarkan kiraan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16735</li>
+<li>Tulis statistik UUID pada fail Parket dan sokong membaca statistik uuid oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16744</li>
+<li>Tambahkan nilai awal pada <code>list_reduce</code> oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/16602</li>
+<li>shell: buat -bail berfungsi untuk lebih banyak kesilapan oleh @mlafeldt dalam https://github.com/duckdb/duckdb/pull/16594</li>
+<li>Panggil Beritahu Repositori Luaran daripada Invoke CI oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/16747</li>
+<li>Pembetulan pepijat JSON oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16729</li>
+<li>Tambah sokongan untuk menyediakan maklumat tambahan selepas pelaksanaan secara dinamik dalam fungsi jadual, dan gunakan ini untuk mengeluarkan jumlah bilangan fail yang dibaca oleh MultiFileReader oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16749</li>
+<li>[Python Dev] Betulkan versi binaan python setiap malam oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16739</li>
+<li>shell: betulkan ralat kadang-kadang tidak dimulakan oleh @mlafeldt dalam https://github.com/duckdb/duckdb/pull/16761</li>
+<li>Isu #16250: Prestasi Julat Tetingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16765</li>
+<li>Elakkan membina roda Python 3.7 juga untuk Linux oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16769</li>
+<li>Pyodide 0.27.2: melangkau ujian secara bersyarat oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16772</li>
+<li>Tolak carian katalog melalui struct EntryLookupInfo yang boleh diperluaskan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16764</li>
+<li>Selesaikan dua masalah kecil dengan NotifyExternalRepositories / odbc oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16776</li>
+<li>kemas kini hasil yang dijangkakan mencerminkan perubahan yang dibawa dengan <code>Fix roundtripping of stringified nested types</code> PR oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16775</li>
+<li>Gabungkan V1.2 -&gt; Utama oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16751</li>
+<li>Tambahkan sokongan untuk sintaks perjalanan masa dalam klausa <code>FROM</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16774</li>
+<li>Dokumen Python: Senaraikan semua jenis gabungan mengikut @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16789</li>
+<li>[tugas] NotifyExternalRepositories.yml: Betulkan titik akhir yang akan diping oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16793</li>
+<li>Alih keluar delta daripada sambungan yang dibina setiap malam (vs cawangan utama) oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16795</li>
+<li>OSX.yml &amp; Windows.yml: alih keluar repository_dispatch, sudah dikendalikan oleh InvokeCI oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16796</li>
+<li>Jadikan sambungan dipautkan secara peribadi ke duckdb oleh @JAicewizard dalam https://github.com/duckdb/duckdb/pull/16726</li>
+<li>Tambahkan lelaran tambahan untuk mengelakkan kegagalan penegasan dalam <code>TemporaryMemoryManager</code> oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16801</li>
+<li>Tukar pengiraan STANDARD_MASK_SIZE untuk menggunakan saiz jenis templat. oleh @sebastiaan-dev dalam https://github.com/duckdb/duckdb/pull/16807</li>
+<li>Betulkan ralat sampel jadual malam oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/16811</li>
+<li>Betulkan kemas oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16805</li>
+<li>menyokong label 'kategori' dalam katalog fungsi oleh @c-herrewijn dalam https://github.com/duckdb/duckdb/pull/15654</li>
+<li>jana semula pengepala fungsi oleh @c-herrewijn dalam https://github.com/duckdb/duckdb/pull/16822</li>
+<li>Dalaman #4490: Tetapan Semula Lompat Tetingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16816</li>
+<li>Regresi.yml: Sebenarnya checkout betul base.sha commit oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16824</li>
+<li>betulkan: lepaskan import python yang tidak berguna oleh @yihong0618 dalam https://github.com/duckdb/duckdb/pull/16808</li>
+<li>NightlyTests.yml: Pembolehubah env sebaris ke dalam arahan bina oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16817</li>
+<li>Ringkasan pelari penanda aras oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16759</li>
+<li>Tambahkan storage_versi 66 untuk versi 1.3.0 oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16800</li>
+<li>Kembalikan &quot;betulkan: lepaskan import python yang tidak berguna&quot; oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16834</li>
+<li>[MultiFileReader] Kerja semula <code>MultiFileReader::FinalizeChunk</code> untuk menggunakan Ungkapan oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16630</li>
+<li>Gabungkan v1.2 menjadi utama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16832</li>
+<li>Betulkan pengendalian kunci NULL dalam mark join oleh @xuke-hat dalam https://github.com/duckdb/duckdb/pull/16825</li>
+<li>pembetulan siri vektor termampat oleh @peterboncz dalam https://github.com/duckdb/duckdb/pull/16648</li>
+<li>benar-benar minta maaf tentang perkara ini oleh @peterboncz dalam https://github.com/duckdb/duckdb/pull/16840</li>
+<li>Betulkan docstring Python untuk unik oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16845</li>
+<li>[MultiFileReader] Cipta penapis &quot;tempatan&quot; untuk diserahkan kepada pembaca asas oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16838</li>
+<li>Kembalikan &quot;Regression.yml: Actually checkout proper base.sha commit&quot; oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16860</li>
+<li>[ART] Padam segera penimbal saiz tetap kosong oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/16727</li>
+<li>Selesaikan lalai dan peta indeks lajur dengan menolak Unjuran (bukannya melaksanakan dalam sisipan itu sendiri) oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16867</li>
+<li>Selesaikan isu dengan menyusun versi dev dalam skrip pypi_cleanup.py untuk mengekalkan PyPi versi dev terbaharu oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16873</li>
+<li>Benarkan penapis ditolak melalui gabungan jika terdapat peta unjuran oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16871</li>
+<li>Ungkapan dalam cipta rahsia oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/15801</li>
+<li>Python - Arrow IPC sokongan dalam from_arrow oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16821</li>
+<li>[ART] Perkenalkan ARTScanner baharu dan jadikan InitMerge dan Vacuum lelaran oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/16861</li>
+<li>Jangan tolak ke bawah penapis yang pengikatan hanya sepadan dengan sebelah kanan sebelah kiri sambung oleh @Damon07 dalam https://github.com/duckdb/duckdb/pull/16880</li>
+<li>MultiFileReader Rework (bahagian 17) - alih keluar <code>MultiFileReaderData</code> - dan alihkan sebanyak mungkin daripada pembaca fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16882</li>
+<li>ICU: Satukan kod akses Zon Waktu oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16887</li>
+<li>Kerja semula pengiraan umur ICU untuk menukar kepada cap masa dan menggunakan pengiraan umur selang biasa oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16889</li>
+<li>Kurangkan peruntukan semasa pengagregatan oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16849</li>
+<li>CI: Cegah menandakan isu sebagai 'lapuk' jika ia mempunyai label 'tidak basi' oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16903</li>
+<li>Tambahkan nama medan pada baris log yang gagal spesifikasi Parket oleh @jsbali dalam https://github.com/duckdb/duckdb/pull/16862</li>
+<li>Dalaman #4490: Pembersihan Benang Tetingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16879</li>
+<li>Menambah versi gzip shell untuk skrip pemasangan linux/osx oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16116</li>
+<li>Betulkan ralat rujukan MENGGUNAKAN KEY oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/16906</li>
+<li>[Nested] Dayakan Varargs dalam <code>LIST_CONCAT</code> oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/16870</li>
+<li>Selesaikan beberapa isu dengan vsize=2 dan alihkan ujian vsize=2 ke <code>Main.yml</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16918</li>
+<li>Komen C API: Betulkan kesilapan silap oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16925</li>
+<li>Kurangkan penguncian dengan <code>FILE_SIZE_BYTES</code>/<code>ROW_GROUPS_PER_FILE</code> dalam penulis Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16928</li>
+<li>[Python] Betulkan anotasi hujah <code>condition</code> dalam <code>join</code> supaya ia menerima <code>Expression</code> oleh @MarcoGorelli dalam https://github.com/duckdb/duckdb/pull/16933</li>
+<li>Betulkan GCC 4.8 dan tambahkannya semula pada aliran kerja <code>Main</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16937</li>
+<li>Gabungkan v1.2 menjadi utama semula oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16939</li>
+<li>MultiFileReader - Lakukan pemetaan semula bersarang bagi indeks medan dan bukannya bergantung pada pelakon oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16941</li>
+<li>Dalaman #4552: CSE Litar Pendek oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16931</li>
+<li>Tambahkan kembali sambungan manylinux oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16944</li>
+<li>Jalankan CI pada gabungan kumpulan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16945</li>
+<li>Dalaman #4516: Selang Varian BIGINT oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16904</li>
+<li>Pisahkan rentetan pertanyaan untuk pertanyaan berbilang pernyataan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16955</li>
+<li>Pengesahan Vektor: Kerja semula untuk dijalankan berdasarkan pembolehubah env <code>DUCKDB_DEBUG_VERIFY_VECTOR</code> dan beralih ke <code>Main.yml</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16957</li>
+<li>Alihkan aliran kerja sahkan tanpa rentetan sebaris/alternatif ke Main.yml oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16958</li>
+<li>[Python] Ketatkan anotasi jenis pada <code>shape</code> and <code>columns</code> oleh @MarcoGorelli dalam https://github.com/duckdb/duckdb/pull/16948</li>
+<li>Lepaskan CMAKE_POLICY_VERSION_MINIMUM dan betulkan pembangunan tempatan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/16953</li>
+<li>[ART] Gunakan ARTScanner untuk VerifyAllocations (jadikan ia berulang) oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/16946</li>
+<li>Alihkan ujian ThreadSanitizer daripada ujian malam ke Utama, dan selesaikan isu penguncian oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16960</li>
+<li>Dayakan semula aliran kerja untuk dijalankan pada PR oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16961</li>
+<li>Betulkan untuk memilih nilai NaN daripada fail Parket oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16962</li>
+<li>Alihkan ujian LatestStorage ke NightlyRelease - dan selesaikan masalah dengan blok rentetan limpahan yang tidak dibersihkan dengan betul oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16972</li>
+<li>Arena-peruntukkan pengendali fizikal oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/16911</li>
+<li>Jadikan <code>file_row_number</code> sebagai lajur maya dan sokong lajur maya setiap fail dalam MultiFileReader oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16979</li>
+<li>Tambahkan tetapan <code>scheduler_process_partial</code> yang membenarkan penjadualan separa tugas dalam urutan latar belakang oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16973</li>
+<li>Bersihkan skrip format, kumpulkan semua fail kemudian jalankan serentak dan bukannya berjalan serentak setiap direktori oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/16988</li>
+<li>Tambah sokongan untuk mengubah lajur struktur (menambah medan, menjatuhkan medan, menamakan semula medan) oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17003</li>
+<li>Betulkan ujian kabur CSV oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16994</li>
+<li>[Betulkan] Kekalkan ungkapan asal untuk makro + lambda dengan subkueri oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17020</li>
+<li>Kesan apabila jadual telah digugurkan atau diubah, dan halang pemadaman dalam senario ini oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17018</li>
+<li>Kemas kini pautan yang menghala ke duckdb.org oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/16999</li>
+<li>Betulkan untuk menyertai pada lajur terapung #16901 oleh @nickzoic dalam https://github.com/duckdb/duckdb/pull/16965</li>
+<li>betulkan: alih keluar ahli struktur aliran yang tidak digunakan daripada ArrowScanLocalState oleh @rustyconover dalam https://github.com/duckdb/duckdb/pull/17023</li>
+<li>[Dev] Gunakan <code>UnifiedVectorFormat</code> dan bukannya <code>Vector</code> yang diratakan dalam <code>UpdateSegment::Update</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/16974</li>
+<li>Alih keluar Arrow Extenson daripada sambungan teras oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17027</li>
+<li>Sebarkan dengan betul ClientContext kepada TaskExecutor oleh @ywelsch dalam https://github.com/duckdb/duckdb/pull/17026</li>
+<li>Isu #17001: Pengurusan memori AsOf oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17028</li>
+<li>[MultiFileReader] Membolehkan pembaca berbilang fail menambah <code>DeleteFilter</code> pada <code>BaseFileReader</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17032</li>
+<li>Tambahkan parameter binaan <code>OVERRIDE_NEW_DELETE</code> pilihan oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17035</li>
+<li>Bersihkan lajur maya dan jadikan MultiFileReader::InitializeReader maya oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17038</li>
+<li>Benarkan jadual mentakrifkan lajur id baris mereka sendiri untuk dipadam/kemas kini, dan bukannya menganggap ia sentiasa COLUMN_IDENTIFIER_ROW_ID oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17039</li>
+<li>Kendalikan Parket dengan DataPage v2 kosong yang dimampatkan oleh @EnricoMi dalam https://github.com/duckdb/duckdb/pull/17031</li>
+<li>Gabungkan kumpulan baris kecil dalam penulis Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17036</li>
+<li>Gabungkan v1.2.2 menjadi utama oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17037</li>
+<li>melaksanakan fungsi supaya saya boleh menghantar patch ke httpfs oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17048</li>
+<li>FORCE_ASYNC_SINK_SOURCE: lulus juga kepada unittester oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17053</li>
+<li>Jika Ralat Saiz Baris Maks berlaku pada semua calon dialek CSV, lemparkan ralat saiz baris maksimum. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/16935</li>
+<li>Dedahkan BindExtraColumns sebagai fungsi awam oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17060</li>
+<li>pencetus .github/workflows/NightlyBuildsCheck.yml daripada repo luaran oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/16949</li>
+<li>Pembersihan kripto parket kecil: benarkan kunci pengaki disalurkan terus, dan elakkan membaca semula kunci dari konfigurasi oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17070 secara berterusan</li>
+<li>kemas kini julia kepada v1.2.2 oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17074</li>
+<li>Kerja Semula MultiFileReader (bahagian 18): Gantikan laluan fail dengan struct <code>OpenFileInfo</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17071</li>
+<li>Betulkan tampung httpfs: elakkan <code>git log</code> kerana mungkin mengandungi perkataan <code>error</code> yang tidak bersih oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17075</li>
+<li>Dayakan semula Avro pada teras oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17072</li>
+<li>[Bersarang] Optimumkan Jenis Senarai dalam <code>list_value</code> oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/17063</li>
+<li>Kembangkan kamus rentetan secara dinamik dalam penulis Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17061</li>
+<li>Tambahkan maklumat fail lanjutan pada OpenFileInfo dan gunakan ini untuk menghantar kunci penyulitan dan saiz pengaki kepada pembaca Parket oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17085</li>
+<li>[Dev] Laksanakan semula secara automatik apabila memanggil <code>__arrow_c_stream__</code> pada hasil yang sudah digunakan oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17087</li>
+<li>fsst: Elakkan untuk menyebarkan maklumat penjajaran dalam FSST_UNALIGNED_STORE oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17094</li>
+<li>Betulkan pautan pembalut sqlite3 api + alih keluar R-CMD-check + tambah lagi ujian setiap malam oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17095</li>
+<li>menyokong nilai kamus besar dan penciptaan vektor berterusan dalam C API oleh @joseph-isaacs dalam https://github.com/duckdb/duckdb/pull/17064</li>
+<li>Tambahkan kunci yang hilang pada UpdateSegment::FetchRow, dan bersihkan API untuk memerlukan kunci oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17100</li>
+<li>Valgrind memerlukan tpch oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17101</li>
+<li>Tukar kepada manylinux_2_28 oleh @hannes dalam https://github.com/duckdb/duckdb/pull/16956</li>
+<li>Menukar penyulitan mbedtls API oleh @ccfelius dalam https://github.com/duckdb/duckdb/pull/16196</li>
+<li>Tarik OpenFileExtended melalui pembuka dan lapisan sistem fail maya oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17102</li>
+<li>Selesaikan isu dalam upserts di mana keadaan tambahan setempat tidak disiram dengan betul oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17109</li>
+<li>Sentiasa selarikan pengesanan skema <code>read_json</code> oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17106</li>
+<li>Alihkan pembersihan transaksi di luar kunci transaksi oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17034</li>
+<li>Alih keluar R_CMD_CHECK.yml, kini dikendalikan oleh repo duckdb/duckdb-r oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17127</li>
+<li>Pembetulan Pepijat JSON oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17119</li>
+<li>Refactor relassert dijalankan, menambahkan beberapa variasi dalam pengkompil / sambungan yang dipautkan secara statik oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17104</li>
+<li>extension-upload-from-nightly.sh: Tambah --region oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17120</li>
+<li>MultiFileReader: beberapa pembetulan untuk pengendalian lajur maya dan menjadikan pengendalian lajur maya boleh dilanjutkan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17123</li>
+<li>Alih keluar ulasan kunci yang mengelirukan dalam jadual data oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17125</li>
+<li>[Dev] Tambah &quot;pendaftaran&quot; pada <code>vcpkg.json</code>, tambah skrip untuk menyenaraikan pakej pendaftaran. oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17124</li>
+<li>Cache Fail Luaran oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/16463</li>
+<li>Maklumkan status binaan setiap malam oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17108</li>
+<li>UUID yang ketat dilakonkan oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17138</li>
+<li>Salin Ke Fail: elakkan memanggil Combine untuk utas yang belum menulis sebarang baris oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17142</li>
+<li>Tambahkan lajur maya indeks_fail pada pembaca berbilang fail yang mengembalikan indeks fail fail yang dibaca oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17144</li>
+<li>MultiFileReader: memudahkan pengendalian berterusan, dan membenarkan lajur maya yang dikembalikan oleh pembaca berbilang fail menjadi malar oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17149</li>
+<li>Perubahan pada pengekodan untuk menjadikannya lebih fleksibel kepada peta gantian. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17146</li>
+<li>Optimumkan pertanyaan N Teratas yang besar oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17141</li>
+<li>Hanya pencetus TopN menulis semula had yang agak kecil berbanding saiz jadual.  oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/17140</li>
+<li>platform.hpp: Sebarkan DUCKDB_EXPLICIT_PLATFORM, elakkan pulang awal oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17137</li>
+<li>Mengekalkan penapis yang tidak mengalih keluar nilai NULL oleh @Damon07 dalam https://github.com/duckdb/duckdb/pull/17045</li>
+<li>Tingkatkan panggilan <code>FileSync</code> pada platform unix oleh @dentiny dalam https://github.com/duckdb/duckdb/pull/16893</li>
+<li>README: Betulkan untuk membina pautan oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17161</li>
+<li>[InvokeCI] Tambahkan paip yang hilang untuk menjalankan arahan oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17163</li>
+<li>Dalaman #4667: Data Zon Waktu 2025b oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17160</li>
+<li>Satukan senarai fungsi oleh @c-herrewijn dalam https://github.com/duckdb/duckdb/pull/17168</li>
+<li>[Dev] Hasilkan <code>EXTENSION_SECRET_TYPES</code> dan bukannya pengekodan keras oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17183</li>
+<li>Betulkan ciri kumpulan dengan jenis selang oleh @handstuyennn dalam https://github.com/duckdb/duckdb/pull/17181</li>
+<li>Tambahkan nama fail pada ralat strim GZIP oleh @marcoslot dalam https://github.com/duckdb/duckdb/pull/17166</li>
+<li>Isu #17115: Kuantil Anggaran TimeTZ oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17162</li>
+<li>Isu #17046: AsOf Left Predicates oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17159</li>
+<li>[Betulkan] Lulus padam indeks apabila melakukan kemas kini oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17176</li>
+<li>Python.yml: Tambahkan kembali logik untuk melakukan kegagalan pantas pada Python 3.10 oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17107</li>
+<li>Maklumkan repo JDBC untuk menjalankan aliran kerja Vendor.yml oleh @staticlibs dalam https://github.com/duckdb/duckdb/pull/17099</li>
+<li>Isu #17049: Tarikh ICU Dibuang oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17067</li>
+<li>Tambahkan panggil balik bind_operator ke TableFunction - membenarkan fungsi jadual memancarkan LogicalOperator secara langsung oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17196</li>
+<li>[ENCRYPTION] Jadikan saiz pengepala blok adaptif oleh @ccfelius dalam https://github.com/duckdb/duckdb/pull/17118</li>
+<li>Isu #16839: Lumpuhkan TIMESTAMP Casts oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/16899</li>
+<li>Tambahkan sokongan untuk bendera PRESERVE_ORDER eksplisit untuk salinan ke fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17199</li>
+<li>Tambahkan <code>SYSTEM_PEAK_BUFFER_MANAGER_MEMORY</code> dan <code>SYSTEM_PEAK_TEMP_DIRECTORY_SIZE</code> ke profiler oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17164</li>
+<li>Betulkan [InvokeCI / NotifyExternalRepository] Nilai tidak dijangka 'true' oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17212</li>
+<li>Tambahkan sokongan untuk fungsi cast_to_type, yang membolehkan penjanaan cast daripada ungkapan kepada jenis lajur lain oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17209</li>
+<li>Anggaran kardinaliti yang lebih baik untuk gabungan ketidaksamaan/agregasi berkumpulan oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17139</li>
+<li>Tambah pengesahan <code>ExternalFileCache</code> sebagai pilihan untuk <code>ExtendedOpenFileInfo</code> oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17205</li>
+<li>Siram secara eksplisit penulis optimistik tempatan dalam <code>PhysicalBatchInsert</code> apabila dimuktamadkan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17214</li>
+<li>Tolak ke bawah ungkapan arbitrari ke dalam imbasan oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17213</li>
+<li>Betulkan #17170: isih hasil pemilihan dalam OR ekspresi oleh @flashmouse dalam https://github.com/duckdb/duckdb/pull/17180</li>
+<li>[Dev] Dayakan semula Iceberg, Bump Avro, betulkan <code>generate_extension_functions.py</code> untuk kebergantungan antara sambungan oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17204</li>
+<li>Tukar Ralat Unikod Tidak Sah kepada Pengekodan Tidak Sah oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17208</li>
+<li>IO terus untuk fail temp oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17219</li>
+<li>Betulkan [InvokeCI / NotifyExternalRepository] GitHub Tindakan telah menghadapi ralat dalaman semasa menjalankan tugas anda. oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17218</li>
+<li>Tambahkan pilihan &quot;ribuan&quot; pada Pembaca CSV oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17220</li>
+<li>tambah fungsi capi untuk mencipta peta dan nilai kesatuan oleh @jraymakers dalam https://github.com/duckdb/duckdb/pull/17227</li>
+<li>Hanya maklumkan JDBC apabila semua larian berjaya oleh @staticlibs dalam https://github.com/duckdb/duckdb/pull/17233</li>
+<li>Kemas kini pautan SQL Mesra.md oleh @hfrifkin dalam https://github.com/duckdb/duckdb/pull/17248</li>
+<li>Laksanakan membaca ahli GZIP bercantum oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17255</li>
+<li>Kembalikan <code>BufferHandle</code> yang tidak sah apabila memuatkan <code>BlockHandle</code> yang dimusnahkan oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17249</li>
+<li>Dalaman #4772: Parameter Ralat Cap Masa oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17283</li>
+<li>BUGFIX: jangan lakukan pengoptimuman lajur yang tidak digunakan dengan kehadiran beberapa set kumpulan oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/17259</li>
+<li>Dalaman #4532: Selang 13 Bulan oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17303</li>
+<li>Jangan cuba memuatkan sambungan jika jenis storan sudah didaftarkan oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17241</li>
+<li>Sesuaikan saiz jadual cincang semasa pengagregatan menggunakan HyperLogLog oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17236</li>
+<li>Tukar kepada sentiasa menggunakan pengecam senarai dan bukannya tatasusunan oleh @J-Meyers dalam https://github.com/duckdb/duckdb/pull/17242</li>
+<li>Tambahkan query_location akar juga pada TransformInterval oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17271</li>
+<li>Ujian fungsi jadual histogram oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17276</li>
+<li>Teka saiz footer Parket oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17300</li>
+<li>Isu #16563: FLOAT ke PERPULUHAN oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17302</li>
+<li>Ciri #15873: ORDER BYs bertingkap oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17304</li>
+<li>Beralih daripada Strategi Perhubungan Bawah-Ke Atas kepada Atas-Bawah oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/17294</li>
+<li>Menjana data rawak untuk mbedtls tanpa kunci oleh @ccfelius dalam https://github.com/duckdb/duckdb/pull/17309</li>
+<li>Betulkan CI oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17319</li>
+<li>[Anak panah] Laksanakan sokongan untuk menggunakan dan menghasilkan Perpuluhan 32 dan 64. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17314</li>
+<li>ambil id lajur daripada get logik, jangan perlukan LogicalGet … oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17315</li>
+<li>Benarkan pemasangan sambungan dengan senarai dibenarkan akses luaran oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/17316</li>
+<li>Laksanakan ARTMerger menggantikan algoritma gabungan ART rekursif oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17243</li>
+<li>Kongsi topeng null dengan vektor arg null berterusan oleh @iceTTTT dalam https://github.com/duckdb/duckdb/pull/17234</li>
+<li>Betulkan #17311: semak dengan betul kehadiran kunci rekursif dalam pengubah oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17320</li>
+<li>[Pembaca CSV] Permudahkan kod pengesanan Sebut Harga/Escape, jadikan ia lebih mantap dan pisahkan pilihan ulasan dan langkau_baris. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17284</li>
+<li>Betulkan <code>try_cast</code> daripada NaN <code>double</code> kepada <code>decimal</code> oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17322</li>
+<li>Tambah siri untuk jenis TableColumn baharu oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17321</li>
+<li>Ekstrak ungkapan daripada kata hubung bersarang DAN untuk imbasan indeks oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17297</li>
+<li>Sokong pewujudan lewat dalam pembaca Parket, dan kendalikan <code>COUNT(*)</code> terus dalam pembaca fail berbilang oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17325</li>
+<li>Laksanakan ARTOperator menggantikan Lookup dan Sisipan rekursif oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17327</li>
+<li>Dalaman #4723: Tekan Turun Keadaan Ketaksamaan oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17317</li>
+<li>Format rentetan dengan betul apabila membuang ralat JSON oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17331</li>
+<li>Betulkan fungsi klon yang berpotensi terdedah oleh @npt-1707 dalam https://github.com/duckdb/duckdb/pull/17340</li>
+<li>Betulkan fungsi klon yang berpotensi terdedah oleh @npt-1707 dalam https://github.com/duckdb/duckdb/pull/17339</li>
+<li>Kembalikan &quot;Langkau MinGW, sedang gagal pada utama&quot; oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17342</li>
+<li>Satukan logik ketidaksahihan cache Metadata Parket dengan Cached File System cache invalidation oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17334</li>
+<li>Selesaikan isu dengan julat kosong oleh @kryonix dalam https://github.com/duckdb/duckdb/pull/17332</li>
+<li>Dalaman #4797: Kardinaliti Julat Cap Waktu oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17330</li>
+<li>Beberapa pembetulan nitpicking oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17337</li>
+<li>Isu #17299: Pembundaran Integer oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17328</li>
+<li>Pembaca Parket: keluarkan statistik partition untuk mana-mana fail yang mempunyai metadata cache, dan laksanakan <code>ListFilesExtended</code> yang menambah maklumat tambahan pada fail yang digulung oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17344</li>
+<li>Tambahkan sokongan untuk UUID v7 pada Corak Nama Fail - dan bersihkannya supaya ia menyokong corak komposit dengan betul oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17345</li>
+<li>Tambahkan sokongan untuk pilihan HIVE_FILE_PATTERN - yang membenarkan fail yang dipisahkan ditulis tanpa menulisnya ke struktur direktori gaya sarang oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17346</li>
+<li>Tambahkan panggilan balik OnDetach pada katalog yang dicetuskan apabila pengguna menanggalkan katalog oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17347</li>
+<li>Lulus ID komit kepada NotifyExternalRepositories.yml oleh @staticlibs dalam https://github.com/duckdb/duckdb/pull/17333</li>
+<li>Tambah sokongan untuk pilihan cmake BENCHMARK_ROOT_DIRECTORY untuk menukar direktori akar pelari penanda aras, dan tambah sokongan untuk cache_file dan pilihan muat semula untuk membolehkan caching yang lebih baik untuk pangkalan data bukan DuckDB oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17355</li>
+<li>Sokongan --pilihan direktori dalam format.py oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17354</li>
+<li>Kendalikan kedua-dua ENCRYPTION_KEY dan STORAGE_VERSION yang diluluskan sebagai pilihan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17357</li>
+<li>Betulkan pengecualian dalaman daripada menetapkan indeks tidak sah kepada <code>optional_idx query_id;</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17359</li>
+<li>Betulkan penggabungan: reqlen hanya digunakan dengan assert didayakan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17361</li>
+<li>md5_number: kembalikan UHUGEINT oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17336</li>
+<li>Langkau pemancaran statistik partition jika &quot;has_deletes&quot; ditetapkan dalam maklumat fail oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17365</li>
+<li>Pelari penanda aras: tambahkan pilihan <code>argument</code>, <code>include</code> dan <code>load_only</code> - dan jadikan ClickBench menjalankan penanda aras asal dan bukannya subset oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17367</li>
+<li>Betulkan dua ralat off-by-one dalam anggaran baris julat dan generate_series oleh @JelteF dalam https://github.com/duckdb/duckdb/pull/17373</li>
+<li>[Bersarang] Betulkan: 16489 - Cari <code>NULL</code> dalam senarai menggunakan <code>list_position</code> oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/17080</li>
+<li>betulkan #17258: Benarkan untuk membuka pangkalan data dalam mod baca sahaja dalam cli oleh @jjballano dalam https://github.com/duckdb/duckdb/pull/17375</li>
+<li>Sertai Pengoptimuman Penyelidikan Jadual Hash: Vektor Pemilihan Penyelidikan Pilihan oleh @gropaul dalam https://github.com/duckdb/duckdb/pull/17062</li>
+<li>Keluarkan TPCH &amp; TPCDS yang digabungkan dalam roda Python oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/15923</li>
+<li>[Mampatan] Memperkenalkan kaedah mampatan <code>DICT_FSST</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/15637</li>
+<li>Hentikan anak panah lambda (-&gt;) dan gantikannya dengan LAMBDA x : x + 1 oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17235</li>
+<li>betulkan tidak menetapkan kesahan bersarang apabila map_extract mengembalikan null oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17379</li>
+<li>Rantaian fungsi: laporkan lajur yang hilang dan bukannya fungsi yang hilang jika fungsi wujud oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17383</li>
+<li>Tingkatkan mesej ralat dalam KEMASKINI ... SET oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17384</li>
+<li>Tambah cadangan calon apabila COLUMNS regex tidak sepadan dengan mana-mana lajur oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17385</li>
+<li>tambah langkah untuk membersihkan ruang cakera untuk membetulkan <code>No space left on device</code> oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17390</li>
+<li>Selesaikan isu dalam rentetan -&gt; penukaran sangat besar dengan perpuluhan dan eksponen oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17388</li>
+<li>Tingkatkan pelaporan mesej ralat untuk kegagalan cast oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17382</li>
+<li>Betulkan Python CI: pin virtualenv ke versi sebelumnya oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17386</li>
+<li>Tingkatkan pelaporan ralat untuk lajur layak yang tiada oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17397</li>
+<li>Isu #17266: Lead Lag Nulls oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17391</li>
+<li>Betulkan #17266：hasil lelaki/plumbum apabila offset dibatalkan oleh @ditdb dalam https://github.com/duckdb/duckdb/pull/17268</li>
+<li>VirtualFileSystem untuk mengambil input, membenarkan untuk menyesuaikan tingkah laku oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17393</li>
+<li>[Dev] Tambah <code>QualifiedName::ParseComponents</code>, tambahkan input pada mesej ralat oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17403</li>
+<li>Berikan cadangan dan pautan ke dokumentasi untuk ralat OOM oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17402</li>
+<li>[Dev] Ratakan mana-mana vektor kanak-kanak yang lebih dalam, apabila tahap atas ialah vektor FLAT oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17387</li>
+<li>Pembaikan kecil untuk CLI oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17405</li>
+<li>Tambah sokongan untuk CREATE OR REPLACE TYPE, CREATE TYPE JIKA TIDAK WUJUD dan CREATE TEMPORARY TYPE oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17404</li>
+<li>Gunakan peta pemeliharaan susunan sisipan dalam Value::MAP oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17389</li>
+<li>Laksanakan <code>json_each</code>/<code>json_tree</code> oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17406</li>
+<li>Betulkan #16552: laraskan turutan syarat gabungan oleh @flashmouse dalam https://github.com/duckdb/duckdb/pull/16943</li>
+<li>Pembetulan indeks main semula WAL oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17409</li>
+<li>ZSTD: gunakan penalti yang tinggi apabila saiz min melebihi daripada melumpuhkan pemampatan untuk membenarkan pemampatan paksa berfungsi oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17412</li>
+<li>Dalaman #4723: PWMJ Inequality Pushdown oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17400</li>
+<li>Alihkan semua kod httplib ke kelas HTTPUtil oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17420</li>
+<li>Elakkan menjana paparan lalai dan makro dalam katalog sementara oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17408</li>
+<li>unittest: meningkatkan pengesanan sama ada kami boleh menjalankan ujian <code>--force-restart</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17419 atau tidak</li>
+<li>Berikan tugasan <code>TaskType</code> dengan nama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17421</li>
+<li>Gunakan argparse dalam skrip/format.py oleh @adsharma dalam https://github.com/duckdb/duckdb/pull/17360</li>
+<li>Tambahkan koma yang tiada oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17424</li>
+<li>Dalaman #4830: IEJoin Inequality Pushdown oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17422</li>
+<li>Tambahkan kaedah conn.query_progress() oleh @nickzoic dalam https://github.com/duckdb/duckdb/pull/16927</li>
+<li>Membaiki pemangkasan penapis menggunakan statistik yang dikemas kini oleh penapis yang sama oleh @Damon07 dalam https://github.com/duckdb/duckdb/pull/17425</li>
+<li>Betulkan kompilasi sambungan JSON pada Ubuntu 22.04 oleh @staticlibs dalam https://github.com/duckdb/duckdb/pull/17434</li>
+<li>Gunakan pytest dalam pelari ujian SQLLogic Python oleh @Flogex dalam https://github.com/duckdb/duckdb/pull/16685</li>
+<li>Pada COPY TO/FROM semak format semasa penjilidan. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17381</li>
+<li>BUGFIX: DELIM_JOINS harus mencerminkan kefungsian syarat penapisan NULL dalam gabungan dengan DELIM_GETS oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/16910</li>
+<li>Benarkan melampirkan terus fail Parket/CSV/JSON oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17415</li>
+<li>Paksa ralat semasa mencuba baris seawal mungkin oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17427</li>
+<li>Dayakan pemprofilan <code>SYSTEM_PEAK_BUFFER_MEMORY</code> dan <code>SYSTEM_PEAK_TEMP_DIR_SIZE</code> secara lalai oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17407</li>
+<li>[C API] Dedahkan konteks client, id sambungan dan data ikatan fungsi skalar oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17449</li>
+<li>[CSV Sniffer] Penggantian jenis yang betul dalam fail pengepala sahaja oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17447</li>
+<li>Berulang ke <code>MAP</code> dan <code>LIST</code> dengan <code>remap_struct</code> dan MFR ColumnMapper oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17448</li>
+<li>Betulkan: pyproject.toml tidak mengandungi bahagian tool.setuptools_scm oleh @YUKI2eN3e dalam https://github.com/duckdb/duckdb/pull/17443</li>
+<li>[Betulkan] Pengikatan makro dengan parameter yang tidak diketahui dalam list_has_all dan beberapa pengemasan kod lain oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17450</li>
+<li>Umumkan antara muka HTTP dan gunakan antara muka HTTP baharu dalam <code>httpfs</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17464</li>
+<li>[Betulkan] Tukar antara vektor malar dan rata dalam C API oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17465</li>
+<li>Betulkan TIMETZ hantar dalam contoh oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17468</li>
+<li>Alih keluar ujian pengambilan anak panah pendua oleh @emmanuel-ferdman dalam https://github.com/duckdb/duckdb/pull/17476</li>
+<li>Kerja Semula Pembaca Fail Berbilang (Bahagian 19): Jadikan <code>MultiFileReaderInterface</code> maya, dan alihkan kaedah bacaan ke <code>BaseFileReader</code> oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17475</li>
+<li>[Serializer] Pembaikan Keserasian Lambda oleh @maiadegraaf dalam https://github.com/duckdb/duckdb/pull/17428</li>
+<li>betulkan parsing nilai bool dalam JSON oleh @ccfelius dalam https://github.com/duckdb/duckdb/pull/17460</li>
+<li>Pancarkan vektor kamus dengan indeks permulaan tidak sejajar oleh @OmidAfroozeh dalam https://github.com/duckdb/duckdb/pull/17471</li>
+<li>Tambahkan versi keluaran oleh @hannes dalam https://github.com/duckdb/duckdb/pull/17479</li>
+<li>Dedahkan nama jadual yang layak dalam GetTableNames dan tambah duckdb_get_table_names pada C API oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17472</li>
+<li>Bump avro, httpfs, mysql, postgres dan sqlite oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17482</li>
+<li>Betulkan skema GeoParquet ExpressionColumnReader oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17481</li>
+<li>tambahkan hujah regresi_threshold_saat pada <code>regression/test_runner.py</code> oleh @hmeriann dalam https://github.com/duckdb/duckdb/pull/17485</li>
+<li>PENJATUHAN penyertaan yang hilang harus gagal dalam pengikatan oleh @jeewonhh dalam https://github.com/duckdb/duckdb/pull/17474</li>
+<li>Parameter HTTPFS diperbaiki oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17486</li>
+<li>HTTPUtil Fix: teruskan on_retry dengan betul oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17494</li>
+<li>Bump spatial &amp; vss oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17492</li>
+<li>Tambah sokongan untuk mengubah struktur (jatuhkan, tambah, namakan semula medan) di dalam lajur <code>LIST</code> dan <code>MAP</code>. oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17462</li>
+<li>[Python Dev] Jaga terhadap pengecualian python apabila berinteraksi dengan objek <code>currentframe</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17490</li>
+<li>Jika kiraan berbeza daripada statistik ialah 0, jangan gunakannya dalam Join Order Optimizer oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/17466</li>
+<li>Jadikan sambungan pengekodan sebagai sambungan teras dan jadikannya boleh dimuatkan secara automatik. oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17206</li>
+<li>Benarkan menurunkan versi gaya rc juga melalui OVERRIDE_GIT_DESCRIBE oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17501</li>
+<li>Benarkan DUCKDB_EXPLICIT_VERSION disebarkan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17498</li>
+<li>Pembaikan kecil setiap malam oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17500</li>
+<li>Tambah FileSystem::TryRemoveFile - yang hanya mengalih keluar fail jika ia wujud oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17502</li>
+<li>Tambah OperatorFinalize panggil balik kepada operator - yang dipanggil selepas saluran paip selesai oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17503</li>
+<li>Gunakan pushdown penapis dinamik pengoptimum TopN juga pada nod TopN sedia ada oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17504</li>
+<li>Betulkan: Pemilihan Siasatan Pilihan oleh @gropaul dalam https://github.com/duckdb/duckdb/pull/17505</li>
+<li>Pengelogan FileHandle oleh @samansmink dalam https://github.com/duckdb/duckdb/pull/16758</li>
+<li>Betulkan kesilapan silap oleh @szarnyasg dalam https://github.com/duckdb/duckdb/pull/17478</li>
+<li>Alih keluar spatial daripada OSX Relassert oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17509</li>
+<li>Kemas kini lebih banyak sambungan oleh @Maxxen dalam https://github.com/duckdb/duckdb/pull/17510</li>
+<li>Bump HTTPFS sekali lagi oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17511</li>
+<li>prestasi: sertakan katalog dan nama skema dalam siri fungsi oleh @rustyconover dalam https://github.com/duckdb/duckdb/pull/17512</li>
+<li>Betulkan pengekodan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17514</li>
+<li>Betulkan python binaan setiap malam oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17515</li>
+<li>Gunakan Katalog::TryAutoLoad untuk sambungan pengekodan oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17520</li>
+<li>[Python Dev] Menggunakan <code>reinterpret_steal</code> memecahkan kiraan semula objek yang diluluskan oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17525</li>
+<li>Betulkan sambungan kemas kini oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17527</li>
+<li>Pembetulan kecil pada mesej ralat pengecualian oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17528</li>
+<li>[Python Dev] Betulkan ujian yang gagal untuk Python SQLLogicTester oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17529</li>
+<li>Selesaikan amaran penamatan aliran kerja GitHub <code>set-output</code> oleh @kurtmckee dalam https://github.com/duckdb/duckdb/pull/17516</li>
+<li>[Pembaca CSV] Kesan jenis SQLNULL untuk penggabungan skema, gunakan penggabungan skema dalam hubungan csv, tambah pilihan files_to_sniff.  oleh @pdet dalam https://github.com/duckdb/duckdb/pull/17467</li>
+<li>Betulkan ujian sambungan oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17536</li>
+<li>[Dev] Betulkan ranap sistem apabila menerangkan jadual dengan lajur maya oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17544</li>
+<li>[HTTPUtil] Biarkan permintaan yang dibuat melalui antara muka <code>HTTPUtil</code> menerima URI tanpa skema. oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17545</li>
+<li>Lampirkan selepas menetapkan jenis pangkalan data oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17546</li>
+<li>Lulus MultiFileGlobalState ke InitializeReader, dan hantar senarai fail ke CreateMapping dan bukannya tidak sabar-sabar mendapatkan fail pertama oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17553</li>
+<li>[Dev] Betulkan ranap <code>allowed_directories</code> oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17548</li>
+<li>[Betulkan] penapis pendua semasa imbasan indeks oleh @taniabogatsch dalam https://github.com/duckdb/duckdb/pull/17547</li>
+<li>Hasilkan data untuk tpch sf100 dalam langkah oleh @Tmonster dalam https://github.com/duckdb/duckdb/pull/17539</li>
+<li>Isu #17537: Padding Fractional Second oleh @hawkfish dalam https://github.com/duckdb/duckdb/pull/17556</li>
+<li>Buat MultiFileList:: Salin kaedah maya oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17566</li>
+<li>[Dev] Tidak boleh menggunakan <code>USING COMPRESSION</code> dengan jenis mampatan yang ditamatkan oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17542</li>
+<li>Tambah (nyah) siri untuk ExtraOperatorInfo oleh @NiclasHaderer dalam https://github.com/duckdb/duckdb/pull/17563</li>
+<li>Selesaikan isu dengan <code>ExternalFileCache</code> apabila data diusir oleh @lnkuiper dalam https://github.com/duckdb/duckdb/pull/17567</li>
+<li>Bacaan Jauh: peruntukkan saiz penimbal yang betul untuk prefetch oleh @Mytherin dalam https://github.com/duckdb/duckdb/pull/17557</li>
+<li>Alih keluar patch dan bump httpfs oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17558</li>
+<li>[Dev] Betulkan bacaan binari saiz tetap Anak Panah oleh @Tishj dalam https://github.com/duckdb/duckdb/pull/17573</li>
+<li>Betulkan setup.py untuk mengendalikan OVERRIDE_GIT_DESCRIBE dengan betul oleh @carlopi dalam https://github.com/duckdb/duckdb/pull/17580
+<strong>Changelog Penuh</strong>: https://github.com/duckdb/duckdb/compare/v1.2.2...v1.3.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a> · <code>v1.3.0</code> · 2025-05-21 · <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/duckdb/1.3.1"> <span class="k">← Se</span> <span class="t">v1.3.1</span> </a> <a href="/releases/duckdb/1.2.2"> <span class="k">Sebelumnya →</span> <span class="t">v1.2.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.3.0" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener"> <span>duckdb/duckdb</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/duckdb/2.0.1"> <span class="v">v2.0.1</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/duckdb/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/duckdb/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-09-28</span> </a> </li><li> <a href="/releases/duckdb/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/duckdb/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.4.5"> <span class="v">v1.4.5</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/duckdb/1.5.3"> <span class="v">v1.5.3</span> <span class="d">26-05-20</span> </a> </li><li> <a href="/releases/duckdb/1.5.2"> <span class="v">v1.5.2</span> <span class="d">26-04-13</span> </a> </li> </ul> <a href="/ms/releases/duckdb" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

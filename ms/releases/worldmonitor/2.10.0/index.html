@@ -1,0 +1,949 @@
+<!DOCTYPE html><html lang="ms" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>worldmonitor v2.10.0 — STAGS NextStack</title><meta name="description" content="chore(release): automate desktop release train (#6586) · docs(sources): reconcile provider and host counts (#6582) · docs: publish panel implementation count (#6584)"><meta name="keywords" content="release note sumber terbuka, penjejak keluaran, pengagregat changelog, perubahan pecah, penjejak penamatan, keluaran Kafka, keluaran Spring Boot, keluaran Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ms/releases/worldmonitor/2.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ms/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="worldmonitor v2.10.0 — STAGS NextStack"><meta property="og:description" content="chore(release): automate desktop release train (#6586) · docs(sources): reconcile provider and host counts (#6582) · docs: publish panel implementation count (#6584)"><meta property="og:url" content="https://www.stags.cn/ms/releases/worldmonitor/2.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ms"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ms","description":"STAGS mengindeks release note daripada projek infrastruktur dan AI — memecahkan perubahan, penamatan dan migrasi — dalam satu suapan yang mengutamakan bahasa Inggeris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ms/releases/worldmonitor/2.10.0/#article","headline":"worldmonitor v2.10.0 release notes","datePublished":"2026-09-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/koala73/worldmonitor"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Langkau ke kandungan</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ms/" class="brand" aria-label="STAGS NextStack — Perisikan keluaran sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ms/releases">Keluaran</a><a href="/ms/projects">Projek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ms/releases" class="navmenu-item">Keluaran</a><a href="/ms/projects" class="navmenu-item">Projek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Keluaran carian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Cari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">MS</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/worldmonitor/2.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/worldmonitor/worldmonitor_v2.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/worldmonitor/2.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/worldmonitor/2.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/worldmonitor/2.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/worldmonitor/2.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/worldmonitor/2.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/worldmonitor/2.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/worldmonitor/2.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/worldmonitor/2.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/worldmonitor/2.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/worldmonitor/2.10.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/worldmonitor/2.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/worldmonitor/2.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/worldmonitor/2.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/worldmonitor/2.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/worldmonitor/2.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/worldmonitor/2.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/worldmonitor/2.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/worldmonitor/2.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/worldmonitor/2.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/worldmonitor/2.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/worldmonitor/2.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/worldmonitor/2.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/worldmonitor/2.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/worldmonitor/2.10.0/" hreflang="ms" lang="ms" aria-current="true" data-on="true"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/worldmonitor/2.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/worldmonitor/2.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/worldmonitor/2.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/worldmonitor/2.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/worldmonitor/2.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/worldmonitor/2.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/worldmonitor/2.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/worldmonitor/2.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/worldmonitor/2.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ms/">Re</a> <span class="sep">/</span> <a href="/ms/releases">Keluaran</a> <span class="sep">/</span> <a href="/ms/releases/worldmonitor">worldmonitor</a> </nav> <h1 class="detail-title"> <span class="p">worldmonitor</span> v2.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>9540 perkataan · 44 min baca</span>  <span class="by-mode mode-mirror">Cermin verbatim</span> </div> <div class="detail-meta"> <span class="chip chip--minor">bawah umur</span> <span><span class="k">Diterbitkan</span>Sep 8, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener"> <span class="k">Sumber</span>koala73/worldmonitor </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/worldmonitor/2.10.0/"> Bahasa Inggeris asli </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ms/releases/worldmonitor/2.10.0/">Salin pautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara automatik. Teks asal bahasa Inggeris ialah rujukan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>worldmonitor v2.10.0</h1>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>tugas (pelepasan): mengautomasikan kereta api keluaran desktop (#6586)</li>
+<li>dokumen(sumber): selaraskan kiraan penyedia dan hos (#6582)</li>
+<li>dokumen: terbitkan kiraan pelaksanaan panel (#6584)</li>
+<li>betulkan(lesen): letakkan tajuk AGPL dahulu untuk pengesanan (#6576) (#6583)</li>
+<li>betulkan(dokumen): muat turun titik Mintlify OpenAPI pada berkas sebenar (#6578)</li>
+<li>betulkan(lesen): dedahkan teks AGPL kepada pengimbas (#6576) (#6579)</li>
+<li>dokumen(tentang): kemas kini kiraan bintang GitHub (#6580)</li>
+<li>betulkan(panel): hantar data but ke panel yang dipasang selepas pas (#6567)</li>
+<li>betulkan(daya tahan): gagal ditutup pada input campuran yang cacat (#6570)</li>
+<li>betulkan(ketahanan): jadikan jurang pasangan indeks keseluruhan boleh dilihat CI (#6572)</li>
+<li>betulkan(daya tahan): aktifkan pendedahan sistem kewangan dengan selamat (#6568)</li>
+<li>betulkan(daya tahan): bandingkan hasil penerimaan, bukan konfigurasi gerbang (#6566)</li>
+<li>fix(seeders): seed-bundle-resilience menangguhkan setiap bahagian selama-lamanya — belanjawan #6531 adalah di bawah tempoh tamat+tangguh setiap bahagian (#6564)</li>
+<li>betulkan(sentry): masukkan setiap hos penyajian aplikasi ke pintu masuk allowUrls (#6565)</li>
+<li>fix(csp-filter): sekat titik akhir subsetting Fon Google /l/fon (TR pusingan 7) (#6560)</li>
+<li>fix(sentry): lompat trampolin tanpa nama ialah '?' pada masa jalan, bukan '' (#6554)</li>
+<li>betulkan(kereta api): hentikan e-mel kelulusan pemulihan dan cuba semula kegagalan (#6551)</li>
+<li>feat(i18n): tambahkan tempatan Cina Tradisional (zh-TW) (#6546)</li>
+<li>feat(i18n): Tambahkan sokongan bahasa Swahili (#5406)</li>
+<li>feat(webmcp): dedahkan kawalan papan pemuka langsung yang selamat (#6516)</li>
+<li>betulkan(sentry-triage): kumpulan konflik OCC cembung + lubang pintu trampolin Y4 (#6547)</li>
+<li>ci: biarkan pengesah artifak penerimaan berjalan pada PR yang melakukan satu (#6544)</li>
+<li>refactor(pasaran): satu pengelas stablecoin dan bukannya tiga salinan (#6541)</li>
+<li>docs(resilience): lakukan artifak penerimaan post-flip pendidikan (#6460) (#6542)</li>
+<li>prestasi(daya tahan): makan stok makanan USDA dan dedahkan stok untuk digunakan (#6531)</li>
+<li>betulkan(daya tahan): syaratkan premium integrasi fin-sys pada kepelbagaian induk (#6529)</li>
+<li>prestasi(pemantauan syarikat): meterai jagaan ramalan luar talian (#6534)</li>
+<li>prestasi(data): bahagian pengeluaran &amp; pemprosesan mineral (USGS MCS / BGS) (#6527)</li>
+<li>prestasi: kebergantungan sistem prapenerbangan dan bukannya gagal pertengahan binaan (#6387)</li>
+<li>betulkan(kereta api): terikat mendamaikan fanout dan bukti dibaca (#6539)</li>
+<li>betulkan(karang): relay wayar berkongsi rahsia (#6540)</li>
+<li>prestasi(tentera): tambah kecerdasan industri pertahanan (#6536)</li>
+<li>prestasi(pasaran): kaitkan volum berita dengan pulangan pasaran (#6530)</li>
+<li>fix(ops): terbitkan Railway drift sebagai cek bebas (#6533)</li>
+<li>betulkan(daya tahan): nyahsekat tangkapan penerimaan pendidikan (#6532)</li>
+<li>fix(auth): pulihkan teks input yang boleh dibaca dalam modal Clerk (#6535)</li>
+<li>betulkan(ops): jadikan penggera deploy-drift Keretapi membawa isyarat (#6141) (#6522)</li>
+<li>betulkan(daya tahan): aktifkan imputasi hutang bukan DRS (#6526)</li>
+<li>fix(ci): tidak sah status gerbang penggunaan yang lapuk (#6525)</li>
+<li>betulkan(kereta api): pastikan pemulihan yang dilindungi boleh dicapai (#6524)</li>
+<li>fix(docs): baiki pecahan penggunaan Mintlify dan lin yang terlepas (#6521)</li>
+<li>betulkan(sumber): memerlukan persaraan penyedia yang jelas (#6514)</li>
+<li>dokumen(platform): tambah panduan penilaian pelanggan (#6518)</li>
+<li>perbaiki(ketahanan): hentikan ketiadaan daripada pemarkahan sebagai kekuatan (#6515)</li>
+<li>betulkan(pengingesan): terbitkan metadata benih Pangkalan Tentera (#6471)</li>
+<li>perbaiki(daya tahan): bina semula kohort pendidikan sihat (#6517)</li>
+<li>betulkan(sumber): tunjukkan nama pembekal yang boleh dibaca (#6512)</li>
+<li>fix(ci): pulihkan get deployment daripada kegagalan API (#6513)</li>
+<li>betulkan(sumber): terbitkan katalog pembekal lengkap (#6509)</li>
+<li>perbaiki(ketahanan): hentikan kegagalan bacaan meta benih sementara daripada memalsukan pengeluar mati (#6503)</li>
+<li>ci(e2e): muat naik jejak Penulis Drama apabila varian-smoke-full gagal (#6496) (#6497)</li>
+<li>betulkan(dialu-alukan): hentikan CTA dalaman mencetak kod ahli gabungan, dan jaga setiap laluan ke daftar keluar (#6493) (#6504)</li>
+<li>chore(gitignore): abaikan public/sources/ dan ikat peraturan pada binaan (#6498) (#6506)</li>
+<li>dokumen(penyelesaian): tangkap bentuk kegagalan get yang membandingkan sendiri (#6487) (#6502)</li>
+<li>betulkan(sumber): biarkan gerbang hanyut atribusi melihat hanyut rujukan (#6487) (#6499)</li>
+<li>docs(openapi): pengesahan pengebilan dokumen 503 + ForbiddenError.code pada ops berpagar (#5496)</li>
+<li>betulkan(sentry): tapis pakej TR pusingan-6 fon web CDN (unpkg, jsDelivr) (#6495)</li>
+<li>dokumen(pemantauan syarikat): alih keluar tuntutan kelulusan pembekal (#6494)</li>
+<li>ujian(pemantauan syarikat): tambah pintu kurasi bukti yang dimeterai (#6488)</li>
+<li>docs(usage-errors): jadikan Retry-After berwibawa atas jadual backoff (#6485)</li>
+<li>prestasi(daya tahan): aktifkan dimensi pendidikan (#6460) (#6473)</li>
+<li>docs(sources): katalog data-sources terbahagi domain + /sources halaman pemasaran (#6491) (#6492)</li>
+<li>fix(tenaga): biarkan kunci negara IEA mengeksport semula seededAt, dan berikan ujian pengawal perlawanan yang boleh gagal (#6489) (#6490)</li>
+<li>betulkan(suapan): arahkan Tuoi Tre pada hos berkanunnya supaya Pengesahan Suapan berhenti menyekat penerbitan berita-kesihatan (#6484) (#6486)</li>
+<li>fix(premium): hormati pengesahan pengebilan yang boleh dicuba semula 503 pada RPC premium (#6482)</li>
+<li>ops(webmcp): daftarkan asal papan pemuka dan kuatkuasakan pintu keselamatan (#6465)</li>
+<li>fix(ci): biarkan monitor selepas cantuman bertahan dalam sekejap dan namakan punca sebenar (#6479) (#6481)</li>
+<li>betulkan(kereta api): biarkan anjing pemerhati menjadi merah, cuba semula laluan baca, dan hentikan pintu pagar berjalan lebih awal (#6474) (#6478)</li>
+<li>fix(markets): pesan pemasa gap-fetch supaya cutoff kita sendiri tidak pernah menjadi kesalahan pembekal (#6468) (#6476)</li>
+<li>betulkan(cembung): menamakan semula petikan kemasukan supaya dorongan pengeluaran adalah sah (#6480)</li>
+<li>prestasi(pemantauan syarikat): mengelas dan mengakui kesan material (#6470)</li>
+<li>docs(kereta api): betulkan tiga tuntutan yang dihantar dengan pembetulan penomboran (#6477)</li>
+<li>docs(resilience): rekod penerimaan probe pendidikan dan dua perangkap bacanya (#6472)</li>
+<li>betulkan(kereta api): pengawas tidak pernah mencatat penomboran — GitHub menulis semula pautan seterusnya ke laluan ID repositori (#6378) (#6469)</li>
+<li>betulkan(kesihatan): daftarkan probe educationAttainment + gerbang pra-flip pendidikan (#6452, #6460) (#6467)</li>
+<li>ops(daya tahan): daftarkan siasatan kesihatan educationAttainment (#6452) (#6464)</li>
+<li>fix(resilience): financialSystemExposure membalikkan kedudukan — gerbang penentukuran boleh laku, kemudian retune (#6459) (#6463)</li>
+<li>prestasi(pemantauan syarikat): normalkan calon bukti berskop (#6457)</li>
+<li>betulkan(sentry): degradasi pengehad kumpulan oleh mod kegagalan, bukan melalui laluan (#6454) (#6458)</li>
+<li>betulkan(kereta sampingan): pin IPv6 sahaja pengambilan RSS (#6456)</li>
+<li>betulkan(had-kadar): sahkan penutup kalis tepi CF /api/* dan beri amaran apabila ia berhenti (#6435)</li>
+<li>betulkan(had-kadar): meter RPC geokod terbalik get laluan pada 60/min (#6451)</li>
+<li>betulkan(suapan): lepaskan label keluarga penerbit Blog YC yang mati (#6455)</li>
+<li>prestasi(ketahanan): tambahkan dimensi pendidikan bendera-gelap pada Indeks Ketahanan Negara (#6450)</li>
+<li>betulkan(suapan): pulihkan sumber pelayan sahaja ke papan pemuka (#6444)</li>
+<li>betulkan(ringkas): gerbang pengesahan mengira keluarga penerbit, bukan label suapan (#6443)</li>
+<li>fix(ui): keraskan penskalaan fon panel (#6453)</li>
+<li>prestasi(pemantauan syarikat): ambil siaran X yang disahkan (#6424)</li>
+<li>betulkan: memerlukan pemotongan siasatan kesihatan tamat tempoh (#6392)</li>
+<li>feat(ui): tambah penskalaan fon global dan setiap panel (#6445)</li>
+<li>betulkan(pengingesan): bina semula senarai harga pengguna GB di sekitar peruncit yang boleh dikikis (#6358) (#6442)</li>
+<li>feat(mcp): dedahkan pengesahan cerita kepada ejen (#4925 item 3) (#6421)</li>
+<li>prestasi(pemantauan syarikat): tambahkan penemuan kohort Exa terhad (#6404)</li>
+<li>betulkan(amaran): berikan amaran lonjakan kata kunci sumber, tajuk dan pautan yang telah mereka simpan (#6414) (#6433)</li>
+<li>chore(ci): abaikan berkas sidecar yang dijana dalam pemeriksaan tepi (#5926)</li>
+<li>ops(ci): penggera pada penggunaan pengeluaran selepas gabungan yang gagal (#6376) (#6406)</li>
+<li>betulkan(api): hadkan kadar tiga proksi awam yang tidak dikawal (#6234) (#6412)</li>
+<li>betulkan(sesi): hentikan satu permintaan pudina yang digugurkan memadamkan penyemakan imbas tanpa nama (#6413)</li>
+<li>betulkan(tetapan): pastikan pengesahan pelan belum selesai melalui percubaan semula pengesahan (#6423)</li>
+<li>betulkan(sentry): belah Cloudflare edge 5xx dari asal 5xx dengan cap jari (#6370) (#6409)</li>
+<li>betulkan(analitik): buat tanda pengekalan Umami komit, dan saizkannya untuk volum (#6375) (#6407)</li>
+<li>betulkan(sentry): baiki peraturan fon alicdn dan tapis penyuntik TR pusingan-5 (#6408)</li>
+<li>betulkan(pasaran): keraskan data langsung Hyperliquid dan FRED (#6339)</li>
+<li>betulkan(had-kadar): hentikan konteks ujian batalkan perlumbaan keputusan (#6236) (#6405)</li>
+<li>fix(gdelt-intel): kongsi satu pengesah cap waktu antara laluan pengambilan pesanan dan kesihatan (#5858) (#6044)</li>
+<li>ops(kereta api): tandai pekerja-pemantau syarikat dirancang supaya permohonan pasca-#6397 boleh dijalankan (#6402) (#6403)</li>
+<li>betulkan (pengingesan): mengeraskan penerbitan postur teater (#6401)</li>
+<li>fix(tenaga): hentikan satu negara yang tidak hadir daripada menahan set data JODI (#6395) (#6400)</li>
+<li>betulkan (pengingesan): menolak penerbitan postur teater kosong (#6393)</li>
+<li>betulkan(tetapan): gunakan togol sumber pada papan pemuka langsung pada tutup (#6380) (#6399)</li>
+<li>fix(analitik): menilai kesihatan pengumpul terhadap garis dasarnya sendiri dan bukannya 0.5 tetap (#6026) (#6041)</li>
+<li>betulkan(kereta api): selaraskan penutupan penggunaan dengan input binaan (#6397)</li>
+<li>betulkan(pengingesan): bertolak ansur dengan kerugian peruncit harga pengguna terhad (#6394)</li>
+<li>prestasi (pemantauan syarikat): tambahkan orkestra imbasan tahan lama (#6386)</li>
+<li>fix(ci): menomborkan deploy gate's check-runs read (punca punca #6389) (#6391)</li>
+<li>fix(intel): hentikan suapan baris baharu memalsukan baris dalam tiga blok gesaan adik beradik (#5881) (#5897)</li>
+<li>ujian(e2e): tunggu percubaan semula pencernaan yang terdegradasi (#5899)</li>
+<li>fix(ci): kekalkan deploy gate menyiarkan status apabila senarai yang diperlukan adalah panjang (#6389) (#6390)</li>
+<li>betulkan: senyapkan janji terapung dalam laluan petikan-keluar main balik (#5968)</li>
+<li>betulkan(korelasi): mengeraskan bacaan input seeder (#6385)</li>
+<li>ops(monitor): mengakui lapan bahagian perlindungan harga pengguna terhadap isu pemilik (#6363)</li>
+<li>betulkan(analitik): pastikan amaran storan Umami tidak membawa maut (#6384)</li>
+<li>fix(monitor): pantau semakan utama berpagar terbaharu dan bukannya gagal pada kepala yang belum membuat keputusan (#6374)</li>
+<li>betulkan(papan pemuka): gunakan tetapan panel tanpa muat semula (#6379) (#6382)</li>
+<li>prestasi(pasaran): membenarkan rantaian penyedia sebut harga Finnhub+AV (#6304) (#6350)</li>
+<li>betulkan(cembung): hentikan pembantu ujian satu titik daripada gagal setiap penggunaan cembung (#6232 susulan) (#6373)</li>
+<li>baiki(kereta api): pemotongan penyesuaian pagar dengan pajakan (#6326) (#6326)</li>
+<li>prestasi(pemantauan syarikat): tambahkan portfolio terikat (#6232)</li>
+<li>ujian(pemantauan syarikat): tambah penjaring penilaian buta progresif (#6219)</li>
+<li>betulkan(kereta api): tambah pesawat kawalan pemulihan perdamaian (#6325)</li>
+<li>feat(mcp): dedahkan aliran perdagangan WTO kepada ejen, namakan punca liputan-keruntuhan (#6323) (#6353)</li>
+<li>fix(sentry): tapis dua fon web sambungan yang masih mendominasi TR (susulan kepada #6371) (#6372)</li>
+<li>betulkan(analitik): nyahsekat monitor storan Umami (#6354)</li>
+<li>feat(markets): tambahkan jadual sebut harga RUB sebagai tab panel FX ketiga (#6231) (#6352)</li>
+<li>fix(trade): sediakan setiap tetingkap aliran tarif yang disokong dan namakan perkara yang ditemui (#6316) (#6349)</li>
+<li>betulkan(sentry): sempitkan peraturan CSP kepada tandatangan yang diperhatikan dan membaiki pengawal kosong (susulan kepada #6369) (#6371)</li>
+<li>ujian: gantikan semakan pelaksanaan dengan liputan tingkah laku (#6368)</li>
+<li>fix(sentry): tapis penyuntik CSP yang menguasai TR/J0, dan tutup dua jurang format (#6369)</li>
+<li>betulkan(pembayaran): hantar e-mel alu-aluan ke alamat log masuk semasa akaun (#6335) (#6364)</li>
+<li>betulkan: nyahsekat pembayaran pada hos API dan hidupkan semula dua penapis iOS yang mati (#6365)</li>
+<li>fix(observability): hentikan dua halaman bukan ralat pada tahap ralat Sentry (#6351)</li>
+<li>betulkan(kelayakan): membaiki model pemilikan peringkat bebas yang dihantar dalam #6345 (#6346)</li>
+<li>fix(insights): namakan pintu editorial yang menolak ringkasan dunia (#5947) (#6342)</li>
+<li>betulkan(kelayakan): pulihkan semua pilihan milik peringkat percuma (#6345)</li>
+<li>fix(china): pulihkan keluaran MOD Jepun daripada sauh yang tidak ditamatkan (#6344)</li>
+<li>betulkan(harga-pengguna): pemulihan pengekstrakan berpagar bukti untuk lapan pasaran separa (#6182) (#6343)</li>
+<li>betulkan(api): kelaskan badan tindak balas Cembung terpenggal sebagai sementara (#6340)</li>
+<li>prestasi: tambah penyesuaian senarai pantau saham/pasaran visual (#1881)</li>
+<li>ujian(ci): hilangkan pemasaan yang diperhatikan dan kepingan lekapan (#6327)</li>
+<li>betulkan(panel): pindahkan pemilikan pintu pada setiap togol pengguna (semak P1) (#6338)</li>
+<li>betulkan(panel): hentikan penutup kiraan peringkat bebas sebagai pintu sehala (#6337)</li>
+<li>kerja (perdagangan): alih keluar jambatan potong aliran perdagangan v1 (#6315) (#6329)</li>
+<li>betulkan(pembayaran): hantar e-mel kitaran hayat ke e-mel log masuk akaun, bukan alias pembayaran (#6330) (#6336)</li>
+<li>betulkan(sentry): namakan gerbang penolakan ringkas dunia, lepaskan hingar CSP bermutasi (#6333)</li>
+<li>betulkan(china): hentikan tatal penyambungan semula daripada berkelip di koridor dan panel nowcast (#6328)</li>
+<li>betulkan(pasaran): pulihkan permintaan sebut harga kripto berparameter (#6320)</li>
+<li>betulkan(pasaran): hantar sebut harga untuk simbol senarai pantau tersuai (#6318)</li>
+<li>fix(trade): sediakan setiap tetingkap aliran perdagangan yang disokong dan namakan perkara yang ditemui (#6309) (#6322)</li>
+<li>betulkan(rss): mengekalkan suapan basi melalui kegagalan huluan (#6312)</li>
+<li>betulkan(pasaran): hormati penapis syiling stablecoin dan pulihkan ID tersuai (#6317)</li>
+<li>perf(ujian): potong menunggu terbiar dan penghuraian berlebihan dalam unit + asap CI (#6324)</li>
+<li>betulkan(pasaran): pulihkan permintaan sebut harga komoditi berparameter (#6307) (#6314)</li>
+<li>fix(maritim): hentikan geganti AIS mengekalkan blok IP huluannya sendiri (#6313)</li>
+<li>betulkan(berita): utamakan suapan China sebelum tarikh akhir penghadaman (#6311)</li>
+<li>betulkan(harga-pengguna): atribut kerugian perlindungan kepada sebab kegagalan terhad (#6301)</li>
+<li>dokumen(kesihatan): sematkan kiraan kunci /api/kesihatan yang diterbitkan pada pendaftaran (#6300) (#6303)</li>
+<li>betulkan(china): cuba semula indeks kosong MOD Jepun melalui proksi (#6302)</li>
+<li>fix(kereta api): kelaskan pembenih yang tidak diperuntukkan seperti yang dirancang (#6278)</li>
+<li>test(build-guards): buat dist-gated langkau secara eksplisit melalui WM_EXPECT_BUILT_OUTPUT (#6284)</li>
+<li>betulkan(kesihatan): hentikan kesalahan pengeluar daripada menutup kunci data yang hilang (#6263) (#6299)</li>
+<li>kerja (deps): benjolan postgres daripada 17-alpine kepada 18-alpine (#6293)</li>
+<li>feat(i18n): berikan penterjemah gesaan kepada glosari domain produk (#6295)</li>
+<li>fix(webmcp): pindahkan alatan ke document.modelContext (#6292)</li>
+<li>betulkan(analitik): kekalkan sandaran tamat masa pengumpul (#6088)</li>
+<li>i18n(de): betulkan istilah domain yang salah diterjemahkan dan lengkapkan tempat Jerman (#6294)</li>
+<li>betulkan(pasaran): implikasi pasaran terikat LLM terlepas daripada membimbangkan pada setiap (#6259) (#6266)</li>
+<li>betulkan(keselamatan): tampal js-yaml dan hentikan nasihat huluan yang menyekat PR (#6298)</li>
+<li>betulkan(harga-pengguna): membaiki sandaran pengekstrakan mati dan harga rekaan segera (#6270)</li>
+<li>betulkan(pasaran): pulihkan penilaian ETF sektor dengan memutarkan pintu keluar proksi (#6290)</li>
+<li>refactor(china): berhentikan lompatan tepi Vercel daripada pembenih pendedahan SZSE (#6274)</li>
+<li>betulkan(cuaca): keraskan pengawal pendedahan AS sahaja daripada ulasan #6269 (#6276)</li>
+<li>betulkan(cuaca): peringkat amaran NWS mengikut keterukan sebelum 50-cap (#6277)</li>
+<li>betulkan(tentera): benih lekapan penerbangan snapshot lapuk melalui medan normalisasi (#6291)</li>
+<li>fix(mcp): lampirkan kedua-dua sebab kegagalan sumber untuk mendapatkan ralat get_airspace (#6085) (#6283)</li>
+<li>betulkan (tentera): cache pemulihan penerbangan basi yang terikat (#6287)</li>
+<li>prestasi(penerbangan): redundansi ADS-B tanpa kunci — adsb.lol utama, pengisi jurang titik buta, atribusi ODbL (#6273)</li>
+<li>fix(seeders): pulihkan penerbitan Redis yang ditolak (#6286)</li>
+<li>betulkan(penerbangan): langkau blok bbox yang merosot untuk permintaan icao24 sahaja (#6275)</li>
+<li>betulkan(tentera): tolak ralat arahan Upstash (#6258)</li>
+<li>fix(tentera): menyampaikan liputan penerbangan global ke papan pemuka (#6261)</li>
+<li>betulkan(china): cuba semula pengambilan NBS sementara supaya satu soket blip tidak boleh basi kalendar keluaran (#6264)</li>
+<li>betulkan(maritim): AIS terikat menyambung semula dan melaporkan kesihatan yang merosot (#6268)</li>
+<li>fix(worktree): sembuh sendiri laluan cangkuk pada masa tolak (#6285)</li>
+<li>tetapkan(had-kadar): gagal menutup laluan pasaran pembekal berbayar (#6260)</li>
+<li>betulkan(perolehan): kekalkan pembenihan SAM pada IPv4 yang boleh dicapai (#6265)</li>
+<li>chore(worktree): sahkan pemasangan pergantungan (#6131)</li>
+<li>ci: tambah gerbang hanyut fail terjana untuk kunci peringkat bootstrap (#6282)</li>
+<li>ops(kereta api): pangkas penindasan drift umami yang dipulihkan dan hentikan garis dasar kosong yang tamat tempoh (#6064) (#6281)</li>
+<li>betulkan: dedahkan liputan amaran cuaca AS sahaja (#6269)</li>
+<li>ujian(tentera): tutup tiga jurang penegasan dalam suite cooldown OpenSky (#6241) (#6255)</li>
+<li>fix(tentera): kekalkan OpenSky 429 cooldown supaya seeder berhenti menembak semula (#6241) (#6252)</li>
+<li>prestasi(pasaran): ikut serta panel FX ke atas benih fx:yoy yatim (#6199) (#6226)</li>
+<li>fix(docs): gunakan ulasan MDX untuk penanda atribusi yang dijana (#6251)</li>
+<li>betulkan(seni bina): tutup empat sisihan piawai emas (#6235) (#6239)</li>
+<li>fix(tentera): satu pertanyaan OpenSky global setiap larian — 86% → 43% daripada kuota kredit harian (#6222) (#6244)</li>
+<li>prestasi(pasaran): tunjukkan kadar kunci CBR dalam tab Bank Pusat (#6202)</li>
+<li>dokumen(sumber): audit inventori atribusi huluan (#6250)</li>
+<li>perf(inp): potong /papan pemuka kerja masa interaksi dan betulkan bacaan (#6221)</li>
+<li>betulkan(benih): kekalkan asal sandaran FX yang dikongsi (#6233)</li>
+<li>feat(kereta api): berikan semua 41 perkhidmatan pendaftaran penutupan laluan jam tangan yang tepat (#6204) (#6218)</li>
+<li>betulkan(kereta api): selaraskan pada penyiapan Deploy Gate dan penggera pada armada senyap (#6203) (#6216)</li>
+<li>fix(seo): jadikan penjelas kategori jawab-dahulukan (#6217)</li>
+<li>fix(seed-utils): berhenti mencuba semula Retry-After larian tidak boleh menunggu (#6110) (#6215)</li>
+<li>fix(brief-gates): berhenti membenderakan kata nama am permulaan ayat yang sudah ada sumbernya (#6109) (#6201)</li>
+<li>fix(seo): data berstruktur Set Data lengkap (#6207)</li>
+<li>betulkan(kereta api): gagal ditutup pada sejarah armada separa (#6206)</li>
+<li>feat(china): seed Stock Connect pusing ganti arah utara + baki margin daripada SSE/SZSE (#6190)</li>
+<li>prestasi(pemantauan syarikat): tentukan kontrak perkhidmatan gelap (#6188)</li>
+<li>ujian(pemantauan syarikat): membekukan daya maju dan kontrak penilaian (#6186)</li>
+<li>betulkan(pasaran): pastikan penilaian sektor yang dimainkan semula selamat, jujur dan boleh dimuat semula (#6197)</li>
+<li>fix(mcp): terbitkan pengaktifanTidak diketahui pada sampul cache (#6198)</li>
+<li>dokumen(korelasi): rekod #5991 keputusan RRF (#6079)</li>
+<li>betulkan(harga-pengguna): pulihkan pengekstrakan separa peruncit (#6185)</li>
+<li>prestasi(pasaran): tambahkan kadar RUB Bank of Russia + pembenih kadar kunci CBR (#6154) (#6187)</li>
+<li>betulkan(penerbangan): kekalkan belanjawan kredit OpenSky (#6196)</li>
+<li>ops(kereta api): mencetuskan penyebaran seeder daripada CI dan menilai drift terhadap penutupan perkhidmatan (#6142) (#6151)</li>
+<li>betulkan(kesihatan): rahmat pengaktifan kesegaran kandungan terikat (#6152)</li>
+<li>betulkan(pasaran): menstabilkan liputan penilaian sektor (#6183)</li>
+<li>betulkan(portwatch): cuba semula had kadar ArcGIS sementara (#6184)</li>
+<li>betulkan(client): simpan tindanan peta pada konteks WebGL palsu + push 400s nama (#6194)</li>
+<li>betulkan(pembayaran): tangkap peristiwa Dodo yang tidak boleh dikaitkan dan bukannya cuba menyerbu semula (#6191)</li>
+<li>ujian(pasaran-ramalan): jam luput lekapan pin (#6195)</li>
+<li>ops(analitik): aktifkan pelari pengekalan Umami 90 hari (#6148) (#6189)</li>
+<li>ci(proto): menguatkuasakan perubahan pecah dalam aliran kerja (#6147)</li>
+<li>feat(desktop): akui pembayaran dalam penyemak imbas kembali (#6136)</li>
+<li>betulkan(semakan): pulihkan pengawal hasil penyerahan desktop yang digugurkan dalam pangkalan semula (#5911, #6120) (#6145)</li>
+<li>fix(seeders): membuat setiap pintu masuk Keretapi mengumumkan bahawa ia telah selesai (#6144)</li>
+<li>feat(ops): mengesan apabila perkhidmatan Keretapi tidak menjalankan komit gabungan (#6143)</li>
+<li>betulkan(desktop): pindahkan pautan yang tinggal ke pembuka kongsi (#6137)</li>
+<li>betulkan(desktop): serahkan kereta api pelepas kepada satu binari beralih (#5908) (#6124)</li>
+<li>fix(mcp): ringkasan dunia tanah dalam cerapan berbiji (#6134)</li>
+<li>fix(insights): jangan pisahkan petunjuk ringkas pada akronim yang membawa petikannya (#5947) (#6119)</li>
+<li>tugas (rantaian bekalan): mempromosikan FlowEstimate.source kepada enum tertutup (#6101) (#6122)</li>
+<li>betulkan(kesihatan): meluaskan belanjawan kesegaran kandungan PortWatch (#6135)</li>
+<li>fix(selfhost): benarkan asal Docker LLM melalui pengawal SSRF sidecar (#6130)</li>
+<li>betulkan(kesihatan): kebuluran ketenteraan terbitan pertengahan terbitan (#6132)</li>
+<li>harden(health): anggap penanda pengaktifan yang tidak boleh dibaca sebagai tidak diketahui, tidak disahkan-tidak hadir (#6095) (#6117)</li>
+<li>betulkan(sentry-triage): lima isu langsung merentas pembayaran, analitis, salinan sesi dan penapis ranap (#6129)</li>
+<li>betulkan(keselamatan): kegagalan audit pergantungan pengeluaran yang jelas (#6140)</li>
+<li>betulkan(tentera): hentikan penerbangan benih-tentera terhempas pada setiap larian (#6128)</li>
+<li>betulkan(keselamatan): bump brace-expansion melepasi GHSA-rgw5-rvv9-x895 (#6118) (#6123)</li>
+<li>betulkan(tentera): topi kumpulan perincian pesawat Wingbits (#6099)</li>
+<li>betulkan(kuota): memisahkan had AI papan pemuka daripada MCP (#6105)</li>
+<li>betulkan(panel): hidrat panel aktiviti hab yang dipasang lewat (#6100)</li>
+<li>fix(mcp): umurkan pengawal lekapan #6080 pada jam kandungan, bukan sandaran warisan (#6080) (#6096)</li>
+<li>betulkan(navigasi): simpan pautan varian pada papan pemuka (#6098)</li>
+<li>fix(china-nowcast): terbitkan perubahan permintaan tenaga China yang diperhatikan (#6067) (#6081)</li>
+<li>ops(relay): atribut penerbitan postur teater kepada sumber sebenar mereka (#5945) (#6092)</li>
+<li>fix(mcp): selaraskan sampul surat kesegaran dengan dimensi kesegaran kandungan PortWatch kesihatan (#6080) (#6094)</li>
+<li>fix(ops): selaraskan drift konfigurasi Keretapi (#6091)</li>
+<li>betulkan(pasaran): memulihkan identiti penilaian ETF untuk ringkasan Yahoo (#6090)</li>
+<li>betulkan(china-nowcast): mengekalkan sejarah koridor setanding (#6083)</li>
+<li>fix(china-nowcast): namakan setiap pengecualian CCFI dengan jujur dan gagal ditutup pada pemerhatian tanpa tarikh (#6066) (#6077)</li>
+<li>fix(china): berasingan kesegaran kandungan PortWatch dan kumpulan senyap sihat dalam liputan keputusan (#6060) (#6073)</li>
+<li>tugas (rantaian bekalan): mengisytiharkan medan perubahan tempoh CCFI pada ShippingIndex (#6078) (#6084)</li>
+<li>fix(china): terima pengesahan koridor penerbit yang sama (#6076)</li>
+<li>feat(search): bina dek arahan perisikan (#5971)</li>
+<li>fix(china-nowcast): terbitkan perubahan tempoh CCFI arah (#6066) (#6074)</li>
+<li>betulkan(kesihatan): mengikat tetingkap pelancaran liputan harga pengguna (#6059) (#6075)</li>
+<li>betulkan(suapan): menguatkuasakan klasifikasi geografi yang lengkap (#6072)</li>
+<li>betulkan(kesihatan): berhentikan pelunasan atas permintaan yang telah tamat tempoh (#6071)</li>
+<li>betulkan(penghidratan): mengendalikan skrol bekas papan pemuka (#5894)</li>
+<li>betulkan(berita): muat semula respons RSS berterusan yang telah tamat tempoh (#6069)</li>
+<li>betulkan(kamera web): muatkan dinding 2x2 ke port pandangan pendek (#6065)</li>
+<li>betulkan(ekonomi): terima kumpulan FRED tekanan makro penuh (#6062)</li>
+<li>betulkan(ui): normalkan penggayaan panel papan pemuka China (#6063)</li>
+<li>betulkan(pemahaman): jadikan dunia ringkas boleh dibaca (#6061)</li>
+<li>fix(analitik): mengikat pemerolehan kolam umami menunggu supaya beban berlebihan gagal dengan cepat (#6057)</li>
+<li>prestasi(suapan): P3 — Kanada + pek sumber keselamatan Artik/Nordik (#5960) (#6054)</li>
+<li>betulkan(peta): get CMD+K lapisan premium terkunci untuk pengguna percuma (#6045) (#6049)</li>
+<li>betulkan(peta): gunakan hasPremiumAccess untuk gating premium GlobeMap (#6050)</li>
+<li>betulkan(seo): putar kunci www IndexNow yang ditolak Bing (#6055) (#6056)</li>
+<li>feat(i18n): tambahkan tempatan + rangsangan bahasa Ukraine (uk) untuk suapan UA (#6052)</li>
+<li>betulkan(semakan): penemuan semakan kod alamat untuk pratetap teater (#6023)</li>
+<li>betulkan(analitik): pulihkan penulisan session_data umami dan gerbang imej pada probe tulis masa jalan (#6051)</li>
+<li>betulkan(pengingesan): pembekal terikat mencuba semula dan mendedahkan liputan (#6022)</li>
+<li>betulkan(cerna): ikat kitaran hayat baca-gambar ulang tayang ke bawah dan buktikan (#6039)</li>
+<li>betulkan(peta): sembunyikan togol iranAttacks matahari terbenam daripada SVG/pemilih mudah alih (#6048)</li>
+<li>betulkan(suapan): selaraskan kontrak pelancaran serantau (#6031)</li>
+<li>dokumen: selaraskan salinan awam dengan kiraan terbitan kod — CII 31 Tier-1, 55 lapisan percuma, 41 alat MCP (#5488)</li>
+<li>feat(bootstrap): potong peringkat awam yang perlahan kepada perkhidmatan KV (peringkat 1, #5338) (#6035)</li>
+<li>betulkan(cerna): log ulang tayang halaman dibaca dan sambungkan semula penutup pada had sebenar Upstash (#6033)</li>
+<li>betulkan(analitik): hapuskan perlumbaan tulis data sesi Umami (#6034)</li>
+<li>betulkan(pembayaran): serap Dodo checkout 429s dengan percubaan semula terguncang, pin SDK cuba semula (#6027) (#6032)</li>
+<li>betulkan(pemahaman): biarkan pemimpin memetik setiap cerita yang diambil daripada tuntutan gabungan (#6030)</li>
+<li>betulkan(semakan): mengeraskan pintu liputan geo terhadap kegagalan laluan senyap (#6029)</li>
+<li>fix(china): pulihkan MOD Jepun melalui laman utama Japanese Joint Staff (#5904) (#6013)</li>
+<li>betulkan(berita): nyahduplikasi sebelum mengehadkan tajuk ringkasan (#5969)</li>
+<li>betulkan(bootstrap): bertahan dengan iframe kotak pasir, padankan pembungkus pengambilan alias (#6028)</li>
+<li>ujian(suapan): audit kesihatan liputan geografi lwn negara kunci geografi (#5957) (#5999)</li>
+<li>feat(feed): tambah pemberat lalai strategik berasingan daripada rangsangan setempat (#5958) (#6000)</li>
+<li>prestasi(korelasi): tambah mod korelasi masa jalan berperingkat (#6020)</li>
+<li>betulkan(pandangan): pulihkan sintesis ringkas dunia dengan menempah slot petunjuk yang disahkan (#5947) (#6019)</li>
+<li>betulkan(pasaran): pulihkan liputan penilaian sektor yang lengkap (#5997)</li>
+<li>betulkan(analitik): kesihatan pengumpul agregat merentas pengguna (#5998)</li>
+<li>prestasi(suapan): P1 — Kedalaman Afrika melangkaui Nigeria (Horn, DRC, Afrika Barat) (#5980)</li>
+<li>betulkan(analitik): keraskan penerimaan laluan tulis pengumpul Umami (#5996)</li>
+<li>betulkan(analitik): amaran pengumpul tanpa resit-200 pintu pada tingkat agregat (#5978) (#5979)</li>
+<li>prestasi(suapan): P1 — Pek jiran sayap timur (Romania, Baltik, Laut Hitam Turki) (#5952) (#5975)</li>
+<li>prestasi(suapan): P1 — Jurang Indo-Pasifik (Arus perdana Taiwan, Pakistan, keselamatan Asia Tenggara) (#5954) (#5977)</li>
+<li>prestasi(suapan): P1 — Caucasus, Asia Tengah, pek teater Belarus/Moldova (#5953) (#5976)</li>
+<li>betulkan(widget): kekalkan panel tersuai merentas auth dan segar semula awan (#5924)</li>
+<li>prestasi(suapan): P1 — pek mendalam Ukraine (institusi tempatan + penilaian barisan hadapan harian) (#5951) (#5972)</li>
+<li>betulkan(analitik): makluman hanya pada kegagalan menulis pengumpul yang boleh diambil tindakan (#5974)</li>
+<li>ops(pengingesan): penerbangan terikat/pendikitan RSS dan dedahkan liputan separa harga pengguna (#5970)</li>
+<li>prestasi(suapan): dokumen dan kuatkuasakan baki lalai UA/RU EN (#5950) (#5966)</li>
+<li>feat(suapan): lalai-dayakan sumber barisan hadapan Ukraine/Poland untuk EN (#5949) (#5963)</li>
+<li>betulkan(analitik): sahkan penulisan pengumpul serentak (#5964)</li>
+<li>betulkan(pasaran): memulihkan pengayaan penilaian sektor selepas Yahoo 401s (#5962)</li>
+<li>betulkan(pandangan): mengekalkan kesegaran pada penolakan sintesis (#5947) (#5965)</li>
+<li>prestasi(pertumbuhan): ukur penyerahan kandungan kepada produk (#5944)</li>
+<li>betulkan(ops): segerakkan laluan jam tangan kereta api benih-konflik-intel dengan pendaftaran kontrak pukal GDELT (#5961)</li>
+<li>Gabungkan komit dari garpu</li>
+<li>prestasi(pertumbuhan): operasikan gelung bukti keterlihatan AI (#5940)</li>
+<li>Gabungkan komit dari garpu</li>
+<li>fix(seo): menguatkuasakan perihalan meta lengkap (#5943)</li>
+<li>feat(mudah alih): tambah navigasi utama suapan pertama (#5244)</li>
+<li>fix(auth): beri pampasan kepada cache token Clerk untuk jam client yang condong (#5938)</li>
+<li>ujian(auth): keraskan regresi tamat tempoh Kerani (#5937) (#5942)</li>
+<li>fix(seo): tambah dan sahkan perihalan Set Data (#5941)</li>
+<li>fix(auth): tolak sandaran Kerani yang lapuk selepas pertukaran sesi (#5937)</li>
+<li>fix(ci): gantikan pin Actions yang tidak sah dengan SHA commit yang diselesaikannya (#5925)</li>
+<li>fix(desktop-build): hantarkan client VITE_ env ke binaan Tauri dan gerbang kesempurnaannya (#5905) (#5919)</li>
+<li>fix(pro): dedahkan H1 dalam HTML halaman statik (#5939)</li>
+<li>fix(mcp): dedahkan berita komoditi kepada ejen (#5914)</li>
+<li>ujian(china): pin Japan MOD Cloudflare fallback contract (#5917)</li>
+<li>betulkan(pasaran): memulihkan pengayaan penilaian sektor (#5918)</li>
+<li>betulkan(keselamatan): tekan tauri ke 2.11.5 dan pancangkan ke tingkat nasihat (#5518) (#5934)</li>
+<li>betulkan(seo): tutup peta laman dan jurang liputan IndexNow (#5936)</li>
+<li>betulkan(benih): pulihkan kesegaran sekatan OFAC (#5927)</li>
+<li>betulkan(pasaran): penggera pada kumpulan ramalan kosong (#5916)</li>
+<li>fix(auth): simpan token Clerk apabila muat semula paksanya gagal (#5933)</li>
+<li>dokumen: dokumen risikan dan ciri pengebilan terkini (#5913)</li>
+<li>epik(desktop): wujudkan garis dasar pariti dan gerbang hanyut (#5902) (#5915)</li>
+<li>docs(mcp): kategori pasaran ramalan dokumen (#5898)</li>
+<li>Surface akaun dan pengebilan dalam satu menu pengguna (#5901)</li>
+<li>i18n: menterjemah 88 rentetan baharu merentas semua 23 tempat yang tinggal (#5882)</li>
+<li>betulkan(sentry): sekat SnapTube WebView bridge JSON.parse hingar (#5900)</li>
+<li>betulkan(isyarat-sumber-silang): buka sampul benih dan selaraskan pengekstrak dengan penulisnya (#5870) (#5896)</li>
+<li>betulkan(premium): perhatikan penyahsegerakan hak (#5879)</li>
+<li>refactor(gating): split panel-gating.ts by gate (#5813) (#5893)</li>
+<li>betulkan(berita): putar tetingkap suapan dihadkan kategori tersuai dan tunjukkan liputan sumbernya (#5873) (#5887)</li>
+<li>fix(china): bezakan kumpulan keputusan tidak tersedia (#5891)</li>
+<li>fix(intel): hentikan suapan baris baharu memalsukan baris dalam setiap blok gesaan penganalisis (#5857) (#5884)</li>
+<li>betulkan(kelayakan): menguatkuasakan format eksport yang diisytiharkan (#5880)</li>
+<li>betulkan(berita): hentikan pencernaan 200 yang terdegradasi daripada meracuni cache yang terakhir (#5877) (#5883)</li>
+<li>betulkan(berita): mengesahkan nilai pengelasan cache (#5553)</li>
+<li>betulkan(kewangan): dapatkan perlanggaran kunci panel berita/data supaya berita-komoditi dicipta (#5871) (#5888)</li>
+<li>betulkan(ops): pangkas penindasan kesegaran gdeltIntel yang dipulihkan (#5770) (#5867)</li>
+<li>betulkan(pasaran): kelaskan setiap pasaran ramalan ke dalam satu kumpulan (#5733) (#5872)</li>
+<li>fix(wildfire): hadkan muatan kebakaran berkanun di bawah had penerbitan 5MB (#5866) (#5869)</li>
+<li>betulkan(berita): hentikan 19 pengambilan proksi rss tanpa had dan pemuatan berita berganda (#5376) (#5878)</li>
+<li>ci: lampirkan bukti asal dan pengesahan SBOM pada imej yang diterbitkan (#5788)</li>
+<li>betulkan(widget): sekat sebelum memuat dalam kotak pasir widget tersuai (#5760)</li>
+<li>fix(gdelt): alihkan pengguna ke satu materializer pukal (#5863)</li>
+<li>fix(ml): hentikan caching janji muat model yang ditolak untuk keseluruhan sesi (#5678)</li>
+<li>ujian(mcp-grant): tambahkan Playwright E2E spec untuk /mcp-grant halaman persetujuan (#5658)</li>
+<li>refactor(tech-events): keluarkan penyempitan mati dari laluan isian cache (#5834)</li>
+<li>betulkan (penghosan sendiri): menyokong AIS pilihan dan pembenih Windows (#5799)</li>
+<li>fix(gdelt): putar topik seed-gdelt-intel pada percubaan terakhir supaya satu kejayaan DOC yang terhad berhenti memonopoli (#5848) (#5859)</li>
+<li>betulkan(checkout): kekalkan pembekal 429 jawapan hujung ke hujung (#5862)</li>
+<li>docs(china): liputan data lengkap dokumen (#5860)</li>
+<li>fix(intel): baca topik GDELT yang terwujud daripada Redis dalam penganalisis sembang (#5850) (#5856)</li>
+<li>fix(llm-health): model kuarantin yang ditolak oleh pembekal dan bukannya mencubanya semula pada setiap panggilan (#4949) (#5458)</li>
+<li>betulkan(keselamatan): benjolan tajam &gt;=0.35.0 dalam laman blog (GHSA-f88m-g3jw-g9cj, HIGH) (#5477)</li>
+<li>betulkan(konflik): jadikan eksport pukal GDELT utama dan turunkan sapuan negara DOC kepada sandaran (#5849) (#5855)</li>
+<li>fix(pro): gagal ditutup pada pengawal muat semula kelayakan (#5853)</li>
+<li>dokumen(ejen): jelaskan kuasa permintaan tarik (#5854)</li>
+<li>fix(china): tutup percubaan semula proksi SZSE dan jurang diagnostik tepi (#5839)</li>
+<li>betulkan(auth): bertolak ansur dengan jam kerani JWT kecil yang condong (#5832)</li>
+<li>betulkan(harga-pengguna): gerbang penggerak yang tidak masuk akal sebagai artifak menghuraikan (#5445) (#5461)</li>
+<li>fix(pro): mengelakkan gelung tambah nilai kelayakan selepas pembayaran (#5846)</li>
+<li>prestasi (harga): 3 bulan percuma pada setiap pelan tahunan + SKU Tahunan Perniagaan API (#5845)</li>
+<li>betulkan(proksi): padankan Decodo curl-endpoint tulis semula huruf kecil-tidak sensitif (#5847)</li>
+<li>ci(gate): berikan setiap kerja perubahan nama semak-lari yang berbeza (#5822) (#5842)</li>
+<li>fix(ci): pulihkan larian ujian utama yang menentukan (#5840)</li>
+<li>prestasi(pasaran): menggabungkan asas ke dalam penilaian saham analisis (#5598)</li>
+<li>betulkan (semakan): normalkan hos Decodo sebelum pengesanan port melekit (#5837)</li>
+<li>fix(pro): hentikan naik taraf sepanduk berkelip untuk pengguna Pro (#5836)</li>
+<li>betulkan(korelasi): sekat amaran larian perlahan terpencil (#5835)</li>
+<li>betulkan(china): pelbagaikan pintu keluar proksi SZSE (#5833)</li>
+<li>fix(tech-events): cache muatan terluas pada cold-start fallback (#5427) (#5603)</li>
+<li>fix(gdelt): kurangkan fanout pengingesan kadar terhad (#5830)</li>
+<li>ci(gate): memerlukan setiap kerja aliran kerja berpagar, bukan hanya test.yml's (#5402) (#5825)</li>
+<li>ujian(mcp): menolak permintaan sejarah intel tambahan (#5831)</li>
+<li>fix(hooks): baiki core absolute shared.hooksPath dan bukannya amaran (#5810) (#5824)</li>
+<li>docs(api): terbitkan versi dan dasar penamatan (#5827)</li>
+<li>ujian(mcp): pin sejarah intel POST privasi badan (#5821)</li>
+<li>fix(ci): kekalkan status gate pesanan API (#5828)</li>
+<li>fix(ci): carian status gerbang penomboran (#5826)</li>
+<li>i18n(hi): terjemahkan 90 rentetan yang ditambah baru-baru ini merentas ciri papan pemuka (#5778)</li>
+<li>fix(ci): mengesahkan konteks token projek Keretapi (#5816)</li>
+<li>betulkan(kesihatan): persaraan kadar penghantaran pengecualian pemulihan (#5784)</li>
+<li>betulkan: gabungkan keluaran Calon GED ke pangkalan UCDP tahunan dan bukannya meneliti tahunan sahaja (#5796)</li>
+<li>fix(ops): gagal ditutup pada drift penerimaan pengingesan (#5802)</li>
+<li>fix(sentry): atribut peristiwa kepada binaan yang digunakan (#5815)</li>
+<li>fix(premium): berhenti memaparkan carian yang gagal dan pemanggil yang dilog keluar sebagai &quot;pelan percuma&quot; (#5619) (#5779)</li>
+<li>betulkan(cangkuk): hentikan cache pokok hijau yang membuktikan pokok yang tidak pernah dijalankan oleh pintu (#5800) (#5809)</li>
+<li>betulkan(papan pemuka): main balik gerbang pada kelayakan, bukan medan Kerani yang mati (#5812)</li>
+<li>fix(mcp): simpan peristiwa konflik dalam belanjawan output (#5807)</li>
+<li>betulkan(konflik): kembali kepada syot kilat HAPI rasmi (#5806)</li>
+<li>test(docs): get nilai /api/bootstrap Cache-Control yang diterbitkan oleh dokumen (#5794) (#5808)</li>
+<li>betulkan (portwatch): jadikan pemulihan aktiviti port bertumpu (#5804)</li>
+<li>fix(china): memerlukan pemulihan SZSE yang berterusan (#5803)</li>
+<li>fix(gdelt): pemulihan pengingesan terikat (#5805)</li>
+<li>prestasi(pasaran): memaparkan sub-skor sentimen berita LLM pada analisis saham (#5656)</li>
+<li>prestasi(pasaran): tambah analisis risiko setiap saham pada analisis saham (#5649)</li>
+<li>betulkan(pemberitahuan): panduan ditolak menolak pengguna ke tetapan penyemak imbas (#5764)</li>
+<li>fix(hooks): laluan ujian/dom/ ke vitest dan bukannya nod:test runner (#5795) (#5801)</li>
+<li>betulkan(china): tambahkan sandaran tepi SZSE terhad (#5786)</li>
+<li>ujian(keluar): tutup jurang liputan #5380 — ujian hilang pucuk palsu, rollback webhook, sempadan (#5606)</li>
+<li>betulkan(bootstrap): hentikan tepi menjawab kunci yang tidak sah daripada cache cuaca panas (#5386) (#5791)</li>
+<li>betulkan(keselamatan): mengeraskan kenalan dan pengesahan rahsia setempat (#5787)</li>
+<li>fix(intel): berikan sejarah pengingesan isyarat kesihatan yang tahan lama (#5736) (#5792)</li>
+<li>betulkan(sesi): pulih apabila kuki tidak dapat bertahan (#5798)</li>
+<li>fix(ops): persarakan pengecualian perlindungan China yang dipulihkan (#5785)</li>
+<li>sec(intel): tentukan postur teks untrusted dan tambahkan laluan penarikan balik (#5743) (#5781)</li>
+<li>betulkan (benih): menolak acara ACLED tanpa id stabil (#5783)</li>
+<li>fix(china): kelaskan blok sasaran proksi MOD Jepun (#5776)</li>
+<li>betulkan(api-keys): bertolak ansur dengan perlumbaan auth sementara (#5780)</li>
+<li>betulkan(skrip): mengenali regex yang didahului kata kunci dalam stripJsComments (#5763)</li>
+<li>betulkan: menyahkod entiti HTML tepat sekali, repo-lebar (#5436) (#5754)</li>
+<li>fix(auth): terikat cache token Clerk dengan tamat tempoh token sendiri (#5753)</li>
+<li>fix(checkout): mengendalikan create-checkout 200 yang badannya tidak akan menghuraikan (#5761)</li>
+<li>sec(benih): hentikan import seeder daripada memuatkan kelayakan pengeluaran (#5767) (#5775)</li>
+<li>fix(ops): menguatkuasakan penerimaan operasi pengingesan (#5756)</li>
+<li>feat(mcp): dedahkan komposit analisis client sebagai alatan MCP (#5696) (#5739)</li>
+<li>betulkan(ujian): hentikan lekapan makro China reput pada tarikh kalendar (#5762) (#5765)</li>
+<li>feat(intel): risikan korporat — pemfailan SEC EDGAR, acara material 8-K, kejutan pendapatan, pengayaan syarikat sebenar (#5695) (#5738)</li>
+<li>fix(boot): mengendalikan penolakan pramuat lembaran gaya varian (#5758)</li>
+<li>feat(intel): ingatan kecerdasan sejarah — carian semantik, garis masa dan padanan duluan (#5737)</li>
+<li>fix(prefs): sirikan penulisan keutamaan awan (#5755)</li>
+<li>feat(mcp): utiliti perisikan NLP atas permintaan — mengelas, mengekstrak entiti, kelompok berita, lonjakan kata kunci (#5734)</li>
+<li>prestasi(ramalan): keluarga pertaruhan geopolitik — kepingan pasaran ufuk panjang (#5735)</li>
+<li>fix(pro): berhenti Naik taraf sepanduk berkelip untuk pengguna yang berhak (#5728) (#5751)</li>
+<li>betulkan(penyelidikan): menolak liputan harian yang tidak lengkap (#5746)</li>
+<li>betulkan(dokumen): selaraskan perihalan meta API dengan masa jalan (#5750)</li>
+<li>betulkan(analitik): sahkan pengumpul menulis dan cuba semula identiti (#5748)</li>
+<li>fix(seo): serahkan URL MCP puncak melalui IndexNow (#5749)</li>
+<li>fix(seo): kembangkan perihalan meta boleh dirangkak (#5747)</li>
+<li>betulkan: gitignore docker-compose.override.yml dan rahsia/ (#5725)</li>
+<li>fix(auth): elakkan kegagalan kunci pengguna sementara cache negatif (#5599)</li>
+<li>betulkan(benih): pulihkan pemulihan garis masa GDELT (#5719)</li>
+<li>prestasi(penyelidikan): Laporan transit Selat Hormuz — perintis penyelidikan yang disokong sumber (#5668) (#5721)</li>
+<li>betulkan(china): cuba semula kegagalan proksi SZSE sementara (#5722)</li>
+<li>betulkan(kesihatan): terikat penanda sumber terdegradasi (#5717)</li>
+<li>betulkan(ujian): asingkan lekapan Git cetek (#5732)</li>
+<li>betulkan(china): klasifikasikan kegagalan proksi MOD Jepun (#5718)</li>
+<li>betulkan(konflik): pulihkan HAPI daripada blok bot keluar (#5720)</li>
+<li>dokumen(undang-undang): jelaskan atribusi World Monitor pilihan (#5716)</li>
+<li>fix(seo): menjana kesegaran peta laman web yang benar (#5711)</li>
+<li>prestasi(pertumbuhan): wujudkan kad skor SEO dan petikan AI (#5709)</li>
+<li>betulkan(had-kadar): asingkan pemanggil berbayar daripada baldi IP kongsi (#5708)</li>
+<li>ujian(china): kunci semantik kesihatan pendedahan senyap (#5710)</li>
+<li>dokumen(undang-undang): jelaskan peringkat lesen langganan (#5702)</li>
+<li>tugas(mcp): lipat gerbang Pro-MCP MCP-edge dan get laluan ke dalam pelayan/_shared/pro-mcp-gate.ts (#5659)</li>
+<li>prestasi(harga): kurangkan Perniagaan Pro kepada $49.99/bln dan $499/thn (#5688)</li>
+<li>betulkan(sesi): beritahu kuki yang digugurkan selain kuki yang ditolak (#5687)</li>
+<li>perf(globe): kiraan penanda HTML terikat dan instrumen medan (#5368) (#5371)</li>
+<li>fix(e2e): cuba semula sekali dalam CI supaya gangguan protokol Playwright menghentikan pintu merah (#5686)</li>
+<li>fix(bootstrap): hentikan kekunci bukan atas permintaan menggunakan laluan awam tanpa kelayakan (#5683)</li>
+<li>betulkan(sesi): skop pemadaman sesi wm ke laluan yang gagal (#5674) (#5677)</li>
+<li>betulkan(sesi): tandai laluan sesi mati dan hentikan 401s premium membunuhnya (#5674) (#5680)</li>
+<li>betulkan(kelayakan): hormati peranan Clerk Pro dalam gerbang JSON (#5650)</li>
+<li>betulkan(kelayakan): selesaikan sapuan pengesahan pengebilan (#5661)</li>
+<li>feat(welcome): tambahkan navigasi blog dan Soalan Lazim Palantir (#5681)</li>
+<li>test(gates): liputan tingkah laku DOM untuk ExportGateControl, kitaran PDF click, resolveGateAction dan notis terkunci PanelTabBar (#5660)</li>
+<li>chore(i18n): muat semula semua 24 tempat /pro untuk penstrukturan semula harga + hentikan salin bahasa Inggeris terjemahan mereput secara senyap (#5655)</li>
+<li>feat(onboarding): carian arahan permukaan dalam persediaan Pro</li>
+<li>ujian(seo): selaraskan penegasan harga dengan permukaan yang boleh dilihat</li>
+<li>fix(csp): segerakkan semula cincangan skrip-src dengan JSON-LD sebaris yang dijana semula</li>
+<li>fix(ci): lepaskan tuntutan statistik crawler-copy yang basi</li>
+<li>Alamat maklum balas ulasan PR (#5676)</li>
+<li>fix(seo): gantikan kandungan prapaparan perangkak sahaja</li>
+<li>fix(comtrade): menguatkuasakan kontrak CI dan kuota</li>
+<li>betulkan(china): pulihkan MOD Jepun melalui proksi sandaran (#5657)</li>
+<li>fix(i18n): hentikan tempat pertanyaan pengiklanan secara bergantian</li>
+<li>fix(china): pendedahan SZSE proksi selepas kegagalan langsung (#5651)</li>
+<li>tugas (cina): berikan gigi audit kesetaraan keputusan (#5643) (#5648)</li>
+<li>fix(seo): jana fakta produk awam berkanun (#5672)</li>
+<li>kerja (cina): dedupe asal usul OpenAPI skema (#5647)</li>
+<li>docs(comtrade): rekod cron Keretapi yang disahkan dan bukannya menganggapnya</li>
+<li>fix(a11y): tambah penunjuk yang boleh dilihat fokus untuk kawalan tetapan (#5059) (#5522)</li>
+<li>fix(comtrade): susun strategi tempoh, kuota terikat dan liputan</li>
+<li>betulkan(cangkuk): gunakan rujukan asas PR untuk pengawalan komit-depan pra-tolak (#5670)</li>
+<li>betulkan(blog): jejaki penukaran hos berkanun (#5662)</li>
+<li>fix(blog): penukaran produk atribut clicks</li>
+<li>fix(comtrade): kembali kepada tempoh sebelumnya bagi setiap wartawan, had kuota permintaan</li>
+<li>betulkan(semakan): betulkan sasaran JSDoc dan berikan gigi ujian belanjawan Comtrade</li>
+<li>fix(docs): hitung semula statistik pada gabungan utama kedua (178 komponen, 209 perkhidmatan)</li>
+<li>prestasi(harga): benih ID produk Dodo sebenar untuk Perniagaan Pro</li>
+<li>feat(china): karang isyarat pariti keputusan (#5639)</li>
+<li>betulkan(data): pulihkan liputan kemanusiaan, China dan PortWatch (#5640)</li>
+<li>fix(comtrade): memulihkan kesinambungan pengingesan HS4 dua hala</li>
+<li>betulkan(pengaktifan): keraskan pemilikan hasil hari-0 (#5638)</li>
+<li>betulkan(kelayakan): hentikan pembelian Pro baharu mendapat 15 minit Pro rosak (#5600) (#5623)</li>
+<li>prestasi(pengaktifan): rekod hari-0 hasil pengaktifan bahagian pelayan (#5621) (#5626)</li>
+<li>prestasi(pasaran): sertai pendapatan akan datang ke dalam analisis saham (#5636)</li>
+<li>feat(china): tambahkan aktiviti kalis kelegapan nowcast (#5631)</li>
+<li>dokumen(penyelesaian): tangkap gangguan pendaftaran npm yang secara senyap memerah pintu keselamatan (#5637)</li>
+<li>dokumen(konsep): Kemasukan Keluarga Rancangan yang betul — gerbang peringkat ialah ambang</li>
+<li>dokumen(penyelesaian): menggabungkan pelajaran kelas kelayakan vs kuota keluarga pelan</li>
+<li>fix(docs): hitung semula statistik pada pokok yang digabungkan (176 komponen, 207 perkhidmatan)</li>
+<li>betulkan(semakan): tutup kebocoran kuota OAuth peringkat API + percubaan semula siasatan + kebocoran popover</li>
+<li>refactor(gate): menyatukan penduaan silang unit daripada hantaran mudah</li>
+<li>betulkan(eksport): luaskan kepingan print-host contentWindow dengan ahli sandaran dokumen</li>
+<li>ujian(dokumen): kemas kini pin panduan kunci lesen untuk perkataan Pro Business</li>
+<li>dokumen(harga): selaraskan setiap permukaan dengan tangga peringkat baharu dan gerbang eksport</li>
+<li>feat(pro): penyusunan semula halaman harga — Pengepala paksi Peribadi/Komersial, jalur Perusahaan, grid lima lajur; membina semula awam/pro</li>
+<li>prestasi (harga): Pro Business menjadi umum — salinan katalog, kedua-dua cermin, kunci cache v3 (7 tapak), pengawal pariti cip lesen, dokumen harga</li>
+<li>prestasi(papan pemuka): penutup tab setiap pelan dengan kawalan tambahan terkunci yang boleh dilihat — Percuma 3 / Pro 10 / Pro Business 25, penciptaan sahaja, sedar pengebilan</li>
+<li>prestasi(eksport): eksport berpagar kelayakan dengan keadaan terkunci yang boleh dilihat, CTA sedar pengebilan dan laporan data PDF</li>
+<li>feat(activation): jadikan kohort penafian boleh dibaca, bukan hanya direkodkan (#5617) (#5630)</li>
+<li>feat(bil): Kitaran hayat Pro Business — keluarga pembayaran pro berkongsi dengan carve-out naik taraf, salinan 409 berpandu, e-mel alu-aluan, pengaktifan hari ke-0</li>
+<li>fix(mcp): Tetapan kuota widget melaporkan had penyelesaian pelan — 250 untuk Pro Business, tanpa had untuk Enterprise, client normalizer tidak lagi memaksa null/0 hingga 50</li>
+<li>feat(activation): rekod langkah yang disekat pelayar dalam baldi tahan lamanya sendiri (#5617) (#5629)</li>
+<li>betulkan(ringkasan): hentikan pengelogan 'Semua pembekal gagal' untuk rantaian declined-by-design (#5377) (#5605)</li>
+<li>perbaiki(tentera): keraskan penerbitan aktiviti rentas Selat (#5627)</li>
+<li>fix(ci): hentikan gangguan pendaftaran npm daripada mengubah semula pintu keselamatan secara senyap (#5628)</li>
+<li>feat(mcp): kuota harian didorong pelan untuk pemanggil pro-keluarga — 250/hari Pro Business, null=unlimited, user_key kekal 50</li>
+<li>feat(bil): Asas katalog Pro Business — medan kelayakan dataExport, entri PLAN_PRECEDENCE dwi, sandaran katalog resolvePlanKey</li>
+<li>prestasi(china): karang menara kawalan koridor logistik wilayah (#5593)</li>
+<li>docs(activation): tangkap pembelajaran buntu kebenaran yang ditolak (#5609) (#5624)</li>
+<li>betulkan(tetapan): pengapit tab MCP tidak tersedia (#5625)</li>
+<li>fix(premium): berhenti memaparkan 403 sebagai &quot;Pro diperlukan — naik taraf&quot; apabila client menyebut Pro (#5608) (#5618)</li>
+<li>fix(activation): halakan kebenaran tolak yang ditolak ke keadaan disekat (#5609) (#5615)</li>
+<li>fix(pro): titik pengaktifan langkah 3 di MCP Clients, bukan API upsell (#5607) (#5613)</li>
+<li>betulkan(tentera): hentikan pembenih rentas Selat yang terhempas pada setiap penerbitan (#5616)</li>
+<li>feat(china): tambah isyarat pendedahan pertukaran rasmi (#5594)</li>
+<li>betulkan(china): keraskan pengambilan dasar (#5610)</li>
+<li>feat(china): tambah nadi makro-kewangan rasmi (#5597)</li>
+<li>feat(china): menelan acara penguatkuasaan dasar rasmi (#5595)</li>
+<li>prestasi(tentera): tambah garis dasar aktiviti rentas selat (#5596)</li>
+<li>dokumen: tambah README Jepun (#5410)</li>
+<li>prestasi(pasaran): carta harga terminal boleh dikembangkan + fix(dev): Laluan proksi OpenSky (#5459)</li>
+<li>fix(sidecar): lepaskan upstream fetch semaphore pada jawapan yang terhenti/dipotong (#5489)</li>
+<li>feat(provenance): tambah kontrak isyarat keputusan (#5592)</li>
+<li>betulkan(pengaktifan): penjejakan hasil tanah pada utama (#5590)</li>
+<li>betulkan(kebolehlihatan): mengesan blok tangkapan senyap dalam audit liputan Sentry (#5586)</li>
+<li>betulkan: daftar hilang sumber intel Breaking Defense (#5405)</li>
+<li>prestasi(tempat duduk perniagaan): tambah jemputan tempat duduk Pro berpagar domain untuk Perniagaan API (#5563)</li>
+<li>prestasi(pengaktifan): pengguna Pro kitaran pertama yang tidak diaktifkan (#5564)</li>
+<li>fix(seo): sesi langsung boleh dirangkak sebelum penerbangan (#5589)</li>
+<li>prestasi(pasaran): tambahkan asas berstruktur + panel pada analisis saham (#5467)</li>
+<li>perf(market): sediakan pita harga langsung daripada peringkat cache 'live' (#5465)</li>
+<li>fix(rss-proxy): kekalkan ralat/tindak balas asal apabila relay fallback melempar (#5464)</li>
+<li>fix(asal): memerlukan klasifikasi suapan eksplisit (#5571)</li>
+<li>ujian: jaga harga Pro JSON-LD daripada hanyut katalog (#5451)</li>
+<li>betulkan(keselamatan): nasihat pengembangan pendakap tidak boleh dicapai garis dasar (#5572)</li>
+<li>betulkan(konflik): betulkan saluran paip kemanusiaan — HAPI pendikit setiap pengecam, bukan IP (#5554) (#5568)</li>
+<li>prestasi(pemantauan): siasat pengumpul analitik Umami setiap 15 minit (#5565) (#5567)</li>
+<li>dokumen: liputan negara CII yang betul (#5511)</li>
+<li>refactor(ramalan): ekstrak pemuat penyelesaian pasaran (#5566)</li>
+<li>dokumen(seni bina): selaraskan dokumen amaran dengan pengeluar berwayar (#5513)</li>
+<li>betulkan(header): pastikan Log Masuk kelihatan pada desktop lebar sederhana (#5557)</li>
+<li>prestasi(ramalan): Fasa 2 — ensembel LLM + hirisan penentukuran pasaran ramalan/FRED (#5525) (#5526)</li>
+<li>betulkan(berita): lalai asal sumber tertutup gagal (#5390) (#5556)</li>
+<li>betulkan(deps): bump postcss ke 8.5.18+ untuk mengosongkan GHSA-r28c-9q8g-f849 (#5562)</li>
+<li>perf(pintu): betulkan penghantaran cangkuk basi + semakan esbuild kelompok + tsc incremental (tamat masa tolak) (#5558)</li>
+<li>feat(seo): merapatkan jurang audit korpus boleh rangkak — meta sosial, alias nama, pautan trust, pemaparan risiko separa (#5555)</li>
+<li>prestasi(harga): Nama semula pemula API + pemisahan lesen komersial + 5 tempat duduk Pro di Perniagaan ($299.99) (#5552)</li>
+<li>feat(seo): tambahkan alat risikan langsung yang boleh dirangkak (#5546)</li>
+<li>fix(_crypto): gagal ditutup pada input auth salah bentuk (#5550)</li>
+<li>betulkan(boleh diperbaharui): gantikan sandaran berkod keras dengan data yang terakhir diketahui baik (#5551)</li>
+<li>prestasi(pengaktifan): interstisial onboarding pengaktifan pro hari-0 (#5534)</li>
+<li>fix(seo): menghalang perangkak teks mentah daripada mengekstrak &quot;WWorld Monitor&quot; Alihkan tanda jenama &quot;W&quot; hiasan daripada teks sebaris kepada CSS ::after pseudo-element. Pengekstrakan kandungan teks mentah kini menghasilkan &quot;Monitor Dunia&quot; dan bukannya &quot;Monitor Dunia&quot;. Penampilan visual, nama yang boleh diakses dan jejak cat pertama tidak berubah — ::after mewarisi saiz dan warna fon yang sama daripada .skeleton-brand-mark. Menambahkan ujian regresi berfokus dalam deploy-config.test.mjs yang menegaskan: - Teks mentah tidak mengandungi &quot;WWorld&quot; - Jangka tanda jenama tidak mempunyai kandungan teks - &quot;W&quot; diberikan melalui kandungan CSS Pembaikan #5541 (#5549)</li>
+<li>betulkan(docker): kekalkan pengesahan pemanggil untuk permintaan MCP setempat (#5537)</li>
+<li>betulkan(docker): kekalkan pengesahan pemanggil untuk permintaan MCP setempat (#5492)</li>
+<li>feat(i18n): Hoàn thiện bản dịch tiếng Việt (vi.json) (#5539)</li>
+<li>betulkan(laluan): ubah hala harga ke bahagian kanonik (#5548)</li>
+<li>betulkan(pembayaran): webhook cacat disahkan surat mati dan bukannya 401 (#5547)</li>
+<li>membetulkan (memberi): mendedahkan asal penanda aras yang diterbitkan (#5540)</li>
+<li>betulkan(pembayaran): berterusan insiden webhook Dodo yang gagal (#5533)</li>
+<li>Gabungkan komit dari garpu</li>
+<li>ujian(bootstrap): tutup sempadan pensampelan DebugBear (#5545)</li>
+<li>fix(seo): alih keluar arahan robot schemamap yang tidak disokong (#5544)</li>
+<li>tugasan(bootstrap): hentikan percubaan asal R2 (persampelan DebugBear + KTD7 no-go) (#5536)</li>
+<li>betulkan(pembayaran): pulihkan laluan pengaktifan semula pelanggan yang luput (#5532)</li>
+<li>betulkan(keselamatan): cari jalan saya ke 9.7.0 — GHSA-c96f-x56v-gq3h (HTTP/2 DDoS) (#5527)</li>
+<li>prestasi(api): menguatkuasakan had harian yang dijual + bermaklumat pada had 429 (#4635) (#4684)</li>
+<li>betulkan(ramalan): lanjutkan ihsan penyelesaian EIA (#5524)</li>
+<li>betulkan(tender global): sebarkan belanjawan permintaan SAM.gov, berhenti mencuba semula 429s (#5444) (#5457)</li>
+<li>fix(auth): tutup sapuan lawan #5379 — keletihan sumber, rasuah negeri, jurang kelayakan MCP dan suite langsung lengai (#5385)</li>
+<li>betulkan(auth): pastikan penafian ringkas Pro daripada pemulihan sesi (#5516)</li>
+<li>betulkan(python-sdk): elakkan literal imbasan rahsia (#5486)</li>
+<li>fix(mcp): pengambilan adik beradik laluan melalui API kanonik (#5517)</li>
+<li>betulkan(saluran-pemberitahuan): bound convexRelay() dengan tamat masa 15s (#5485)</li>
+<li>dokumen(penyelesaian): kompaun #4771 pembelajaran — pepijat liputan-semantik + konvensyen shell i18n (#5495)</li>
+<li>ux(pembayaran): pembaharuan yang sedar pengebilan/keadaan luput dan bukannya CTA Naik Taraf generik (#4771) (#5494)</li>
+<li>feat(laman utama): pautan artikel kedudukan Palantir (#5491)</li>
+<li>fix(auth): hormati akses API semasa semasa semakan pembaharuan (#5490)</li>
+<li>fix(seed-gdelt-intel): merendahkan kegagalan simpan kira dan bukannya ranap; TTL garis masa skala brownout; ikut serta kandungan umur (#5478) (#5481)</li>
+<li>ci(deploy-gate): cuba semula tinjauan yang dijalankan semak sebelum menyiarkan terminal 'belum selesai' (#5479) (#5482)</li>
+<li>betulkan(pembayaran): bezakan kegagalan pencarian kelayakan sementara daripada penolakan yang disahkan (#5483)</li>
+<li>feat(blog): mengukuhkan SEO dan kebolehtemuan AI (#5475)</li>
+<li>betulkan(pembayaran): semak semula Dodo sebelum penafian langganan basi (#5447)</li>
+<li>dokumen(blog): jelaskan kedudukan WorldMonitor dan Palantir (#5480)</li>
+<li>prestasi(kesediaan ejen): iklankan SDK dalam paparan ejen + halaman utama rel=penunjuk ganti (orank pusingan 2) (#5476)</li>
+<li>prestasi(kesediaan ejen): kotak pasir, ralat dokumen-MCP JSON-RPC, peta skema, llms.txt modular (pusingan orank) (#5469)</li>
+<li>betulkan(kandungan): gantikan kad tajuk blog dengan imejan produk (#5452)</li>
+<li>feat(blog): pinned-post support; sematkan siaran Palantir ke bahagian atas indeks (#5446)</li>
+<li>dokumen(penyelesaian): buku panduan pengusiran cache tiga lapisan untuk katalog produk langsung (#5422)</li>
+<li>prestasi(kandungan): pusingan resit — tulis semula siaran Palantir, cetak kad skor sebenar, sinaran langsung + rekod tender (#5443)</li>
+<li>Kemas kini catatan blog kepada 6 papan pemuka, betulkan kiraan varian dan tambah Tenaga … (#5408)</li>
+<li>betulkan(seed-utils): cuba semula blips Redis sementara pada laluan baca + ops meta laluan langkau (#5437) (#5438)</li>
+<li>fix(feed-digest): nyahkod &amp; terakhir supaya entiti RSS tidak dinyahkod dua kali (#5432)</li>
+<li>fix(deps): clear sharp + fast-xml-parser high advisory redding audit-lockfile pada semua PR (#5423) (#5424)</li>
+<li>betulkan(rss-proxy): alih keluar rsshub.app mati daripada senarai dibenarkan (#5414)</li>
+<li>betulkan(harga): panggil 'Lesen / kunci API disertakan' pada peringkat Permulaan API (#5419)</li>
+<li>prestasi(kandungan): 13 catatan blog — ciri tidak berdokumen (tender, sekatan, penerbangan, sinaran, papan pemuka tenaga…) + kedudukan 'bukan Palantir' (#5403)</li>
+<li>fix(deps): kosongkan nasihat tinggi baru yang menambah fail kunci audit pada semua PR (#5417) (#5418)</li>
+<li>betulkan(penyelidikan benih): asingkan kategori arXiv + cuba semula + TTL supaya satu ketulan tidak boleh mengosongkan prod (#5409) (#5413)</li>
+<li>test(pro): pengawal bajet laluan kritikal untuk binaan /pro komited (#5396) (#5397)</li>
+<li>test(rss-proxy): fail ujian wayar ke dalam CI, kunci pengawal SSRF/auth/rate-limit, betulkan relay www-tolerance (#5378) (#5399)</li>
+<li>chore(lint): menenangkan peraturan promosi biome 2.4.9 merentas skrip/ (nyahsekat semua PR) (#5400)</li>
+<li>betulkan(analitik): telan penolakan suar Umami bocor ke Sentry (#5393)</li>
+<li>fix(deps): kosongkan nasihat DoS keterukan tinggi yang gagal pintu audit keselamatan (#5395)</li>
+<li>fix(mcp): jadikan GET /mcp crawler-readable dan betulkan kunci cache discovery (#5382)</li>
+<li>dokumen(penyelesaian): tangkap dua pembelajaran boleh guna semula daripada pemotongan KV (#5338) (#5383)</li>
+<li>fix(auth): susulan kepada #5369 — betulkan ujian Infinity-exp dan tetapkan semula tamat masa yang bocor (#5370)</li>
+<li>betulkan(daftar keluar): cuba semula kegagalan buat-keluar sementara sekali dengan Kunci Idempotency (WORLDMONITOR-Q4) (#5374)</li>
+<li>fix(auth): sapuan lawan — keletihan sumber, pengesahan sempadan, kontrak dua ujian (#5369)</li>
+<li>betulkan(sentry): sekat sifar bingkai 'Token tidak dijangka' SyntaxErrors daripada skrip yang disuntik (#5367)</li>
+<li>betulkan(pemberitahuan): menguatkuasakan Skop Negara secara seragam merentas semua kategori amaran (#5359) (#5366)</li>
+<li>dokumen(penyelesaian): tambahan seeder Redis menulis ranap pada tamat masa Upstash (#5365)</li>
+<li>betulkan(seed-utils): cuba semula kegagalan Redis sementara dalam writeExtraKey / extendExistingTtl (#5364)</li>
+<li>docs(bootstrap): memuktamadkan bukti U-K3 dengan pengesahan 24j bersih (#5338) (#5363)</li>
+<li>dokumen(penyelesaian): Penapisan hingar sentri dengan gating tindanan dan padanan tandatangan (#5361)</li>
+<li>betulkan(sentry): sekat kegagalan beban UI Kerani dan bunyi pembungkus pengambilan sambungan (#5360)</li>
+<li>feat(bootstrap): berkhidmat di peringkat awam daripada KV melalui Worker (U-K4, #5338) (#5357)</li>
+<li>dokumen(penyelesaian): pembelajaran desktop-CLS mangsa-vs-mover + perbendaharaan kata pemasangan panel (#5332) (#5356)</li>
+<li>i18n(it): terjemahan bahasa Itali lengkap — terjemah baki untransl… (#5349)</li>
+<li>ujian(dom): sanitizer penutup dan kontrak pembinaan (#5348)</li>
+<li>fix(seo): skop proksi dokumen Mintlify ke www + ubah hala tanpa awalan /api-reference/* (#5345) (#5347)</li>
+<li>feat(bootstrap): hidupkan ukuran bayang-bayang KV (pintu U-K3, #5338) (#5342)</li>
+<li>perf(cls): simpan slot grid untuk panel peringkat segera — cangkang pelekap 8 teratas (#5332) (#5344)</li>
+<li>feat(bootstrap): Laluan penyajian KV pekerja — tulis penerbit + ukuran bayang-bayang (U-K1, U-K2, #5338) (#5341)</li>
+<li>betulkan(ringkas): menangkap penerang sejarah yang diketuai oleh tempoh (#5340)</li>
+<li>perf(bootstrap): rekod penyandang kependaman Redis (#5339)</li>
+<li>feat(cls): atribusi penggerak masa peralihan — namakan apa yang berkembang, bukan apa yang bergerak (#5332) (#5336)</li>
+<li>fix(comtrade): pulihkan pengelas pratonton HS (#5337)</li>
+<li>betulkan(ringkas): tidak termasuk penjelas sejarah (#5335)</li>
+<li>perf(cls): pin panel sentiasa penuh kepada ketinggian baris yang menentukan (#5332) (#5333)</li>
+<li>betulkan(ramalan): bersara ramalan lata infrastruktur warisan (#5334)</li>
+<li>betulkan(bootstrap): kekalkan pengepala R2 RUM CORS di tepi (#5331)</li>
+<li>dokumen(penyelesaian): kompaun pembelajaran ujian tuil #5300 + CONCEPTS.md benih (#5329)</li>
+<li>betulkan(bootstrap): kekalkan RUM asal R2 pada Vercel (#5328)</li>
+<li>betulkan(ramalan): present() memerhati 0 (bukan NaN) semasa ketiadaan — regresi kadar VOID (#5327)</li>
+<li>betulkan(bootstrap): jadualkan kerja bayangan R2 pada Vercel (#5326)</li>
+<li>perf(bootstrap): sediakan pelancaran asal R2 yang diukur (#5325)</li>
+<li>fix(china): indeks negara benih daripada relay ais (#5324)</li>
+<li>betulkan(berita): audit liputan sumber China mengikut tempat (#5323)</li>
+<li>betulkan(kesihatan): mengesan unjuran padat yang hilang (#5322)</li>
+<li>perf(seeders): hentikan pembenihan bunyi penukaran float64 ke dalam sparklines pasaran (#5300) (#5319)</li>
+<li>test(seeders): audit TTL extraKey — dan betulkan unjuran kebakaran hutan yang ditemuinya (#5320)</li>
+<li>betulkan(china): simpan cache audit indeks negara yang disokong Keretapi (#5318)</li>
+<li>test(seeers): pasangkan invarian TTL-outlives-staleness di seluruh armada (#5317)</li>
+<li>betulkan(ramalan): kunci papan pemuka menghantar jejak pembenih 11.5MB, bukan unjuran (#5311) (#5315)</li>
+<li>betulkan(china): mengeraskan kontrak audit liputan (#5314)</li>
+<li>feat(mcp): tambah alat peluang perolehan (#5312)</li>
+<li>perf(ramalan): sediakan papan pemuka SENARAI ramalan, bukan dosiers (#5300) (#5311)</li>
+<li>fix(china): kontrak audit liputan lengkap (#5313)</li>
+<li>perf(bootstrap): sediakan UCDP sebagai unjuran papan pemuka, bukan 2,000 acara mentah (#5300) (#5305)</li>
+<li>perf(bootstrap): hentikan penghantaran kekunci 17 peringkat tiada bacaan client (#5300) (#5308)</li>
+<li>fix(seeders): menyerap blip sumber tender sementara dan bukannya membangkitkan amaran kesihatan (#5310)</li>
+<li>perf(bootstrap): menyediakan peningkatan haba sebagai paparan bersaiz papan pemuka, bukan jam tangan penuh (#5300) (#5303)</li>
+<li>perf(bootstrap): jadikan cyberThreats sebagai kunci atas permintaan dan bukannya pengangkutan peringkat perlahan (#5300) (#5302)</li>
+<li>fix(seeders): berikan kunci konflik ACLED TTL yang lebih lama daripada gerbang staleness (#5309)</li>
+<li>perf(health): berkhidmat ?compact=1 daripada petikan keputusan padat (#5300) (#5307)</li>
+<li>betulkan(ramalan): berikan DeepSeek-Flash penghalaan tamat masa yang selalu diandaikan (#5304)</li>
+<li>feat(china): tambah ringkasan negara khusus (#5297)</li>
+<li>betulkan (semula jadi): kesihatan HKO yang betul dan angin topan yang berundur (#5298)</li>
+<li>dokumen(penyelesaian): tangkap tiga pembelajaran yang disahkan daripada sesi seeder/kesihatan 2026-07-14 (#5306)</li>
+<li>prestasi(perolehan): penapisan perkaitan teknologi dan penyekat AusTender yang didokumenkan (#5286) (#5299)</li>
+<li>fix(health): hentikan penggredan sumber pilihan yang tidak dikonfigurasikan sebagai SEED_ERROR (#5295)</li>
+<li>prestasi(semulajadi): tambahkan atribusi siklon Pasifik (#5296)</li>
+<li>feat(china): tambah makro semasa dan keluarkan liputan kalendar (#5294)</li>
+<li>betulkan(sentry): tutup dua sebelumHantar celah timbul semula bunyi pihak ketiga yang diketahui (#5293)</li>
+<li>betulkan(kereta api): elakkan penempatan pembenih yang dilangkau (#5292)</li>
+<li>fix(seeders): pulihkan paten pertahanan melalui USPTO ODP (#5284)</li>
+<li>betulkan(suapan): pintasan gelung ubah hala Alam (#5291)</li>
+<li>betulkan(seeders): hentikan seed-conflict-intel crash-looping apabila ia tidak mempunyai sumber yang boleh digunakan (#5256) (#5290)</li>
+<li>feat(china): tambah perlindungan asas kesihatan (#5283)</li>
+<li>prestasi(china): mendalami perdagangan strategik dan liputan tenaga (#5282)</li>
+<li>feat(china): mendalami pasaran dan liputan berita pelayan (#5281)</li>
+<li>prestasi(china): kembangkan penerbangan dan pengenalan PLA selamat (#5280)</li>
+<li>fix(seeders): mengisytiharkan papaparse + fast-xml-parser dalam skrip/pakej.json (#5266 regresi) (#5289)</li>
+<li>betulkan(api): jalur yang disuntik penghala ?rpc= jadi URL RPC awam dilindungi CDN (#5285) (#5287)</li>
+<li>prestasi(perolehan): tambah kecerdasan tender global (#5266)</li>
+<li>fix(e2e): bertolak ansur dengan tindak balas asap yang terpisah (#5267)</li>
+<li>baiki(kebakaran hutan): pemadat pakej dengan pembenih Kereta Api (#5270)</li>
+<li>betulkan(konflik): pulihkan sandaran GDELT tanpa kunci (#5269)</li>
+<li>betulkan(keselamatan): menyatukan sisa pengerasan masa jalan (#5260)</li>
+<li>fix(seeders): gagal cuba semula apabila kunci terakhir yang bagus hilang (#5258)</li>
+<li>perf(llm): potong ekor gerai DeepSeek Flash (#5257)</li>
+<li>perf(redis): perisai sisa papan pemuka baca jalan keluar (#5263)</li>
+<li>perf(kesihatan): memoize sapuan keputusan Redis (#5262)</li>
+<li>dokumen: tambah README Cina (#5265)</li>
+<li>betulkan(globe): jaga OrbitControls terhadap ranap penuding tetikus+sentuh bercampur (#5252)</li>
+<li>betulkan(kesihatan): ukur kekunci data ditaip senarai dengan LLEN, bukan STRLEN (#5254)</li>
+<li>betulkan(sesi): bezakan sebab pemulihan mati (#5253)</li>
+<li>perf(bootstrap): pulihkan perisai cache CDN untuk bacaan peringkat (#5249) (#5250)</li>
+<li>dokumen: betulkan sempang em yang tidak konsisten dan tanda sempang masa nyata (#5248)</li>
+<li>betulkan(sentry): langkau client disintesis sesi-didegradasi 503s (#5245) (#5247)</li>
+<li>prestasi(ramalan): pertaruhan harga komoditi yang menyelesaikan pantas — Pemecut Gerbang-1 (#5233) (#5243)</li>
+<li>betulkan(keselamatan): keraskan identiti IP Turnstile client (#5241)</li>
+<li>betulkan(keselamatan): keraskan perbandingan kalis client-ip (#5242)</li>
+<li>fix(seeders): ekstrak client-ip.ts bebas kebergantungan supaya usage.ts berhenti menarik @upstash ke dalam bekas seeder (#5231) (#5236)</li>
+<li>prestasi(ramalan): enjin templat pertaruhan + juruterbang tenaga (Fasa 1, #5233) (#5238)</li>
+<li>prestasi(ramalan): jambatan kejujuran — Brier kemahiran sebenar + pagar corong (Fasa 0, #5233) (#5237)</li>
+<li>fix(telemetri): penggunaan atribut kepada clients yang disahkan (#5229)</li>
+<li>fix(seo): mengiklankan peta laman dokumen setempat (#5226)</li>
+<li>betulkan(kecerdasan): had potongan-situasi belanjawan LLM di bawah siling tepi (#5225)</li>
+<li>docs(i18n): kembangkan perihalan SEO Cina (#5223)</li>
+<li>fix(auth): sekat sesi tanpa nama cuba semula ribut (#5219)</li>
+<li>betulkan(keselamatan): mengeraskan sempadan pendaftaran webhook (#5218)</li>
+<li>docs(i18n): segerakkan semula 87 halaman zh-Hans ke bahasa Inggeris semasa (#5215) (#5222)</li>
+<li>perf(mudah alih): belah gelombang tugas panjang pasca penghidratan (#5220)</li>
+<li>betulkan(sentry): sekat bunyi h5player userscript frame-src CSP (#5221)</li>
+<li>dokumen: tingkatkan tajuk dan penerangan SEO untuk terjemahan zh (#5217)</li>
+<li>betulkan: baiki pautan yang rosak dalam terjemahan zh (#5216)</li>
+<li>betulkan(had-kadar): asingkan pemanggil ringkasan berbayar (#5212)</li>
+<li>betulkan(boot): bertolak ansur dengan storan penyemak imbas yang disekat (#5211)</li>
+<li>feat(docs): tambah terjemahan bahasa Cina (zh-Hans) pada pariti penuh (#5214)</li>
+<li>betulkan(cembung): kuatkuasakan gerbang Pro pada saluran pemberitahuan (#5210)</li>
+<li>fix(cls): buat #mapSection sudah runtuh untuk kohort peta runtuh (#5159) (#5205)</li>
+<li>betulkan(bina): letak bersama ResilienceWidget ke dalam bahagian panel-intel (#5203) (#5204)</li>
+<li>perf(peta): tindan get var skala balas menulis pada perubahan zum sebenar (#5080 keping 2) (#5202)</li>
+<li>dokumen: tingkatkan tajuk SEO untuk apl MCP dan halaman ikhtisar (#5200)</li>
+<li>feat(mcp-apps): kembangkan kumpulan widget interaktif 5 → 10 (#4956) (#5199)</li>
+<li>betulkan(risiko): jadikan CII kanonik satu-satunya sumber produk (#5197)</li>
+<li>betulkan(ramalan): selesaikan entri yang dinilai daripada bukti tarikh akhir (#5196)</li>
+<li>betulkan(ringkas): menolak prosa mengapa-penting yang terpotong (#5184)</li>
+<li>dokumen: tingkatkan tajuk SEO untuk halaman lesen (#5182)</li>
+<li>betulkan(ringkas): berbeza-beza penganalisis mengapa penting prosa (#5175)</li>
+<li>fix(docs): terangkan cara mencari dan menggantikan kekunci API (#5181)</li>
+<li>dokumen(undang-undang): tetapkan undang-undang pentadbiran UAE, jelaskan bayaran balik, operator darat di Dubai (#5180)</li>
+<li>dokumen: ketatkan metadata SEO pada halaman Perihal, Privasi dan Syarat (#5179)</li>
+<li>betulkan(laman utama): arahkan petikan WIRED ke edisi wired.com global (#5178)</li>
+<li>feat(docs): tambahkan halaman Perihal, Privasi dan Syarat trust (#5177)</li>
+<li>betulkan: jelaskan unit mata wang tempatan KDNK sebenar IMF (#4072)</li>
+<li>dokumen: betulkan kesilapan menaip dan paip melarikan diri dalam jadual saluran paip (#5176)</li>
+<li>betulkan(selamat datang): lepaskan QID Wikidata mati dari halaman utama sameAs (#5174)</li>
+<li>perf(search): menangguhkan populasi helaian mudah alih melepasi cat pertama (#5167)</li>
+<li>betulkan(a11y): pulihkan kontras teg Intel Feed (#5172)</li>
+<li>perf(mudah alih): kerja panel profil dan pangkas fon pracache (#5173)</li>
+<li>betulkan(cls): kekalkan jejak but peta yang runtuh (#5161)</li>
+<li>betulkan(selamat datang): menyokong pembersihan akar warisan (#5164)</li>
+<li>Betulkan keserasian Windows / CRLF dan pepijat suite ujian (#4358)</li>
+<li>feat(syarikat penerbangan): Tambah skrip penjana kod ICAO-IATA automatik (#4309)</li>
+<li>ci(harga-pengguna): jalankan suite vitest (#5154)</li>
+<li>betulkan(cembung): jaga JSON badan permintaan objek (#5156)</li>
+<li>betulkan(tepi): benarkan kekunci wm_ perusahaan yang lebih panjang melalui gerbang bot (#5155)</li>
+<li>dokumen: keluarkan entiti HTML dalam rentang kod sebaris (#5152)</li>
+<li>dokumen: ketatkan penunjuk &amp; penerangan isyarat di bawah 160 aksara (#5151)</li>
+<li>betulkan(dokumen): elakkan hanyut penerbitan rancangan dalaman (#5149)</li>
+<li>fix(match): jangan anggap kategori yang hilang sebagai padanan kategori yang tepat (#5139)</li>
+<li>betulkan(kebolehlihatan): penapis Automasi floot + DebugBear-wrapped fetch Sentry hingar (#5143)</li>
+<li>betulkan(ramalan): mengklasifikasikan semula spesifikasi kiraan pergolakan kepada dinilai (#5091) (#5142)</li>
+<li>betulkan: bentuk kata kerja yang betul &quot;masa tamat&quot; dalam dokumen apl desktop (#5146)</li>
+<li>betulkan: baiki pautan rosak yang dibenderakan oleh pautan rosak pudina (#5144)</li>
+<li>dokumen: ketatkan penerangan SEO merentas 71 halaman kepada 130-160 aksara (#5145)</li>
+<li>chore(deps): bump actions/github-skrip daripada 7.0.1 ke 9.0.0 (#5122)</li>
+<li>tugas (deps): bump actions/setup-go dari 5.6.0 ke 6.5.0 (#5118)</li>
+<li>betulkan(benih): sapuan balik GDELT benih kotak masa-konflik-intel agar sesuai dengan tarikh akhir pengambilan (#5140) (#5141)</li>
+<li>tugas (deps): tindakan bump/checkout dari 4.3.1 hingga 6.0.3 (#5121)</li>
+<li>kerja-kerja (deps): bump docker/build-push-action daripada 7.0.0 ke 7.2.0 (#5120)</li>
+<li>tugas (deps): bump nod dalam /consumer-price-core (#5117)</li>
+<li>perf(cls): keluarkan sepanduk mod cache daripada aliran untuk menghentikan dorongan lajur (#4580) (#5137)</li>
+<li>betulkan(ramalan): mengklasifikasikan semula spesifikasi kiraan konflik/ucdp_zone kepada dinilai (#5136) (#5138)</li>
+<li>betulkan(ramalan): kembali kepada GDELT untuk peristiwa konflik apabila kredit ACLED tidak hadir (#5099) (#5134)</li>
+<li>perf(cls): sematkan rangka but mudah alih ke jejak peta sebenar (#4580) (#5133)</li>
+<li>perf(kebolehlihatan): sampel telemetri web-vital medan untuk mengurangkan volum Sentry ~80% (#5132)</li>
+<li>perf(lcp): cat cache World Brief pada pembinaan panel (#4890) (#5130)</li>
+<li>betulkan(papan pemuka): menstabilkan gerakan selam dalam yang terdedah kepada CLS (#5124)</li>
+<li>fix(lcp): medan tag pemilih elemen LCP (#5123)</li>
+<li>betulkan(ramalan): keraskan padanan kata kunci simulasi (#5128)</li>
+<li>ujian(ramalan): mengunci keterlihatan kesihatan ACLED (#5127)</li>
+<li>tugas (perf-tooling): mengeraskan kesan interaksi paksi pemaparan (#5125)</li>
+<li>betulkan(benih): jangan ranap benih-konflik-intel apabila kredit ACLED tiada (#5126)</li>
+<li>fix(pro): kumpulkan RUM DebugBear pada halaman pemasaran (#5116)</li>
+<li>betulkan(ramalan): kalibrasi kebarangkalian pengesan (#5107)</li>
+<li>ujian(ramalan): ketatkan penegasan pemilihan simulasi (#5112)</li>
+<li>betulkan(ramalan): celah suapan input ramalan senyap permukaan (#5109)</li>
+<li>betulkan(papan pemuka): kurangkan kerja pembentangan ketik peta mudah alih (#5111)</li>
+<li>betulkan(ramalan): sauh penentukuran pasaran pengawal (#5105)</li>
+<li>betulkan(ramalan): gagal benih ACLED apabila suapan utama tidak tersedia (#5106)</li>
+<li>betulkan(ramalan): mengeraskan gerbang simulasi teater (#5108)</li>
+<li>betulkan(sentry): sekat NetworkError akhiran hos Firefox untuk suar RUM DebugBear (#5110)</li>
+<li>betulkan(ramalan): menguatkuasakan liputan penerbitan resolusi keras (#5096)</li>
+<li>betulkan(ramalan): pulihkan isyarat makro FRED (#5104)</li>
+<li>betulkan(depan): keraskan papan pemuka pemuatan malas dan metadata (#5089)</li>
+<li>feat(api): Pengepala IETF RateLimit + sampel webhook yang ditandatangani boleh disahkan (Kebolehgunaan orank) (#5095)</li>
+<li>perf(papan pemuka): tambahkan pengesanan paksi pemaparan ketik mudah alih (#5088)</li>
+<li>fix(rum): wire lcp web-vitals reporting (#5090)</li>
+<li>betulkan(ramalan): selesaikan hasil ramalan yang dinilai (#5087)</li>
+<li>betulkan(ramalan): gunakan suapan resolusi ACLED untuk kiraan keras (#5085)</li>
+<li>perf(tepi): puncak cache→www 301 + titik pautan manusia diterbitkan di www (#5081) (#5086)</li>
+<li>betulkan(api): sejukkan Finnhub symbol-search 429s (#5082)</li>
+<li>perf(wildfire): topi muatan api papan pemuka (#5083)</li>
+<li>betulkan(relay): hentikan pengambilan proksi OpenSky pembalut dua TLS (#5074) (#5084)</li>
+<li>Betulkan ramalan liputan resolusi keras (#5072)</li>
+<li>fix(seeders): jangan ranap satu berkas apabila ahli gagal dengan anggun (#5077) (#5078)</li>
+<li>perf(ramalan): pangkas entri terminal arkib daripada lejar resolusi (#5067) (#5073)</li>
+<li>Betulkan pemulihan kitaran hayat SPA (#5064)</li>
+<li>Betulkan hanyutan metadata kesihatan seeder (#5071)</li>
+<li>betulkan(penerbangan): elakkan menyimpan data penerbangan yang tidak tersedia (#5070)</li>
+<li>Betulkan kontrak cache tanpa kedai RPC (#5068)</li>
+<li>Perlumbaan kitaran hayat kelayakan Harden Convex (#5065)</li>
+<li>ujian(berita): stabilkan kelengkapan atribusi pemilihan kesempurnaan (#5069)</li>
+<li>Betulkan pemeriksaan kesihatan kontena: IPv6/localhost + laluan probe berpagar auth (#5051)</li>
+<li>betulkan(ramalan): elakkan resolusi kiraan UCDP yang lapuk (#5063)</li>
+<li>betulkan(docker): pemeriksaan kesihatan tanpa kunci + wayar UCDP_ACCESS_TOKEN ke dalam env geganti ais (#5052)</li>
+<li>perf(peta): potong kelewatan input INP — jaga gelung bina semula, pertanyaan tuding pendikit, komit berat jadual hasil (#5042) (#5045)</li>
+<li>perf(papan pemuka/INP): laluan flashLocation melalui cache geometri peta asas (#5049) (#5050)</li>
+<li>betulkan(checkout): blok langganan aktif yang senyap (#5048)</li>
+<li>feat(corpus): jadikan halaman chokepoint/negara berguna + pautan dalam ke dalam peta langsung (#5044)</li>
+<li>prestasi(pengebilan): layan diri Permula→Perniagaan API naik taraf (#4634) (#4672)</li>
+<li>feat(api): tambahkan kitaran hayat pemberitahuan had pelan (#4648)</li>
+<li>betulkan(berita): simpan binaan sejuk di bawah tamat masa tepi (#5047)</li>
+<li>perf(onboarding): tangguhkan auto-preset misi dibuka kepada melahu selepas cat (#5046)</li>
+<li>prestasi(kandungan): tambah korpus statik boleh dirangkak (#5041)</li>
+<li>fix(digest): awalan trek cerita dibaca dalam pratonton (#5040)</li>
+<li>docs(mcp): aliran kerja pendedahan titik akhir dokumen (#5039)</li>
+<li>prestasi(kemahiran ejen): kembangkan katalog dengan resipi tranche 4 (#5033)</li>
+<li>feat(mcp-apps): kumpulan papan pemuka interaktif — 4 widget ui:// baharu (#4959) (#5035)</li>
+<li>perf(peta): langkau penanda SVG tersembunyi zum DOM (#5036)</li>
+<li>fix(seed-economy): terikat FRED fetch concurrency di bawah tarikh akhir 240-an (#5037) (#5038)</li>
+<li>Keraskan susulan pemberitahuan senarai pantau (#5034)</li>
+<li>fix(payments): pace dunning Hantar semula penghantaran di bawah had 10 req/s (#5032)</li>
+<li>prestasi(pasaran): penandaan ticker semasa tertelan, kesedaran waktu pasaran, makluman cerita senarai pantau (#4922) (#5031)</li>
+<li>perf(pro): pastikan animasi bar isyarat di luar reka letak (#5028)</li>
+<li>betulkan(talian paip): keraskan geganti AIS Pengesanan Upstash, tutupkan kredit Redis, tambah sandaran had kadar bebas EVALSHA (#5025)</li>
+<li>prestasi(ramalan): tambah lejar resolusi dan kad skor (#5024)</li>
+<li>betulkan(pemberitahuan): gagal dibuka pada ralat SETNX deup (#5026)</li>
+<li>betulkan(ramalan): mengeraskan hasil simulasi menulis (#5027)</li>
+<li>perf(pro): bahagikan @sentry ke dalam bahagian cachenya sendiri (#5019) (#5020)</li>
+<li>perf(peta): laluankan geometri bekas laluan but melalui cache ubah saiz (#5017) (#5022)</li>
+<li>chore(aeo): halaman kebolehtemuan sumber pembangun berjenama (#5023)</li>
+<li>tugas (perf): alih keluar protomaps basi.github.io dns-prefetch (#5016) (#5021)</li>
+<li>perf(halaman): caching aset tidak berubah /pro, pratonton malas + Turnstile atas permintaan, kulit blog WebP (#5013) (#5015)</li>
+<li>feat(agen): Direktori kunci Web Bot Auth + /agent/auth WWW-Sahkan cabaran (orank) (#5009)</li>
+<li>betulkan(ramalan): pindaan pelepasan spesifikasi resolusi — kiraan boleh diukur ufuk + tingkap bekalan/gps boleh diselesaikan (#5010) (#5012)</li>
+<li>fix(health): tiada kedai pada respons status padat supaya pemantau masa hidup tidak pernah membaca keputusan lapuk (#5008)</li>
+<li>prestasi(ramalan): kontrak kebolehselesaian — spesifikasi resolusi boleh disemak mesin bagi setiap ramalan (#4976) (#5004)</li>
+<li>betulkan(ramalan): simpan belanjawan larian untuk rangkaian pembekal penuh supaya sandaran groq market_implications tidak terkandas (#4978 susulan) (#5003)</li>
+<li>prestasi(kandungan): siaran perbandingan percuma lwn berbayar + betulkan FAQHalaman JSON-LD (#4998, #5001) (#5002)</li>
+<li>betulkan(seo): kanonikalkan sendiri papan pemuka subdomain varian + pengepala Pautan berkanun untuk halaman .md peta laman (#4996, #4999) (#5000)</li>
+<li>betulkan(seo): pulihkan perihalan meta WIRED/2J+ — segerakkan VARIANT_META.penuh dengan index.html + pengawal drift yang ditala tangan (#5005) (#5006)</li>
+<li>fix(seed-bigmac): selarikan gelung EXA 50 negara untuk menghentikan ranap tarikh akhir 240-an (#4994) (#4995)</li>
+<li>feat(llm): jangan sekali-kali menyampaikan inferens OpenRouter daripada pembekal yang dihoskan oleh China (#4993)</li>
+<li>betulkan(pembayaran): selaraskan pembaharuan Dodo yang terlepas (#4794)</li>
+<li>fix(portwatch): utamakan negara yang tidak pernah dicache dalam had cold-fetch supaya liputan mencapai 174 (KESIHATAN COVERAGE_PARTIAL) (#4992)</li>
+<li>perf(ringkas): laluan whyMatters to deepseek-v4-flash, decouple from the reasoning tier (#4983 susulan) (#4991)</li>
+<li>prestasi(pembayaran): selaraskan pembayaran tertunda yang tersekat (#4795)</li>
+<li>fix(fred): bacaan benih kelompok saluran paip (#4989)</li>
+<li>betulkan(pemberitahuan): menggabungkan peristiwa makluman berulang (#4985)</li>
+<li>fix(gpsjam): pulihkan sumber gpsjam.org percuma, berhentikan pergantungan kuota Wingbits (#4987)</li>
+<li>feat(iran-events): flag-gate seluruh domain Iran-events, lalai MATI (matahari terbenam perang) (#4982)</li>
+<li>fix(middleware): hentikan bot-gating /favico/* — aset jenama awam mestilah boleh dibaca oleh dunia (#4988)</li>
+<li>fix(llm): penaakulan untuk peringkat ringkas pendek — v4-pro kandungan kosong 80% (#4983) (#4984)</li>
+<li>betulkan(ramalan): hentikan SEED_ERROR palsu apabila market_implications kekurangan belanjawan larian LLM yang dikongsi (#4978) (#4980)</li>
+<li>betulkan(widget): kekalkan HTML widget Pro merentas muat semula (#4981)</li>
+<li>docs(mcp): persediaan jambatan jauh mcp + kontrak pengecualian apex-redirect Cloudflare (#4951)</li>
+<li>fix(llm): pin kawasan pada dua laluan tepi LLM yang tidak disematkan + badan ralat pembekal log (#4944 U7) (#4966)</li>
+<li>feat(llm): rantaian teras ke OpenRouter DeepSeek V4 Flash + pengerasan bentuk output (#4944 U1+U2) (#4950)</li>
+<li>feat(llm): peringkat naratif seeder kepada DeepSeek V4 Flash; isyarat kritikal yang digabungkan kebarangkalian pin (#4944 U6) (#4977)</li>
+<li>feat(telemetri): acara llm_call untuk pengangkutan pembenih gelap telemetri (#4944 U5) (#4954)</li>
+<li>betulkan(harga): alih keluar tuntutan &quot;XLSX exports&quot; hantu daripada API Business (#4974) (#4975)</li>
+<li>betulkan(ramalan): id slot semantik yang stabil untuk ramalan ketenteraan dan terbitan negeri (#4933) (#4973)</li>
+<li>prestasi(harga): menerbitkan peringkat Perniagaan API — kelihatan, berharga, layan diri (#4945) (#4946)</li>
+<li>feat(analitik): pulihkan Umami pada hos www kanonik + acara corong pembayaran hujung ke hujung (#4931) (#4934)</li>
+<li>feat(bil): dunning + kitaran hayat e-mel menang balik untuk pembayaran dan pembatalan yang gagal (#4932) (#4935)</li>
+<li>betulkan(ramalan): pengawal kebarangkalian tidak terhad — NaN tidak lagi boleh memasuki atau menambat tulang belakang kebarangkalian (#4933) (#4969)</li>
+<li>betulkan(suapan): allowlist war.gov + thenationalnews.com + trumpstruth.org — nyahsekat pengaktifan kesihatan suapan (#4970) (#4971)</li>
+<li>feat(ux): keadaan baca berterusan — Teg BAHARU bertahan muat semula (#4923, slice a) (#4926)</li>
+<li>prestasi(pasaran): cetakan makro sebenar, pendapatan dalam ringkasan harian, jahitan penurunan pangkat kewangan (#4922) (#4929)</li>
+<li>prestasi(ringkas): kontrak ringkas — sintesis 8 teratas, petikan yang disahkan, gerbang mod penguatkuasaan, tulang belakang asas dikongsi (#4921) (#4928)</li>
+<li>prestasi(berita): ukuran kesempurnaan — kesihatan suapan dengan sifar senyap, lejar liputan + asal, tanda aras ingat semula GDELT (#4920) (#4927)</li>
+<li>feat(berita): perkhidmatan identiti cerita bersatu — satu definisi persamaan untuk pengelompokan, penyahdup, pengesahan (#4919) (#4924)</li>
+<li>betulkan(ramalan): pemadanan istilah sempadan perkataan — hentikan positif palsu negara subrentetan merosakkan kebarangkalian (#4933) (#4939)</li>
+<li>prestasi(kandungan): glosari-intelligence glosari — 20 halaman DefinedTerm boleh dirangkak (#4960) (#4968)</li>
+<li>prestasi(kesediaan ejen): iklankan pelayan MCP dokumen langsung + /agent.txt sebenar (#4958) (#4964)</li>
+<li>prestasi(kesediaan ejen): dasar perangkak AI tiga peringkat dalam robots.txt + real /agents.md (#4952) (#4955)</li>
+<li>betulkan(sentry): Penapis hingar CSP — Fon Doubao KaTeX, CSS Font Google yang disuntik, vendor bingkai penapis kandungan (#4942) (#4943)</li>
+<li>feat(ci): asap MCP langsung — 6 jam tanpa nama strict-client walk of prod (puncak+www) — #4937/#4938 bersih regresi (#4941)</li>
+<li>fix(mcp): layan ping + gesaan/* + log/setLevel tanpa nama — berpagar 401 menggantung Claude Desktop melalui mcp-remote (#4937) (#4940)</li>
+<li>tugas (cerna): guna semula prosa sampul surat sebelumnya pada tanda karang yang tidak sepatutnya (#4917) (#4918)</li>
+<li>chore(llm): cache-identity churn batch 2 — ringkasan pair-dedup v7, market-brif context quantization, forecast prompt-hash cache, whyMatters v8 cross-read (#4914) (#4916)</li>
+<li>fix(ringkasan): entitlement-gate rantaian penyedia ringkasan — hentikan banjir anon 401 + 3x kipas keluar (#4913) (#4915)</li>
+<li>tugas (llm): kebersihan serantau — cache cincang gesaan naratif + had belanjawan cuba semula ringkas (#4911)</li>
+<li>betulkan(kesegaran-kesihatan): sahkan semula setiap tinjauan pendapat — Tulisan semula pelayar CF-TTL akan mengayunkan sumber tersintesis-OK kepada basi (#4910) (#4912)</li>
+<li>tugas (cerna): balik BRIEF_WHY_MATTERS_SHADOW untuk ikut serta — perbelanjaan gemini berganda secara lalai (#4909)</li>
+<li>perf(kesihatan): kos pengundian kesihatan runtuh — kesihatan padat cache CDN, irama 5 minit, penghidratan pertama terbiar tertunda (#4907) (#4908)</li>
+<li>feat(observability): mengeluarkan acara llm_call daripada callForecastLLM — laluan seeder #4901 terlepas (#4906)</li>
+<li>betulkan(kesegaran kesihatan): baca titik akhir kesihatan kompak tanpa kunci — hentikan banjir anon 401 seminit (#4902) (#4905)</li>
+<li>betulkan(kepintaran): hentikan kod kata henti ISO (IN/AS/AT/NO) terlalu padanan asas ringkas dikongsi (#4904)</li>
+<li>perf(CLS): kelas anjakan medan atribut — hiddenAtLoad/scrollY/viewport env pada laporan CLS (#4580) (#4903)</li>
+<li>prestasi (kebolehlihatan): mengeluarkan peristiwa penggunaan llm_call dari setiap laluan LLM sebelah pelayan (#4901)</li>
+<li>perf(ramalan): pengawal cache input-hash untuk peringkat LLM market_implications (#4900)</li>
+<li>perf(pwa): simpan penutup blog OG daripada pracache SW papan pemuka (#4891) (#4899)</li>
+<li>fix(intelligence): kongsi cache ringkas negara anon bagi setiap negara+lang — hentikan pencincangan konteks pemanggil ke dalam kunci (#4898)</li>
+<li>perf(peta): animasi nadi penanda kotak masa — tetap kepada statik selepas 6s (#4669) (#4897)
+<strong>Changelog Penuh</strong>: https://github.com/koala73/worldmonitor/compare/sdk/go/v0.1.1...v2.10.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/koala73/worldmonitor">koala73/worldmonitor</a> · <code>v2.10.0</code> · 2026-09-08 · <a href="https://github.com/koala73/worldmonitor/releases/tag/v2.10.0">keluaran huluan</a></p>
+</blockquote>
+<ul>
+<li>Verbatim bercermin untuk pengindeksan. Semua hak milik projek huluan.*</li>
+</ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note datang daripada projek huluan dan disimpan sepenuhnya di bawah. Keputusan naik taraf, rajah dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta kekal dengan pengarang huluan. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/worldmonitor/2.11.0"> <span class="k">← Se</span> <span class="t">v2.11.0</span> </a> <a href="/releases/worldmonitor/2.5.23"> <span class="k">Sebelumnya →</span> <span class="t">v2.5.23</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/koala73/worldmonitor/releases/tag/v2.10.0" target="_blank" rel="noopener"> <span>Asal pada GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener"> <span>koala73/worldmonitor</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Sejarah versi</summary> <ul class="rail-list"> <li> <a href="/releases/worldmonitor/2.11.8"> <span class="v">v2.11.8</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.7"> <span class="v">v2.11.7</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.6"> <span class="v">v2.11.6</span> <span class="d">26-10-25</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.4"> <span class="v">v2.11.4</span> <span class="d">26-10-24</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.3"> <span class="v">v2.11.3</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.2"> <span class="v">v2.11.2</span> <span class="d">26-10-20</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/worldmonitor/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-10-16</span> </a> </li> </ul> <a href="/ms/releases/worldmonitor" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ms/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Perisikan keluaran sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Jejak</h3> <ul> <li><a href="/ms/releases">Keluaran</a></li> <li><a href="/ms/projects">Projek</a></li> <li><a href="/ms/releases.xml">suapan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arkib</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">arkib Cina</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Nota teknikal</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Dasar privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note tergolong dalam projek huluan mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Keluaran carian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Keluaran carian, projek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

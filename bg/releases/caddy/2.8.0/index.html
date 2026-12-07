@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>caddy v2.8.0 — STAGS NextStack</title><meta name="description" content="Caddy 2.8 is here! With hundreds of improvements, Caddy is more scalable and capable than ever before. Featuring ACME Renewal Information (ARI) support, HTTP/3 to proxy backends, and so much more than we can list in a…"><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/caddy/2.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="caddy v2.8.0 — STAGS NextStack"><meta property="og:description" content="Caddy 2.8 is here! With hundreds of improvements, Caddy is more scalable and capable than ever before. Featuring ACME Renewal Information (ARI) support, HTTP/3 to proxy backends, and so much more than we can list in a…"><meta property="og:url" content="https://www.stags.cn/bg/releases/caddy/2.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/caddy/2.8.0/#article","headline":"caddy v2.8.0 release notes","datePublished":"2024-05-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/caddyserver/caddy"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/caddy/2.8.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/caddy/2.8.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/caddy/2.8.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/caddy/2.8.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/caddy/2.8.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/caddy/2.8.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/caddy/2.8.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/caddy/2.8.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/caddy/2.8.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/caddy/2.8.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/caddy/2.8.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/caddy/2.8.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/caddy/2.8.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/caddy/2.8.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/caddy/2.8.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/caddy/2.8.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/caddy/2.8.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/caddy/2.8.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/caddy/2.8.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/caddy/2.8.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/caddy/2.8.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/caddy/2.8.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/caddy/2.8.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/caddy/2.8.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/caddy/2.8.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/caddy/2.8.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/caddy/2.8.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/caddy/2.8.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/caddy/2.8.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/caddy/2.8.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/caddy/2.8.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/caddy/2.8.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/caddy/2.8.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/caddy/2.8.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/caddy">caddy</a> </nav> <h1 class="detail-title"> <span class="p">caddy</span> v2.8.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>3532 думи · 17 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--minor">второстепенен</span> <span><span class="k">Публикувано</span>May 29, 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/caddyserver/caddy" target="_blank" rel="noopener"> <span class="k">Източник</span>caddyserver/caddy </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/caddy/2.8.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/caddy/2.8.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>caddy v2.8.0</h1>
+<p>Caddy 2.8 е тук! Със стотици подобрения, Caddy е по-мащабируем и способен от всякога. Включвайки поддръжка на информация за подновяване на ACME (ARI), HTTP/3 към прокси сървъри и много повече, отколкото можем да изброим в едно изречение, имаме удоволствието да ви представим една от най-големите актуализации на Caddy досега. Документацията на нашия уебсайт ще бъде актуализирана през следващите дни.
+Внедрихме <em>тон</em> подобрения, корекции и страхотни нови функции въз основа на вашите отзиви. Въпреки че някои от тях не са особено видими промени, те позволяват на Caddy да мащабира по-добре и да бъде по-надежден при взискателни внедрявания. Много от промените са подобрения в качеството на живот, надяваме се, че ще оцените. След това има подобрения на <a href="https://github.com/mholt/acmez">ACMEz</a>, <a href="https://github.com/caddyserver/certmagic">CertMagic</a> и други зависимости, които правят Caddy по-добър, които може да не се показват в този списък.
+Имаше много код, който беше документиран като <em>отхвърлен</em> от дълго време, така че тази версия въвежда още няколко чупливи промени от обикновено; моля, прегледайте бележките по-долу.
+Благодарим на нашите спонсори и на всички в общността, които допринесоха -- над 40 от вас направиха първия си принос за това издание. Не бихме могли да го направим без вашата помощ. По-специално, бихме искали да отличим спонсорите <strong>Stripe</strong>, <strong>Framer</strong> и <strong>ZeroSSL</strong> за тяхното положително влияние, което значително подобри проекта. Caddy 2.8 вече се използва в широкомащабни, мултирегионални производствени инсталации на нашите спонсори.
+Искате ли да се присъедините към тези редици? [Спонсорирайте проекта Caddy] (https://caddyserver.com/sponsor) и се възползвайте от приоритет на разработката, специална частна поддръжка и много повече.
+Както при всички надстройки на сървъра, моля, не забравяйте да тествате и валидирате вашите конфигурации в етапна или тестова среда, преди да внедрите в производствена среда. Благодаря и хубав ден!
+**: предупреждение: Критични промени: **</p>
+<ul>
+<li>ZeroSSL (#6229) (това е <em>една</em> цялостна промяна, но изисква известно обяснение):
+<ul>
+<li>Досега Caddy използва както Let's Encrypt, така и ZeroSSL по подразбиране, за да получи сертификати без никаква конфигурация. В 2.8 това леко се променя. Поради предстоящи промени в счетоводните политики на ZeroSSL, ZeroSSL вече изисква вашия имейл адрес, за да имате достъп до тяхната безплатна крайна точка ACME.</li>
+<li>Като такъв, Caddy само косвено ще добави издателя на ZeroSSL към вашата конфигурация, ако предоставите имейл адрес във вашия Caddyfile с помощта на <a href="https://caddyserver.com/docs/caddyfile/options#email">глобалната опция <code>email</code></a>. (Вече препоръчваме това от години.) Ако вече го правите, не е нужно да правите никакви промени и пак ще получавате Let's Encrypt и ZeroSSL автоматично като настройки по подразбиране.</li>
+<li>Ако използвате JSON, за да конфигурирате правилата за автоматизация на сертификати, ще трябва да се уверите, че използвате [издателя на <code>acme</code> с попълнен <code>email</code>] (https://caddyserver.com/docs/json/apps/tls/automation/policies/issuers/acme/#email) и [полето <code>ca</code>] (https://caddyserver.com/docs/json/apps/tls/automation/policies/issuers/acme/#ca), зададено на [URL адреса на ACME сървъра на ZeroSSL] (https://zerossl.com/documentation/acme/). Ако искате излишък с Let's Encrypt, не забравяйте да посочите и друг издател на <code>acme</code> (по подразбиране OK, но препоръчваме да зададете имейл и там).</li>
+</ul>
+</li>
+<li>Модулът <a href="https://caddyserver.com/docs/modules/tls.issuance.zerossl"><code>zerossl</code> издател</a> вече не поддържа ACME и вече е изключително за <a href="https://zerossl.com/developer/">ZeroSSL API</a>. Изисква се ключ API от вашия ZeroSSL акаунт. (<a href="https://zerossl.com/features/acme/">ZeroSSL ACME сървър</a> все още може да се използва с <a href="https://caddyserver.com/docs/modules/tls.issuance.acme"><code>acme</code> модула</a>, насочен към ACME сървъра на ZeroSSL. Можете също така да предоставите имейл адреса на вашия акаунт и/или EAB.) <strong>Ако сте използвали ZeroSSL издателя с API ключ, той сега ще започне да използва ZeroSSL's API,</strong> което вероятно беше очакваното поведение така или иначе. API има няколко предимства пред крайната точка ACME, но може да изисква плащане:
+- По-бързи времена за реакция
+- IP сертификати
+- Инструменти за управление в таблото за управление на вашия ZeroSSL акаунт
+- Техническа поддръжка
+<ul>
+<li>За да поясним, Let's Encrypt все още е издател по подразбиране, дори ако не предоставите имейл адрес (но ние винаги силно препоръчваме да го направите).</li>
+<li>Все още можете да използвате ACME крайната точка на ZeroSSL със собствените си идентификационни данни за свързване на външен акаунт (EAB).</li>
+<li>Вижте бележките в #6229 за някои примери и допълнителни обяснения.</li>
+</ul>
+</li>
+<li>Премахната поддръжка за [модула за доставчик на DNS <code>lego_deprecated</code>] (https://github.com/caddy-dns/lego-deprecated). Той е отхвърлен от 4 години. Вместо това използвайте <a href="https://github.com/caddy-dns"><code>caddy-dns</code> модули</a>; вече има над 50 за избор. Те са по-гъвкави, компилират се много по-просто и са по-лесни за внедряване и поддръжка. Ако вашият не се поддържа, може лесно да се приложи. [Спонсорите на или над бизнес ниво] (https://caddyserver.com/sponsor) могат да поискат техният доставчик да бъде внедрен безплатно.</li>
+<li>TLS при поискване: Опцията <code>ask</code> в JSON е отхвърлена в полза на модул за разрешение (Caddyfile непроменен) (#6055) и е добавена поддръжка на Caddyfile за <code>permission</code> модули (6a02999)</li>
+<li>Администратор API: <code>Etag</code> (използван за контрол на паралелността) вече е заглавка, а не трейлър. Това е по-малко ефективно, но все още практически никой client не прилага правилно поддръжка на ремарке.</li>
+<li>За последователност, директивата <code>basicauth</code> Caddyfile е преименувана на <code>basic_auth</code> (#6092), а <code>skip_log</code> е преименувана на <code>log_skip</code>. Старите имена ще продължат да работят засега, с предупреждение за оттегляне в регистрационните файлове. (#6066).</li>
+<li>Манипулаторът <code>basic_auth</code> вече не поддържа <code>scrypt</code> (отхвърлен от близо две години) (#6091)</li>
+<li>Опцията <code>forwarded</code> е остаряла за дълго време и сега е премахната от мача <code>remote_ip</code>. Вместо това използвайте съвпадение <code>client_ip</code>. (#6085)</li>
+<li>Обратно прокси: Настройките <code>buffer_requests</code>, <code>buffer_responses</code> и <code>max_buffer_size</code> бяха премахнати, след като бяха отхвърлени за 14 месеца. Използвайте <code>request_buffers</code> и <code>response_buffers</code> вместо това, ако имате нужда от буфериране.</li>
+<li>Go API: Ако сте извикали <code>caddy.Context.AppIfConfigured()</code>, то сега връща грешка, като част от корекция на грешка. (#6292)
+<strong>Забележителни промени:</strong></li>
+<li>acme_server: Конфигурируеми правила за разрешаване/отказ (#5796)</li>
+<li>acme_server: Посочете разрешените типове предизвикателства (#5794)</li>
+<li>caddyfile: Авторите на плъгини вече могат да определят подреждане по подразбиране за директиви, което прави ръчното подреждане от потребителите по-малко необходимо (#5865)</li>
+<li>cmd: Флагът <code>--adapter</code> не е необходим за конфигурационни файлове, завършващи с <code>.caddyfile</code> (#5919)</li>
+<li>кодиране: повече видове медии вече са компресирани по подразбиране (#6081)</li>
+<li>кодиране: Промяна на ETag при кодиране, за да отговаря на RFC 9110 раздел 8.8.3 (#5849)</li>
+<li>кодиране: Конфигурируемо ниво на компресия за <code>zstd</code> (#6140)</li>
+<li>handle_errors: Обработката вече може да се филтрира по кода на състоянието на отговора по-лесно (#5965)</li>
+<li>http: Новата директива <code>fs</code> може да декларира приставка за файлова система, която да се използва (#5057)</li>
+<li>http: Чувствителните заглавки в регистрационните файлове вече се заменят с <code>[&quot;REDACTED&quot;]</code> вместо празен масив. (#5669)</li>
+<li>http: Няколко подобрения в регистрирането на размера, уебсокети, промиване, състояния 1xx и QUIC. (#6173, #6175, #6202, #6150, #6164, #6168)</li>
+<li>http: Вече може да записва регистрационни файлове за достъп за име на хост до повече от един регистратор (#6088)</li>
+<li>http: Манипулаторът <code>log_append</code> може да добавя полета към регистрационните файлове за достъп (#6066)</li>
+<li>http: Добавете поле <code>uuid</code> за достъп до регистрационните файлове, когато се използва контейнерът <code>{http.request.uuid}</code> (#5859)</li>
+<li>http: Променени библиотеки на протокол PROXY добавят поддръжка на TLV (#5915)</li>
+<li>http: Нов режим на проследяване записва всеки отделен манипулатор на междинен софтуер в регистрационни файлове (#6313)</li>
+<li>http: Регистрационните файлове за достъп използват различно съобщение (&quot;необработено&quot;), когато HTTP заявка е no-op (#5182)</li>
+<li>file_server: Функцията за разглеждане вече може да връща отговор в обикновен текст (полезно за терминали) (#6093)</li>
+<li>file_server: Списъците с файлове могат да дереферират символни връзки, ако е разрешено (#5973)</li>
+<li>file_server: Списъците с директории вече включват общ размер на файла (#6003)</li>
+<li>file_server: Може да използва предварително изчислени ETags от странични файлове (#6222)</li>
+<li>заместител: Наличен е нов <code>{file.*}</code> глобален контейнер, където <code>*</code> е път към файл на диска, който съдържа стойност (обикновено използвана за тайни) (#5463)</li>
+<li>reverse_proxy: HTTP/3 поддържан за бекенд (експериментално) (#6312)</li>
+<li>reverse_proxy: Активните проверки на здравето вече могат да бъдат конфигурирани с последователни преминавания/неуспехи за промяна на състоянието (#6154)</li>
+<li>reverse_proxy: Прокси за препращане вече може да бъде указано в конфигурацията, различно от единична env var (#6114)</li>
+<li>reverse_proxy: Конфигурируемите trusted root CAs вече са модулни (#6065)</li>
+<li>reverse_proxy: SRV upstreams вече поддържа failovers/гратисен период с кеш (#5832)</li>
+<li>reverse_proxy: TLS кривите вече могат да бъдат конфигурирани (потенциална подготовка за постквантов) (#5851)</li>
+<li>корен, пренаписване: <code>*</code> токен за съвпадение вече не се изисква в Caddyfile (#5844)</li>
+<li>tls: Client методите за валидиране на автентификация вече са модулни/с възможност за добавяне (#6050)</li>
+<li>tls: Trusted CA доставчиците вече са модулни (#5784)</li>
+<li>tls: Нов съвпадащ <code>local_ip</code> връзка (#6074)</li>
+<li>tls: Подобрения и поправки, когато са конфигурирани мениджърите на сертификати (#6229)</li>
+<li>tls: Преработете крайната точка на TLS <code>ask</code> при поискване в модул <code>permission</code>, правейки го включен (#6055)</li>
+<li>tls: Почистването на хранилището вече се синхронизира между копия, които споделят хранилището (#5940)</li>
+<li>tls: Поддържа ACME Renewal Information (ARI) чернова спецификация, заедно с продължителност на живота на сертификата и OCSP/състояние на анулиране, за задействане на подновяване на сертификат</li>
+<li>uri: Вече може да извършва пренаписване на структурирани заявки с <code>uri query</code> (#6120, #6165)</li>
+</ul>
+<h2>Changelog</h2>
+<p><strong>Пълен Changelog</strong>: https://github.com/caddyserver/caddy/compare/v2.7.6...v2.8.0</p>
+<ul>
+<li>ac0ad4da Надграждане на acmeserver до github.com/go-chi/chi/v5 (#5913)</li>
+<li>931656bd acmeserver: добавете поле за политика, за да дефинирате правила за разрешаване/отказ (#5796)</li>
+<li>e1aa862e acmeserver: поддръжка за определяне на разрешените типове предизвикателства (#5794)</li>
+<li>e6f46c8d acmeserver: Добавете <code>sign_with_root</code> за Caddyfile (#6345)</li>
+<li>4a0492f3 администратор: Направете <code>Etag</code> заглавка, а не трейлър (#6208)</li>
+<li>12174496 администратор: Използвайте xxhash за etag (#6207)</li>
+<li>7e2510ef build(deps): ударно golangci/golangci-lint-action от 4 на 5 (#6289)</li>
+<li>4f3f6e35 build(deps): бум действия/настройка-преминаване от 4 на 5 (#6012)</li>
+<li>8a50f191 build(deps): бум действия/качване-артефакт от 3 на 4 (#6013)</li>
+<li>1bf72db6 build(deps): преместете golang.org/x/crypto от 0.16.0 на 0.17.0 (#5994)</li>
+<li>223f3143 build(deps): бум Peter-evans/repository-dispatch от 2 на 3 (#6080)</li>
+<li>30d63648 caddyauth: Премахване на поддръжката за <code>scrypt</code> (#6091)</li>
+<li>f9e11158 caddyauth: Преименуване на <code>basicauth</code> на <code>basic_auth</code> (#6092)</li>
+<li>f4840cfe caddyconfig: Използвайте празна структура вместо bool в картата (затворете #6224) (#6227)</li>
+<li>f6d2c293 caddyfile: Отхвърляне на съвпадения на глобални заявки по-рано (#6339)</li>
+<li>c0273f1f caddyfile: Добавете поддръжка на heredoc към командата <code>fmt</code> (#6056)</li>
+<li>d9aded01 caddyfile: Разрешаване на празни редове в heredoc (#6051)</li>
+<li>8bbf8ec6 caddyfile: Потвърдете наличието на интервал след маркера heredoc за просто отметка (#6117)</li>
+<li>c369df5c caddyfile: Правилно затваряне на heredoc, когато затварящият маркер се появи веднага (#6062)</li>
+<li>1f60328e caddyfile: Коригиране на variadic placeholder false positive when token съдържа <code>:</code> (#5883)</li>
+<li>750d0b83 caddyfile: Нормализиране и изравняване на всички демаршалери (#6037)</li>
+<li>9cd472c0 caddyfile: Попълване на имената за съвпадение на регулярни изрази по подразбиране (#6145)</li>
+<li>b893c8c5 caddyfile: Отхвърляне на директиви на мястото на адресите на сайтове (#6104)</li>
+<li>e7a534d0 caddyfile: Отхвърляне на дълги heredoc маркери (#6098)</li>
+<li>7c48b5fd caddyfile: Превключване към срезове. Равно за по-добра производителност (#6061)</li>
+<li>63d597c0 caddyhttp: Приемане на стойности на XFF заглавка с портове, когато анализирате client IP (#6183)</li>
+<li>3d7d60f7 caddyhttp: Добавете <code>uuid</code> за достъп до регистрационни файлове, когато се използва (#5859)</li>
+<li>45132c5b caddyhttp: Добавете отговор в обикновен текст към <code>file_server browse</code> (#6093)</li>
+<li>6d97d8d8 caddyhttp: Адресиране на някои функции на Go 1.20 (#6252)</li>
+<li>4c10a054 caddyhttp: Коригиране на документите за контейнер <code>scheme</code> (#5910)</li>
+<li>97a56d86 caddyhttp: Позволява замяна на <code>header</code> с празен низ (#6163)</li>
+<li>83ef61de caddyhttp: Прилагане на автоматично пренасочване на HTTPS към всички интерфейси (корекция #6226)</li>
+<li>2fc620d3 caddyhttp: Коригирайте предупреждението на linter за оттегляне</li>
+<li>f5344f8c caddyhttp: Коригиране на паника, когато заявка липсва ClientIPVarKey (#6040)</li>
+<li>2c48dda1 caddyhttp: Само опит за активиране на пълен дуплекс за HTTP/1.x (#6102)</li>
+<li>12778880 caddyhttp: Регистриране на обратни извиквания след изключване (#5948)</li>
+<li>7b48ce0e caddyhttp: Заменете чувствителните заглавки с РЕДАКТИРАНО (близо #5669)</li>
+<li>cc0c0cf0 caddyhttp: Подобрения в сигурността за client IP анализ (#5805)</li>
+<li>70953e87 caddyhttp: Поддържа множество имена на регистратори на хост (#6088)</li>
+<li>bde46211 caddyhttp: Тестови случаи за <code>%2F</code> и <code>%252F</code> (#6084)</li>
+<li>c8559c44 caddyhttp: Използвайте sync.Pool за намаляване на разпределенията на lengthReader (#5848)</li>
+<li>ddb1d2c2 caddyhttp: добавете контейнер за място http.request.local{,.host,.port} (#6182)</li>
+<li>924010cd caddyhttp: затваряне на бързи връзки при затваряне на сървъра (#6202)</li>
+<li>e0daa39c caddyhttp: номер на запис. байтове, прочетени, когато записващият отговор е отвлечен (#6173)</li>
+<li>654a3bb0 caddyhttp: премахване на дублиращи се низове. Брой в съпоставяне на път (поправки #6233) (#6234)</li>
+<li>b568a10d caddyhttp: поддръжка на unix сокети в командата <code>caddy respond</code> (#6010)</li>
+<li>c93e3045 caddyhttp: потискане на промиването, ако отговорът е буфериран (#6150)</li>
+<li>52822a41 caddyhttp: надграждане до cel v0.20.0 (#6161)</li>
+<li>224316ea caddyhttp: Преместете дневника WARN в INFO, намалете объркването (#6185)</li>
+<li>6dce4934 caddyhttp: Промяна на регистрационното съобщение, когато заявката не е обработена (затваряне #5182)</li>
+<li>4af38e5a caddyhttp: Регистрирайте 4xx като ИНФО; 5xx като ГРЕШКА (затваряне #6106)</li>
+<li>fb63e2e4 caddyhttp: Нов експериментален манипулатор за прихващане на отговори (#6232)</li>
+<li>9ba99914 caddyhttp: Проследяване на отделни манипулатори на междинен софтуер (#6313)</li>
+<li>c97292b2 caddypki: Позволява използването на root CA без ключ. Поправки #6290 (#6298)</li>
+<li>4512be49 caddytest: Преименуване на адаптирани тестове към разширение <code>*.caddyfiletest</code> (#6119)</li>
+<li>4c90f142 caddytest: нормализиране на конфигурацията на JSON (#6316)</li>
+<li>8d7ac184 caddytls: Възможност за прекъсване на връзки (близо #6294)</li>
+<li>6a029990 caddytls: Добавете поддръжка на Caddyfile за модул за разрешение при поискване (близо #6260)</li>
+<li>b24ae63e caddytls: Контекст към DecisionFunc (#5923)</li>
+<li>d129ae6a caddytls: Изваждане на вътрешни сертификати от кеша въз основа на издателя (#6266)</li>
+<li>57c5b921 caddytls: Направете модулно разрешение „питане“ при поискване (#6055)</li>
+<li>76c4cf5a caddytls: Опция за конфигуриране на живота на сертификата (#6253)</li>
+<li>3609a4af caddytls: Премахнете shim кода, поддържащ остарелите lego-dns (#6231)</li>
+<li>dc9dd2e4 caddytls: Все още предоставя модул за разрешение, ако е указано запитване</li>
+<li>4a09cf0d caddytls: Синхронизиране на почистване на разпределено хранилище (#5940)</li>
+<li>81413cae caddytls: Надстройте ACMEz до v2; поддържа ZeroSSL API; различни поправки (#6229)</li>
+<li>3ae07a73 caddytls: clientauth: верификатор на листа: направете trusted листови сертификати източник на плъгируем (#6050)</li>
+<li>03f703a0 caddytls: верификатор: caddyfile: добавете отново поддръжка на Caddyfile (#6127)</li>
+<li>db3e19b7 caddytls: коригиране на изискването за разрешение с AutomationPolicy (#6328)</li>
+<li>1fc151fa caddytls: премахване на ClientHelloSNICtxKey (#6326)</li>
+<li>e66040a6 caddytls: задайте име на сървър в контекст (#6324)</li>
+<li>b359ca56 ci/cd: използвайте етикета за изграждане <code>nobadger</code>, за да изключите badgerdb (#6031)</li>
+<li>24b0ecc3 cmd: Добавете знак за нов ред към низа на версията в изхода CLI (#5895)</li>
+<li>e473ae68 cmd: Коригиране на регистрационни файлове/грешки при зареждане на конфигурацията (#6032)</li>
+<li>185ed6fe cmd: Приемете Caddyfile въз основа на префикс и суфикс на име на файл (#5919)</li>
+<li>e1f4b83f cmd: Коригиране на паника, свързана с име на конфигурационен файл (корекция #5919)</li>
+<li>8f87c5d9 cmd: Проверете само дали конфигурацията е правилна JSON, ако конфигурационният фрагмент има данни (#6250)</li>
+<li>56c6b3f6 cmd: Запазване на датата на последната промяна при експортиране на хранилище (#5968)</li>
+<li>de4959fe cmd: коригира изхода на секцията <code>Usage</code> (#6138)</li>
+<li>54823f52 cmd: reverseproxy: log: използвайте caddy logger (#6042)</li>
+<li>d70608b6 cmd: надграждане: разрешаване на символна връзка на изпълнимия файл (#5891)</li>
+<li>d54dcf15 cmd: използвайте automaxprocs за по-добра производителност в контейнери (#5711)</li>
+<li>e1b9a9d7 ядро: Добавяне на <code>ctx.Slogger()</code>, което връща регистратор <code>slog</code> (#5945)</li>
+<li>cbbd1df9 ядро: Винаги правете AppDataDir за InstanceID (#5976)</li>
+<li>174c19a9 ядро: Приложете SO_REUSEPORT към UDP сокети (#5725)</li>
+<li>46c5db92 ядро: OnExit куки (#6128)</li>
+<li>a7479302 ядро: Поддръжка на NO_COLOR env var за деактивиране на оцветяването на журнала (#6078)</li>
+<li>7c82e265 ядро: quic listener ще управлява основния сокет сам (#5749)</li>
+<li>a6a45ff6 ядро: AppIfConfigured връща грешка; разглеждане на все още неосигурени модули (#6292)</li>
+<li>2ce5c652 ядро: Коригиране на грешка в AppIfConfigured (корекция #6336)</li>
+<li>03e0a010 кодиране: Конфигурируемо ниво на компресия за zstd (#6140)</li>
+<li>3067074d кодиране: Подобряване на обработката на Etag (корекция #5849)</li>
+<li>9ab09433 кодиране: Лека корекция за предишния комит</li>
+<li>e698ec51 кодиране: незабавно запис на статус, когато кодът на състоянието е информационен (#6164)</li>
+<li>ba581146 събития: Добавяне на регистър за отстраняване на грешки</li>
+<li>7e52db82 файлов сървър: Добавете .m4v за икона на шаблон за разглеждане</li>
+<li>8f9ffc58 файлов сървър: Добавете общ размер на файла към списъка с директории (#6003)</li>
+<li>feb07a7b файлов сървър: Прегледът може да показва целта на символната връзка, ако е активирана (#5973)</li>
+<li>b16aba5c файлов сървър: Активирайте компресията за команда по подразбиране (#5855)</li>
+<li>5d8b45c9 файлов сървър: Escape # и ? в img src (корекция #6237)</li>
+<li>f3e849e4 файлов сървър: Внедряване на интерфейс caddyfile.Unmarshaler (#5850)</li>
+<li>d00824f4 файлов сървър: Подобрена обработка на Vary (#5849)</li>
+<li>362f33da файлов сървър: Нов --precompressed флаг (#5880)</li>
+<li>5a4374be файлов сървър: Запазване на заявка по време на пренасочване на канонизация (#6109)</li>
+<li>cabb5d71 файлов сървър: Задайте заглавка &quot;Vary: Accept-Encoding&quot; (вижте #5849)</li>
+<li>567d96c6 файлов сървър: чете etags от предварително изчислени файлове (#6222)</li>
+<li>c839a98f файлова система: Глобално декларирани файлови системи, директива <code>fs</code> (#5833)</li>
+<li>Корекция на 60abd72c: добавете обратно текст/*</li>
+<li>b8f729b8 корекция: добавете още типове медии към компресирания по подразбиране списък</li>
+<li>a4a64a6f gitignore: Добавяне на правило за caddyfile.go (#6225)</li>
+<li>9fc55a97 go.mod: CVE-2023-45142 Актуализация opentelemetry (#5908)</li>
+<li>fe2a02bf go.mod: Надстройте quic-go до v0.39.1</li>
+<li>b49ec051 go.mod: Актуализиран quic-go до v0.40.1 (#5983)</li>
+<li>ee358550 go.mod: актуализиране на quic-go версията до v0.40.0 (#5922)</li>
+<li>a46ff50a go.mod: Надграждане до quic-go v0.43.0</li>
+<li>b5227106 go.mod: Надграждане до quic-go v0.43.1</li>
+<li>dd203ad4 go.mod: CertMagic v0.21.0</li>
+<li>d79c0f0d go.mod: Надстройка на зависимости</li>
+<li>abdf1ae1 go.mod: отидете 1.22.3</li>
+<li>258d9061 httpcaddyfile: Добавяне на функция <code>RegisterDirectiveOrder</code> за автори на плъгини (#5865)</li>
+<li>4181c79a httpcaddyfile: Добавете незадължителен аргумент за код на състоянието към директивата <code>handle_errors</code> (#5965)</li>
+<li>2a78c9c5 httpcaddyfile: Разрешаване на безименна стенограма на заместител на regexp (#6113)</li>
+<li>7984e6f6 httpcaddyfile: Коригирайте правилата за автоматизация на TLS, сливащи се с get_certificate (#5896)</li>
+<li>f976c84d httpcaddyfile: Коригирайте декодирането на файл със сертификат за зареждане на множество PEM в един файл (#5997)</li>
+<li>c2d889f8 httpcaddyfile: Коригирайте redir &lt;to&gt; html (#6001)</li>
+<li>c27425ef httpcaddyfile: Запазване на отхвърления <code>skip_log</code> в директивен ред (#6153)</li>
+<li>ac1f20b9 httpcaddyfile: Премахване на порт от имена на регистратори (#5881)</li>
+<li>5e2f1b5c httpcaddyfile: Пренапишете <code>root</code> и <code>rewrite</code> парсинга, за да позволите пропускане на съвпадение (#5844)</li>
+<li>3efda6fb httpcaddyfile: Пропуснете автоматичното зареждане, ако е посочен disable_certs (корекция #6148)</li>
+<li>da7d8cb2 httpcaddyfile: Сортиране на skip_hosts за детерминистичен JSON (#5990)</li>
+<li>cb86319b httpcaddyfile: Поддържа client верификатори за удостоверяване (#6022)</li>
+<li>feeb6af4 httpcaddyfile: Коригирайте пряк път за съвпадение на изрази във фрагменти (#6288)</li>
+<li>583c585c httpcaddyfile: Задаване на предизвикателни портове, когато се използват http_port или https_port</li>
+<li>96f638ea httpredirectlistener: Задайте ограничение за четене само когато заявката е HTTP (#5917)</li>
+<li>3248e4c8 регистриране: Добавяне на поддръжка на <code>zap.Option</code> (#5944)</li>
+<li>b9c40e71 регистриране: Автоматично <code>wrap</code> по подразбиране за <code>filter</code> енкодер (#5980)</li>
+<li>Регистриране на 726a9a8f: Коригиране на регистратора за достъп по подразбиране (#6251)</li>
+<li>01d5568b регистриране: Внедрете <code>append</code> енкодер, позволете конфигурация на по-плоски филтри (#6069)</li>
+<li>0d44e3ec регистриране: Внедрете манипулатора <code>log_append</code> (#6066)</li>
+<li>Регистриране на 91ec7544: Вграден синтаксис на Caddyfile за <code>ip_mask</code> филтър (#6094)</li>
+<li>0c015470 регистриране: поддържа <code>ms</code> формат за продължителност и добавяне на документи (#6187)</li>
+<li>4356635d регистриране: Добавете поддръжка за допълнителни филтри за регистратори, различни от името на хост (#6082)</li>
+<li>8c2a72ad caddyhttp: Пуснете опцията <code>forwarded</code> от <code>remote_ip</code> matcher (#6085)</li>
+<li>ed7e3c90 caddyhttp: съвпадение на <code>query</code> вече И множество ключове (#6054)</li>
+<li>387545a8 метрики: Записвайте метрики на заявка за HTTP грешки (#5979)</li>
+<li>e0bf179c модули: поправете някои правописни грешки в коментарите (#6206)</li>
+<li>dc12bd97 proxyprotocol: използвайте github.com/pires/go-proxyproto (#5915)</li>
+<li>dba556fe refactor: преместете automaxprocs init в caddycmd.Main()</li>
+<li>Заместител 80acf1bf: Поправете скритите затварящи скоби (#5995)</li>
+<li>79797394 заместител: Прилагане на <code>file.*</code> глобални замествания (#5463)</li>
+<li>e7336cc3 заместител: използвайте RWMutex за защита на статичен доставчик (#6184)</li>
+<li>868af6a0 reverseproxy: Добавяне на grace_period за SRV нагоре към Caddyfile (#6264)</li>
+<li>613d544a reverseproxy: Приема EOF при буфериране</li>
+<li>f658fd05 обратен прокси: Добавяне на опция <code>tls_curves</code> към HTTP транспорт (#5851)</li>
+<li>a9768d2f обратен прокси: Конфигурируем URL адрес на прокси сървър (#6114)</li>
+<li>0b381eb7 reverseproxy: Внедрете модулен CA доставчик за TLS транспорт (#6065)</li>
+<li>d9ff7b18 reverseproxy: Променете Content-Length само когато пълната заявка е буферирана (#5830)</li>
+<li>9f97df22 reverseproxy: Премахване на отдавна отхвърлените свойства на буфериране</li>
+<li>d93e027e reverseproxy: Повторно използване на тялото на буферираната заявка, дори ако е частично източено</li>
+<li>72ce78d9 reverseproxy: SRV динамичен възходящ поток при срив (#5832)</li>
+<li>74949fb0 reverseproxy: Използвайте xxhash вместо fnv32 за LB (#6203)</li>
+<li>b40cacf5 reverseproxy: Изчакайте двата края на websocket да се затворят (#6175)</li>
+<li>e65b97f5 reverseproxy: конфигурируеми активни health_passes и health_fails (#6154)</li>
+<li>da6a569e обратен прокси: бисквитката трябва да е защитена и SameSite=Няма, когато TLS (#6115)</li>
+<li>1b9042bc обратен прокси: обработва буферирани данни по време на отвличане (#6274)</li>
+<li>53f70352 reverseproxy: използвайте context.WithoutCancel (#6116)</li>
+<li>d05d715a обратен прокси: HTTP транспорт: коригиране на инициализацията на протокола PROXY (#6301)</li>
+<li>b2b29dcd обратен прокси: Внедрете health_follow_redirects (#6302)</li>
+<li>e60148ec reverseproxy: Указател към структура при зареждане на модули; премахване на LazyCertPool (#6307)</li>
+<li>5f6758da reverseproxy: Поддръжка на HTTP/3 транспорт към бекенда (#6312)</li>
+<li>69290d23 пренаписване: Прилагане на <code>uri query</code> операции (#6120)</li>
+<li>29f57faa пренаписване: операция за замяна на <code>uri query</code> (#6165)</li>
+<li>c6673ad4 staticresp: Използвайте тялото на оценения отговор за надушване на тип съдържание JSON (#6249)</li>
+<li>0900844c шаблони: Изясняване на <code>include</code> args документи, добавяне на <code>.ClientIP</code> (#5898)</li>
+<li>4e8245df шаблони: Изтриване на заглавки на <code>httpError</code> за нулиране на чист лист (#5905)</li>
+<li>18f34290 шаблони: Официално направете шаблоните разширими (#5939)</li>
+<li>шаблони f98f449f: Добавете функция за шаблон <code>pathEscape</code> и я използвайте във файлов браузър (#6278)</li>
+<li>4173e2c7 tls: приема контейнери в стойности на низове на зареждащи сертификати (#5963)</li>
+<li>ed41c924 tls: добавете reuse_private_keys (#6025)</li>
+<li>e965b111 tls: модулиране на trusted CA доставчици (#5784)</li>
+<li>0b5720fa проследяване: добавете trace_id var (<code>http.vars.trace_id</code> placeholder) (#6308)</li>
+<li>5ed86896 vars: Позволява замяна на <code>http.auth.user.id</code> в заместител като специален случай (#6108)</li>
+<li>d1325842 vars: Накарайте нулевите стойности да действат като празен низ вместо <code>&quot;&lt;nil&gt;&quot;</code> (#6174)</li>
+</ul>
+<h2>Нови сътрудници</h2>
+<ul>
+<li>@perhapsmaple направиха първия си принос в https://github.com/caddyserver/caddy/pull/5848</li>
+<li>@ddl-ebrown направиха първия си принос в https://github.com/caddyserver/caddy/pull/5908</li>
+<li>@dlorenc направиха първия си принос в https://github.com/caddyserver/caddy/pull/5949</li>
+<li>@ankon направиха първия си принос в https://github.com/caddyserver/caddy/pull/5923</li>
+<li>@bmarwell направиха първия си принос в https://github.com/caddyserver/caddy/pull/5971</li>
+<li>@armadi1809 направиха първия си принос в https://github.com/caddyserver/caddy/pull/5976</li>
+<li>@jum направиха първия си принос в https://github.com/caddyserver/caddy/pull/5968</li>
+<li>@ddemoss222 направиха първия си принос в https://github.com/caddyserver/caddy/pull/5880</li>
+<li>@tgeoghegan направиха първия си принос в https://github.com/caddyserver/caddy/pull/5979</li>
+<li>@steffenbusch направиха първия си принос в https://github.com/caddyserver/caddy/pull/6003</li>
+<li>@networkException направиха първия си принос в https://github.com/caddyserver/caddy/pull/6010</li>
+<li>@insom направиха първия си принос в https://github.com/caddyserver/caddy/pull/6021</li>
+<li>@rithvikvibhu направиха първия си принос в https://github.com/caddyserver/caddy/pull/6025</li>
+<li>@zachgalvin направиха първия си принос в https://github.com/caddyserver/caddy/pull/6022</li>
+<li>@subnut направиха първия си принос в https://github.com/caddyserver/caddy/pull/6001</li>
+<li>@elee1766 направиха първия си принос в https://github.com/caddyserver/caddy/pull/5833</li>
+<li>@nebez направиха първия си принос в https://github.com/caddyserver/caddy/pull/5805</li>
+<li>@bbaa-bbaa направиха първия си принос в https://github.com/caddyserver/caddy/pull/6056</li>
+<li>@AnomalRoil направиха първия си принос в https://github.com/caddyserver/caddy/pull/5961</li>
+<li>@jcchavezs направиха първия си принос в https://github.com/caddyserver/caddy/pull/6103</li>
+<li>@ottenhoff направиха първия си принос в https://github.com/caddyserver/caddy/pull/6115</li>
+<li>@thirdkeyword направиха първия си принос в https://github.com/caddyserver/caddy/pull/6151</li>
+<li>@jbrown-stripe направиха първия си принос в https://github.com/caddyserver/caddy/pull/6161</li>
+<li>@ImpostorKeanu направиха първия си принос в https://github.com/caddyserver/caddy/pull/6114</li>
+<li>@sellskin направиха първия си принос в https://github.com/caddyserver/caddy/pull/6193</li>
+<li>@jadidbourbaki направиха първия си принос в https://github.com/caddyserver/caddy/pull/6203</li>
+<li>@reallylowest направиха първия си принос в https://github.com/caddyserver/caddy/pull/6206</li>
+<li>@kylosus направиха първия си принос в https://github.com/caddyserver/caddy/pull/6093</li>
+<li>@hassanila направиха първия си принос в https://github.com/caddyserver/caddy/pull/6223</li>
+<li>@epelc направиха първия си принос в https://github.com/caddyserver/caddy/pull/6225</li>
+<li>@danish-mehmood направиха първия си принос в https://github.com/caddyserver/caddy/pull/6227</li>
+<li>@omalk98 направиха първия си принос в https://github.com/caddyserver/caddy/pull/5919</li>
+<li>@dev-polymer направиха първия си принос в https://github.com/caddyserver/caddy/pull/6140</li>
+<li>@coderwander направиха първия си принос в https://github.com/caddyserver/caddy/pull/6243</li>
+<li>@clauverjat направиха първия си принос в https://github.com/caddyserver/caddy/pull/6253</li>
+<li>@apollo13 направиха първия си принос в https://github.com/caddyserver/caddy/pull/6298</li>
+<li>@aliasgar55 направиха първия си принос в https://github.com/caddyserver/caddy/pull/6302</li>
+<li>@szepeviktor направиха първия си принос в https://github.com/caddyserver/caddy/pull/6311</li>
+<li>@DenebTM направиха първия си принос в https://github.com/caddyserver/caddy/pull/6278</li>
+<li>@Ranveer777 направиха първия си принос в https://github.com/caddyserver/caddy/pull/6345</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/caddyserver/caddy">caddyserver/caddy</a> · <code>v2.8.0</code> · 2024-05-29 · <a href="https://github.com/caddyserver/caddy/releases/tag/v2.8.0">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/caddy/2.8.1"> <span class="k">← Следваща</span> <span class="t">v2.8.1</span> </a> <a href="/releases/caddy/2.7.6"> <span class="k">Предишен →</span> <span class="t">v2.7.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/caddyserver/caddy/releases/tag/v2.8.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/caddyserver/caddy" target="_blank" rel="noopener"> <span>caddyserver/caddy</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/caddy/2.11.9"> <span class="v">v2.11.9</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/caddy/2.11.8"> <span class="v">v2.11.8</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/caddy/2.11.7"> <span class="v">v2.11.7</span> <span class="d">26-10-03</span> </a> </li><li> <a href="/releases/caddy/2.11.6"> <span class="v">v2.11.6</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/caddy/2.11.4"> <span class="v">v2.11.4</span> <span class="d">26-06-03</span> </a> </li><li> <a href="/releases/caddy/2.11.3"> <span class="v">v2.11.3</span> <span class="d">26-05-12</span> </a> </li><li> <a href="/releases/caddy/2.11.2"> <span class="v">v2.11.2</span> <span class="d">26-03-06</span> </a> </li><li> <a href="/releases/caddy/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-02-23</span> </a> </li> </ul> <a href="/bg/releases/caddy" class="mono rail-all"> Вижте всички 33 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

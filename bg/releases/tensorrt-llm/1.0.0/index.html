@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TensorRT-LLM v1.0.0 — STAGS NextStack</title><meta name="description" content="TensorRT LLM 1.0 brings 2 major changes: the PyTorch-based architecture is now stable and the default experience, and the LLM API is now stable. For more details on new developments in 1.0, please see below."><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/tensorrt-llm/1.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="TensorRT-LLM v1.0.0 — STAGS NextStack"><meta property="og:description" content="TensorRT LLM 1.0 brings 2 major changes: the PyTorch-based architecture is now stable and the default experience, and the LLM API is now stable. For more details on new developments in 1.0, please see below."><meta property="og:url" content="https://www.stags.cn/bg/releases/tensorrt-llm/1.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/tensorrt-llm/1.0.0/#article","headline":"TensorRT-LLM v1.0.0 release notes","datePublished":"2025-09-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/NVIDIA/TensorRT-LLM"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/tensorrt-llm/1.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/TensorRT-LLM/TensorRT-LLM_v1.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tensorrt-llm/1.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tensorrt-llm/1.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tensorrt-llm/1.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tensorrt-llm/1.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tensorrt-llm/1.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tensorrt-llm/1.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tensorrt-llm/1.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tensorrt-llm/1.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tensorrt-llm/1.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tensorrt-llm/1.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tensorrt-llm/1.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tensorrt-llm/1.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tensorrt-llm/1.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tensorrt-llm/1.0.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tensorrt-llm/1.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tensorrt-llm/1.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tensorrt-llm/1.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tensorrt-llm/1.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tensorrt-llm/1.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tensorrt-llm/1.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tensorrt-llm/1.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tensorrt-llm/1.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tensorrt-llm/1.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tensorrt-llm/1.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tensorrt-llm/1.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tensorrt-llm/1.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tensorrt-llm/1.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tensorrt-llm/1.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tensorrt-llm/1.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tensorrt-llm/1.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tensorrt-llm/1.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tensorrt-llm/1.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tensorrt-llm/1.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/tensorrt-llm">TensorRT-LLM</a> </nav> <h1 class="detail-title"> <span class="p">TensorRT-LLM</span> v1.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>4208 думи · 20 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--major">майор</span> <span><span class="k">Публикувано</span>Sep 24, 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span class="k">Източник</span>NVIDIA/TensorRT-LLM </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tensorrt-llm/1.0.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/tensorrt-llm/1.0.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>TensorRT-LLM v1.0.0</h1>
+<h2>Акценти</h2>
+<ul>
+<li><strong>PyTorch вече е по подразбиране</strong> — TensorRT-LLM 1.0 прави стабилната PyTorch архитектура по подразбиране както за <code>LLM</code>, така и за <code>trtllm-serve</code>, докато LLM API получава гаранции за съвместимост за следващи версии. Съществуващите работни потоци TensorRT може безшумно да следват различен път на изпълнение след надграждане; изрично изберете бекенда, където поведението трябва да остане непроменено и препроверете точността и производителността.</li>
+<li><strong>Конфигурация API изисква миграция</strong> — Преименувайте <code>mixed_sampler</code> на <code>enable_mixed_sampler</code> и <code>LLM.autotuner_enabled</code> на <code>enable_autotuner</code> и актуализирайте препратките към преименуваното поле <code>cuda_graph_config.padding_enabled</code>. Конфигурацията на KV-кеша на PyTorch е консолидирана под <code>LLM</code>/<code>executor::KvCacheConfig</code>, замествайки <code>batch_manager::KvCacheConfig</code>. Отхвърлените LoRA аргументи, <code>TrtGptModelOptionalParams</code> и бутоните за настройка на Torch са премахнати; интеграцията на бекенда на Triton <code>llmapi</code> + TensorRT също вече не се поддържа.</li>
+<li><strong>Обслужването на API получава по-фин контрол</strong> — Съвместимата с OpenAI крайна точка добавя поддръжка на схема JSON, <code>/v1/completions</code> получава опция <code>detokenize</code>, а показателите за производителност на ниво заявка са изложени чрез LLMAPI и Triton. Triton също печели отмяна на заявка. Динамичните превключватели за спекулативно декодиране и направляваното декодиране с планиране на припокриване дават на операторите повече контрол върху компромисите между пропускателна способност/закъснение, без да рестартират работници.</li>
+<li><strong>LoRA става по-практична при натиск на паметта</strong> — PyTorch LoRA се поддържа в <code>trtllm-serve</code>, с изваждане на адаптер и поддръжка за презареждане на CPU-кеша (#6786). Това позволява обслужването на повече адаптери, без да се запазва всеки един в паметта на GPU, но променените размери на кеша по подразбиране и поведението на <code>peft_cache_config</code> означават, че съществуващите внедрявания трябва да преразгледат капацитета и очакванията за изваждане.</li>
+<li><strong>Повторното използване на KV-кеша се разширява, с важно предупреждение</strong> — Повторното използване на кеша вече обхваща генериране по време на полет, мултимодални модели и двигатели с два модела, заедно с PyTorch тръбопроводна паралелна дезагрегация и дезагрегирани n-gram спекулации. Тези характеристики могат да намалят повторното предварително пълнене и да подобрят използването. Обаче дезагрегираното обслужване, съчетано с паралелизъм на конвейера и повторно използване на KV-кеша, има известен проблем; деактивирайте повторното използване на KV-кеша, докато не бъде коригирано.</li>
+<li><strong>Покритието на модела се разширява, но квалификацията на хардуера има значение</strong> — Новата поддръжка включва Mistral 3.1 VLM, Phi-4-multimodal, EXAONE 4.0, Qwen3 dense/MoE и Gemma3 LoRA. Blackwell печели DeepSeek R1 FP8 и MLA chunked prefill, Hopper печели допълнителни MLA/XQA пътища, а PyTorch добавя поддръжка на MXFP8×MXFP4. Възстановете персонализираните изображения спрямо новите контейнери PyTorch/Triton 25.06 и актуализираните зависимости на ModelOpt 0.33/трансформатори 4.53.1. Критичните поправки включват MLA нелегален достъп до памет (#6437), DeepEP с онлайн EPLB (#6429) и PD + MTP + точност на припокриване (#6136); единичен GPU на възел, многовъзелът остава известен счупен, а паралелизмът на тръбопровода Llama 3.x/4 с FP8/NVFP4 изисква <code>TRTLLM_LLAMA_EAGER_FUSION_DISABLED=1</code>.</li>
+</ul>
+<h2>TensorRT LLM издание 1.0</h2>
+<p>TensorRT LLM 1.0 носи 2 големи промени: базираната на PyTorch архитектура вече е стабилна и стандартното изживяване, а LLM API вече е стабилна. За повече подробности относно новите разработки в 1.0, моля, вижте по-долу.</p>
+<h3>Основни характеристики и подобрения</h3>
+<ul>
+<li><strong>Поддръжка на модела</strong>
+<ul>
+<li>Добавете поддръжка на модел Mistral3.1 VLM</li>
+<li>Добавете поддръжка на модела TensorRT-Engine Qwen3 (плътна).</li>
+<li>Добавете поддръжка на phi-4-мултимодален модел</li>
+<li>Добавете поддръжка на модел EXAONE 4.0</li>
+<li>Добавете поддръжка на Qwen3 MoE към бекенда на TensorRT</li>
+</ul>
+</li>
+<li><strong>Характеристики</strong>
+<ul>
+<li>Добавете поддръжка за sm121</li>
+</ul>
+</li>
+<li>Добавете поддръжка на LoRA за Gemma3
+<ul>
+<li>Поддържа изваждане на адаптера PyTorch LoRA</li>
+<li>Добавете поддръжка на LoRA за бекенда на PyTorch в trtllm-serve</li>
+<li>Добавяне на поддръжка за планиране на искане за внимание dp</li>
+<li>Премахнете подложката на FusedMoE във внимание DP</li>
+<li>Поддържа факел компилация за внимание dp</li>
+<li>Добавете поддръжка на KV събития за внимание на плъзгащ се прозорец</li>
+<li>Добавяне на TRTLLM MoE nvfp4 cubins за средно висока едновременност; внимание_dp за TRTLLM MoE</li>
+<li>Добавете поддръжка на Piecewise CUDA Graph за MLA</li>
+<li>Поддръжка на mutliCtasKvMode за MLA ядра с висока производителност</li>
+<li>Разрешаване на повторно използване на kvcache по време на генериране на заявка</li>
+<li>Добавете оптимизация на баланса на графика на ADP</li>
+<li>Добавете поддръжка за предварително попълване на парчета за MLA (Blackwell)</li>
+<li>Активиране на многоблоковия режим за ядрото на Hopper spec dec XQA</li>
+<li>Добавете vLLM KV Pool поддръжка за XQA ядро</li>
+<li>Разрешаване на изпращане на повече от 2GiB през MPI с помощта на mpi4py.util.pkl5</li>
+<li>Добавете поддръжка за слети мащаби gate_up_proj за FP8 по блокове</li>
+<li>Поддържа FP8 плътен GEMM по ред в потока на горелката</li>
+<li>Активирайте fp8 SwiGLU, за да минимизирате натоварването на хоста</li>
+<li>Добавете поддръжка на Deepseek R1 FP8 на Blackwell</li>
+<li>Добавете поддръжка за MXFP8xMXFP4 в pytorch</li>
+<li>Поддържа nvfp4 модел и fp8 kv кеш за MLA chunked prefill (Blackwell)</li>
+<li>Реализация на MOE MXFP8-MXFP4 с отворен код</li>
+<li>Добавете поддръжка за схема за квантуване Modelopt fp8_pb_wo</li>
+<li>Поддръжка на deepEP fp4 post quant all2all dispatch</li>
+<li>Fuse w4a8 moe pre-quant скала на Hopper</li>
+<li>Поддръжка на квантуване само за тегло в работния процес на PyTorch</li>
+<li>Добавяне на поддръжка за коефициенти на мащабиране на експертно активиране</li>
+<li>Добавете поддръжка на ReDrafter за Qwen</li>
+<li>Активирайте CUDA Graph за Nemotron-H</li>
+<li>Добавете поддръжка за YARN в моделите на NemotronNAS</li>
+<li>Преминете към вътрешна версия на MMProjector в Gemma3</li>
+<li>Деактивирайте добавянето на специални жетони за Llama3.3 70B</li>
+<li>Автоматично активиране на ngram с едновременност &lt;= 32</li>
+<li>Поддържа динамично включване/изключване на спецификационното декодиране</li>
+<li>Поддръжка на структурен етикет в C++ runtime и надграждане на xgrammar до 0.1.21</li>
+<li>Добавете поддръжка за външни мултимодални вграждания</li>
+<li>Добавете поддръжка за дезагрегиране с pp с бекенда на pytorch</li>
+<li>Добавяне на тагове за състояние към препратка към LLM API</li>
+<li>Поддържа JSON схема в OpenAI-съвместим API</li>
+<li>Поддръжка на chunked prefill на spec decode 2 модел</li>
+<li>Добавете поддръжка за повторно използване на KV кеш за мултимодални модели</li>
+<li>Поддържа нанообвързване</li>
+<li>Добавяне на поддръжка за повторно използване на KV кеш на двигателя с два модела</li>
+<li>Добавете поддръжка на Eagle-3 за плътен модел qwen3</li>
+<li>Мигриране на Eagle-3 и чернова/целева спекулация към Drafter</li>
+<li>Активиране на насочено декодиране с планировчик на припокриване</li>
+<li>Поддържа n-gram спекулативно декодиране с disagg</li>
+<li>Добавете поддръжка за търсене на лъч към работния процес на PyTorch</li>
+<li>Добавете поддръжка на LLGuidance за бекенда на PyTorch</li>
+<li>Добавете поддръжка на NGrams V2</li>
+<li>Добавете MTP поддръжка за онлайн EPLB</li>
+<li>Поддръжка на дезагрегирано обслужване в TRTLLM Sampler</li>
+<li>Добавяне на основна инфраструктура, за да се даде възможност за зареждане на персонализирани формати на контролни точки</li>
+<li>Поддържа TRTLLM_DEEP_EP_TOKEN_LIMIT, за да позволи изпълнение на дълбоко еп на GPU с ограничена памет</li>
+<li>Използвайте огромно картографиране на страници за памет, достъпна за хост на GB200</li>
+<li>Добавяне на предоставена от потребителя поддръжка за спекулативно декодиране</li>
+<li>Добавяне на поддръжка за стрийминг на scaffolding_llm.generate_async</li>
+<li>Опция за детокенизиране в заявка /v1/completions</li>
+<li>Интегрирайте TRT-LLM Gen FP4 блоков мащаб MoE с автонастройка на ядрото на работния процес на Pytorch</li>
+<li>Премахване на поддръжката за llmapi + TRT бекенд в Triton</li>
+<li>Добавяне на request_perf_metrics към бекенда на triton LLMAPI</li>
+<li>Добавете поддръжка за анулиране на заявка за Triton</li>
+</ul>
+</li>
+<li>Бенчмарк:</li>
+<li>Добавете поддръжка за сравнителен анализ на отделни скъпоценни камъни в MOE бенчмарк (#6080)
+<ul>
+<li>Добавете спекулативни показатели за trtllm-bench</li>
+<li>Добавете възможност за писане на времева линия на заявка за trtllm-bench</li>
+<li>Добавете опция no_kv_cache_reuse и поддръжка за стрийминг за trtllm-serve bench</li>
+<li>Добавете поддръжка за латентност за trtllm-bench</li>
+<li>Добавете изчисление на процента на приемане към benchmark_serving</li>
+<li>Добавяне на скриптове за сравнителен анализ с широк епизод</li>
+<li>Актуализирайте trtllm-bench, за да поддържате нови Pytorch по подразбиране</li>
+<li>Добавете поддръжка за TRTLLM CustomDataset</li>
+<li>Направете benchmark_serving част от библиотеката</li>
+</ul>
+</li>
+<li>Документация:
+<ul>
+<li>Рефакторинг на структурата на документа, за да се съсредоточи върху работния процес на PyTorch.</li>
+<li>Подобрена референтна документация за LLMAPI и API. Стабилните API вече са защитени и ще останат последователни в следващите версии след v1.0.</li>
+<li>Премахната наследена документация, свързана с работния процес на TensorRT.</li>
+</ul>
+</li>
+</ul>
+<h3>Промени в инфраструктурата</h3>
+<ul>
+<li>Основното изображение Docker за TensorRT-LLM е актуализирано до <code>nvcr.io/nvidia/pytorch:25.06-py3</code>.</li>
+<li>Основното изображение Docker за бекенда на TensorRT-LLM е актуализирано до <code>nvcr.io/nvidia/tritonserver:25.06-py3</code>.</li>
+<li>Зависимата версия на NVIDIA ModelOpt е актуализирана до 0.33.</li>
+<li>Зависимата версия на xgrammar е актуализирана до 0.1.21.</li>
+<li>Версията на зависимите трансформатори е актуализирана до 4.53.1.</li>
+</ul>
+<h3>API Промени</h3>
+<ul>
+<li><strong>ВЪЗЛОЖИТЕЛНА ПРОМЯНА</strong> Насърчаване на PyTorch като бекенд на LLM по подразбиране</li>
+<li><strong>ВЪЗЛОЖИТЕЛНА ПРОМЯНА</strong> Променете бекенда по подразбиране на PyTorch в trtllm-serve</li>
+<li><strong>ВЪЗЛОЖИТЕЛНА ПРОМЯНА</strong> Унифициране на KvCacheConfig в LLM клас за бекенда на pytorch</li>
+<li><strong>СЪВРЕМЕННА ПРОМЯНА</strong> Преименувайте полето cuda_graph_config padding_enabled</li>
+<li><strong>СЪВРЕМЕННА ПРОМЯНА</strong> Преименувайте mixed_sampler на enable_mixed_sampler</li>
+<li><strong>СЪВРЕМЕННА ПРОМЯНА</strong> Преименувайте LLM.autotuner_enabled на enable_autotuner</li>
+<li>Добавете обратно параметъра allreduce_strategy в TorchLlmArgs</li>
+<li>Добавяне на опция LLmArgs за принудително използване на динамично квантуване</li>
+<li>Променете размерите на кеша LoRA по подразбиране и променете полетата за размер на кеша peft_cache_config, за да влязат в сила, когато не са изрично зададени в lora_config</li>
+<li>Премахнете остарелите LoRA LLM аргументи, които вече са посочени в lora_config</li>
+<li>Добавете request_perf_metrics към LLMAPI</li>
+<li>Премахнете batch_manager::KvCacheConfig и вместо това използвайте executor::KvCacheConfig</li>
+<li>Премахнете TrtGptModelOptionalParams</li>
+<li>Премахнете копчетата за настройка от TorchLlmArgs</li>
+</ul>
+<h3>Фиксирани проблеми</h3>
+<ul>
+<li>Коригиране на незаконен достъп до паметта в MLA (#6437)</li>
+<li>Коригиране на зареждането на nemotronNAS за TP&gt;1 (#6447)</li>
+<li>Коригиране на широк EP при използване на DeepEP с онлайн EPLB (#6429)</li>
+<li>Коригиране на грешки, причинени от None attention_bias по време на двигателя за преобразуване на модел Qwen3 (#6344)</li>
+<li>Коригиране на проблем с точността на планировчика на PD + MTP + припокриване (#6136)</li>
+<li>Коригиране на грешка на Qwen3 при използване на fp4 на sm120 (#6065)</li>
+<li>Коригирайте TMA грешка с GEMM+AR на TP=2 (#6075)</li>
+<li>Поправете теста за прицел на скеле в test_e2e (#6140)</li>
+<li>Коригиране на KV Cache замени в trtllm-bench (#6103)</li>
+<li>Коригирайте бенчмарка на MOE за завъртане на буферите, за да предотвратите повторно използване на L2 кеша (#4135)</li>
+<li>Коригиране на eagle3 два модела дезагрегиран тест за сервиране (#6014)</li>
+<li>Коригиране на разкъсано предварително попълване + планиране на припокриване (#5761)</li>
+<li>Коригиране на грешка след обработка на mgmn (#5835)</li>
+<li>Резервно връщане към cubins за fp8 fmha ядра на Ada (#5779)</li>
+<li>Коригиране на disagg + спекулативно декодиране (#5558)</li>
+<li>Коригиране на грешка на test_generate_with_seed CI. (#5772)</li>
+<li>Коригиране на случай на адаптер за подкани TP2 (#5782)</li>
+<li>Коригиране на дезагрегирано обслужване с внимание DP (#4993)</li>
+<li>Коригиране на грешка в цитата, въведена в #5534 (#5816)</li>
+<li>Коригиране на проблема с точността, когато reduce_fusion е активиран за модел GEMMA. (#5801)</li>
+<li>Коригиране на изгубени заявки за дезагрегирано обслужване (#5815)</li>
+<li>Актуализиране на модулни тестове: пропуснете all_close assert за отпадане във вниманието, увеличете толеранса за тест за работа с въже (#5855)</li>
+<li>Коригиране на GEMM+AR fusion на blackwell (#5563)</li>
+<li>Коригиране на мултимодална поддръжка на llama4 (#5809)</li>
+<li>Коригирайте проблема със срива на Llama4 Scout FP4 (#5925)</li>
+<li>Коригирайте максималния размер на партидата и максималните жетони в kv кеш оценки за Nemotron-H (#5371)</li>
+<li>Коригиране на moe регресия за sm120 (#5823)</li>
+<li>Коригиране на поддръжката на Qwen2.5VL FP8 (#5029)</li>
+<li>Коригирайте проблема с незаконния достъп до паметта в moe gem на SM120 (#5636)</li>
+<li>Поправете tileN не може % 16==0 &amp; поддържа sm89 deepgemm bmm (#5531)</li>
+<li>Коригиране на постепенно детокенизиране (#5825)</li>
+<li>Коригирайте информацията за работното пространство на MoE, като съхранявате самия тензор на Torch вместо data_ptr (#5900)</li>
+<li>Коригиране на тестовете на Mistral, поради надграждане на трансформатори (#5904)</li>
+<li>Коригирайте проблема с висящия Llama3.1 405B. (#5698) (#5925)</li>
+<li>Коригиране на тестове за единици Gemma3 поради надграждане на трансформатори (#5921)</li>
+<li>Коригирайте alltoall за llama4 (apply_router_weight_on_input=True) (#5902)</li>
+<li>Премахване на SpecConfig и отстраняване на проблеми с изтичане на нишки (#5931)</li>
+<li>Бързо откриване на намаление в trtllm gen routing kernel (#5941)</li>
+<li>Коригиране на логиката на заявката за отмяна (#5800)</li>
+<li>Коригиране на грешки в скриптове за широк епизод (#5992)</li>
+<li>Коригиране на грешка в тестовете след сливане (#5949)</li>
+<li>Коригиране на липсващ аргумент към alltoall_prepare_maybe_dispatch (#5669)</li>
+<li>Коригирайте вниманието, че DP не работи с вграждане на TP (#5642)</li>
+<li>Коригиране на счупено откриване на справка cyclic (#5417)</li>
+<li>Коригиране на разрешение за локални потребителски проблеми в контейнера NGC docker. (#5373)</li>
+<li>Коригиране на mtp vanilla чернови входове (#5568)</li>
+<li>Коригиране на разпределението на mPtrExpertCounts в бекенда на MoE TRT-LLM (nvfp4) (#5519)</li>
+<li>Коригирайте поддръжката на fp8 за мащаб на блок за deepseek v3 на Blackwell. (#5514)</li>
+<li>Коригиране на проблема при резервната автоматична настройка на MoE не успя да направи заявка за евристика по подразбиране (#5520)</li>
+<li>Коригиране на неочаквания аргумент за ключова дума 'streaming' (#5436)</li>
+</ul>
+<h3>Известни проблеми</h3>
+<ul>
+<li>При използване на дезагрегирано обслужване с паралелизъм на тръбопровода и повторно използване на KV кеш, може да възникне прекъсване. Това ще бъде коригирано в бъдещо издание. Междувременно деактивирането на повторното използване на KV кеша ще реши този проблем.</li>
+<li>Известно е, че изпълнението на случаи с множество възли, при които всеки възел има само един GPU, се проваля. Това ще бъде разгледано в бъдещо издание.</li>
+<li>За моделите Llama 3.x и Llama 4 има проблем с паралелизма на конвейера при използване на тегла на FP8 и NVFP4. Като заобиколно решение можете да зададете променливата на средата <code>export TRTLLM_LLAMA_EAGER_FUSION_DISABLED=1</code>.</li>
+</ul>
+<h2>Какво се промени</h2>
+<ul>
+<li>Qwen3: Коригирайте скрити състояния на орел от @IzzyPutterman в https://github.com/NVIDIA/TensorRT-LLM/pull/6199</li>
+<li>[Няма] [поправка] Надстройте версията на зависимостите, за да избегнете уязвимост на сигурността от @yibinl-nvidia в https://github.com/NVIDIA/TensorRT-LLM/pull/6506</li>
+<li>[Няма][задача] актуализиране на readme за тест за освобождаване на перфективност от @ruodil в https://github.com/NVIDIA/TensorRT-LLM/pull/6664</li>
+<li>[Няма][тест] премахване на trt backend случаи в тест за изпълнение на версията и преместване на NIM случаи към llm_perf_nim.yml от @ruodil в https://github.com/NVIDIA/TensorRT-LLM/pull/6662</li>
+<li>[Няма] [поправка] Изрично добавете tiktoken, както се изисква от kimi k2 от @pengbowang-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6663</li>
+<li>[Няма][doc]: премахнете остарелите функции, отбелязани като експериментални от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/5995</li>
+<li>[https://nvbugs/5375966][chore] Unwaive test_disaggregated_deepseek_v3_lite_fp8_attention_dp_one от @yweng0828 в https://github.com/NVIDIA/TensorRT-LLM/pull/6658</li>
+<li>[TRTLLM-6892][infra] Стартирайте първо сканирането на guardwords в етапа на Проверка на изданието от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6659</li>
+<li>[Няма] [задача] оптимизира прехвърлянето на kv кеш за контекст TEP и gen DEP от @chuangz0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6657</li>
+<li>[Няма] [задача] Повишете версията до 1.0.0 от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6652</li>
+<li>[Няма] [тест] Добавяне на тест за точност на Mistral Small 3.1 24B към списъка с тестове за QA от @StanleySun639 в https://github.com/NVIDIA/TensorRT-LLM/pull/6682</li>
+<li>[None][test] cherry-pick: коригирайте контекста на test-db за perf yaml файл и добавете mistral case от @ruodil в https://github.com/NVIDIA/TensorRT-LLM/pull/6688</li>
+<li>[Няма][пакет] Закачете версията на cuda-python към &gt;=12,&lt;13 от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6703</li>
+<li>[TRTLLM-6656][chore] Валидирайте поддръжката на FP8 за Gemma3 от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6678</li>
+<li>[TRTLLM-5574][тест] Добавяне на NIM необходими VLM модели мулти-gpu тест от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/6687</li>
+<li>[TRTLLM-6675][infra] Завършване на Nixl тест от @bo-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6623</li>
+<li>[Няма] [тест] коригиране на грешка при условие на yml под папка qa от @ruodil в https://github.com/NVIDIA/TensorRT-LLM/pull/6733</li>
+<li>[Няма][doc] Добавете документ за матрица за поддръжка на мултимодални функции (#6619) от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/6739</li>
+<li>[https://nvbugs/5344910][поправка] Коригирана позиция на паметта при задаване на буфери на 0 в standalone_stable_radix_topk_ от @stnie в https://github.com/NVIDIA/TensorRT-LLM/pull/6712</li>
+<li>[https://nvbugs/5442608][поправка] Актуализиране на конфигурацията на CUDA графика за get_model_yaml_config. от @yuxianq в https://github.com/NVIDIA/TensorRT-LLM/pull/6693</li>
+<li>[TRTLLM-4721][тест] Добавете qa тест за llm-api от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6727</li>
+<li>[https://nvbugs/5409420][поправка] Поправка test_ptp_star_attention_example от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6584</li>
+<li>[https://nvbugs/5444624][поправка] Коригирайте LLM_ROOT в triton_backend build.sh от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6744</li>
+<li>[https://nvbugs/5429689][поправка] Коригиране на актуализация на структурата на модела mllama с проблем с трансформатори от @dominichanshan в https://github.com/NVIDIA/TensorRT-LLM/pull/6699</li>
+<li>[Няма] [задача] премахване на остарял коментар в тест за внимание на звезди от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6773</li>
+<li>[https://nvbugs/5431127][поправка] Изпълнете test_disaggregated_deepseek_v3_lite_fp8_nixl[DeepSeek-V3-Lite-fp8] само на бункер от @bo-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6737</li>
+<li>[Няма] [по-долу] Отказ от неуспешни тестове на клон 0811 за освобождаване от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/6782</li>
+<li>[https://nvbugs/5444095][infra] waive test_ptp_quickstart_multimodal llava test от @yechank-nvidia в https://github.com/NVIDIA/TensorRT-LLM/pull/6795</li>
+<li>[TRTLLM-5252][поправка] Разпространяване на картографиране към междинни слоеве (#6611) от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/6765</li>
+<li>[TRTLLM-6683][feat] Поддръжка на LoRA презареждане на CPU кеш изваден адаптер от @amitz-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6786</li>
+<li>[Няма] [feat] добавя поддръжка за дезагрегирани многоинстанционни тестове от @raayandhar в https://github.com/NVIDIA/TensorRT-LLM/pull/6674</li>
+<li>[Няма] [по-долу] Избягвайте прекъсващия достъп до nvcr.io от @chzblych в https://github.com/NVIDIA/TensorRT-LLM/pull/6715</li>
+<li>[https://nvbugs/5383702][поправка] разпространение на грешка в GenerationExecutor от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6793</li>
+<li>[https://nvbugs/5445774][поправка] Unwaive Gemma3 27B fp8 тест от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6799</li>
+<li>[Няма] [поправка] поправка на конфигурация на CUDA графика за test_llm_api_pytorch.py. от @yuxianq в https://github.com/NVIDIA/TensorRT-LLM/pull/6826</li>
+<li>[TRTLLM-6975][тест] Добавете многооборотни тестови случаи за VLM модели от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/6749</li>
+<li>[Няма] [chore] waive GB300 известни проблеми от @xinhe-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6812</li>
+<li>[Няма] [коригиране] коригиране на Llama3 eagle3 тестов случай OOM от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/6832</li>
+<li>[https://nvbugs/5375594][поправка] поправка на проблем с oom в тестов случай на structural_tag от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/6838</li>
+<li>[https://nvbugs/5401114][поправка] Неотменими тестове на Gemma3 от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6870</li>
+<li>[TRTLLM-5252][feat] Добавяне на fp8 поддръжка за Mistral Small 3.1 от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/6731</li>
+<li>[Няма] [infra] Настройте правилото за преглед на кода в клона за освобождаване от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6725</li>
+<li>[TRTLLM-6308][feat] Поддръжка на агрегатен режим за phi4-mm от @Wanli-Jiang в https://github.com/NVIDIA/TensorRT-LLM/pull/6820</li>
+<li>[Няма] [коригиране] Коригиране на грешка при пакетирането в модел Mistral3 от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/6841</li>
+<li>[Няма] [поправка] Върнете phi4-mm агрегатен режим от @amukkara в https://github.com/NVIDIA/TensorRT-LLM/pull/6907</li>
+<li>[Няма] [поправка] Завършете последната липсваща операция за allreduce в Llama3/4. от @hyukn в https://github.com/NVIDIA/TensorRT-LLM/pull/6850</li>
+<li>[Няма][задача] Добавяне на документи за Gemma3 VLM от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6880</li>
+<li>[Няма][doc] добавете наследена секция за tensorrt двигател от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6724</li>
+<li>[TRTLLM-7048][feat] добавя бенчмарк TRT поток тест за MIG от @xinhe-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6884</li>
+<li>[https://nvbugs/5451434][поправка] Поправете тритон docker, компилиран от @Tabrizian в https://github.com/NVIDIA/TensorRT-LLM/pull/6898</li>
+<li>[TRTLLM-6481][поправка] Коригиране на проблем с точността на deepseek r1 от @pengbowang-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6868</li>
+<li>[Няма][ci] unwaive test_ptp_star_attention_example от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6943</li>
+<li>[https://nvbugs/5455836][поправка] Поправка на llama 4 FP4 от @mikeiovine в https://github.com/NVIDIA/TensorRT-LLM/pull/6911</li>
+<li>[Няма] [infra] актуализация на CODEOWNERS за пускане от @venkywonka в https://github.com/NVIDIA/TensorRT-LLM/pull/6905</li>
+<li>[https://nvbugs/5453667] [поправка] връщане на прекъсваща промяна: направете trtllm-bench <code>enable_chunked_context</code> по подразбиране в зависимост от бекенда от @venkywonka в https://github.com/NVIDIA/TensorRT-LLM/pull/6956</li>
+<li>[https://nvbugs/5405041][поправка] Актуализиране на широк ep документ от @qiaoxj07 в https://github.com/NVIDIA/TensorRT-LLM/pull/6950</li>
+<li>[https://nvbugs/5412562][feat] Разпределя работно пространство на MoE само когато е необходимо (release/1.0 retargeted) от @nv-yilinf в https://github.com/NVIDIA/TensorRT-LLM/pull/6955</li>
+<li>[TRTLLM-6835][поправка] Коригиране на потенциално увисване, причинено от мултипроцесиране на python при предварително извличане на тегла от @lancelly в https://github.com/NVIDIA/TensorRT-LLM/pull/6927</li>
+<li>[https://nvbugs/5448525][поправка] Тестове за точност на Mistral Small 3.1 от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/6909</li>
+<li>[https://nvbugs/5375646][поправка] актуализация waives.txt за nvbug 5375646 от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/6847</li>
+<li>[Няма][поправка] актуализиране на пропускане на конфигурация от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/6891</li>
+<li>[https://nvbugs/5449218][поправка] Коригиране на KvCacheConfig грешка в test_perf от @peaceh-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6937</li>
+<li>[Няма] [по-долу] Отказ от неуспешни тестове за освобождаване на клон 0818 от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/6993</li>
+<li>[Няма] [задача] Премахване на дублиращи се откази от тест от @yiqingy0 в https://github.com/NVIDIA/TensorRT-LLM/pull/6999</li>
+<li>[Няма] [infra] Избор на череша #6836 от основния клон и подобряване на SSH връзката от @chzblych в https://github.com/NVIDIA/TensorRT-LLM/pull/6971</li>
+<li>[https://nvbugs/5462007][ci] Unwaive Mistral Small 3.1 FP8 тест от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/7008</li>
+<li>[https://nvbugs/5449155][поправка] Коригиране на натоварването на теглото на DeepSeek R1 за TP16 от @achartier в https://github.com/NVIDIA/TensorRT-LLM/pull/6913</li>
+<li>[https://nvbugs/5374016][поправяне] подобряване на съобщението за грешка от @QiJune в https://github.com/NVIDIA/TensorRT-LLM/pull/6893</li>
+<li>[https://nvbugs/5394685][поправка] подходяща поправка за проблема с точността в 2CTA MLA ядра (издание 1.0) от @PerkzZheng в https://github.com/NVIDIA/TensorRT-LLM/pull/6946</li>
+<li>[https://nvbugs/5451028][поправка] Ограничете тестовите параметри на NemotronSuper... от @Naveassaf в https://github.com/NVIDIA/TensorRT-LLM/pull/6987</li>
+<li>[https://nvbugs/5448579][поправка] EXAONE-4.0 поправка на грешка при тестване на точност от @yechank-nvidia в https://github.com/NVIDIA/TensorRT-LLM/pull/6888</li>
+<li>[Няма] [chore] Waive E2E GB200 тестове за Gemma3 27B от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6916</li>
+<li>[https://nvbugs/5451296][бъг] Коригиране на изтичане на нишка в test_llm_args.py от @Tabrizian в https://github.com/NVIDIA/TensorRT-LLM/pull/7017</li>
+<li>[Няма] [по-долу] Отказ от неуспешни тестове за клон на изданието 08/19 от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/7036</li>
+<li>[Няма] [doc] добавете етикети за състояние към справката api на класа LLM от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6899</li>
+<li>[https://nvbugs/5448437][поправка] поправка на някои nixl тестове от @bo-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6940</li>
+<li>[https://nvbugs/5427801][поправка] Поддръжка за компилиране на Torch за Llama4 и Ea… от @liji-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/6978</li>
+<li>[https://nvbugs/5394392][поправка] Увеличете капацитета на планировчика под disagg bs == 1 от @yifeizhang-c в https://github.com/NVIDIA/TensorRT-LLM/pull/6975</li>
+<li>[TRTLLM-7263][поправка] Предотвратяване на повторното създаване на манипулатори на cublas в lora_grouped_gemm при всяко повикване от @amitz-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7053</li>
+<li>[Няма][поправка] Коригиране на компилация на изображение на tritonbuild/tritonrelease от @dbari в https://github.com/NVIDIA/TensorRT-LLM/pull/7003</li>
+<li>[Няма][doc] актуализира v1.0 doc за trtllm-serve от @hchings в https://github.com/NVIDIA/TensorRT-LLM/pull/7056</li>
+<li>[https://nvbugs/5440241][поправка] Поправка 70B GSM8K спад на точността от @chenfeiz0326 в https://github.com/NVIDIA/TensorRT-LLM/pull/7075</li>
+<li>[https://nvbugs/5451296][поправка] zmq неблокираща грешка с повторен опит от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7019</li>
+<li>[https://nvbugs/5383702][поправка] test_llm_api_pytorch.py::TestLlama3_1_8BInstruct::test_fp8_4gpus от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/6889</li>
+<li>[https://nvbugs/5392414] [поправка] За версия 1.0 мотика на череша. Добавете персонализиран метод за маршрутизиране по подразбиране от @ChristinaZ в https://github.com/NVIDIA/TensorRT-LLM/pull/7068</li>
+<li>[https://nvbugs/5464088] [поправка] Защита срещу fp8 активации в lora forward; актуализирайте конфигурацията на теста за перфективност от @venkywonka в https://github.com/NVIDIA/TensorRT-LLM/pull/7014</li>
+<li>[Няма] [по-долу] Пропускане на неуспешни тестове за клон на изданието 08/21 от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/7130</li>
+<li>[https://nvbugs/5448442][поправка] Пропускане на trtllm moe backend за sm120 от @pamelap-nvidia в https://github.com/NVIDIA/TensorRT-LLM/pull/7010</li>
+<li>[https://nvbugs/5449032][поправка] Добавяне на още llm-args към llm_mgmn_trtllm_bench.sh от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7144</li>
+<li>[https://nvbugs/5410391][бъг] Поддръжка за споделяне на буфери на устройства в meta внимание от @HuiGao-NV в https://github.com/NVIDIA/TensorRT-LLM/pull/6557</li>
+<li>[https://nvbugs/5467062][поправка] пас logitsPostProcessorBatched по препратка от @milesial в https://github.com/NVIDIA/TensorRT-LLM/pull/7110</li>
+<li>[https://nvbugs/5450074][поправка] Намалете изискванията за памет на устройството за тестване от @Shixiaowei02 в https://github.com/NVIDIA/TensorRT-LLM/pull/6990</li>
+<li>[https://nvbugs/5474037][поправка] Поправка на изграждане на изображения на tritonbuild/tritonrelease от @dbari в https://github.com/NVIDIA/TensorRT-LLM/pull/7157</li>
+<li>[https://nvbugs/5433545][поправка] TestPhi4MiniInstruct::test_auto_dtype - Използвайте max_seq_len=4096, за да се върнете към фактора short RoPE от @moraxu в https://github.com/NVIDIA/TensorRT-LLM/pull/6895</li>
+<li>[https://nvbugs/5461712] [поправка] Деактивирайте deep_gemm за Qwen3 поради проблеми с точността от @DomBrown в https://github.com/NVIDIA/TensorRT-LLM/pull/7170</li>
+<li>[TRTLLM-6825][поправка] Актуализация на lora за phi4-mm от @Wanli-Jiang в https://github.com/NVIDIA/TensorRT-LLM/pull/7149</li>
+<li>[https://nvbugs/5448426][поправка] Коригиране на незаконния достъп до паметта в cuda графика от @peaceh-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7127</li>
+<li>[Няма] [поправка] Превключете llm api примерно местоположение за бърз старт на работен поток. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7182</li>
+<li>[https://nvbugs/5467232][поправка] Коригирайте load_torch_hf_lora за замяна на lora_config.trtllm_modules_to_hf_modules по подразбиране само когато няма стойност от @Wanli-Jiang в https://github.com/NVIDIA/TensorRT-LLM/pull/7168</li>
+<li>[Няма][doc] коригиране на наследената страница за бърз старт на tensorrt от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7190</li>
+<li>[TRTLLM-7030][поправка] ВАЖНА ПРОМЯНА: Несъответствие между документи и действителни команди от @Shixiaowei02 в https://github.com/NVIDIA/TensorRT-LLM/pull/7191</li>
+<li>[https://nvbugs/5470840][поправка] Дезагрегирана единица тест MPI Init обработка от @pcastonguay в https://github.com/NVIDIA/TensorRT-LLM/pull/7139</li>
+<li>[Няма] [тест] добавете kv размер на кеша в показателите на стенда и поправете неуспешни случаи от @ruodil в https://github.com/NVIDIA/TensorRT-LLM/pull/7211</li>
+<li>[Няма][поправка] актуализация, пропускане на случай от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/7193</li>
+<li>[https://nvbugs/5409416][поправка] test_openai_multi_chat_example от @Linda-Stadter в https://github.com/NVIDIA/TensorRT-LLM/pull/7174</li>
+<li>[https://nvbugs/5473789][бъг] инсталирайте cuda-toolkit за коригиране на проверката за разумност от @HuiGao-NV в https://github.com/NVIDIA/TensorRT-LLM/pull/7159</li>
+<li>[Няма] [коригиране] коригиране на използването на log_once от @yuxianq в https://github.com/NVIDIA/TensorRT-LLM/pull/7210</li>
+<li>[Няма] [infra] Отказ от неуспешни случаи за освобождаване/1.0 08/26 от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/7258</li>
+<li>[https://nvbugs/5451342][поправка] Използвайте max_batch_size по време на изпълнение, когато cuda_graph_config.max_batch_size не е предоставен в trtllm-bench от @jiaganc в https://github.com/NVIDIA/TensorRT-LLM/pull/7031</li>
+<li>[Няма][feat] Пропуснете предварителното извличане на консолидирани безопасни тензори, когато е подходящо от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/7225</li>
+<li>[https://nvbugs/5430125][ci] Неотменен тестов случай за мистрал 3.1 малък от @2ez4bz в https://github.com/NVIDIA/TensorRT-LLM/pull/7265</li>
+<li>[https://nvbugs/5478151][поправка] Добавете липсваща спецификация за Llama-3.3 70B от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7267</li>
+<li>[https://nvbugs/5451426][поправка] Избягвайте компилиране на факла на пълен eagle3 работник от @liji-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7245</li>
+<li>[https://nvbugs/5448767][поправка] поправка на mpi4py мъртви блокировки в pp събитие цикъл от @reasonsolo в https://github.com/NVIDIA/TensorRT-LLM/pull/6976</li>
+<li>[https://nvbugs/5463720][поправка] tp-разделяне на изведения <code>mlp_hidden_size</code> за nemotron-nas от @venkywonka в https://github.com/NVIDIA/TensorRT-LLM/pull/7231</li>
+<li>[https://nvbugs/5480550][поправка] Увеличете времето за изчакване за тест Gemma3 27B от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7271</li>
+<li>[https://nvbugs/5434320][бъг] Коригирайте disagg pp бъг от @Tabrizian в https://github.com/NVIDIA/TensorRT-LLM/pull/7099</li>
+<li>[https://nvbugs/5480415][поправка] Поправка на phi4mm мулти-gpu тест от @Wanli-Jiang в https://github.com/NVIDIA/TensorRT-LLM/pull/7275</li>
+<li>[TRTLLM-7346][поправка] Подобрете производителността на PyTorchModelEngine._get_lora_params_from_requests от @amitz-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7203</li>
+<li>[https://nvbugs/5467548][поправка] Незаконен достъп до паметта на DeepSeek. от @bobboli в https://github.com/NVIDIA/TensorRT-LLM/pull/7298</li>
+<li>[https://nvbugs/5448767][поправка] забранете повторното използване на kv кеша за disagg pp&gt;1 тестове от @reasonsolo в https://github.com/NVIDIA/TensorRT-LLM/pull/7354</li>
+<li>[https://nvbugs/5445466][поправка] Елиминиране на надпреварата при зареждане на HF динамични модули (#7268) от @chang-l в https://github.com/NVIDIA/TensorRT-LLM/pull/7379</li>
+<li>[https://nvbugs/5474169][поправка]Коригиране на макс. последователност за kvcache за оценка на паметта от @HuiGao-NV в https://github.com/NVIDIA/TensorRT-LLM/pull/7391</li>
+<li>[https://nvbugs/5448754][поправка] Изтеглете HF модел за всички възли. от @yuxianq в https://github.com/NVIDIA/TensorRT-LLM/pull/6824</li>
+<li>[Няма] [infra] Отказ от неуспешни тестове на клон 0901 за освобождаване от @EmmaQiaoCh в https://github.com/NVIDIA/TensorRT-LLM/pull/7448</li>
+<li>[Няма][doc] добавя информация за Blackwell в матрицата за поддръжка от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/6740</li>
+<li>[TRTLLM-7008][поправка] поправка на cherrypick към 1.0 Добавете автоматично изтриване на споделена памет, ако вече съществува от @dongxuy04 в https://github.com/NVIDIA/TensorRT-LLM/pull/7433</li>
+<li>[https://nvbugs/5351244][поправка] test_mpi_session от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7501</li>
+<li>[https://nvbugs/5461761][поправка] Премахване на отказа от @ziyixiong-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7427</li>
+<li>[TRTLLM-5930][doc] 1.0 Документация. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/6696</li>
+<li>[https://nvbugs/5496960][коригиране] Коригиране на модела Gemma напред. от @hyukn в https://github.com/NVIDIA/TensorRT-LLM/pull/7509</li>
+<li>[Няма][doc] Актуализиране на kvcache част от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7549</li>
+<li>[Няма][doc] Преименувайте TensorRT-LLM на TensorRT LLM. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7554</li>
+<li>[https://nvbugs/5416501][doc] добавете известни проблеми към llmapi doc от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7560</li>
+<li>[Няма][doc] Коригирайте невалидна връзка. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7617</li>
+<li>[https://nvbugs/5474169][поправка] несъответствие на seq_len между kv кеш мениджър и метаданни на графиката attn от @HuiGao-NV в https://github.com/NVIDIA/TensorRT-LLM/pull/7606</li>
+<li>[https://nvbugs/5503423][waive] Waive Llama3.1-70B-FP8 тест на RTX PRO 6000 от @peaceh-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7603</li>
+<li>[https://nvbugs/5455140][поправка] безотказно издание/1.0 DS R1 тестови случаи с грешка, вече коригирана от @lancelly в https://github.com/NVIDIA/TensorRT-LLM/pull/7432</li>
+<li>[https://nvbugs/5470782][chore] Премахнете оператора за пропускане в 1.0 rele… от @SimengLiu-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7573</li>
+<li>[Няма][doc] Коригирайте невалидна връзка и правописна грешка. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7634</li>
+<li>[Няма][doc] Използвайте хеш идентификатор за външна връзка от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7641</li>
+<li>[https://nvbugs/5477730][поправка] Коригирайте случая alltoall, когато tp_size larg… от @WeiHaocheng в https://github.com/NVIDIA/TensorRT-LLM/pull/7671</li>
+<li>[https://nvbugs/5436461][поправка] Коригирайте free_gpu_memory_fraction на test_eagle3 от @leslie-fang25 в https://github.com/NVIDIA/TensorRT-LLM/pull/7673</li>
+<li>[https://nvbugs/5474409][поправка] Деактивирайте едновременното зареждане по подразбиране от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7663</li>
+<li>[https://nvbugs/5501557][поправка] Коригиране на векторен достъп извън границите за модел с множество типове слоеве от @brb-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7636</li>
+<li>[https://nvbugs/5398180][feat] Подобрете производителността на Llama4 за малки max_seqlen случаи от @nv-yilinf в https://github.com/NVIDIA/TensorRT-LLM/pull/7681</li>
+<li>[Няма][ci] Отказ от тестове за изданието/1.0 клон 09/15 от @chzblych в https://github.com/NVIDIA/TensorRT-LLM/pull/7700</li>
+<li>[Няма][doc] Добавяне на бележка за описание на етикети в раздел llm api от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7696</li>
+<li>[https://nvbugs/5437405][поправка] cherry-pick PR 7000 (qwen3 235b eagle3 ci) от @byshiue в https://github.com/NVIDIA/TensorRT-LLM/pull/7702</li>
+<li>[https://nvbugs/5512734][поправка] Актуализиране на конфигурацията на kv кеша за Maverick от @crazydemo в https://github.com/NVIDIA/TensorRT-LLM/pull/7710</li>
+<li>[https://nvbugs/5355219][поправка] Коригиране на trtllm moe бекенд тест конфигурация и Qwen3 MoE мулти възел от @yizhang-nv в https://github.com/NVIDIA/TensorRT-LLM/pull/7724</li>
+<li>[Няма][doc] Поправете връзката в документа от @Shixiaowei02 в https://github.com/NVIDIA/TensorRT-LLM/pull/7754</li>
+<li>[https://nvbugs/5519525][коригиране] коригиране на невалидна връзка на документ за грешка 5519525 от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7753</li>
+<li>[https://nvbugs/5509024][поправка] Отпечатайте пълни анализирани изходи и актуализирайте ключови думи за мултимодален модел от @Wanli-Jiang в https://github.com/NVIDIA/TensorRT-LLM/pull/7670</li>
+<li>[Няма][doc] Подобрете референтния документ на api, като маркирате стабилни API от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7751</li>
+<li>[https://nvbugs/5468897][поправка] поправка на невалиден израз за деактивиране на pa… от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7762</li>
+<li>[https://nvbugs/5517023][поправка] Преминете стратегията за allreduce и принудете NCCL на арката преди Блекуел от @hyukn в https://github.com/NVIDIA/TensorRT-LLM/pull/7768</li>
+<li>[TRTLLM-7958][doc] добавете 1.0 release notes от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7605</li>
+<li>[https://nvbugs/5522332][поправка] Pin numpy версия за Gemma. от @yuxianq в https://github.com/NVIDIA/TensorRT-LLM/pull/7783</li>
+<li>[Няма][doc] Актуализирайте docker cmd в кратко ръководство за стартиране и trtllm-serve … от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7787</li>
+<li>[https://nvbugs/1234567][поправка] Върнете https://github.com/NVIDIA/TensorRT-LLM/pull/7768/files от @litaotju в https://github.com/NVIDIA/TensorRT-LLM/pull/7813</li>
+<li>[https://nvbugs/5516710][поправка] поправка на Llama 3.3 TP PP калъф от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7717</li>
+<li>[Няма][doc] Заменете основната връзка в примерите с идентификатор на ангажимент. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7837</li>
+<li>[Няма][doc] Преименувайте TensorRT-LLM на TensorRT LLM за начална страница и … от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7850</li>
+<li>[Няма][doc] добавете ръководство за модифициране на API от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7866</li>
+<li>[Няма][doc] Актуализиране на Perf-Overview.md за release/1.0 от @zbpatel в https://github.com/NVIDIA/TensorRT-LLM/pull/7848</li>
+<li>[Няма][doc] добавя стабилен етикет към всички немаркирани аргументи в LLM клас от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7863</li>
+<li>[Няма] [поправка] Грешка в стабилността на api в етикета на състоянието от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7861</li>
+<li>[https://nvbugs/5427043][поправка] cherrypick: дължината на заявката надвишава max_num_tokens от @Superjomn в https://github.com/NVIDIA/TensorRT-LLM/pull/7718</li>
+<li>[https://nvbugs/5531963][поправка] черешова селекция #7725 от @QiJune в https://github.com/NVIDIA/TensorRT-LLM/pull/7907</li>
+<li>[Няма][chroe] Преименувайте TensorRT-LLM на TensorRT LLM за изходния код. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7851</li>
+<li>[Няма] [doc] коригиране на невалидни връзки в сравнителния анализ на ефективността. от @nv-guomingz в https://github.com/NVIDIA/TensorRT-LLM/pull/7933
+<strong>Пълен Changelog</strong>: https://github.com/NVIDIA/TensorRT-LLM/compare/v1.0.0rc6...v1.0.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/NVIDIA/TensorRT-LLM">NVIDIA/TensorRT-LLM</a> · <code>v1.0.0</code> · 2025-09-24 · <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.0.0">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tensorrt-llm/1.1.0"> <span class="k">← Следваща</span> <span class="t">v1.1.0</span> </a> <a href="/releases/tensorrt-llm/0.21.0"> <span class="k">Предишен →</span> <span class="t">v0.21.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.0.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span>NVIDIA/TensorRT-LLM</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">На тази страница</summary> <nav> <a href="#" class>Акценти</a><a href="#" class>TensorRT LLM издание 1.0</a><a href="#" class="lv3">Основни характеристики и подобрения</a><a href="#" class="lv3">Промени в инфраструктурата</a><a href="#" class="lv3">API Промени</a><a href="#" class="lv3">Фиксирани проблеми</a><a href="#" class="lv3">Известни проблеми</a><a href="#" class>Какво се промени</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/tensorrt-llm/1.3.0"> <span class="v">v1.3.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.1"> <span class="v">v1.2.1</span> <span class="d">26-04-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.0"> <span class="v">v1.2.0</span> <span class="d">26-03-12</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.1.0"> <span class="v">v1.1.0</span> <span class="d">25-12-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.0.0" aria-current="true"> <span class="v">v1.0.0</span> <span class="d">25-09-24</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.21.0"> <span class="v">v0.21.0</span> <span class="d">25-08-04</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.20.0"> <span class="v">v0.20.0</span> <span class="d">25-06-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.19.0"> <span class="v">v0.19.0</span> <span class="d">25-05-09</span> </a> </li> </ul> <a href="/bg/releases/tensorrt-llm" class="mono rail-all"> Вижте всички 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

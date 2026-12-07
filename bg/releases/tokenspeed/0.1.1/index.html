@@ -1,0 +1,834 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.1 — STAGS NextStack</title><meta name="description" content="Docker: lightseekorg/tokenspeed:0.1.1 (linux/amd64, linux/arm64)."><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/tokenspeed/0.1.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.1 — STAGS NextStack"><meta property="og:description" content="Docker: lightseekorg/tokenspeed:0.1.1 (linux/amd64, linux/arm64)."><meta property="og:url" content="https://www.stags.cn/bg/releases/tokenspeed/0.1.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/tokenspeed/0.1.1/#article","headline":"tokenspeed v0.1.1 release notes","datePublished":"2026-10-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.1/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/tokenspeed">tokenspeed</a> </nav> <h1 class="detail-title"> <span class="p">tokenspeed</span> v0.1.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>9776 думи · 45 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--patch">пластир</span> <span><span class="k">Публикувано</span>Oct 6, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span class="k">Източник</span>lightseekorg/tokenspeed </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tokenspeed/0.1.1/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/tokenspeed/0.1.1/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>tokenspeed v0.1.1</h1>
+<p>Двуседмични компонентни версии
+| Пакет | Версия |
+| --- | --- |
+| tokenspeed-mla | <a href="https://pypi.org/project/tokenspeed-mla/0.2.16/">0.2.16</a> |
+| tokenspeed-scheduler | <a href="https://pypi.org/project/tokenspeed-scheduler/0.1.25/">0.1.25</a> |
+| tokenspeed-kernel-amd | <a href="https://pypi.org/project/tokenspeed-kernel-amd/0.1.4/">0.1.4</a> |
+| tokenspeed-ядро | <a href="https://pypi.org/project/tokenspeed-kernel/0.1.4/">0.1.4</a> |
+| tokenspeed | <a href="https://pypi.org/project/tokenspeed/0.1.1/">0.1.1</a> |
+Docker: <a href="https://hub.docker.com/r/lightseekorg/tokenspeed/tags?name=0.1.1">lightseekorg/tokenspeed:0.1.1</a> (linux/amd64, linux/arm64).
+Стабилни пипсови индекси: <a href="https://lightseek.org/whl/cu129/">cu129</a>, <a href="https://lightseek.org/whl/cu130/">cu130</a>, <a href="https://lightseek.org/whl/rocm7.2/">rocm7.2</a>.</p>
+<ul>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-amd-v0.1.4">tokenspeed-kernel-amd-v0.1.4</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-v0.1.1">tokenspeed-v0.1.1</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-cu129">tokenspeed-kernel-v0.1.4-cu129</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-cu130">tokenspeed-kernel-v0.1.4-cu130</a></li>
+<li><a href="https://github.com/lightseekorg/whl/releases/tag/tokenspeed-kernel-v0.1.4-rocm72">tokenspeed-kernel-v0.1.4-rocm72</a>
+Публикацията работи:</li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37412589581">release-tokenspeed-kernel-amd.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37413284083">release-tokenspeed-kernel.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37416762252">release-tokenspeed-kernel-rocm.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37417436996">release-pypi.yml</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/actions/runs/37417593750">publish-release-docker.yml</a></li>
+</ul>
+<h2>Какво се промени</h2>
+<ul>
+<li>поправка: използвайте глобален ранг за внимание DP, излъчвано от @minedec в https://github.com/lightseekorg/tokenspeed/pull/786</li>
+<li>ci: добавете ръчно изпращане на задача на Slurm Pyxis от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/796</li>
+<li>ci: предварително извличане на тегла на контролни точки на Inkling от @zhyncs в https://github.com/lightseekorg/tokenspeed/pull/799</li>
+<li>feat: поддръжка на EAGLE3.1 за Deepseek EAGLE MLA / Kimi K2.7 Code от @Dogacel в https://github.com/lightseekorg/tokenspeed/pull/795</li>
+<li>ci: добавете селекция на задачи за Slurm, съобразена с PR, от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/800</li>
+<li>ci: актуализиране на изпращането на работния процес от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/802</li>
+<li>fix(ci): изолиране на задачи на Slurm от команди на файлове с действия от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/803</li>
+<li>feat(профил): Свързване на VizTracer към обхватите на процесора Proton от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/740</li>
+<li>build(deps): изисквайте tokenspeed-mooncake 0.3.12.post20260725 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/807</li>
+<li>fix(ci): удължете времето за изчакване при стартиране на двигателя на Kimi от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/806</li>
+<li>fix(ci): поддържа резюметата на Slurm четими от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/805</li>
+<li>fix(runtime): поддържа постепенно улавяне на DFlash за Kimi от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/797</li>
+<li>fix(ci): преизчислете тестовия порт, за да избегнете конфликт на порт от @minedec в https://github.com/lightseekorg/tokenspeed/pull/808</li>
+<li>ci: добавете по избор YAML Slurm dispatch от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/809</li>
+<li>fix(qwen3.5): позволете на MTP да бъде квантуван от @minedec в https://github.com/lightseekorg/tokenspeed/pull/777</li>
+<li>fix(ci): прехвърлете конфигурацията на мисленето през заявка от @minedec в https://github.com/lightseekorg/tokenspeed/pull/810</li>
+<li>поправка (комуникации): разпределяне на amd rsag симетричен mem буфер извън режима на извод от @efric в https://github.com/lightseekorg/tokenspeed/pull/794</li>
+<li>документи: използвайте абсолютни URL адреси на изображения README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/813</li>
+<li>тест (комуникации): добавете тест за помощник на alloc_symm от @efric в https://github.com/lightseekorg/tokenspeed/pull/812</li>
+<li>fix(ci): анулиране на форк PR тестове след затваряне от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/814</li>
+<li>fix(ci): безопасно цитирайте дневника за анулиране на PR от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/815</li>
+<li>Актуализирайте smg версията от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/816</li>
+<li>ci: активирайте изграждането на плосък KV кеш за GPT-OSS задачи от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/801</li>
+<li>fix(ci): пропуснете apt инсталацията, ако pkg вече е инсталиран от @minedec в https://github.com/lightseekorg/tokenspeed/pull/817</li>
+<li>fix(multi-node): втвърдяване на многовъзловото изпълнение на Qwen3.5 от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/780</li>
+<li>документи (kimi-k3): добавете рецепта за внедряване от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/821</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/823</li>
+<li>feat(kimi-k3): интегрирайте поддръжката на Kimi K3 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/822</li>
+<li>Актуализиране на SMG пакети от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/824</li>
+<li>perf(kernel): оптимизиране на ядрото за избор на глуон gfx950 DSA top-k от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/782</li>
+<li>скучна работа (подсказване): поправете твърдо кодирана конфигурация, поправете и регистрирайте тестове за единици от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/827</li>
+<li>perf(m3): избягване на D2H синхронизиране на слой в MSA prefill от @FlamingoPg в https://github.com/lightseekorg/tokenspeed/pull/819</li>
+<li>fix(kimi-k3): floor chunked_prefill_size към състояние-моментна снимка на зърното на страницата от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/830</li>
+<li>ci: актуализиране на GPU runners по подразбиране от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/832</li>
+<li>постижение: предварително извличане на теглото на газта и активиране по подразбиране от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/833</li>
+<li>fix(ci): анулиране на задачи на Slurm с изпращане, управлявано от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/836</li>
+<li>fix(glm5.2): dsa с bf16 kv кеш на amd от @borontion в https://github.com/lightseekorg/tokenspeed/pull/835</li>
+<li>perf(allreduce): само allreduce между възли използва nccl. от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/838</li>
+<li>feat(rl): щамповане на версиите на теглото на отговорите на генериране от @HJSang в https://github.com/lightseekorg/tokenspeed/pull/672</li>
+<li>fix(kimi-k3): завършете Lamport AR с един изстрел в края на латентната норма … от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/842</li>
+<li>рефакторинг: собственост на backend seq_lens и коригиране на dsv3 от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/840</li>
+<li>[AMD] Добавяне на първоначална поддръжка за конвейерно GFX1250 Gluon MHA декодиране от @adityakankariya в https://github.com/lightseekorg/tokenspeed/pull/746</li>
+<li>perf(router): активиране на пакетиран ключ topk за nvidia от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/844</li>
+<li>fix(kimi3): коригирайте AMD KDA safe gate от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/847</li>
+<li>perf(m3): активиране на предварително запълване на CUDA графика + EAGLE3 почистване на ядрото с чернова цикъл от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/837</li>
+<li>подвиг: разпределение на две нива на jenga от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/804</li>
+<li>Актуализирайте SMG и FlashKDA пакети от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/848</li>
+<li>perf(loader): пропускайте shards на safetensors без MTP тегла от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/849</li>
+<li>ci(kimi-k3): добавете 8-GPU TP8/EP8 AIME26 eval и 4k/1k perf задачи от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/843</li>
+<li>Отделни размери на логически и ядрови страници за плосък кеш от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/851</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/855</li>
+<li>ci: добавете анулиране на изпълнение на работен поток от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/856</li>
+<li>refactor(kimi-k3): заменете tokenspeed-situ sidecar с flashinfer native SiTU MoE от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/852</li>
+<li>build(deps): актуализирайте xgrammar до 0.2.3 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/859</li>
+<li>ci(b200v2): принуди apt да използва IPv4 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/862</li>
+<li>fix(executor): eager max-chunk prefill warmup — поправя flashinfer-upgrade OOMs от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/863</li>
+<li>Актуализирайте пинове на SMG пакета до post20260731 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/867</li>
+<li>изграждане: актуализиране на зависимостта на tokenspeed-mla TVM FFI от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/871</li>
+<li>изграждане: актуализирайте FlashInfer до 0.6.16 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/869</li>
+<li>fix(flatkv): разрешаване на гладуване при декодиране и срив на таблицата на страницата на проектора от @minedec в https://github.com/lightseekorg/tokenspeed/pull/850</li>
+<li>chore(m3): проектант на M3 по подразбиране към trtllm внимание от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/875</li>
+<li>подвиг: добавете DeepSeek V4 L2 KV разтоварване на кеша и оптимизиране на ефективността. от @SimonCqk в https://github.com/lightseekorg/tokenspeed/pull/620</li>
+<li>ci: актуализирайте изображението на Slurm runner от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/874</li>
+<li>[AMD] използва Gluon за KDA декодиране от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/868</li>
+<li>подвиг: подобряване на използваемостта на много възли от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/873</li>
+<li>feat(pd): позволете FlatKV Prefill/Decode с различни num_lcm_blocks от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/881</li>
+<li>feat(ci): поточно предаване на прогреса на задачата Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/882</li>
+<li>refactor(kernel): организира amd глуонни ядра въз основа на поколения от @borontion в https://github.com/lightseekorg/tokenspeed/pull/880</li>
+<li>ci: добавете 2-етапен работен процес от @borontion в https://github.com/lightseekorg/tokenspeed/pull/883</li>
+<li>feat: wire flashinfer autotuner от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/820</li>
+<li>fix(ci): изясняване на целевия произход на Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/886</li>
+<li>рефактор (време на изпълнение): направете ForwardContext без тензор (възстановете „Не съдържа тензор“)' от @rjzhb в https://github.com/lightseekorg/tokenspeed/pull/745</li>
+<li>fix(ci): обвързано разпределено почистване на работник от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/887</li>
+<li>поправка: пълно намаляване на тактическите времена за автоматична настройка в ранговете от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/884</li>
+<li>Връщане на „рефактор (време на изпълнение): направете ForwardContext без тензор“ от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/890</li>
+<li>скучна работа: изчистете нетърпеливото предварително загряване на максимални парчета от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/885</li>
+<li>ядро: премахнете поддръжката на gfx942 за сега от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/889</li>
+<li>Актуализирайте версията на tokenspeed-deepep от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/892</li>
+<li>Актуализирайте CI от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/894</li>
+<li>Коригиране на CI изпращане от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/895</li>
+<li>Актуализирайте CI от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/896</li>
+<li>feat(DeepEP): поддръжка на fp8 deepep път от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/872</li>
+<li>ci: запазете избора на изпращане на YAML завършен от @zhyncs в https://github.com/lightseekorg/tokenspeed/pull/898</li>
+<li>Актуализирайте SMG версията от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/899</li>
+<li>perf(kimi-k3): повторно почистване на тактическите таблици на MoE за flashinfer 0.6.16, предупреждение за остарели маси от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/902</li>
+<li>Kimi K3 поддържа фиктивно тегло от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/906</li>
+<li>Премахнете пътя на Radix кеша и консолидирайте обработката на кеша по време на изпълнение от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/864</li>
+<li>Прехвърляне на tokenspeed-scheduler до 0.1.4 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/903</li>
+<li>perf(comm): MNNVL слят изцяло редуциран (един изстрел + два изстрела) за TP между възли от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/860</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/908</li>
+<li>perf(kimi-k3): изолиране на тактически кешове от cuDNN версия от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/907</li>
+<li>fix(k3): извлечете опаковане на страница Kimi-K3 KDA от размера на равнината на MLA от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/909</li>
+<li>fix(pd): прекъсване на предварителното попълване на оградата преди освобождаване на кеша от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/912</li>
+<li>perf(fp8): рационализиране на DeepEP декодиране на горещи пътища от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/910</li>
+<li>feat(engine): добавете msgpack ZMQ режим за директно задвижване на SMG планировчик от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/897</li>
+<li>feat(amd): добавете първоначални GFX1250 Gluon MLA ядра от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/877</li>
+<li>Актуализирайте пинове на SMG пакета до post20260803 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/917</li>
+<li>feat(kernel): поддръжка на малка партида Gluon MLA декодиране от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/793</li>
+<li>perf (мултимодален): оптимизирайте подготовката на Qwen3.5 M-RoPE от @yechank-nvidia в https://github.com/lightseekorg/tokenspeed/pull/608</li>
+<li>скучна работа(kimi-k3): сервиране на GB200 -- LCM опаковка, извличане на слоеве, kda la… от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/876</li>
+<li>perf(kimi-k3): загряване на 4k бенчмарк формата от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/921</li>
+<li>fix(ci): преместване на PD 1p1d портове от Grafana Alloy по подразбиране от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/922</li>
+<li>build(deps): изисквайте tokenspeed-mooncake 0.3.12.post20260803 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/920</li>
+<li>deps: преместете TRTLLM ядрото до 1.3.0.post20260803 от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/870</li>
+<li>fix(ci): коригиране на непразната директория при почистване на работната директория на gb200 от @minedec в https://github.com/lightseekorg/tokenspeed/pull/916</li>
+<li>feat(perf): активирайте FA3 FP8 KV кеш и FlashInfer GDN предварително попълване на SM90 от @minedec в https://github.com/lightseekorg/tokenspeed/pull/911</li>
+<li>perf(kimi-k3): активирайте fp8 prefill за nope mla от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/923</li>
+<li>feat(dspark): Добавете поддръжка на DSpark от @minedec в https://github.com/lightseekorg/tokenspeed/pull/829</li>
+<li>Актуализация (документи и конфигурация): Добавете Qwen3.8-max в рецептата на модела и актуализирайте конфигурацията по подразбиране от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/927</li>
+<li>рефактор (кеш): обединете всички KV пулове на LCM адресния път от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/930</li>
+<li>скучна работа (кеш): опростете пула на кеша от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/929</li>
+<li>fix(ci): актуализиране на имена на обобщени показатели на EvalScope от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/932</li>
+<li>fix(qwen3.5): поддържа не-pow2 съотношения във fused_qkvzba_split_reshape_cat_contiguous път от @minedec в https://github.com/lightseekorg/tokenspeed/pull/928</li>
+<li>fix(cache): пълна миграция на рецепта между CI модели от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/934</li>
+<li>преработване: пренаписване на ядрото на triton moe от @borontion в https://github.com/lightseekorg/tokenspeed/pull/914</li>
+<li>fix(ci): стабилизиране на показателите за ефективност на Kimi K3 от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/935</li>
+<li>fix(prefill cudagraph): гейт дезактивира подпълването на графиката за prefill cudagraph от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/936</li>
+<li>fix(ci): стабилизира GB200 агентен тест от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/939</li>
+<li>feat(amd): GFX950 Gluon KDA prefill от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/918</li>
+<li>Актуализирайте пинове на SMG пакета до post20260805 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/938</li>
+<li>perf(multimodal): загряване на енкодери преди оразмеряване на KV-кеша от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/933</li>
+<li>feat(qwen3.5): поддържа само текстова конфигурация на qwen3.5 от @minedec в https://github.com/lightseekorg/tokenspeed/pull/828</li>
+<li>fix(comm): гейт MNNVL буфери на истинска сонда за разпределение на тъкан от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/925</li>
+<li>perf(kimi-k3): изпращане на рутер cublas, групирано присъединяване към MoE, намалено от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/926</li>
+<li>fix(mla): стабилизиране на компилация на маска за декодиране на SM103 от @dishengbin в https://github.com/lightseekorg/tokenspeed/pull/941</li>
+<li>Подмяна на версията на tokenspeed-mla до 0.2.3 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/942</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.3 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/943</li>
+<li>документи: добавете рецепта за qwen3.8-27B от @minedec в https://github.com/lightseekorg/tokenspeed/pull/945</li>
+<li>perf(moe): активирайте PDL и предпазител softmax top-k маршрутизиране от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/944</li>
+<li>Refactor/kv кеш спецификация единичен източник от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/949</li>
+<li>скучна работа: поправете мъх от @borontion в https://github.com/lightseekorg/tokenspeed/pull/952</li>
+<li>документи: актуализиране на tokenspeed-kernel-amd readme от @borontion в https://github.com/lightseekorg/tokenspeed/pull/951</li>
+<li>feat(amd): порт gfx950 Gluon KDA ядра към gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/931</li>
+<li>fix(eagle3): изчистване на редовете на таблицата с чернови страници след текущия пакет от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/955</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/956</li>
+<li>fix(k3): коригирайте eagle3 за kimi k3 от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/958</li>
+<li>Добавяне на DeepSeek V4 DSpark декодиране и пълна поддръжка на Flat KV повторение от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/940</li>
+<li>подвиг (комуникации): оптимизиране на ядрата vanilla amd rsag от @efric в https://github.com/lightseekorg/tokenspeed/pull/937</li>
+<li>perf (мултимодален): оптимизирайте входния транспорт на SHM от @yechank-nvidia в https://github.com/lightseekorg/tokenspeed/pull/610</li>
+<li>perf(kernel): предпазител за едногрупово MoE маршрутизиране от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/954</li>
+<li>fix(kda): изрязване на подплатени входни графики за предварително попълване от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/969</li>
+<li>feat(dspark): завършете проект на Kimi K3 от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/924</li>
+<li>fix(ci): пин quack-kernels 0.6.1 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/971</li>
+<li>скучна работа: добавете --disable-autotune флаг на сървъра от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/972</li>
+<li>fix(msa): дефинирайте cLSE преди динамичния varlen guard в комбинация от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/970</li>
+<li>deps: изчистване на зависимостите tokenspeed-kernel от @borontion в https://github.com/lightseekorg/tokenspeed/pull/967</li>
+<li>perf(kimi3): сливане на етапи на семантично MLA декодиране от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/919</li>
+<li>feat(amd): добавете липсваща поддръжка на FP8 за Gluon MHA и MLA от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/953</li>
+<li>скучна работа: мигрирайте PD CI работници от HTTP към gRPC от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/963</li>
+<li>ci: деактивирайте b300 PR тестовете по подразбиране от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/973</li>
+<li>feat(cache): обединете черновата на KV в кеш пула на целта — един план, … от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/974</li>
+<li>скучна работа: поправете мъх от @borontion в https://github.com/lightseekorg/tokenspeed/pull/975</li>
+<li>Почистване на мъртъв код на Feat/attention от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/978</li>
+<li>скучна работа: премахване на неизползван импорт на expand_page_table в mla.py от @towillwu в https://github.com/lightseekorg/tokenspeed/pull/985</li>
+<li>Коригиране на унифицирани регресии на кеша на чернови от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/979</li>
+<li>chore(comm): премахване на мъртвия персонализиран бекенд за пълно намаляване от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/991</li>
+<li>fix(mla): деактивирайте опасната PDL верига за предварително попълване от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/990</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.4 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/993</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.4 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/994</li>
+<li>Perf: Оптимизиране на Kimi K3 MoE входни проекции и декодиране с нисък токен от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/878</li>
+<li>ci: коригирайте факлата на mi355 ci runner от @borontion в https://github.com/lightseekorg/tokenspeed/pull/989</li>
+<li>feat(K3): Поддръжка на K3 на H200 от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/995</li>
+<li>refactor(inkling): пръстен sconv състояние с постоянство в ядрото и спекулативна контролна точка, публикувана от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/996</li>
+<li>fix(kernel): добавете липсващото PDL изчакване към ядрата за квантуване на въже MLA от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1000</li>
+<li>fix(ci): използвайте CUTLASS за GB200 draft MoE от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1003</li>
+<li>коригиране на проблем с PDL в ядрото на FP16 MLA от @dishengbin в https://github.com/lightseekorg/tokenspeed/pull/1005</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.5 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1006</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.5 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1007</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1009</li>
+<li>fix(ci): зареждане на набори от данни EvalScope от Hugging Face от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1010</li>
+<li>chore(mla): декларирайте кеш групата full_attention при конструиране от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1008</li>
+<li>test(kernel): преместете тестовете на AMD под tokenspeed-kernel от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1004</li>
+<li>fix(ci): използвайте ModelScope GPQA за fork PRs от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1013</li>
+<li>perf (мултимодален): оптимизиране на транспортирането на функции между възли от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/999</li>
+<li>документи: изяснете указанията за импортиране и авторски права от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1014</li>
+<li>feat(amd): добавете gfx1250 Gluon DSA ядра от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/964</li>
+<li>feat(cache): добавете обединен L2 кеш и декодирайте прибиране от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1002</li>
+<li>fix(grammar): изградете граматическия бекенд под skip_tokenizer_init от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1028</li>
+<li>поправка: дъмп на ядрото на moe за gpt-oss gfx1250 от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1027</li>
+<li>Подмяна на TokenSpeed Scheduler до 0.1.5 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1029</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.5 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1030</li>
+<li>Закачете интерфейса на cuDNN за тактически кешове на FlashInfer от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/1033</li>
+<li>почистване(amd): gfx950 mxfp4 декодиране на входна точка и warp-GEMV път от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1021</li>
+<li>perf(gfx950): спрете да използвате FP32 атоми за комбайна SiTU MoE stage-2 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1019</li>
+<li>Възстановяване на GB200 кешове за разширение на факла от остарели ключалки от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1035</li>
+<li>Коригиране на състезания за зависимост от подготвителна лента от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1042</li>
+<li>ci: пропуснете GPU тестовете на несвързани доставчици въз основа на променени файлове от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1039</li>
+<li>Надстройте времето за изпълнение на PyTorch до 2.13 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1044</li>
+<li>feat(inkling): странирани sconv контролни точки за MTP черновата + унифицирани слети sconv ядра от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1040</li>
+<li>[ci][стабилност] Стабилизира предпазителите за производителност на Qwen3.5 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1043</li>
+<li>ядро: поддържа mxfp4 moe на бункер от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1045</li>
+<li>perf(deepseek-v4): разширете стартирането на рядко компресиране на SM100 от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1026</li>
+<li>docs(qwen3.8): актуализирайте пътя на модела от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1047</li>
+<li>docs(qwen3.8): актуализиране на името на обслужвания модел от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1049</li>
+<li>feat(cache): поддържа повторение на префикс за същата контролна точка DSpark от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1025</li>
+<li>docs(qwen3.8): актуализирайте заглавието на модела от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1050</li>
+<li>feat(deepseek-v4): стартирайте DeepSeek-V4-Flash на Hopper (SM90 FP8 индексатор + DSpark) от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1048</li>
+<li>fix(k3): възстановяване на изгледа на кеша на DSpark на унифицирана арена от @jhinpan в https://github.com/lightseekorg/tokenspeed/pull/1012</li>
+<li>fix(kernel): защита на големи зареждания на Gluon MLA кеш от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1054</li>
+<li>Актуализирайте пинове на пакета tokenspeed-smg от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1055</li>
+<li>fix(k3): предварително стартиране на attnres и присъединяване от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1056</li>
+<li>perf(kernel): ускорете вниманието на GLM FP8 DSA от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1053</li>
+<li>perf(kernel): ускорете оценяването на GLM DSA с @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1052</li>
+<li>рефактор (планировчик): опростете изпращането на състояние на събитие от @HarryWu99 в https://github.com/lightseekorg/tokenspeed/pull/1061</li>
+<li>стил (планировчик): преформатирайте четири файла с clang-format от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1067</li>
+<li>скучна работа (cudagraph): улавяне на декодирани графики с най-големия размер на партида първо от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1065</li>
+<li>fix(runtime): спомагателни потоци за топла графика преди улавяне от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1069</li>
+<li>Прехвърляне на TokenSpeed Scheduler към 0.1.6 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1071</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.6 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1072</li>
+<li>perf(kernel): ускорете оценяването на GLM DSA на gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1063</li>
+<li>perf(kimi3): смесете проекцията на нормата на MoE и колективите от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1038</li>
+<li>refactor(amd): разделяне на gfx950 mxfp4 декодиращи ядра от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1020</li>
+<li>perf(amd): порт MLA fusion към GFX1250 плюс някои други оптимизации от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1070</li>
+<li>perf(kernel): ускорете вниманието на GFX1250 FP8 DSA от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1064</li>
+<li>perf(kimi3): сливане на AttnRes проекция и колективи от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/959</li>
+<li>feat(runtime): споделяне на ядрото за всяка операция през пул от работни пространства от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1073</li>
+<li>feat(zmq): data-parallel се нарежда над кабела msgpack от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1046</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.9.0.post20260813 / 0.4.14.post20260813 / 0.8.0.post20260813 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1074</li>
+<li>perf(deepseek-v4): стабилизира ядрата на плоска таблица в геометрията на времето за изпълнение от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1076</li>
+<li>feat(kimi-k3): поддръжка на cross-DP EP token gather от @sjqgogogogo в https://github.com/lightseekorg/tokenspeed/pull/1060</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1078</li>
+<li>perf(kvcache): направете zero_byte_ranges' диапазон-таблица за качване неблокиращо от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1085</li>
+<li>perf(kimi-k3): запазвайте малки партиди за декодиране на AMD в един поток от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1084</li>
+<li>perf(dsa): намаляване на точкуването на предпазителя-запитване от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1082</li>
+<li>рефакторинг (време на изпълнение): разделете бекенда на вниманието на KDA в подклас от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1087</li>
+<li>feat(ci): поддържа изпращане на Slurm с множество възли от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1091</li>
+<li>fix(cli): разпределете порта за метрики на шлюза точно преди хвърляне на хайвера от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1090</li>
+<li>perf(kernel): разделяне на gfx950 DSA декодиране през KV редове от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1088</li>
+<li>perf(kimi3): смесете пакетна AttnRes графика на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1089</li>
+<li>refactor(mla): премахване на клонове на доставчик от MLA от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1092</li>
+<li>Актуализирайте името на Qwen3.8-27B-FP8 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1093</li>
+<li>chore(ci): използвайте trtllm_moe за GB200 проект на MoE от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1094</li>
+<li>fix(deepseek-v4): почитане на маршрутизирана експертна контролна точка dtype от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1095</li>
+<li>refactor(amd): разделете gfx950 mxfp4 fused.py на fused/ подпакет от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1024</li>
+<li>perf(k3): латентна moe мултикаст опашка от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/957</li>
+<li>refactor(pd): обединете договорите за пейдж-кеш между моделите и режимите на трансфер от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1057</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.9.0.post20260814 / 0.4.14.post20260814 / 0.8.0.post20260814 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1098</li>
+<li>perf(amd): настройте GFX1250 проектираното MLA декодиране от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1099</li>
+<li>постижение (спец.): закотвен на границата многослоен MTP от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1080</li>
+<li>perf(amd): настройка на GFX1250 DSA и KDA предварително запълнени ядра от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1101</li>
+<li>perf(kimi3): ядро за декодиране на KDA от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1086</li>
+<li>perf(ядро): добавете пътя за декодиране на gfx1250 MXFP4 MoE от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1100</li>
+<li>Актуализирайте tokenspeed-smg до 1.9.0.post20260815 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1103</li>
+<li>Бумп TokenSpeed Scheduler към 0.1.7 от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1104</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.7 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1105</li>
+<li>perf(k3): сгънете проекцията на латентната опашка в епилога на намаляването и обединете нейните симетрични буфери от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1102</li>
+<li>fix(spec): запазване на местоположения за предварителен запис на чернови на KV от @zhyncs в https://github.com/lightseekorg/tokenspeed/pull/1107</li>
+<li>ci(kimi-k3): опресняване на основната линия на MI35x perf от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1109</li>
+<li>perf(kda): дайте на всяка програма за декодиране цялото измерение на стойността от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1113</li>
+<li>подвиг: добавете Qwen3.5 GDN ReplaySSM от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1096</li>
+<li>perf(inkling): елиминиране на стъпка елементно/копиране на ядра по пътя за декодиране от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1110</li>
+<li>refactor(pd): изяснете собствеността върху договора за прехвърляне на кеш от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1108</li>
+<li>fix(scheduler): приоритизирайте пакетните предавания за предварително попълване от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1112</li>
+<li>fix(hf): зареждане на метаданни от разрешени моментни снимки от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1114</li>
+<li>perf(v4): избягвайте предварително попълване на хост синхронизации от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1115</li>
+<li>рефакторинг (кеш): един конвейер за семейство модели — слоеве, група, пакет, свързване от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1117</li>
+<li>perf(kimi3): сгънете финализирането на MoE в латентната опашка на мултикаст (+ извлечете комуникационния слой K3) от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1062</li>
+<li>perf(v4): избягвайте DSpark предварително попълнени синхронизации на парчета от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1116</li>
+<li>perf(amd): порт split-K DSA декодиране до gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1123</li>
+<li>perf(amd): портово слято KDA декодиране към gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1124</li>
+<li>fix(comm): спрете да изключвате пътищата NVLS и cuMem на NCCL от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1127</li>
+<li>feat(quant): добавете блокова fp8 онлайн поддръжка за квантуване от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1097</li>
+<li>ci(kimi-k3): упражнете DSpark в портата AIME26 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1121</li>
+<li>deps: преместете TRTLLM ядрото до 1.3.0.post20260817 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1126</li>
+<li>коригиране на времевата линия на dp от @sjqgogogogo в https://github.com/lightseekorg/tokenspeed/pull/1122</li>
+<li>ci: поддържа GB300 Slurm изпращане от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1130</li>
+<li>ci: стартирайте Kimi K3 на два GB300 Slurm възела от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1131</li>
+<li>ci: споделете GB300 Slurm диспечери от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1148</li>
+<li>поправка (извадка): импортиране на Self от typing_extensions от @Awshesh12 в https://github.com/lightseekorg/tokenspeed/pull/1149</li>
+<li>ci: толерира отложено отчитане на Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1143</li>
+<li>ci(inkling): превключете Inkling CI от GSM8K към AIME25 от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1150</li>
+<li>Поддържа nvidia/Kimi-K3-NVFP4: ModelOpt FP8_PB_WO внимание + NVFP4 SiTU MoE от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1128</li>
+<li>perf(kda): пренасочване на хост cu_seqlens към обвивката за предварително попълване CuteDSL от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1120</li>
+<li>perf(kimi3): избягвайте опаковани KDA QKV копия от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1129</li>
+<li>ci: използвайте изрични етикети за GB300 runner от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1151</li>
+<li>perf(cache): разпръснете и бюджетирайте кеша на състоянието на Kimi-K3 от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1147</li>
+<li>perf(kda): консумирайте разкрачени декодирани проекции от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1133</li>
+<li>feat(loader): добавете инструмента за зареждане на тегло InstantTensor, включване само от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1153</li>
+<li>ci: заредете GB300 Kimi тежести от локален RAID от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1155</li>
+<li>perf(mla): изградете FP8 заявката и напишете латентния KV в едно стартиране от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1136</li>
+<li>perf(kda): сгънете gated RMSNorm в декодирането на NVIDIA megafuse от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1154</li>
+<li>ci: валидиране на промените в диспечера на GB300 преди сливане от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1158</li>
+<li>ci: анулиране на остарелите GB300 главни работи от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1160</li>
+<li>ci: добавете GB300 двувъзлови AIME26 порти за K3-NVFP4 и K3-NVFP4+DSpark от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1159</li>
+<li>refactor(kda): disallow None host extend lengths — повдигане вместо безшумен резерв от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1161</li>
+<li>feat(kda): нетърпелив ангажимент за повторение за проверка на спекулативна цел от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1156</li>
+<li>Премахване на TokenSpeed Scheduler до 0.1.8 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1163</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.8 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1164</li>
+<li>Премахнете инструментите за настройка към 83.0.0 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1166</li>
+<li>perf(k3): маршрутизира декодиране на GEMV на форма от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1157</li>
+<li>поправка (внимание): предотвратява препълването на адреса на Triton от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1171</li>
+<li>chore(graph): доставете enable_cudagraph_gc към контекста на улавяне от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1177</li>
+<li>Премахване на CachePoolSpec.layer_group_ids; извличане на групи състояния от плана от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1178</li>
+<li>perf(k3): ll bf16 рутер GEMM от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1179</li>
+<li>perf(gfx950): използвайте V-major повтарящо се състояние за KDA от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1176</li>
+<li>perf(k3): маршрутизира цял прозорец за проверка през опакования top-k от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1184</li>
+<li>perf(gemm): разширете проекцията на Kimi AttnRes до M4 от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1134</li>
+<li>fix(kernel): повдигнете капачката на главата на merge_state за блок с gridDim.y tiling от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1185</li>
+<li>refactor(rl): премахнете неизползваните RL прехвърляне на тегло APIs, консолидирайте в една контролна равнина от @HJSang в https://github.com/lightseekorg/tokenspeed/pull/1183</li>
+<li>fix(kernel-test): пропуснете настроените от NVIDIA kimi3 тестове за изпращане на мултитокени на AMD от @HJSang в https://github.com/lightseekorg/tokenspeed/pull/1188</li>
+<li>perf(attn_res): NVIDIA online-v2 слято ядро + комбиниране на пренареждане на зареждането с PDL от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1186</li>
+<li>test(attn_res): gate PDL parity на Hopper+ от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1189</li>
+<li>ci: добавете ръчни оценки на K3 DSpark vision от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1165</li>
+<li>feat(m3): поддръжка на M3 + DSpark от @yweng0828 в https://github.com/lightseekorg/tokenspeed/pull/1190</li>
+<li>perf(gfx1250): декодиране на KDA с пристанище и слято AttnRes от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1192</li>
+<li>perf(k3): подобряване на повторното използване на префикса на повтарящо се състояние от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1173</li>
+<li>perf(ядро): размер gfx1250 MoE декодиране на размера на плочката чрез експертно натоварване от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1194</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.9.0.post20260821 / 0.4.14.post20260821 / 0.8.0.post20260821 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1195</li>
+<li>fix(kernel): Правилно DSA точкуване и добавяне на GFX950 ядро със стандартен кеш от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1196</li>
+<li>feat(moe): Kimi-K3 GB200 EP1/TP16 flashinfer тактическа таблица от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1191</li>
+<li>fix(runtime): сериализиране на заявки за едновременно зареждане от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1197</li>
+<li>fix(kernel): връщане към MLA FP8 KV опаковка от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1199</li>
+<li>ci: кеширани проверени отдалечени колела на Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1202</li>
+<li>ci: преместете показателите на Kimi K3 към MI350 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1203</li>
+<li>perf(метаданни): обединете страничното местоположение за запис и разширенията на таблицата на страницата от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1198</li>
+<li>perf(gemm): маршрутизира немаршрутизираните проекции за декодиране на K3 от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1200</li>
+<li>fix(runtime): направете заявките за зареждане безопасни за анулиране от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1206</li>
+<li>поправка (cli): деактивирайте мониторинга на натоварването на smg по подразбиране от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1205</li>
+<li>Прехвърляне на TokenSpeed Scheduler до 0.1.9 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1207</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.9 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1208</li>
+<li>feat(kimi-k3): сервирайте чернови на DSpark (fc_norm + AttnRes tap) от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1031</li>
+<li>perf(kda): v-major декодиране и разделяне на verify megafusion за NVIDIA от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1204</li>
+<li>скучна работа: премахнете остатъците от компилация на плосък KV кеш от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1212</li>
+<li>perf(метаданни): обединете KDA метаданните на спекулативния кръг в единични изстрелвания от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1209</li>
+<li>тест: kimi-k3 agentic decode-throughput bench от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1187</li>
+<li>feat(runtime): натискане на моментни снимки на зареждане на планировчика от @slin1237 в https://github.com/lightseekorg/tokenspeed/pull/1210</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.9.0.post20260823 / 0.4.14.post20260823 / 0.8.0.post20260823 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1213</li>
+<li>perf(k3): разширете сливането на латентна опашка до M64 с разделени колективи от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1174</li>
+<li>feat(runtime): тръбопровод за предварително запълване на парчета + рефактор на кохезия на цикъл на събития от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1214</li>
+<li>perf(kda): оразмерете стартиранията на партидния комит от реалната решетка… от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1217</li>
+<li>perf(kda): разширете блока за проверка, където мрежата не може да запълни машината чрез @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1220</li>
+<li>perf(attn_res): премахване на ограничението за токени Blackwell 16K от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1219</li>
+<li>perf(amd): преместване на gfx1250 KDA prefill/decode към V-major от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1215</li>
+<li>feat(deepseek-v4): добавете поддръжка на AMD MI350 от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1201</li>
+<li>рефактор (време на изпълнение): завършете разделянето на контролна равнина / равнина на данни от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1224</li>
+<li>ci(k3): дайте на портите Slurm aime26 бюджета, който техният контекстен прозорец позволява от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1225</li>
+<li>perf(метаданни): изчистете подплатената входна опашка с едно стартиране от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1218</li>
+<li>perf(gfx1250): пропуснете причинно-следствената маска върху напълно видими плочки за предварително запълване на MLA от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1230</li>
+<li>perf(kimi3): настройка на малка партида латентна проекция от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1135</li>
+<li>feat(mla): обслужвайте чертач на блокове от CuteDSL MLA бекенда от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1222</li>
+<li>perf(comm): изпращане на MNNVL all-reduce при еднократен трафик от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1234</li>
+<li>рефактор (cli): премахване на ts bench от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1236</li>
+<li>тест (kimi-k3): стенд за симулация на PD-дезагрегация (pd_sim) от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1216</li>
+<li>документи: документирайте обществената информационна политика за PR от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1237</li>
+<li>скучна работа: премахване на заменките на cache-dir по време на импортиране в rel_mha флаш ядро от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1241</li>
+<li>скучна работа (kimi-k3): използвайте TokenSpeed MLA за агентски проектант от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1242</li>
+<li>ci: намаляване на времето за gpt-oss perf работен поток от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1247</li>
+<li>feat(amd): подгответе gfx950 SiTU prefill от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1137</li>
+<li>ci: повторете инсталацията на apt зависимост от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1248</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.0.post20260825 / 0.4.15.post20260825 / 0.9.0.post20260825 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1250</li>
+<li>Актуализирайте tokenspeed-mooncake до 0.3.13.post20260825 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1252</li>
+<li>perf(kda): специализирайте gfx950 проверка и повторение на ядра от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1249</li>
+<li>feat(amd): добавете gfx950 A8W4 SiTU ядро от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1138</li>
+<li>поправка: свързване на pdl флаг за време на изпълнение към всички ядра от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1238</li>
+<li>fix(kda): изберете пакетно ядро за повторение на NVIDIA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1253</li>
+<li>perf(gemm): прехвърлете нативни гами K-major на FlashInfer FP8 block-scale GEMM от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1254</li>
+<li>документи: добавете рецепта за модел Qwen3.8-Flash-Next от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1256</li>
+<li>документ: коригирайте qwen3.8-flash-next рецепта от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1258</li>
+<li>документи (glm-5.3-flash): добавете рецепта за модел от @FlamingoPg в https://github.com/lightseekorg/tokenspeed/pull/1261</li>
+<li>Връзка за актуализиране от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1264</li>
+<li>Актуализиране на модели от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1265</li>
+<li>perf(време на изпълнение): уведомления за заявка за конвейер от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1262</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1267</li>
+<li>fix(cache): поддържа внимание-DP за Kimi-K3 чрез извличане на MLA опаковката от размера на състоянието на KDA от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1152</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.0.post20260827 / 0.4.16.post20260827 / 0.9.1.post20260827 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1268</li>
+<li>feat: добавете поддръжка на Qwen3.8-flash-next от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1257</li>
+<li>perf(comm): едно споделено фюжън работно пространство на група обслужва обикновени all-reduces от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1266</li>
+<li>perf(вземане на проби): сондиране на NVLS за разпределения argmax и чернова през... от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1269</li>
+<li>feat(dp): заявки за прикрепване към внимание-DP класации чрез data_parallel_rank от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1245</li>
+<li>perf(glm5): повторно използване на плановете за предварително попълване на DSA в слоевете на индексатора от @XucSh в https://github.com/lightseekorg/tokenspeed/pull/1240</li>
+<li>feat(moe): изберете gfx950 TP A8W4 SiTU от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1139</li>
+<li>perf(kimi-k3): изберете SiTU маршрутизиране чрез предна фаза от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1263</li>
+<li>ci(amd): добавете хостван MI450 rocJITsu симулатор от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1246</li>
+<li>perf(kimi-k3): настройка на small-M MoE декодиране от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1140</li>
+<li>fix(kimi3): загрява спомагателния поток на MoE преди заснемане на графика от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1270</li>
+<li>perf(comm): добавете двустепенна производител-директна редукция от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1141</li>
+<li>feat(deepseek-v4): поддържа fp4 индексатор и ep на amd от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1251</li>
+<li>perf(k3): изберете групирани мое плочки по очаквани маршрути за експерт на gfx950 от @efric в https://github.com/lightseekorg/tokenspeed/pull/1272</li>
+<li>fix(runtime): отхвърляне на двусмислени източници на подкана от @ShiroKSH в https://github.com/lightseekorg/tokenspeed/pull/854</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1273</li>
+<li>рефактор (двигател): контролна равнина на устройството; програма за оттегляне и предоставяне на същия кръг от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1239</li>
+<li>документи (glm-5.3): добавете рецепта за модел от @FlamingoPg в https://github.com/lightseekorg/tokenspeed/pull/1275</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260828 / 0.4.16.post20260828 / 0.9.1.post20260828 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1274</li>
+<li>refactor(scheduler): ключово PD поведение на ролята; PD-състояние и почистване на речника от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1279</li>
+<li>feat(kda): добавете gfx1250 обединени спекулативни верификационни и групирани ядра за повторение от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1282</li>
+<li>fix(L2): поддържа L2 кеш за qwen3.8-flash-next от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1278</li>
+<li>perf(comm): разширяване на слят AttnRes през M16 от @panditsa в https://github.com/lightseekorg/tokenspeed/pull/1142</li>
+<li>feat(amd): поддръжка на Gluon MLA за Kimi K3 EAGLE3 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1286</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260829 / 0.4.16.post20260829 / 0.9.1.post20260829 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1285</li>
+<li>ci(kimi-k3): покриване на TP8/EP1 на gfx950 с ръчно задействане от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1283</li>
+<li>fix(runtime): пропуснете CUPTI загряването за улавяне на графика на AMD от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1287</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1288</li>
+<li>ci: коригирайте кеша на kimi k3 perf tokenizer от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1289</li>
+<li>fix(moe): нека рутерът Kimi-K3 sigmoid top-k използва PDL от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1291</li>
+<li>perf(gemm): запазете GB300 на блоковите скали без копиране на MN-major FP8 от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1290</li>
+<li>perf(dspark): проектирайте целия блок с предложение в един GEMM от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1292</li>
+<li>ci: стартирайте Kimi K3 vision evals всяка нощ от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1280</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260830 / 0.4.16.post20260830 / 0.9.1.post20260830 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1293</li>
+<li>ci(amd): бум rocJITsu към ROCm/rocm-systems@79f87b82 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1295</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.10 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1297</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.10 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1298</li>
+<li>feat(npu): поддръжка на qwen3-0.6B при изкачване от @chenhongluo в https://github.com/lightseekorg/tokenspeed/pull/1281</li>
+<li>perf(k3): край на слятата MoE опашка на нейния ръб на печалбата, а не на нейния капацитет от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1300</li>
+<li>Надстройте FlashInfer до 0.6.18 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1294</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.6 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1303</li>
+<li>Актуализирайте зависимостите на пакетите TVM FFI и CUDA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1304</li>
+<li>refactor(config): композитен AttnConfig — спецификации на контейнер за целия модел + компонент на всеки механизъм от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1296</li>
+<li>Актуализирайте tokenspeed-deepgemm до 2.6.1.post20260827 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1307</li>
+<li>ci: запазване на настройките по подразбиране на Slurm на GB300 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1308</li>
+<li>документ: Коригиране на текста и подобряване на форматирането на изображението в README от @Inference1 в https://github.com/lightseekorg/tokenspeed/pull/1310</li>
+<li>ci: добавете работен процес B300 Kimi K3 DeepSWE от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1306</li>
+<li>ci(amd): прехвърляне на rocJITsu към ROCm/rocm-systems@2ab62717 и повишаване на времето за изчакване от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1309</li>
+<li>feat(moe): добавете gfx1250 MXFP4 SiTU поддръжка от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1313</li>
+<li>ci: trust Код на Kimi K3 токенизатор от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1315</li>
+<li>рефакторинг: актуализиране на именуването на ядрото за внимание от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1316</li>
+<li>поправка (cli): поддържа ts-serve автоматично разпределените портове извън краткотрайния диапазон от @HJSang в https://github.com/lightseekorg/tokenspeed/pull/1312</li>
+<li>feat(gemm): добавете bf16 плътна линейна форма на ll bf16 gem от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1276</li>
+<li>ci: насочете симулацията на MI455 към самостоятелно хостван бегач от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1319</li>
+<li>perf(l2): намаляване на прехвърлянето на кеша на хоста и режийните разходи за планиране от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1325</li>
+<li>ci: направете заданията за Kimi-K3 TP8/EP1 изпращани от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1327</li>
+<li>perf(k3): декодиране на порти, GEMV маршрут QA и FlashInfer 0.6.18 пренастройка от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1318</li>
+<li>perf(k3): оптимизирайте планирането на латентната MoE опашка и финализирайте от @chenht2022 в https://github.com/lightseekorg/tokenspeed/pull/1324</li>
+<li>perf(k3): оптимизирайте MXFP4 MoE prefill на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1328</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.11 от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1333</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.11 от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1334</li>
+<li>perf(amd): разширяване на gfx1250 MHA prefill M плочка до 256 реда с 8 деформации от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1332</li>
+<li>fix(prefill graph): улавяне за MLA цели, обвързани с договора за кеша от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1301</li>
+<li>fix(engine): спрете профилирането без рандеву от страна на устройството от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1331</li>
+<li>perf(kimi3): нека опашката на MoE се присъедини към своите намаления без лента от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1330</li>
+<li>perf(kimi3): избягвайте компилация AttnRes, специализирана за форми от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1336</li>
+<li>perf(k3): измерване на тактиката на MoE чрез повторение на графиката и надолу при автоматична настройка от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1338</li>
+<li>fix(moe): подложка NVFP4 експертни фрагменти за TRT-LLM от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1322</li>
+<li>документи: поправете kimi_k2.5 agentic bench README cd пътища от @fuergaosi233 в https://github.com/lightseekorg/tokenspeed/pull/1340</li>
+<li>perf(qwen4): оптимизиране на затворените остатъчни ядра и PDL от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1323</li>
+<li>ci: коригиране на достъпа по време на изпълнение на B300 DeepSWE от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1317</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260901 / 0.4.16.post20260901 / 0.9.1.post20260901 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1344</li>
+<li>fix(profile): направете включване за загряване на CUPTI за улавяне на графика от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1348</li>
+<li>perf(gemm): 256-битови слаби GEMV конфигурации за измерените декодирани форми от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1349</li>
+<li>perf(k3): предпазител MLA подготовка за предварително пълнене на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1351</li>
+<li>perf(kimi3): пренасяне на динамично AttnRes управление на крачка към gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1352</li>
+<li>тест(amd): покриване на двете форми на предварително запълнени плочки gfx1250 от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1337</li>
+<li>perf(amd): порт стандартен кеш DSA резултат към gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1354</li>
+<li>perf(amd): твърдо кодирайте ограничението за заетост на gfx1250 от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1357</li>
+<li>perf(kimi-k3): проектирайте рутера, маршрутизиран латентно и споделен gate/up заедно от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1358</li>
+<li>feat(glm-5.3-flash): добавете поддръжка за обслужване на ден 0 от @FlamingoPg в https://github.com/lightseekorg/tokenspeed/pull/1259</li>
+<li>fix(iris): завъртете гнездото за етапи на еднократния all-reduce от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1356</li>
+<li>Преименувайте модула на модела DeepSeek V4 NextN от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1364</li>
+<li>Играчите A работят с играчи A от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1367</li>
+<li>Премахнете поддръжката на MiniMax M2 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1365</li>
+<li>fix(ci): присвоете Kimi K3 DSpark perf на етапа на модела, за да активирате ръчно изпълнение от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1372</li>
+<li>fix(ci): избягвайте излишните извличания на симулатора от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1378</li>
+<li>perf(topk): оптимизиране на постоянен радикс top-k за дълги последователности от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1366</li>
+<li>perf(k3): оптимизиране на предварително запълнени MoE блокове на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1375</li>
+<li>постижение: добавете поддръжка на чернова на DFlash2 от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1211</li>
+<li>refactor(ple): реорганизирайте ядрата и оптимизирайте изпълнението на qwen4-exp от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1361</li>
+<li>ci(kimi-k3): използвайте EAGLE3 за AMD eval и perf gates от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1379</li>
+<li>feat(gemm): добавете w4a16 linear чрез flashinfer cutedsl от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1371</li>
+<li>perf(k3): ускорете проверката на TP8/EP1 EAGLE3 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1394</li>
+<li>Разрешаване на K8s изпращане чрез ангажиране от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1395</li>
+<li>преработване (време на изпълнение): обединете нетърпеливи/графични декодиращи и специфични/неспецифицирани пътеки за вземане на проби от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1299</li>
+<li>perf(k3): прецизиране на избора на точност на MoE от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1397</li>
+<li>fix(scheduler): съхранявайте блок за растеж на група със състояние на моментна снимка при приемане (локално и отдалечено) от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1400</li>
+<li>perf(qsa): добавете конвейерно оскъдно внимание CuTe DSL за Blackwell от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1398</li>
+<li>тест: актуализиране на k3 agentic bench от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1326</li>
+<li>refactor(amd): премахване на мъртъв код от gfx950/gfx1250 глуонни ядра от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1402</li>
+<li>ci(amd): стартирайте gfx1250 тестове на amd-mi45x-cpu-test pool от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1407</li>
+<li>ci(amd): затегнете таймаутите на gfx1250 симулатора от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1408</li>
+<li>ci(amd): бум rocJITsu до 056c1cc3 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1391</li>
+<li>поправка: промяна на приоритета на ядрото за декодиране на kimi k3 eagle3 от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1405</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260906 / 0.4.16.post20260906 / 0.9.1.post20260906 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1409</li>
+<li>ci: намаляване на тестовото покритие на ядрото за gfx1250 sim, изпълняван от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1406</li>
+<li>рефактор (планировчик): съхранявайте блока за растеж на групата на състоянието при всяко приемане, което завършва shaping от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1401</li>
+<li>deps: актуализирайте Triton до post20260906 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1410</li>
+<li>perf(pd): пакетирайте съседни CachePD фрагменти преди Mooncake WRITE от @staryxchen в https://github.com/lightseekorg/tokenspeed/pull/1370</li>
+<li>refactor(kernel-amd): използвайте Gluon amd.cdna5 namespace от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1411</li>
+<li>fix(dspark): използвайте целевата кеш група за чертач на блокове от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1412</li>
+<li>fix(qsa): запазване на метаданни за предварително попълване на trtllm по време на опресняване на декодиране от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1413</li>
+<li>fix(runtime): запазвайте вградените изходни идентификатори без контекст на детокенизатор от @xkkkkkk23 в https://github.com/lightseekorg/tokenspeed/pull/1419</li>
+<li>perf(kernel): използвайте tl.const за указатели само за четене в AMD ядра от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1424</li>
+<li>fix(scheduler): предотвратява блокиране на прибиране след потребление на резерв от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1422</li>
+<li>Оптимизирайте страницата на проверката на KDA с разделени производители от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1418</li>
+<li>perf(qsa): намаляване на латентността на разреденото декодиране на CuTe от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1420</li>
+<li>perf(k3): разделяне на латентната проекция на MoE надолу по колона от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1383</li>
+<li>fix(qwen): предотвратява нетърпеливо повреждане на PLE индекса след преиграване на графиката от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1425</li>
+<li>perf(l2): статична геометрия, трансфери на идентификатори на блокове и H2D флагове с едно ядро от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1384</li>
+<li>perf(gfx950): заредете компактни везни e8m0 в SiTU, декодирайте GEMV от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1426</li>
+<li>рефактор (кеш): обвържете слоевете за внимание към кеш групи от плана от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1415</li>
+<li>perf(dflash2): Оптимизирайте внедряването на dflash2 от @yweng0828 в https://github.com/lightseekorg/tokenspeed/pull/1399</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.7 от @torchspec-bot в https://github.com/lightseekorg/tokenspeed/pull/1437</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.7 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1438</li>
+<li>perf(gfx950): квантувайте плочки MXFP4/MXFP8 с scaled_downcast от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1442</li>
+<li>perf(amd): Оптимизиране на GLM-5.3-Flash KPool декодиране и обработка на опашката от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1429</li>
+<li>perf(gfx950): Оптимизирайте изходното оформление на слят MXFP4 SwiGLU чрез @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1445</li>
+<li>рефактор (кеш): закачете обикновени източници на магазин до ACK; stream-order само моментната снимка на прибиране от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1444</li>
+<li>feat(quant): поддръжка на експерти по modelopt block-fp8 mtp от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1439</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.12 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1447</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1448</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.12 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1449</li>
+<li>perf(comm): намаляване на големи всички редукции на два етапа на CDNA4 от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1440</li>
+<li>fix(l2): качване на метаданни в потока за запис; кеш операциите наименуват техния поток на продуцент с @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1450</li>
+<li>refactor(l2): именувайте всеки поток, срещу който изпълнителят нарежда; откажете кеш операции без прехвърляния от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1452</li>
+<li>тест: актуализиране на k3 agentic bench (disagg част 1) от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1456</li>
+<li>perf(amd): Оптимизиране на повтарящата се проверка на GLM-5.3-Flash от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1430</li>
+<li>perf(cache): повторно използване на предварително попълване на MLA през подравняване на редове от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1432</li>
+<li>рефакторинг (ядро): преместете скрипта за тактика на moe под бенчмарк от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1464</li>
+<li>perf(moe): ускоряване на gfx1250 MXFP4 предварително насочване от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1463</li>
+<li>fix(kda): запазване на графика за стартиране на NVIDIA MTP от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1467</li>
+<li>perf(amd): Оптимизиране на GLM-5.3-Flash DSA декодиране на MI350X от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1433</li>
+<li>perf(cache): намаляване на разходите за нулиране на кеш блок от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1453</li>
+<li>fix(runtime): запазване на местоположения за писане на KV предварително попълнено чернова от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1441</li>
+<li>perf(moe): порт gfx1250 M=1 декодиране на латентен вход от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1462</li>
+<li>тест(kda): валидирайте графици за MTP срещу повторение на FP32 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1469</li>
+<li>perf(moe): добавете gfx1250 fused sigmoid top-k от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1461</li>
+<li>perf(amd): разширяване на проектираното MLA декодиране на gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1460</li>
+<li>тест: добавете DeepSeek V4 Flash агентски бенчмарк от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1428</li>
+<li>perf(v4): намаляване на натоварването на пътя на декодиране от @Xiangyi1996 в https://github.com/lightseekorg/tokenspeed/pull/1404</li>
+<li>perf(gdn): премахнете факела op и поддържайте PDL от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1451</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.13 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1472</li>
+<li>рефактор (ядро): групови остатъчни операции от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1470</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.13 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1474</li>
+<li>perf(amd): график gfx1250 MHA предварително попълване за ILP от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1476</li>
+<li>Увеличете времето за изчакване на теста на MI455 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1478</li>
+<li>perf(kimi3): добавете gfx1250 големи-M WMMA проекции от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1458</li>
+<li>refactor(iris): независимо оразмеряване на всички редуциращи буфери и централизиране на параметрите на ядрото от @efric в https://github.com/lightseekorg/tokenspeed/pull/1465</li>
+<li>perf(kimi3): порт линейно AttnRes частично към gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1459</li>
+<li>fix(amd): разпределяне на gfx1250 MXFP4 индекси за събиране/разпръскване през деформации от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1455</li>
+<li>тест (iris): пропуснете комуникационния пакет извън AMD от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1480</li>
+<li>perf(moe): добавете gfx1250 fused softmax top-k от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1482</li>
+<li>feat(k3): резервни Iris буфери преди оразмеряване на KV кеша от @efric в https://github.com/lightseekorg/tokenspeed/pull/1457</li>
+<li>perf(amd): Оптимизиране на GLM-5.3-Flash MoE декодиране на MI350X от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1434</li>
+<li>perf(amd): Настройте ядрата за проверка на GLM-5.3-Flash mHC от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1435</li>
+<li>perf(amd): Настройте GFX950 TP4 Iris, декодирайте изцяло с @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1436</li>
+<li>тест: актуализация на deepseek-v4-flash agentic bench от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1481</li>
+<li>perf(amd): премахнете бариерата за експертни блокове за малък маршрут от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1485</li>
+<li>perf(amd): активирайте GLM-5.3 FP8 плътно предварително запълване от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1486</li>
+<li>ядро (рефактор): организирайте операции за внимание, като използвате различни варианти от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1477</li>
+<li>рефактор (кеш): обвържете слоевете за внимание към кеш групи от плана от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1483</li>
+<li>perf(kimi-k3): разширяване на прозореца за намаляване на всички Iris за moe от @efric в https://github.com/lightseekorg/tokenspeed/pull/1471</li>
+<li>изграждане: актуализирайте tokenspeed-deepgemm до 2.8.0.post20260911 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1491</li>
+<li>fix(comm): изпраща еднократното all-reduce на ширината на повикването от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1488</li>
+<li>Добавяне на работен процес на CI за повторен опит за неуспешни случаи на Slurm при първоначалния комит от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1494</li>
+<li>perf(amd): специализирайте gfx1250 предварително запълване на TDM производителите от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1496</li>
+<li>рефактор (изпълнение): заснемете CUDA графики от изрична стъпка от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1493</li>
+<li>Укрепете изтеглянията на PyYAML при повторен опит за Slurm CI от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1497</li>
+<li>fix(grammar): добавете съпоставяне на GLM45 разсъждение на структурен етикет от @Dovis01 в https://github.com/lightseekorg/tokenspeed/pull/1499</li>
+<li>ci(amd): бум rocm и rocjitsu за gfx1250 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1507</li>
+<li>Добавете оскъдно внимание на DeepSeek V4 Gluon от @aditithanekar в https://github.com/lightseekorg/tokenspeed/pull/1360</li>
+<li>perf(kda): предпазител за подготовка за предварително пълнене и запазване на първоначалното оформление на състоянието от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1500</li>
+<li>perf(kimi3): добавете gfx1250 small-M WMMA и row-CTA декодиране на GEMV от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1508</li>
+<li>fix(amd): изберете ширината на индекса gfx1250 TDM от домейна на индекса от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1503</li>
+<li>поправка (deepseek v4): използвайте BF16 LM глава за DP внимание от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1504</li>
+<li>perf(amd): планиране на причинно-следствени работни групи с предварително попълване най-дълги първи от @nithinsubbiah в https://github.com/lightseekorg/tokenspeed/pull/1505</li>
+<li>ci(amd): Добавете CI за сравнение на AMD ядрото на ниво регистрация от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1487</li>
+<li>Актуализирайте tokenspeed-flashmla до 1.0.0.post20260910 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1501</li>
+<li>Perf: материализиране на контролни точки на състояние в едно предварително попълване напред от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1502</li>
+<li>perf(amd): добавете skip-softmax внимание с отложено V натоварване и динамично планиране към Gluon MHA prefill (gfx950) от @hiroaki-amd в https://github.com/lightseekorg/tokenspeed/pull/1359</li>
+<li>ci: опитайте отново неуспешни GB300 задачи на най-новата основна от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1510</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.14 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1511</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.14 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1513</li>
+<li>perf(mla): добавете опаковано Q декодиране за FP8 и FP16 от @dishengbin в https://github.com/lightseekorg/tokenspeed/pull/1512</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.8 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1514</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.8 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1515</li>
+<li>Актуализирайте CODEOWNERS от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1516</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1518</li>
+<li>Актуализирайте README от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1519</li>
+<li>Почистете неизползваните опции на ServerArgs от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1517</li>
+<li>ci: разделяне на тестовете на ядрото по доставчик и филтриране на CI на поддърветата от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1522</li>
+<li>преработване (ядро): премахване на мъртвите импортирания от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1524</li>
+<li>рефактор (ядро): премахване на параметри и разпределения от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1526</li>
+<li>perf(k3): служи за намаляване на вниманието от колектива tokenspeed от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1489</li>
+<li>рефактор (внимание): композирайте Qwen4-Exp QSA и PLE бекенд от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1416</li>
+<li>подвиг: докладвайте за спекулативно приемане на заявка от @Dogacel в https://github.com/lightseekorg/tokenspeed/pull/1443</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260913 / 0.4.18.post20260913 / 0.9.1.post20260913 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1530</li>
+<li>fix(runtime): размер на входните буфери за максимално търсене на декодиране от @grimoire в https://github.com/lightseekorg/tokenspeed/pull/1533</li>
+<li>perf(cache): индексирайте разположението на LCM на група в BlockPool, вместо да го сканирате от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1520</li>
+<li>refactor(kernel): използвайте имена на функции на ядрото с префикс на решение от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1527</li>
+<li>тест: дайте входна точка на регистрираните тестове по време на изпълнение, така че CI да ги изпълнява от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1532</li>
+<li>рефакторинг (планировчик): заменете ръчно воденото счетоводство с получени от състоянието отговори от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1529</li>
+<li>perf(scheduler): Оптимизирайте разпределението на кеша и сканирането за достъп от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1535</li>
+<li>refactor(config): заменете _tokenspeed_rope_parameters с ignore_keys_at_rope_validation от @wtsung в https://github.com/lightseekorg/tokenspeed/pull/1521</li>
+<li>feat(amd): активирайте DeepSeek V4 на gfx1250 с преносим Triton от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1531</li>
+<li>поправка: marlin mxfp4 + msa triton от @Dogacel в https://github.com/lightseekorg/tokenspeed/pull/1537</li>
+<li>рефакторинг (ядро): актуализиране на тритон-базиран регистър на вниманието на ядрото от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1538</li>
+<li>fix(kimi-k3): възстановяване на числата за предварително попълване на EAGLE3 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1539</li>
+<li>chore(scheduler): изисквайте изрични аргументи в Scheduler APIs от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1540</li>
+<li>рефактор (планировчик): Пренасяне на ресурси като един FSM пакет от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1548</li>
+<li>perf(kimi3): порт слят MLA KV пакет квантува до gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1551</li>
+<li>рефакторинг (ядро): почистване на обвивки на трети страни от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1554</li>
+<li>постижение (модел): поддръжка на базово дълбоко търсене v4.1 флаш от @XucSh в https://github.com/lightseekorg/tokenspeed/pull/1549</li>
+<li>fix(distributed): връщане към NCCL, когато RSAG last-dim all-gather надвишава своя буфер от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1557</li>
+<li>feat(модел): поддръжка на базова светкавица deepseek v4.1 за amd от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1552</li>
+<li>ядро (рефактор): почистване на ядра на трети страни част 2 от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1556</li>
+<li>perf(amd): Порт argmax към gfx1250 с конвейерна TDM от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1560</li>
+<li>Премахване на двоичен бекенд за предварително попълване на tokenspeed-mla от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1558</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.9 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1561</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.9 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1562</li>
+<li>Преименувайте флага за деактивиране на кеша на префикса на --disable-prefix-caching от @JamesLim-sy в https://github.com/lightseekorg/tokenspeed/pull/1566</li>
+<li>скучна работа (планировчик): добавете Request::IsAnyOf и използвайте HoldsPages за активен блок gauge от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1572</li>
+<li>ci(amd): бутнете rocjitsu до 9083cc2a и покрийте need_scores случаи на рутери от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1574</li>
+<li>revert(kimi-k3): възстановяване на TP8 директен прозорец на производителя от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1550</li>
+<li>feat(amd): поддръжка на GLM-5.3 DSA на gfx1250 от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1570</li>
+<li>feat(kimi-k3): поддръжка на MoE all-to-all за внимание DP от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1563</li>
+<li>feat(dsv41): поддържа визуални входове от @FlamingoPg в https://github.com/lightseekorg/tokenspeed/pull/1567</li>
+<li>fix(amd): поддържайте 32-битовите операнди на gfx1250 MXFP4 стеснени, следвайки TDM изискванията от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1578</li>
+<li>подвиг: активирайте pcg за DeepSeek V4.1 Flash от @XucSh в https://github.com/lightseekorg/tokenspeed/pull/1565</li>
+<li>feat(dcp): Добавете DeepSeek V4 паралелизъм на контекста за декодиране от @kangguangli в https://github.com/lightseekorg/tokenspeed/pull/1498</li>
+<li>Актуализирайте SMG щифтовете с GLM-5.3 Flash граматична съвместимост от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1581</li>
+<li>refactor(kernel): премахване на използването на тритон по подразбиране и torch.compile от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1579</li>
+<li>скучна работа: заменете остарелите колективни APIs от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1571</li>
+<li>Задайте граматически бекенд за ut от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1583</li>
+<li>ci(dsv41): добавете deepseek v4.1 флаш оценка от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1580</li>
+<li>perf(amd): разширете SiTU warp-декодирането, свързано с покриване на спекулативни ширини на декодиране от @nirvedhmeshram в https://github.com/lightseekorg/tokenspeed/pull/1598</li>
+<li>perf(хипервръзка): остатъчни ядра с предпазител от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1542</li>
+<li>perf(вземане на проби): премахване на блокиращите H2D копия по пътя на вземане на проби от @Dovis01 в https://github.com/lightseekorg/tokenspeed/pull/1586</li>
+<li>perf(mla): тръбопровод FP8 предварително попълване на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1596</li>
+<li>feat(scheduler): ограничено повторение за повторно възпроизвеждани кеш групи с плъзгащи се прозорци от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1593</li>
+<li>документи: дефинирайте хардуерната поддръжка и покритието на модела на NPU от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1600</li>
+<li>feat(v41): SWA ограничено повторение и стесняване на CED декодера от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1594</li>
+<li>feat(dsv41): поддържа основно дезагрегиране на предварително попълване/декодиране с DSpark за DeepSeek V4.1 Flash от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1595</li>
+<li>perf(k3): прилагане на lamport без бариери на ириса, всички редуцирани за малък M от @efric в https://github.com/lightseekorg/tokenspeed/pull/1541</li>
+<li>perf(comms): напишете двустепенни редукции на ириса на място от @efric в https://github.com/lightseekorg/tokenspeed/pull/1543</li>
+<li>fix(scheduler): публикувайте държавни контролни точки спрямо точната изчислена граница от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1597</li>
+<li>поправка (планировчик): актуализиране на граничния аргумент на теста за ограничено повторение от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1604</li>
+<li>ci: покриване на DeepSeek V4.1 Flash PD на GB300 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1603</li>
+<li>feat(comms): прилагане на iris push fused ar+attnres+rmsnorm от @efric в https://github.com/lightseekorg/tokenspeed/pull/1544</li>
+<li>рефактор (dsv41): запазва точно прозореца за внимание и двойката компресори от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1611</li>
+<li>ci(amd-kernel): Бенчмарк ядра със студени кешове по подразбиране и почистване на документи от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1573</li>
+<li>perf(внимание): пропуснете напълно маскирани плочки за предварително запълване на плъзгащи се прозорци от @yechank-nvidia в https://github.com/lightseekorg/tokenspeed/pull/1559</li>
+<li>refactor(dsv4): запазва прозореца на състоянието на компресора, който ядрото чете от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1612</li>
+<li>рефакторинг (кеш): декларирайте повторно възпроизвеждани групи с флаг вместо втори прозорец от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1614</li>
+<li>fix(pd): разпространете използването на хитове на кеша на префикса за декодиране на отговорите от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1615</li>
+<li>рефакторинг (кеш): изисква всяка спецификация на кеш група да заявява, че може да се възпроизвежда от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1617</li>
+<li>рефактор (кеш): притежавайте модела на капацитета за оразмеряване на пула в планировчика на C++ от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1618</li>
+<li>perf(kimi-k3): изберете Iris fused push AR+attnres+rmsnorm през M=16 от @efric в https://github.com/lightseekorg/tokenspeed/pull/1545</li>
+<li>рефакторинг (планировчик): разделете GroupDemand на степен на група и напредък на заявка от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1621</li>
+<li>docs(kernel-amd): преместете ops README под пакета Python от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1625</li>
+<li>perf(amd): предпазител gfx1250 MXFP4 MoE операнд зарежда с частичен TDM от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1622</li>
+<li>feat(amd): добавете глуон DSV4.1 избрано внимание и плътно предварително попълване от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1619</li>
+<li>Добавете AGENTS.override.md към .gitignore от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1628</li>
+<li>feat(amd): добавете gfx1250 DSV4 глуон декодиране от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1620</li>
+<li>perf(moe): ускорете MXFP8 SiTU експертни блокове на gfx950 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1602</li>
+<li>perf(внимание): предпазител GDN и PLE проверяват държавни ангажименти от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1616</li>
+<li>fix(moe): прекарайте скобата SwiGLU към flashinfer cutlass fp8 MoE на sm90 от @Dovis01 в https://github.com/lightseekorg/tokenspeed/pull/1630</li>
+<li>ci: запазете ръководство за оценки на DeepSeek V4 Flash, което не е DCP, от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1632</li>
+<li>perf(PDL): подобряване на припокриването на PDL в GDN, затворени остатъци и QSA от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1536</li>
+<li>feat(kimi-k3): добавете NVFP4 MegaMoE и включете автоматична настройка от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1635</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260918 / 0.4.18.post20260918 / 0.9.1.post20260918 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1637</li>
+<li>Perf: улавяне на KDA предварително попълване в CUDA графики и коригиране на подложката за маршрутизиране на NVFP4 MoE от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1569</li>
+<li>perf(dsv41): Оптимизирайте DeepSeek V4.1-flash на H20 от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1636</li>
+<li>feat(kimi-k3): поддържа Hopper PD с DeepEP и DSpark от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1634</li>
+<li>feat(kimi-k3): предпазител, разделен латентен надолу проект с NVFP4 квантуване от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1638</li>
+<li>тест: коригирайте крос-платформените CI проверки на ядрото от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1642</li>
+<li>ci(amd): покриване на липсващи gfx1250 Gluon ядра на simu от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1631</li>
+<li>рефакторинг: установете насоки за кодиране и опростете достъпа до атрибути от @syuoni в https://github.com/lightseekorg/tokenspeed/pull/1640</li>
+<li>fix(longcat): изберете предварително изчислено SwiGLU експертно маршрутизиране от @nv-yna в https://github.com/lightseekorg/tokenspeed/pull/1582</li>
+<li>perf(kernel-amd): drop gl.barrier() извиква компилатора, който вече излъчва от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1627</li>
+<li>Добавете gfx1250 Gluon DSV4 top-k индексатор от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1643</li>
+<li>поправка (внимание): направете изрично адресиране на състоянието на контролната точка от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1629</li>
+<li>компилация: CUDA 12.9 рецепта за инсталиране на източник и кеш на ядрото, съобразен с веригата инструменти от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1633</li>
+<li>feat(amd): добавете глуон DSV4.1 CSA2 индексатор от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1623</li>
+<li>подвиг: добавете TRT-LLM CuTe-DSL FP8 плътен GEMM бекенд от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1639</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.19 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1645</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.19 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1646</li>
+<li>fix(kernel): спазвайте ограничението на скобите SwiGLU в Marlin MXFP4 MoE от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1647</li>
+<li>feat(cache): възстановяване на Mooncake Store L3 на текущия основен от @stmatengss в https://github.com/lightseekorg/tokenspeed/pull/1587</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.20 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1648</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.20 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1649</li>
+<li>Актуализирайте пинове на tokenspeed-smg* до 1.10.1.post20260920 / 0.4.18.post20260920 / 0.9.1.post20260920 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1650</li>
+<li>документи: изясняване на работния процес за освобождаване на tokenspeed-scheduler от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1653</li>
+<li>perf(amd): добавете gfx950 MXFP8 Gluon GEMM от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1655</li>
+<li>рефактор (ядро): премахване на тагове и SelectionObjective от избор на ядро от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1654</li>
+<li>deps: актуализирайте минималната версия на доставчика на Triton до post20260920 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1656</li>
+<li>ci: добавете работен поток за освобождаване на tokenspeed-mla от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1657</li>
+<li>Актуализирайте TokenSpeed MLA до 0.2.10 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1658</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.10 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1659</li>
+<li>Надстройте Torch до 2.14 и опреснете собствените CUDA зависимости от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1661</li>
+<li>perf(dsv41): споделете естествения график за декодиране между слоевете в препращане от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1663</li>
+<li>perf(dsv41): стартирайте вниманието на прозореца за чернова на DSpark към selected_attention от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1660</li>
+<li>рефакторинг (ядро): консолидиране на GEMM проблемни черти на формата от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1667</li>
+<li>Надстройте AMD Torch до 2.14 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1662</li>
+<li>fix(mla): активирайте подготовката на FP8 за глуон от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1672</li>
+<li>perf(moe): FlashInfer CUTLASS MXFP4 експерти по Hopper (W4A16 auto, W4A8 opt-in) + V4.1 корекции на журнал от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1664</li>
+<li>тест: предоставя контекст на устройството за проверки на жизнения цикъл на изключване от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1681</li>
+<li>fix(ci): разширете бюджета на токена Kimi EAGLE3 AIME25 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1684</li>
+<li>ci: запазва записите за оценка на точността на NVIDIA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1675</li>
+<li>fix(ci): анализира текущите сравнителни показатели за дълъг контекст от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1673</li>
+<li>perf(dsv41): изберете преиндексиране на редове от компактния набор от кандидати от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1683</li>
+<li>perf(dsv41): обединете квантуването на FP8 индексна заявка в едно ядро от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1685</li>
+<li>perf(dsv41): обединете пролога за декодиране на DSpark, опашката на проекта и синхронизирането на семплера в шепа стартирания от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1686</li>
+<li>fix(dspark): прочетете котвите на блок семплера през тяхната крачка от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1695</li>
+<li>perf(amd): добавете gfx1250 MXFP8 декодиране на проекционни ядра от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1680</li>
+<li>скучна работа: премахнете cutedsl от зависимости на трети страни от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1696</li>
+<li>test(dspark): черновите трябва да следват своите редове, когато партидата за декодиране е пермутирана от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1698</li>
+<li>ci: добавете преглед на кода на Claude на org-k8s-runner-cpu от @XinyueZhang369 в https://github.com/lightseekorg/tokenspeed/pull/1700</li>
+<li>refactor(kernel): наименувайте ядрата на Gluon след регистрацията им от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1678</li>
+<li>рефактор (ядро): отрежете валидирането на бенчмарк до границите на trust от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1671</li>
+<li>ci: приемете описания на гъвкави заявки за изтегляне от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1704</li>
+<li>feat(scheduler): запазване на обикновените части на състоянието заявка-локална от @dongjiyingdjy в https://github.com/lightseekorg/tokenspeed/pull/1585</li>
+<li>perf(amd): бенчмарк gfx950 MXFP8 GEMM от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1703</li>
+<li>fix(kernel): премахване на deepgemm BF16 JIT пач от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1702</li>
+<li>рефактор (ядро): консолидирайте характеристиките за избор на внимание от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1699</li>
+<li>ci(ядро): намаляване на времето за изпълнение на теста за подпълване на маршрута B200 от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1708</li>
+<li>perf(amd): Регистрирайте gfx950 Gluon prefill проекция GEMM калъфи от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1705</li>
+<li>Добавяне на CUDA Lamport с ниска латентност all-to-aven за групи с четири GPU от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1690</li>
+<li>perf(внимание): споделяне на плочки с QSA резултати в редове на заявки от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1676</li>
+<li>perf(dsv41): оценявайте само групата кандидати на Hopper с CuTe DSL разреден индексатор от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1689</li>
+<li>ci: изпълнете Qwen четири-GPU тестове на GB200 Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1712</li>
+<li>fix(qwen3.5 moe): shard Qwen сподели експерти за групата за намаляване на MoE от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1713</li>
+<li>изграждане: надстройте FlashInfer до 0.7.0 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1714</li>
+<li>fix(ci): предотвратява едновременната подмяна на моментна снимка на Slurm от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1717</li>
+<li>feat(pd): заснемете CUDA графики за предварително попълване на ролята за предварително попълване от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1715</li>
+<li>поправка (dsv41): спрете повторното компилиране на разредения индекс за оценка на предварително попълнено парче от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1719</li>
+<li>perf(kimi3): намалете резултата AttnRes в FP32 на AMD от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1716</li>
+<li>ci(amd-kernel): Добавете GLM 5.3 Flash KDA Kernel Benchmarks от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1692</li>
+<li>преработване (кеш): извличане на L3 кукички и затягане на съвместимостта на кеша от @stmatengss в https://github.com/lightseekorg/tokenspeed/pull/1668</li>
+<li>perf(moe): пропускайте подплатени редуциращи плочки за stage2 от @qedawkins в https://github.com/lightseekorg/tokenspeed/pull/1724</li>
+<li>ci: преместете оценките на GB300 Kimi K3 TP8 на нощни от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1726</li>
+<li>feat(amd): добавете Kimi K3 prefill проекционно ядро от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1711</li>
+<li>perf(kimi3): изрежете допълнителни пасове и маломерни изстрелвания от gfx1250 prefill от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1720</li>
+<li>рефакторинг (ядро): почистване на dsv4 mega moe api от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1701</li>
+<li>ci(amd-kernel): Добавете GLM 5.3 Flash DSA Kernel Benchmarks от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1721</li>
+<li>преработване (ядро): премахване на dsv4 пакет topk рутер от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1709</li>
+<li>постижение (ядро): Поддържа блоково разпръснато DCP MLA декодиране от @wzhao18 в https://github.com/lightseekorg/tokenspeed/pull/1694</li>
+<li>refactor(mla): премахване на нереферираните ядра за разширение на място за запис и таблица на страници от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1727</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.11 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1728</li>
+<li>Актуализирайте tokenspeed-kernel MLA до 0.2.11 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1729</li>
+<li>test(attnres): стартирайте обикновеното рамо на комбинирания PDL тест за паритет без PDL от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1730</li>
+<li>perf(внимание): настройте CuTe QSA tiling и асинхронно KV staging от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1677</li>
+<li>feat: поддръжка на tp shard на MoE, споделен експерт от @byshiue в https://github.com/lightseekorg/tokenspeed/pull/1652</li>
+<li>Надстройте tokenspeed-deepgemm до 2.8.0.post20260923 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1731</li>
+<li>refactor(kernel): преместване на свързаното с top-k ядро след moe_topk api от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1706</li>
+<li>ci(amd-kernel): Добавяне на GLM 5.3 Flash MoE тестове на ядрото от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1723</li>
+<li>perf(kernel): свържете PDL към ядрата Triton за активиране от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1691</li>
+<li>fix(бенчмарк): използвайте moe_topk за сигмоидно маршрутизиране от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1743</li>
+<li>ci: подобряване на пропускането за специфични за доставчика решения и тестове от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1738</li>
+<li>fix(ci): позволява успешни бенчмаркове със счупени базови линии от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1744</li>
+<li>perf(amd): дайте gfx1250 MXFP4 декодиране на резервния варп бит на N от @jerryyin в https://github.com/lightseekorg/tokenspeed/pull/1641</li>
+<li>ci(amd-kernel): Групирайте DeepSeek V4.1 MXFP8 GEMM показатели по модел от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1742</li>
+<li>Надстройте зависимостите на ядрото CuTe DSL и CUDA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1733</li>
+<li>Добавете NVIDIA GPU CI за DeepGEMM и FlashMLA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1745</li>
+<li>perf(хипервръзка): смесване на партиден HC микс до 256 реда от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1679</li>
+<li>Активиране на MLA на текущи графични процесори NVIDIA от @dishengbin в https://github.com/lightseekorg/tokenspeed/pull/1734</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.12 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1750</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.12 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1751</li>
+<li>ci: бенчмарк Kimi-K3 EAGLE3 с TP8 EP1 при 50K/500 C16 от @raikonenfnu в https://github.com/lightseekorg/tokenspeed/pull/1740</li>
+<li>ci: съкратете имената на работните потоци GB200 и GB300 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1752</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.2.21 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1753</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.21 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1754</li>
+<li>ci: премахване на qwen35 amd ci от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1756</li>
+<li>ci: Актуализирайте симулацията на MI450 до ROCm 10.2 всяка нощ от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1757</li>
+<li>perf(kernel): предпочитайте tile-32 FlashInfer тактика за Qwen3.8 MoE от @tuanzhangCS в https://github.com/lightseekorg/tokenspeed/pull/1749</li>
+<li>Актуализирайте щифтовете за освобождаване на DeepGEMM и FlashMLA от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1759</li>
+<li>ci: Деактивирайте остарелия кеш на симулатора MI450 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1758</li>
+<li>feat(ple): поддръжка на qwen3.8-flash-next PLE разтоварване от @minedec в https://github.com/lightseekorg/tokenspeed/pull/1362</li>
+<li>Ограничете промените на CI само за YAML в техните матрици на задачи от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1762</li>
+<li>perf(kernel): Добавяне на опционален split-KV етаж към MLA декодиране от @wzhao18 в https://github.com/lightseekorg/tokenspeed/pull/1693</li>
+<li>Актуализирайте tokenspeed-mla до 0.2.13 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1764</li>
+<li>Актуализирайте MLA на tokenspeed-kernel до 0.2.13 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1765</li>
+<li>ci: Коригирайте презаписването на CPU на симулатора MI450 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1775</li>
+<li>chore(kernel): актуализирайте tokenspeed-trtllm-kernel до 1.3.0.post20260924 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1777</li>
+<li>ci(amd-kernel): Добавяне на Kimi K3 MoE тестове на ядрото от @Max191 в https://github.com/lightseekorg/tokenspeed/pull/1725</li>
+<li>feat(dcp): поддържа GPU MLA и DSA декодиране на паралелизъм на контекста от @OftenDream в https://github.com/lightseekorg/tokenspeed/pull/1718</li>
+<li>Разширяване на тестовото покритие на NVIDIA GPU библиотека от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1782</li>
+<li>perf(amd): Оптимизиране на латентния вход на Kimi K3 на gfx950 от @antiagainst в https://github.com/lightseekorg/tokenspeed/pull/1776</li>
+<li>ci: включете dspark за dsv4.1 ci от @borontion в https://github.com/lightseekorg/tokenspeed/pull/1748</li>
+<li>fix(dcp): приложете корекциите за коректност на прегледа #1718 от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1784</li>
+<li>Добавете C++ и Python препратки за преглед на код от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1786</li>
+<li>Коригирайте предупрежденията за clang-tidy на tokenspeed-scheduler от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1787</li>
+<li>Актуализирайте TokenSpeed Scheduler до 0.1.22 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1788</li>
+<li>Надстройте TokenSpeed Scheduler до 0.1.22 от @lightseek-bot в https://github.com/lightseekorg/tokenspeed/pull/1789</li>
+<li>perf(dsv41): спрете повторното компилиране на compressor_metadata на всяко предварително попълнено парче от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1794</li>
+<li>feat(dsa): изберете най-к редове на Hopper с CuTe DSL DeepSelect ядро от @FC-Li в https://github.com/lightseekorg/tokenspeed/pull/1737</li>
+<li>fix(scheduler): съгласувайте KV кеш събития при източване вместо по средата на приемане от @wangbo981016 в https://github.com/lightseekorg/tokenspeed/pull/1773</li>
+<li>feat(memory): резервирайте пуловете CUDA-graph в бюджета на KV кеша от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1509</li>
+<li>perf(kimi3): добавете gfx1250 ядра с латентен вход и разширете големия M GEMM плочка от @Yu-Zhewen в https://github.com/lightseekorg/tokenspeed/pull/1739</li>
+<li>feat(внимание): нека PLE и QSA индексаторът на Qwen4-Exp вземе резервен пул от @nperrin-fr в https://github.com/lightseekorg/tokenspeed/pull/1797
+Release notes съкратен; вижте пълния changelog за всички промени.
+<strong>Пълен Changelog</strong>: https://github.com/lightseekorg/tokenspeed/compare/v0.1.0...v0.1.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/lightseekorg/tokenspeed">lightseekorg/tokenspeed</a> · <code>v0.1.1</code> · 2026-10-06 · <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.1">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/tokenspeed/0.1.0"> <span class="k">Предишен →</span> <span class="t">v0.1.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.1" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener"> <span>lightseekorg/tokenspeed</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/tokenspeed/0.1.1" aria-current="true"> <span class="v">v0.1.1</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/tokenspeed/0.1.0"> <span class="v">v0.1.0</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/bg/releases/tokenspeed" class="mono rail-all"> Вижте всички 2 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

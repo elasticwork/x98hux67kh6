@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="bg" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>argo-cd v3.5.0 — STAGS NextStack</title><meta name="description" content="All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify."><meta name="keywords" content="release notes с отворен код, инструмент за проследяване на версиите, агрегатор changelog, прекъсващи промени, тракер за оттегляне, версии на Kafka, версии на Spring Boot, версии на Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/bg/releases/argo-cd/3.5.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/bg/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="argo-cd v3.5.0 — STAGS NextStack"><meta property="og:description" content="All Argo CD container images are signed by cosign. A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the documentation on how to verify."><meta property="og:url" content="https://www.stags.cn/bg/releases/argo-cd/3.5.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="bg"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"bg","description":"STAGS индексира release notes от инфраструктурни и AI проекти — прекъсващи промени, отхвърляне и миграции — в една емисия на английски език.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/bg/releases/argo-cd/3.5.0/#article","headline":"argo-cd v3.5.0 release notes","datePublished":"2026-08-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/argoproj/argo-cd"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Преминете към съдържанието</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/bg/" class="brand" aria-label="STAGS NextStack — Разузнаване за освобождаване с отворен код"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/bg/releases">Издания</a><a href="/bg/projects">проекти</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/bg/releases" class="navmenu-item">Издания</a><a href="/bg/projects" class="navmenu-item">проекти</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Търсене на издания"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Търсене</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="език"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">BG</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="език"> <p class="langmenu-head">език</p> <a class="langmenu-item" href="/releases/argo-cd/3.5.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/argo-cd/3.5.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/argo-cd/3.5.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/argo-cd/3.5.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/argo-cd/3.5.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/argo-cd/3.5.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/argo-cd/3.5.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/argo-cd/3.5.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/argo-cd/3.5.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/argo-cd/3.5.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/argo-cd/3.5.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/argo-cd/3.5.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/argo-cd/3.5.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/argo-cd/3.5.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/argo-cd/3.5.0/" hreflang="bg" lang="bg" aria-current="true" data-on="true"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/argo-cd/3.5.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/argo-cd/3.5.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/argo-cd/3.5.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/argo-cd/3.5.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/argo-cd/3.5.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/argo-cd/3.5.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/argo-cd/3.5.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/argo-cd/3.5.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/argo-cd/3.5.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/argo-cd/3.5.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/argo-cd/3.5.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/argo-cd/3.5.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/argo-cd/3.5.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/argo-cd/3.5.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/argo-cd/3.5.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/argo-cd/3.5.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/argo-cd/3.5.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/argo-cd/3.5.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/argo-cd/3.5.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/bg/">Начало</a> <span class="sep">/</span> <a href="/bg/releases">Издания</a> <span class="sep">/</span> <a href="/bg/releases/argo-cd">argo-cd</a> </nav> <h1 class="detail-title"> <span class="p">argo-cd</span> v3.5.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Редакция</span>  <span class="sep" aria-hidden="true"></span> <span>8423 думи · 39 мин. прочетено</span>  <span class="by-mode mode-mirror">Verbatim огледало</span> </div> <div class="detail-meta"> <span class="chip chip--minor">второстепенен</span> <span><span class="k">Публикувано</span>Aug 4, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/argoproj/argo-cd" target="_blank" rel="noopener"> <span class="k">Източник</span>argoproj/argo-cd </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/argo-cd/3.5.0/"> Английски оригинал </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/bg/releases/argo-cd/3.5.0/">Копиране на връзката</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Тази страница е преведена автоматично. Оригиналният английски текст е авторитетният източник.</p>      <section data-strength="weak" class="prose analysis-body"><h1>argo-cd v3.5.0</h1>
+<h2>Акценти</h2>
+<ul>
+<li><strong>Миграция на Helm 4 (счупване)</strong> — v3.5.0 мигрира от Helm 3 към Helm 4 (#28076), промяната, която най-вероятно ще изненада надстройващите: рендирането на диаграми и поведението на шаблони може да се промени, така че приложенията, базирани на Helm, трябва да имат своите изобразени манифести регресионно тествани преди внедряване. Същата област добавя поддръжка на glob за заместващи символи за <code>valueFiles</code> (#26768) и предава пароли в регистъра чрез stdin (#28834). Потребителите с голямо натоварване трябва първо да валидират; всеки, който е прикрепен към семантиката на Helm 3, трябва да издържи.</li>
+<li><strong>Source Hydrator и целостта на източника</strong> — Добавя опция за проверка на целостта на източника за сухи източници (Alpha) (#28084), поддръжка на CLI за конфигурация на целостта на източника (#26997), конфигурируема паралелност на опашката за манифест-хидратация (#27948) и <code>syncSource.repoURL</code> за отделно репо местоназначение (#27011). Те имат значение само ако използвате хидрататора; за всички останали са инертни.</li>
+<li><strong>Олицетворяване, RBAC и втвърдяване на пространството с множество имена</strong> — Сървърните операции като регистрационни файлове и изтриване вече използват имитация (#26898), стриктното прилагане на имитация може да бъде деактивирано (#27084, избор на череша #27573) и обекти от непозволени пространства от имена се изпускат, преди да влязат в кеша (#28018). Коригирана е и регресия, засягаща ресурсите с обхват на проекта в настройки с множество имена (#26573). Мултитенант или ограничените инсталации трябва да прегледат разрешенията преди надграждане; простите настройки с едно пространство на имена печелят малко тук.</li>
+<li><strong>Мащабируемост и производителност</strong> — едновременност на ApplicationSet (#26642), конфигурируем лимит за паралелизъм на репо-сървър (#27911), конфигурируема едновременност на хидрататор (#27948) и <code>ResolveRevision</code> кеш, който намалява Git операциите (#27193). Заслужава си надграждане за големи инсталации с много приложения/репо; по-малките получават корекциите, но малко видима полза.</li>
+<li><strong>Струва ли си надстройка?</strong> — Това е съществена версия на функцията, а не промяна без операция, повторно маркиране или промяна само на метаданни. Надграждане за потребители на Helm (след тестване), привърженици на хидрататор/интегритет на източника, съзнателни за сигурността оператори с множество клиенти и всеки, засегнат от многото корекции – напр. неуспешно синхронизиране в режим на ядро, когато липсва <code>server.secretkey</code> (#26793), кукички, заседнали в „Изтриване“ (#26724) и намалени тайни дълбоки копия/десериализация (#27049). Потребителите с едно пространство на име без зависимост от Helm или hydrator могат разумно да пропуснат.</li>
+</ul>
+<h2>Бърз старт</h2>
+<h3>Не-HA:</h3>
+<pre><code class="language-shell">kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.0/manifests/install.yaml
+</code></pre>
+<h3>HA:</h3>
+<pre><code class="language-shell">kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.0/manifests/ha/install.yaml
+</code></pre>
+<h2>Подписи и произход на изданието</h2>
+<p>Всички изображения на контейнери на Argo CD са подписани от cosign.  Произходът се генерира за изображения на контейнери и двоични файлове CLI, които отговарят на спецификациите на SLSA ниво 3. Вижте [документацията] (https://argo-cd.readthedocs.io/en/stable/operator-manual/signed-release-assets) за това как да проверите.</p>
+<h2>Release Notes Публикация в блога</h2>
+<p>За подробна разбивка на ключовите промени и подобрения в тази версия вижте [официалната публикация в блога] (https://blog.argoproj.io/argo-cd-v3-5-release-candidate-02b1fbf7b419)</p>
+<h2>Надграждане</h2>
+<p>Ако надстройвате от друга второстепенна версия, не забравяйте да прочетете документацията за <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/">надстройка</a>.</p>
+<h2>Changelog</h2>
+<h3>Характеристики</h3>
+<ul>
+<li>be19446a015a33ba33bb91a0029b984d394ae1a7: feat(Jitter): Добавяне на конфигурируемо трептене за опресняване на приложение, задействано от Webhook (#25433) (@adityaraj178)</li>
+<li>5b3073986f50b6775ea6ddef8d83aff05284eece: feat(appset): добавяне на едновременност при управление на приложения (#26642) (@rumstead)</li>
+<li>29fd8db39ac979e4dcf2611fb9716ee14a632454: feat(appset): филтриране на репо по архивиран статус #20736 (#21505) (@prune998)</li>
+<li>57942cef9091e732b1ab6c158201f1d9728044db: feat(cli): Добавяне на поддръжка за конфигурация на интегритета на източника (#26997) (@olivergondza)</li>
+<li>3cc6ba749640dfd3a4d9ed4d73ec44c29c38e7df: feat(cli): добавете флаг --app-namespace към липсващите подкоманди на приложението argocd (#27942) (@Mangaal)</li>
+<li>0e729cce3474818bf19e8deb6ff015fffe3fed7d: feat(cli): добавете пространство от имена на appset за команда appset (#27022) (@Mangaal)</li>
+<li>744983be594fbf0bc651b28d639235b758a6c7a9: feat(health): Добавяне на проверка на здравето за ресурси на градинар „Shoot“ (#25750) (@Sven1410)</li>
+<li>6cc786d056d77c6d0f24a384c1d0809ef6a87258: feat(health): добавете проверка на състоянието на GatewayClass (#26591) (@dnfwlq8054)</li>
+<li>eabd4d64041dad10b3e1d500e0f13f1f66ce3394: feat(health): добавете действия за пауза и възстановяване на пауза към ресурса psmdb (#27616) (@KyriosGN0)</li>
+<li>daadf868db028bacde40e008524ba89d49b0dc8e: feat(health): допълнителни проверки на състоянието на promoter.argoproj.io (#27170) (@crenshaw-dev)</li>
+<li>4b69a7f468850bee3897e660ef0a4cff09b913d9: feat(health): съобщения за финализиране за проверки на промоутъра (#27478) (@crenshaw-dev)</li>
+<li>289a4c01dbf67aa520a3ae973da74080689650a3: feat(health): поддръжка на BackendTLSPolicy.gateway.networking.k8s.io (#27385) (@snorwin)</li>
+<li>4cdc650a581cc92d393b50daf396c90de12d0e09: feat(helm): поддържа шаблони за заместващи символи за <code>valueFiles</code> (#26768) (@nitishfy)</li>
+<li>f7a7deb8d7dcb9c95957a425f26a4bbf23be04ad: feat(hydrator): динамично управление на README шаблон от argocd-cm ConfigMap [актуализиран] (#19067) (#24309) (@gyu-young-park)</li>
+<li>86936e24c5f7c739d89bc8692d286355ae749086: feat(hydrator): направете манифестната опашка за хидратация конфигурируема едновременност (#27926) (#27948) (@GuruduGanesh)</li>
+<li>2308e17da20423c82525e59b1a974673594be2fe: feat(hydrator): опция за проверка на целостта на източника за сухи източници (Алфа) (#19302) (#28084) (@mladjan-gadzic)</li>
+<li>bf1591de63e39b7c3be5f5ba54abe8763de1a48c: feat(hydrator): поддръжка на syncSource repoURL за отделно дестинационно репо (#27011) (@boostrack)</li>
+<li>41b6fee59d67b8ba22bba995a7c0bbc44eb2512f: feat(impersonation): позволете да деактивирате стриктното прилагане (#27084) (избор на череша #27573 за 3.5) (#28595) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>0c0140ce3e9fc4e9b1137c898e9304318c14e201: feat(metrics): добавяне на сървър за ограничение на паралелизма (#27911) (@pjiang-dev)</li>
+<li>7d2eb7722fba79be7b3745f0ced39e9301a9a407: feat(renovate): почистване на конфигурацията и премахване на приложението github (#27738) (@rumstead)</li>
+<li>153ec679073278008d6c9f85c4e449e140176382: feat(resource_customizations): добавете проверки на състоянието за VictoriaMetrics (#27451) (@megative)</li>
+<li>6b84ea938d9cdaba0ac9eca6e55f05db6bc38343: feat(сървър): премахване на обекти от непозволени пространства от имена, преди да влязат в кеша. (#28018) (@christianh814)</li>
+<li>224b75af210188ef7763c47ac4a9f95a7d3da79e: feat(сървър): използвайте въведения Argo CD EventList за изброяване на събития APIs (#25767) (#26322) (@chansuke)</li>
+<li>64a04177beed5e02b52328f93412c4d09b507699: feat(ui): Добавете AppSet към дървото на ресурсите на приложението (#26601) (@pjiang-dev)</li>
+<li>b035a77b815fb117b002757b7c258289228a3a38: feat(ui): Раздел ApplicationSet Preview Apps в потребителския интерфейс (#27799) (@pjiang-dev)</li>
+<li>566c1720583acc949c0e7027f337b1c2aed13edb: feat(ui): добавете икона на ресурс GitOps Promoter (#26894) (@crenshaw-dev)</li>
+<li>0dd887435f92a54650949bad3ab611a1b179fe8d: feat(ui): добавете икона за ресурс nauth.io (#28226) (@choufraise)</li>
+<li>f16d08ad2d24ba44520c5d4977c93943bab3133e: feat(ui): добавете URL адрес на репо като филтър в началната страница (#26670) (#27418) (@adityaraj178)</li>
+<li>91e7664f3f87129320bca9808d4ff2c99d7a83fb: feat(ui): банер за известия за всяко приложение и икона за информация (#14405) (#27719) (@gdsoumya)</li>
+<li>1b405ce2b53fa6c7c586dbcf4e6416f08f4fb1dd: feat(ui): филтър за търсене по целева ревизия (#24038) (@choejwoo)</li>
+<li>706a0370c2f10d335b703c1eaed9452df413cb1e: feat(ui): поддръжка за създаване на приложения с множество източници в панела за нови приложения <code>[CONTINUED..]</code> (#27095) (@aali309)</li>
+<li>2fcf10476f80fae05c4a02416bc1b047244b0087: feat(ui): поддръжка на spec.sourceHydrator.drySource.repoURL (@crenshaw-dev)</li>
+<li>74d1fe0a13d34f7e6488c70b0f8f687f476f9be3: feat(ui): използвайте действие за превключване на автоматично синхронизиране на ресурса в страницата с подробности за приложението (#21564) (#27226) (@shiiyan)</li>
+<li>db7d672f05cca2a525cbcc66cf7d64439f71c086: feat(webhooks): добавете поддръжка на webhook за GHCR (#26462) (@nitishfy)</li>
+<li>6d92e177b45fcd51bde0dbc169f7f923acc9a79d: feat: Добавяне на полета ProvideClusterInfo и Config към ExecProviderConfig (#24282) (#27976) (@mikeshng)</li>
+<li>022f9354ff82f70bbd19f2dcc5b86a6de208e9f9: feat: Добавяне на основна поддръжка за префикси на пътя на git тагове (#27290) (@k4r1)</li>
+<li>aad3422ac44bd9afdefd56406bf25730db11f620: feat: Добавяне на действия за спиране/възобновяване за MariaDB (#27675) (#27674) (@mgross2)</li>
+<li>586430c1a37787e6f431783913dceb45fd30a486: feat: Мигриране от Helm 3 към Helm 4 (#28076) (@reggie-k)</li>
+<li>c61c1dcf3a4fd709080a1f52ddf3e1cc1369e39d: feat: Рендиране на Helm ValuesObject като YAML в лог изход вместо двоичен (#18342) (#27649) (@subhramit)</li>
+<li>9a1973591898d29ddda6b56e3c7839981057d7c9: feat: Поддържа удостоверяване на Azure Service Principal за Azure DevOps хранилища (#25324) (@allanyung)</li>
+<li>97082e82759f46a16389e38745e77b2ba1a94efa: feat: добавете поддръжка на Gateway API към мрежов изглед (#26188) (@tete17)</li>
+<li>603c900ab57b394fc7d3839c1db6ce0391d87331: feat: добавете действие за изтриване на рециклируеми тръбопроводи Numaflow (#25900) (@dpadhiar)</li>
+<li>de9416137d40bb8974114f76b49948d3144c33fe: feat: добавете действие за рестартиране на StrimziPodSet (#27266) (@KyriosGN0)</li>
+<li>a2b91ce309ec9b0a84c8afcf188c5c04121bda43: feat: добавете опция за дълбочина към потребителския интерфейс (#26618) (@blakepettersson)</li>
+<li>1dc2ad04ffea216957a0a49113943daa52576d6b: feat: добавете проверка на здравето за karpenter.sh/NodeClaim (#26876) (@Navneet072300)</li>
+<li>611fcb012c7e2cc48c6a9cb906b21f6097a9f9bc: feat: добавете опция за надхвърляне на синхронизирането за синхронизиране на прозорци (#25361) (#25510) (@puskunalis)</li>
+<li>48f18e29055d01dfacf882c3dcac2d6c2f6f3e0c: подвиг: добавете действие за превключване на автоматично синхронизиране на ресурс за приложение (#21564) (#26477) (@vikasrao23)</li>
+<li>2df5f75727d5365ac5018d40b8d3eadc1d51decf: feat: добавя mTLS поддръжка в репо-сървър (#26715) (@ppapapetrou76)</li>
+<li>4d02fc2f59bd2f0d89f991ac2a769105fcfeca8c: постижение: разкриване на потребителския интерфейс на Appset и коригиране на обобщената кръгова диаграма (#26666) (@pjiang-dev)</li>
+<li>a889f467ada89ad0d7b24c7e8c2d28b926f375be: feat: направете параметъра на proxy-url на appset собствен флаг (#27788) (@ppapapetrou76)</li>
+<li>ad310c2452b5a973dbc698d70b48973687f38e3e: feat: замяна на съобщението за грешка в манипулатора на webhook с показатели (#27215) (@alexmt)</li>
+<li>01187d114b072d2a253896a5abc6c9b3f47fc1f2: feat: поддръжка на препълване на искове за Azure AD групи чрез Microsoft Graph API (#27397) (@gravufo)</li>
+<li>f71239cc2a69614bf2f2e60e4f86ab20a6364ac8: feat: поддръжка на destinationServiceAccounts в глобални проекти (#23059) (@enneitex)</li>
+<li>f460a3ca4c09ef90967bafacddb70f55f211f5d0: постижение: повърхностна основна причина в съобщението за грешка при синхронизиране и грешки при откриване на кеш (#27750) (@ppapapetrou76)</li>
+<li>3eebbcb33b9d1684d967ea91459bd16235cb6e04: постижение: използване на имитация за сървърни операции (регистрации, изтриване и т.н.) #22996 (#26898) (@alexymantha)</li>
+</ul>
+<h3>Корекции на грешки</h3>
+<ul>
+<li>b982144fb8d72cf300315496f89245c6799a25f5: Възстановяване на „корекция: предотвратяване на автоматично опресняване от повторно синхронизиране на информатора и актуализации на състоянието“ (#27562) (@agaudreault)</li>
+<li>c5d1c914bbc3373d133de16d49bbc06acac6dfe8: поправка (UI): показвайте ясно стъпката RollingSync, когато етикетите не съвпадат с нито една стъпка (#26877) (@aali309)</li>
+<li>c52bf66380a2dd37855f2ffdf5803f6400d0bd2d: fix(appcontroller): контролерът на приложението в основния режим не успява да се синхронизира, когато липсва server.secretkey (#26793) (@anandf)</li>
+<li>e81969ff50c1d097d69efb8566d912a59be788ba: fix(applicationset): включване на репо URL в git файл генератор грешки (#28075) (@morning-verlu)</li>
+<li>e4fe7f6a949632a6267bda50c399eb8c7cf1fdc6: fix(appset): не освобождавайте финализатора, докато децата все още прекратяват (избор на череша #28999 за 3.5) (#29006) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>06fae9ddd5798ff1be10c007624174673d31eb1b: fix(appset): върнете се към създаване, когато корекцията върне NotFound (#17312) (избор на череша #28645 за 3.5) (#28716) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>45a84dfa38c17483baef283e3fb5f80a13b988cf: fix(ci): добавете .gitkeep към директорията на изображения (#26892) (@blakepettersson)</li>
+<li>4c42071c7b98d30b891f0d1722c37edaea62f615: fix(ci): openssf scorecard не позволява глобални променливи (#27203) (@crenshaw-dev)</li>
+<li>36f4ff7f35ce330dd08f52e2a5f0d12782c83735: fix(ci): pin goreman версия, използвана в ci-build.yaml (#27062) (#27061) (@dudinea)</li>
+<li>25b30374852bb71f0a2bdadbf8f37f604c2c7980: поправка (ci): генериране на pnpm sbom (#27337) (#27339) (@crenshaw-dev)</li>
+<li>99c51dfd2c710f8cea7a1dd522b9b105fc2a7387: поправка (ci): действието на renovatebot използва етикет за плаващо изображение (#27023) (#27024) (@dudinea)</li>
+<li>fb82b16b2db239960392a86bfa74ac64c89012a1: fix(ci): стартирайте инсталацията на yarn с --frozen-lockfile (#27098) (#27099) (@dudinea)</li>
+<li>b403f5c177aec17aae2ea674864a38e7c40f77ae: поправка (cli): скрий неподдържания --tls-server-name kubectl REST флаг (#27694) (#27711) (@SAY-5)</li>
+<li>60b878d0c5c86600a1297e296039bfb18436e017: поправка (cli): скриване на неподдържаните REST флагове на kubectl (#25875) (#25977) (@HyejunKoo)</li>
+<li>21fe1fbd086a1361056a3eae72b71a45cb8699fd: поправка (cli): уважение --kube-context при създаване на REST конфигурация за основен режим (#12883) (#27661) (@ystkfujii)</li>
+<li>52f7b3bed49a89d7599d08706d4b0642f7502689: поправка (cli): отпечатване на ясно съобщение за изчакване, когато изчакването на приложението argocd изтече (#28274) (@pncloud)</li>
+<li>f48091a3f0e409c2c9963b56f1a5fbc15f011846: поправка (cli): незабавно връщане от „изчакване на приложението“, когато приложението вече е в желано състояние (#12211) (#27503) (@jheyduk)</li>
+<li>6256abf182c2765d814df55791f654ffe84ae710: поправка (cli): използва ревизия на DrySource за разлики/манифести на приложения с sourceHydrator (#23817) (#24670) (@adityaraj178)</li>
+<li>c3c12c1cad5dd54a96d3ac216c89e839f80c67d4: fix(commitserver): Поправки за статичен анализ (#27085) (@olivergondza)</li>
+<li>5a20f9b966e885c2a69820e9d9bd97a2bab76515: поправка (контролер): грациозно управление на ограничението за размер на ресурса на k8s за приложения (#27802) (@nitishfy)</li>
+<li>32f23a446febe4a281db3384b8770816fd719749: корекция (контролер): намаляване на тайните дълбоки копия и десериализация (#27049) (@rumstead)</li>
+<li>4051511698ebeaf643e33b85c54f3d54c387d9ef: корекция (контролер): замяна на премахнатия kubectl PodRequestsAndLimits (#27895) (@mfacenet)</li>
+<li>5ec06031ba40b52e090475ad6e24fd097e11aa0e: поправка (контролер): повторно хидратиране на източника при периодично опресняване (#27009) (@boostrack)</li>
+<li>a62624ae60e70e1e16b379dd8fae66dfc67282fd: fix(diff): не изпускайте наследствени полета, притежавани от мениджъра, когато филтрирате мутации на webhook (избор на череша #28819 за 3.5) (#28895) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>e96063557a0c13d0cbc835cd4381d6607c2e29b2: fix(docs): Коригирайте форматирането и яснотата относно поисканите Scopes в документите за интегриране на Keycloak (#27019) (@todaywasawesome)</li>
+<li>d449294f0315d1e8029055841630a160540e169b: fix(docs): Коригирайте пътя на манифеста в документите на Source Hydrator (#27123) (@olivergondza)</li>
+<li>2f48cfb56f1332b571f4973ccffa3367f82b560b: поправка (документи): връщане на фалшиви промени в ръководството за надграждане на 3.3-3.4 в #26322 (@dudinea)</li>
+<li>c2044db23830dfa91f4475183dfcae0bef243053: поправка (здраве): PromotionStrategy блокира напредва след повторна хидратация без операция (#28124) (#28125) (@crenshaw-dev)</li>
+<li>9c67c89f15bafc62f604581bf3292914f1c56efd: fix(health): добавете липсващи HPA деградирани състояния за метрични грешки (#26274) (@rickbrouwer)</li>
+<li>0b42a6d6ea4cad492448d11cd282f980bf6cbcc3: fix(helm): предаване на пароли в регистъра през stdin (Cherry-Pick) (#28834) (@nitishfy)</li>
+<li>ae10c0c6c3adb996600aa53e3b2a92121953d015: fix(hook): Фиксирани проблеми с кода на кука, които причиняваха блокирани приложения в състояние „Изтриване“ (Проблеми #18355 и #17191) (#26724) (@nikos445)</li>
+<li>4d2b6fa94090c9e20584375817e391ecf92eb5ce: fix(hydrator): подравняване на кеш ключовете за валидиране на сух източник с hydrator (#27182) (@agaudreault)</li>
+<li>8c29202f1c60e75de976760cf96817c1f9f88a75: fix(hydrator): коригиране на състоянието на състезание в актуализация на състоянието с анотация за хидрат (#27183) (@agaudreault)</li>
+<li>f298f4500f7e060a276e84990d3f0f6e42624ddf: fix(hydrator): запазва всички полета за тип източник в GetDrySource() (#27189) (@agaudreault)</li>
+<li>f73e136cc5135d1eb0b1308e2c828dc8aa8c7519: поправка (lint): ненужно влагане (#27815) (@crenshaw-dev)</li>
+<li>6a0457a0dcb4ebca26faca72b9ada5b3746c880b: fix(makefile): Изпълнение на цели с монтиране на свързване на хост с активиран SELinux (build-ui,build-docs,serve-docs) (#28003) (@olivergondza)</li>
+<li>7fa7d82d7c090ae10049cbc0700e085292e0aea8: корекция (нормализатори): включване на контекста на ресурса в регистрационния файл на неуспешна нормализация (#27769) (@rafaelmfried)</li>
+<li>d0810e3afc5aa2a359981148d0fb8acf5a622c02: fix(oidc_userinfo): позволява персонализиране на URL адреса на потребителската информация (#27720) (@the-technat)</li>
+<li>87d79f9392cc593da26d091864ec6434c6967b04: поправка (производителност): добавете поддръжка на кеша за ResolveRevision за намаляване на Git операциите (#27193) (@agaudreault)</li>
+<li>5c1b9303eb2e6397146182260ff7947ad1afabd1: fix(progressivesync): проверете дали грешката == не е намерена (избор на череша #28663 за 3.5) (#28670) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>4f47dd0afa1952515208156d8a4eb27ca63bc02a: fix(rbac): разрешаване на RBAC регресия за ресурси с обхват на проекта в архитектура с множество имена (#25289) (#26573) (@tcfwbper)</li>
+<li>3b60b5ec9b7c9d9fd57accf9cbd3b59ea3f347c2: fix(reposerver): почитане на дълбочината на реферирания източник вместо на първичния източник (избор на череша #28339 за 3.5) (#28340) (@alexandresavicki)</li>
+<li>f397bf64d632f7fd7eca4798ea07d47936be0ca0: fix(server): Избягвайте грешка при опит за втора операция за изтриване (#27495) (@thomastaylor312)</li>
+<li>382c507beb853d0b2d0ed9ed63196b2ece8a24fa: поправка (сървър): Кеширане на глобални модели за подобряване на производителността на RBAC оценка (#25759) (@Sinhyeok)</li>
+<li>4259f467b0d8c6eb12ed9c377c20f6739af9b7bb: поправка (сървър): Уверете се, че OIDC конфигурацията се обновява при рестартиране на сървъра (#26913) (@OpenGuidou)</li>
+<li>91d83d37c431a674656302418f0edee4888318de: корекция (сървър): коригиране на логиката за намиране на контейнер за терминал (#26858) (@linghaoSu)</li>
+<li>d6b2be87f0bfc77c66d0c7460be6aa756caa3e1d: поправка (сървър): направете server.glob.cache.size незадължителен (#28242) (#28243) (@crenshaw-dev)</li>
+<li>1dd9075a7210fb6b19dd14e5541eeb22d79ac91f: корекция (настройки): задейства само презареждане за app.kubernetes.io/part-of=argocd secrets (#27213) (@EronWright)</li>
+<li>212f51d851dcb15bc84c8bd4e29d6cbdebcf0eca: поправка (шардинг): поправка на глагол във формат на журнал и резервен резервен фрагмент на документ (#27222) (@nitishfy)</li>
+<li>8feb146b5213614b1bcc5d8d4e6e6ecf0fc4bb35: fix(ssa): не изпълнявайте съгласуване на удостоверяване със SSA (#26175) (#27601) (@agaudreault)</li>
+<li>134b428d78ca9fdafc63c83e61855decdbe677a8: поправка (ssd): регресия, причиняваща diff to грешка на нови обекти (#27679) (#27703) (@agaudreault)</li>
+<li>63a009effa8b7aac9ed0315f25ed0b7025e6184f: поправка (тест): направете съобщението за грешка по-добро за TestAuthReconcileWithMissingNamespace (#26856) (@cjcocokrisp)</li>
+<li>abf731173cf0e7bc6c51c267721d7e0931b1a5ec: fix(ui): Резюме на приложението се срива при зареждане за нехидратиращи приложения (#28112) (@agaudreault)</li>
+<li>b4af746c4fdd9beeffe1e85e9169b53c45aa5a7d: fix(ui): Подробен изглед на ApplicationSet за пространство от имена, което не е по подразбиране (#27928) (#27931) (@AsifAd)</li>
+<li>25df43d7a0f042fad792e4cd189daffe9066e1c3: fix(ui): Подобряване на съобщението в панела за деактивиране на самолечение (#26977) (#26978) (@bebosudo)</li>
+<li>30efe53bf2dfb055ecf17e8b2f6bbe3741bd03e8: fix(ui): метаданните за ревизия на OCI никога не се изобразяват поради противоречива защитна клауза (#26948) (#27097) (@karimzakzouk)</li>
+<li>30ab5b5b70ed41f81bde4a52f3a386bc9360e8eb: fix(ui): адаптирайте нов тест за икони на набор от приложения към библиотеката за тестване на реакция (@jwinters01)</li>
+<li>993533a717d78a739cc49ffd84fefb75e9e6e1a0: fix(ui): добавете икона за view.promoter.argoproj.io API група (#28246) (#28247) (@crenshaw-dev)</li>
+<li>1bd0d48c82459111a9741d3a443762228a15bf2f: fix(ui): добавете отрязване и подсказка за дълги имена на клонове на състояние на синхронизиране (#27260) (@choejwoo)</li>
+<li>a5012a0be10a20fe1cbf611c3175472a7e1ef50e: fix(ui): добавете url origin към return_url (#27733) (@Sumis34)</li>
+<li>f6ade146276baae891f6af866a21af5904974849: fix(ui): размер на приложение/приложение на ResourceIcon (#28141) (@agaudreault)</li>
+<li>0c80d136cac81d86377fac282c2ba4351104a35f: fix(ui): избягвайте мутиране на въвеждане на лентата с инструменти в AddAuthToToolbar (@jwinters01)</li>
+<li>8206eb972ebd3d95474c9cb0515d923281f0180d: fix(ui): съдържа текстови области за настройки в рамките на ширината на панела (#27943) (@choejwoo)</li>
+<li>d1d0e5d10d8f2db6ff9cc23373f2916aada5aa40: fix(ui): не извличайте предварително грешки (#27877) (#27925) (@blakepettersson)</li>
+<li>4fbe92afc24238e5a0fd7b2faf620b13a6ea623d: fix(ui): защита срещу недефинирано име на група в редактиране на ролеви групи на проекта (@jwinters01)</li>
+<li>8e2571fdcab7a009fed5e8f1a261cd9808bd9181: fix(ui): обработка на грешка 401 в поток (#26917) (@linghaoSu)</li>
+<li>2653f25ee776239d56d40fc2cdfbde205f05a3ac: fix(ui): включва изтриване и прекратени приложения във филтъра за операции на синхронизиране (#27874) (@choejwoo)</li>
+<li>4b4bbc8bb22c05c258b15eceb5f4cabc646e8885: fix(ui): включване на директории с префикс _ във вградени активи (#26589) (@choejwoo)</li>
+<li>9a05e0e7f391d8f5fccdc800f430c7c36162e515: fix(ui): успокояване на сонар с добавяне на функция за сравнение за автоматично довършване на сортиране на репо път (#26906) (@reggie-k)</li>
+<li>54531728fa1d854a6a095b422b6f09dd18886b85: поправка (ui): предотвратяване на срив на прегледа на регистрационните файлове на pod на остарял индекс на контейнер (#27553) (@youhonglian)</li>
+<li>b6a715c118ecf7e766d038598a773e5d4ac5948d: fix(ui): предотвратяване на големи пропуски в дървото на групираните ресурси (#25747) (@choejwoo)</li>
+<li>566c62259920eae47da31afde71f6faadf8670ef: fix(ui): намаляване на заредените данни на приложението при операция със списък (Отнася се [#15509]) (#25451) (@aveuiller)</li>
+<li>3c889f4e5bc1835e09f19304d366f4b4e92912b8: fix(ui): регенерирайте pnpm-lock.yaml срещу публичен npm регистър (@jwinters01)</li>
+<li>a39953d21f51d7403d2b4b8fe0ba1425aa4d5751: fix(ui): премахване на превключвателя за автоматично синхронизиране от горната лента на приложението (#27868) (@shiiyan)</li>
+<li>b1db1b1b134100842983032b5d4df2c553c8e7d3: fix(ui): възстановяване на tarball URL адреси на публичния регистър в pnpm-lock.yaml (@jwinters01)</li>
+<li>fc821b8a4162caa01b41faefbb5e0ce7ddbf21d3: fix(ui): възстановяване на осветяването на разликата в токена в изглед на разликата в ресурса (@jwinters01)</li>
+<li>26621ad0d9318b49b52ae537ec6887bb87b5a292: fix(ui): връщане на пълния източник за нехидратиращи приложения в раздела Параметри (#26946) (@himeshp)</li>
+<li>45b926d796822105cc673b3f168b0ba7782b3f4b: fix(ui): показване на бутона за изчистване на всичко за филтри само за пояснения (#26937) (@choejwoo)</li>
+<li>bc5d359c86d68a55250bedd624a86dfce239486a: fix(ui): актуализиране на логиката на броя на клъстерите в ApplicationsSummary (избор на череша #28768 за 3.5) (#28777) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>9fb0c8ce893501d24e4e4d5e4bccb210c15bc6c3: fix(ui): обвиване на компонент в AppContextReact.Provider (#28131) (@blakepettersson)</li>
+<li>3e015945fdb7e2f2ea33369238ce5bbc81160102: fix(ui): ArgoCD UI показва оформления преди страницата за влизане (#25463) (@aali309)</li>
+<li>68cbd05e520aaeadb4a9fa7b68abb37e8f3d5043: поправка: Добавете X-Frame-Options и CSP заглавки към крайните точки на потребителския интерфейс на Swagger (#26521) (@rohansood10)</li>
+<li>0aa8c41e164bdaad994dffe87832410e116aaea2: поправка: ApplicationSet DuckType Generator паникьосва не-низови стойности в Clus… (#27265) (@xiangjingli)</li>
+<li>d011b7b5089f1b784fc1911bf9fe99143868aa82: поправка: Bitbucket webhook diffstat не работи с репо slug с главни букви (#26594) (@Mangaal)</li>
+<li>4535a1fde7b9fae3d08f231dc955972fcd3b0027: поправка: Не маркирайте CRD като влошен по време на „Инсталиране“ (#26126) (@kbweave)</li>
+<li>c70acd502446c47228eb8de257b52bdbf2177ded: поправка: GetRefSources попълва refSources за приложение с множество източници с един източник (#27787) (@reggie-k)</li>
+<li>cd2255a84bab6f24ecd4068bcb4fb4a7a7c2f441: поправка: GnuPG ключовете са изброени с уникод символи, деформирани (#27591) (@olivergondza)</li>
+<li>269e0b850b1dddb6643a53dfac4d27a639f1c584: поправка: Ресурсите за кука не са създадени в PostSync, когато са конфигурирани с куки PreDelete PostDelete (#26996) (@reggie-k)</li>
+<li>422ef230fa634d48da5712951abca4d7bc77a468: корекция: Възстановяване на „корекция: избягване на ненужно извикване на UpdateRevisionForPaths (#25151)“ (#27241) (@alexmt)</li>
+<li>69e6f94f2436b24ffb59a2f8a8940676f8406c5e: поправка: Проверка на състоянието на абонамента, когато installplanapproval е зададено на ръчно (#25923) (@mbaldessari)</li>
+<li>3cbae653d41ced2fcdec5d07c25fff2693c4242e: поправка: Актуализирайте checkPermissions, за да не излизате от цикъла на пространството от имена след първото пространство от имена независимо (#23855) (#24735) (@andrii-korotkov)</li>
+<li>5fa6fd3f2604d2fcdc7a67d097681d98e6149c32: поправка: Гледайте APIServices, както ние правим CRD (избор на череша #28289 за 3.5) (#28320) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>5d039f81f8c2ab7752b0e7fbd6b9a6db14492b1c: поправка: добавете заключване на clusterinformer (череша-избор #28216 за 3.5) (#28311) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>62670d6595745bec30382ba20563e4160fc61a20: поправка: адрес SSD приложение нулев указател в случаи на грешка (#27126) (@leoluz)</li>
+<li>ab27dd3ccf5bb8a9a3c3dc711b2436768e5d9810: поправка: адрес нулев указател, когато SSD връща грешка (@leoluz)</li>
+<li>8569aad6f7ea1edc481202cb2fe097637cf96331: поправка: изграждане на потребителски интерфейс без arch (#28180) (@blakepettersson)</li>
+<li>9a5c6b71a678a72e41d114c97bc053133bd876f0: поправка: автоматичното синхронизиране се пропуска, когато пристигне по-нов комит по време на синхронизиране с манифест-генериране на пътища (#27875) (избор на череша #28227 за 3.5) (#28332) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>92c3ef2559285713617a0da5e4aa5f3d3e3a20a3: поправка: избягване на сканиране на символни връзки в цялото репо за всяка манифестна операция на приложение (#26718) (@alexmt)</li>
+<li>21615be541725e1debcce4f5dcc2af5b72220e92: поправка: избягвайте остарелия кеш на информатора в манипулатора на RevisionMetadata (#27392) (@gdsoumya)</li>
+<li>c3b498c2aef9e67b18abc931a1e4df128f3b9a83: поправка: анулиране на goroutines на поток от регистрационни файлове при прекъсване на връзката client (#27243) (@alexmt)</li>
+<li>e684b7e10f8be63e36b8fa62225eebe073753c65: поправка: почистване на осиротели временни пакети, оставени от прекъснато извличане на git (#18831) (#28083) (@lexfrei)</li>
+<li>8981a5b855719a252b90e2ff1983e433f887b0ec: поправка: контролерът неправилно открива разлика по време на нормализиране на приложението (#27002) (@alexmt)</li>
+<li>aa3269e3683dda1f3499e3bc810b6396716901ff: поправка: правилна граматика и capitalization в CLI помощен текст (#27637) (@Rishmish94)</li>
+<li>bc04869cd45e63523045222955d74433cd646c8e: поправка: изтритите ресурси се показват неправилно в потребителския интерфейс (избор на череша #28322 за 3.5) (#28335) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>54fa590345032f0f9ced81e27c37bac61ddb1df9: поправка: не претривайте неигнорираните полета при „замяна“ (избор на череша #27136 за 3.5) (#28505) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>e0e827dab037db517d172ae6b2bf898703a66da5: поправка: понижаване на нивото на регистър на DiffFromCache за грешки при пропускане на кеш (#26185) (@cp319391)</li>
+<li>6bb2027730b7ff65662200af9dbcf2ed1b5a7631: поправка: изключване на състоянието на живо от нормализирането (#28201) (@blakepettersson)</li>
+<li>bec3925bf022c8fb107b227112347b8d4a145577: поправка: поправете грешка при синхронизиране на ресурси, които не се вписват в последната приложена конфигурация (#28421) (избор на череша #28440 за 3.5) (#28523) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>a5e6a2e8bbd203ef6475dce1a2eebf4bf24941c0: поправка: поправя регресия на заместване на dex config env vars - Черешов избор на #28369 в 3.5 (#28409) (@ppapapetrou76)</li>
+<li>3ede508dafc6014da5991a28daa75fc8a2541f5e: поправка: поправя регресия на wif за google cloud repos (#27883) (@ppapapetrou76)</li>
+<li>985f6f5d62b99078aa95a37f4e212cfd4cc19119: поправка: поправя анализ на dex пароли със знак за долар (#28027) (@ppapapetrou76)</li>
+<li>1042e12c6a3fafc3bedc6a2a7e8b16e36a2a8a6d: поправка: принудителен опит http2 с персонализирана tls конфигурация (#26975) (#26976) (@maxverbeek)</li>
+<li>facb1a1990386f71f945e8351214a42105308ffe: поправка: спазване на настройката за дълбочина на репо в gitSourceHasChanges и функции за извличане (#27838) (@alexandresavicki)</li>
+<li>6ba0727217d88831c812b4de0fa3bee41b53da6f: корекция: подобряване на съобщението за грешка, когато пътят за синхронизиране на <code>hydrateTo</code> все още не съществува (#27336) (@nitishfy)</li>
+<li>2bbf91c0cf74d2389d86f11ca9678aff7a20a1b0: поправка: подобряване на ефективността: превключване на parentUIDToChildren към карта на набори, премахване на повторното изграждане на кеша (#26863) (#26864) (@jcogilvie)</li>
+<li>759e746e87968ad1355e07477768b44ab97d1892: поправка: невалиден URL адрес или протокол не се валидират последователно от сървъра и потребителския интерфейс (#27052) (@aali309)</li>
+<li>85a5abb90e57f536423d43a972fabe3488793a83: поправка: изолиране на грешки при зареждане на UI разширения, за да се предотвратят каскадни грешки (#27513) (@jwinters01)</li>
+<li>4b5a098615d732006de14c96cc53441eba938a60: корекция: липсващо импортиране (#27491) (@crenshaw-dev)</li>
+<li>b6bff3b3d4f35fc4ea113b59eafdc4e8046e4ba4: поправка: монтирайте argocd-cmd-params-cm в репо-сървър, така че pprof да може да бъде активиран (избор на череша #28863 за 3.5) (#28866) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>748abaf1136fa7df3fd6477f7057196dd8a7b724: корекция: нулева проверка (#28039) (@blakepettersson)</li>
+<li>cb882f37c81f4a64ca97370fc3547afdd7d9c147: поправка: нормализиране на Helm valuesObject при сравнение на източника, за да се избегнат фалшиви подробности за приложението 403 (#28288) (избор на череша #28318 за 3.5) (#28334) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>061bd2bd3f7f9bafc6de79563a8e52c2c6c6caa2: поправка: правете запълване на анотация само ако не е зададено на живо (избор на череша #28770 за 3.5) (#28775) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>393152ddad95b0cb6ae192f061e5f05e2a8f7187: поправка: подаване на флаг repo.insecure към <code>helm dependency build</code> (#27078) (@blakepettersson)</li>
+<li>86778eb4ae17c6f2f41449c21bddff8610b06c55: корекция: корекции след сливане за pnpm + React 19 съгласуване (@jwinters01)</li>
+<li>9ccee2bd83aeb8fb567a40202010a043ea6b395f: поправка: предотвратяване на състезание за InvalidSpecError при стартиране на контролера на приложението (#27672) (@mbaldessari)</li>
+<li>57dfe55e701f9c51fb2cef3f2f8487c5cfc70ea5: поправка: предотвратяване на автоматично опресняване от повторно синхронизиране на информатора и актуализации на състоянието (#25290) (@aali309)</li>
+<li>d5598764c90eabfe61603e141019f7799d60aa81: корекция: предотвратяване на паника с нулев указател за неизвестни типове репо (#27993) (@nitishfy)</li>
+<li>442aed496f24292ba22e7154bd17184c2cbeefa2: корекция: предотвратяване на паника при нулев APIResource в валидатора на разрешения (#26610) (@loafoe)</li>
+<li>7c582dfe709482b0768a3cb35c9c2ae0cba24504: поправка: поставяне/получаване на ocimetadata към/от redis кеша (#27521) (#27589) (@blakepettersson)</li>
+<li>a912a3e496784bf814c35f41637edf6f5743529d: корекция: корекция на състезание в setdefaultrole (#28044) (@blakepettersson)</li>
+<li>b74c08ec5cec3f07b8423340f24e643ad576c2c7: поправка: премахване на resourceVersion от ssd (#27406) (@pjiang-dev)</li>
+<li>0b95bbc14bc8fe04cd2e698d6c7ffb8d5a1b9ea8: поправка: замяна на k8s.io/cri-streaming (избор на череша #28315 за 3.5) (#28319) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>a34dbb7a14eb277b464469f1a8035c963ae9ec13: поправка: разрешаване на грешка при преобразуване на HPA v2/v1 в разлика в структурирано сливане (#27809) (@Bisman-Singh)</li>
+<li>a6c855ef5ea7dd7f663b30393d5a39ce677e0037: поправка: разрешаване на шаблони за стойности на кръстосано генериране в RenderGeneratorParams (#27827) (#27830) (@ppapapetrou76)</li>
+<li>8fbb72d1ebc58ca881735be8b882d0e48289f50d: поправка: връщане на промяна на формата на съобщението за автоматично синхронизиране (#27387) (@gdsoumya)</li>
+<li>93ce9c963307617d795126da5f708427fff0d13f: поправка: изпълнява git lfs install --system, който записва следното в /etc/gitconfig (#27961) (@ppapapetrou76)</li>
+<li>67db597810188690d6df1dccd7a9b2295238abb0: корекция: препълване на стека при обработка на кръгови ownerrefs в графиката на ресурсите (#26783) (#26790) (@jcogilvie)</li>
+<li>7a58d4d1117a03a5413869b7bb0a6a284aea2d86: поправка: спиране на цикъла на повторен опит за хидратиране след скорошна неуспешна хидратация (#28051) (#28052) (@crenshaw-dev)</li>
+<li>fe30b2c60ace96223f4aa5389b3be10d79fc7932: поправка: задействане на синхронизиране на приложение при промяна на спецификацията на набор от приложения (#26811) (@ppapapetrou76)</li>
+<li>f8707f822736352ae557a2a3bd6589666b88402b: поправка: съкращаване на етикети за ресурси за кука за изтриване (#27542) (@choejwoo)</li>
+<li>4aabf526c8af2a971647ddded4b4df4b8b76c283: корекция: печатна грешка в съобщение за грешка за приложения с множество източници (#26936) (@honarkhah)</li>
+<li>0a292b97978a11d1b5318c8b39b53f40ef0b22fc: поправка: актуализирайте USERS.md, за да добавите OpenChoreo на правилното място в списъка (#28297) (@kavishkafernando)</li>
+<li>786e1850f961d6acea7a0c1e2af0fee5f5ef8ffd: поправка: актуализирайте импортирането на пакети до v2 за помощни програми за време и синхронизиране (#27490) (@mmorel-35)</li>
+<li>f1b39c88b8997dc87f6909e4e2b845474f05e8b6: поправка: използване на Entra ID uti заявка като идентификатор на токен, когато jti отсъства (#28625) (избор на череша #28656 за 3.5) (#28675) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>7cde9f43784e956bb69b304ddeaf0e9f7b1f64dd: поправка: използвайте токени за опресняване на OIDC за подновяване на изтекли сесии (#27041, #12189) (избор на череша #27777 за 3.5) (#28689) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>45a32a5c32677ab21d8dbc31e6f45553e98f56b0: поправка: използвайте уникални имена за първоначални ангажименти (#27171) (@seankhliao)</li>
+<li>dee497ed9884ac090681088699c4771caf5f227d: поправка: превключването на превключването на редовете на журнала кара редовете на журнала да препълват контейнера - Поправки [Проблем #27586] (#27627) (@Knickkennedy)</li>
+<li>f97e2d2844f9b0367341a2a90fd7693f0179e44c: поправка: грешен идентификатор на инсталация, върнат от кеша (#26969) (@zachaller)</li>
+</ul>
+<h3>Документация</h3>
+<ul>
+<li>7fc39fdb8089f2431e7fc54709c498687e1bcc1e: документи: актуализиране на прогресивни синхронизации бета от версия (#27622) (@DorBreger)</li>
+<li>08e959d767ed40f81c467a2700de8c640c1b2b2a: документи (хидрататор): насърчаване на Source Hydrator от алфа към бета (#28229) (@crenshaw-dev)</li>
+<li>631e8e736b95ab73f4a40faf1510d34889d233b5: документи (хидрататор): актуализации и разяснения (#28142) (@crenshaw-dev)</li>
+<li>3c233ccda6af4879a9ee7dc3889e9de9a137fc86: документи (имитиране): повишете функцията до бета (#27576) (@agaudreault)</li>
+<li>cde9db8b29d78841751fb6ffec758b39150810a4: документи: Добавете кола и класика към USERS.md (#27297) (@bram-pkg)</li>
+<li>6d2eda5a8e1bdd273d51588d913866f08742547c: документи: Добавете FRAYT към USERS.md (#28230) (@ianstanton)</li>
+<li>0f0044098d99dd144a2ba3b4c476521378f3ee1e: документи: Добавено е „връщане“ към PR съобщение (#27632) (@Kevinjoeharris)</li>
+<li>77732d89b37f4005d092b4570ad69348bed7cf75: документи: Форматиране и стил за source-hydrator.md (#26949) (@olivergondza)</li>
+<li>62422a9c303c330c83cdfcb8eab47c0266b30424: документи: Подобрете текста в ръководството за принос (#27295) (@allexistence)</li>
+<li>5103112b9abbd3eebee4d31dd7fca4f3732806b6: документи: Повишете ApplicationSet във всяко пространство от имена до стабилен (#27417) (@Mangaal)</li>
+<li>39b9bf4785027301d2db2e2e849004de4edb3568: документи: Обърнете таблицата с датите на пускане и изяснете относно надстройките на Helm, Kustomize и Go (#27892) (@reggie-k)</li>
+<li>21b826e2048bb567f3c9bf46cf4d03ca13ece633: документи: Преразгледайте докладването за уязвимости и премахнете подробностите за наградите (#27212) (@crenshaw-dev)</li>
+<li>1da9473041500bb1f33e1b5a7d5bfa431ac99e7f: документи: Актуализиране на името на настройката на Keycloak PKCE и коригиране на URL адрес за пренасочване (#24369) (@gpchelkin)</li>
+<li>d92a55b9cc90ba69263688233cb275602cd65b41: документи: Актуализирайте документи за интегриране на OpenUnison и екранни снимки за 28138 (#28139) (@mlbiam)</li>
+<li>321153a69ecdaa88aea83c86724cd1e30b833829: документи: Актуализирайте releasing.md с обработка на неуспешно издание (#26049) (@reggie-k)</li>
+<li>04fa70c4a471d6fe8c6e7c2cc6b2758f7c3832a0: документи: Актуализиране на състоянието на функцията, набор от приложения във всяко пространство на имена, от бета на стабилна (#27353) (@Mangaal)</li>
+<li>1a0f5d4ef249b549017147e41aff2ab3920043ae: документи: добавете файл AGENTS.md към хранилището (#27315) (#27316) (@dudinea)</li>
+<li>a1af401f5ff2b94162ba82df03ea9e1f21e13983: документи: добавете Circle към USERS.md (#27349) (@seanl-circle)</li>
+<li>266b604eb13f1d997a4bc5eae1c7ecd724dd843c: документи: добавете Eskimi към USERS.md (#28222) (@nedasjan)</li>
+<li>c509bc4634bce5a6ea08778e82274b03a5a49cc5: документи: добавете Etherflow към USERS.md (#27702) (@vinzank)</li>
+<li>f189f66c5103c44cc8d02f888f5963af4b475914: документи: добавете препратки към правилата на GenAI към сайта с документи (#27761) (@Kevinjoeharris)</li>
+<li>21df1cb98a463004a8edb19b7e4e7b5e27d1d9fb: документи: добавете инструкции за инсталиране на Mac Intel (x86_64) CLI (#25144) (@shashax42)</li>
+<li>cc3165f4189243d7b9a627b07b60138ed80ca795: документи: добавете OpenChoreo към списъка USERS.md (#28283) (@kavishkafernando)</li>
+<li>634e76f9f2379b73efe004cbf462774666db2e9e: документи: добавете ръководство за надграждане на React 19 за UI разширения (@jwinters01)</li>
+<li>670c08fcc7331d9b19c04fb41597eb1133536ef7: документи: добавете Stone Payments към USERS.md (#27834) (@gadsilva)</li>
+<li>f4b00c9047ba8654126f2c4a55085c1147341163: документи: добавете документи за Appset UI (#27910) (@pjiang-dev)</li>
+<li>47e9a6c568a35b6a1247c97fc99a61a5fb2ff341: документи: добавете недостатъци/алтернативи към предложението за страниране от страна на сървъра (#27524) (@crenshaw-dev)</li>
+<li>8bf5676eb3af6334025ce0a30ff77ba7c8ebfede: документи: добавете настройка на паметта с GOMEMLIMIT (#27914) (@Julian-Chu)</li>
+<li>fb1b240c9e5e4561364cb89d796fdf2f0ada74ec: документи: добавете липсващо съдържание за автоматичен повторен опит със секция за ограничение (#27092) (@nitishfy)</li>
+<li>998aac60b060a09e62ffeccb25da7a1ff79bc1b1: документи: добавете още насоки за писане на персонализирани проверки на здравето (#28013) (@reggie-k)</li>
+<li>9ad1c81b2a239b989c1817b2df5a75131c8ac963: документи: добавете бележка за връзка между плитки клонове и MGP (#28151) (@verokarhu)</li>
+<li>5ceb8354e6ce9bc689389ecb30c1f23756993c1c: документи: добавяне на осиротели ресурси ЧЗВ (#26833) (@kovan)</li>
+<li>c3af4251d8bec6a890c582c261472b7afe46c0af: документи: добавете префикс за връщане към документацията за PR заглавие (#27439) (@choejwoo)</li>
+<li>c0966d848c32f038ec942f63a1179d26d90b6844: документи: добавете насоки за scraping за показатели на контролера на приложения на HA (#27901) (#28132) (@choejwoo)</li>
+<li>4070b6feeaca78805fd27f4a0524e9440e43d11a: документи: добавете предупреждение в документ за осиротели ресурси (#26874) (@agaudreault)</li>
+<li>b8da88a2882ebc587ae28e0cf4293af9e5e8e918: документи: изясняване на семантиката на правилата за изтриване на Helm hook (#26828) (@Vedant-Mhatre)</li>
+<li>bfc332d871c1c1fde98aea123c57ae276b302b46: документи: изясняване на подреждането на сушене за синхронизиращи вълни (#27352) (@revitalbarletz)</li>
+<li>4bc5d38634e621610ea770d556fe19e79ca3030d: документи: изясняване на селективното синхронизиране и ApplyOutOfSyncOnly (#27393) (@agaudreault)</li>
+<li>b532528a0b6762214c92b998c0e7df9000a70ead: документи: коригирайте марката README GitHub в секцията на общността (#27050) (@pratik268)</li>
+<li>67de02b1c4b562737c2beea6ab60a3bf8b818b94: документи: коригиране на прекъсванията на редовете за изброяване (#27333) (@Miroka96)</li>
+<li>d54338004f1a14bd2df0a2e6252714f8c95798a0: документи: коригирайте валидните оператори на globalProjects (#27944) (@anubhav06)</li>
+<li>539c35b295e4d69d6ae23a49ffa6ea1fbc4333eb: документи: коригиране на неправилна формулировка за ApplicationSets в други пространства от имена (#26893) (@ekam-walia)</li>
+<li>d19e2a40cf8b9a1085367c2ca609d70177604c09: документи: коригирайте дребни правописни грешки в документацията за вход на Istio (#28108) (@allexistence)</li>
+<li>83a4cc776a877b65abffe4f2bd71172149c5b4a9: документи: поправете малки правописни грешки в running-locally.md (#28298) (@allexistence)</li>
+<li>cdcef453b8e53095fe8fcd827b766e158610a940: документи: коригирайте прогресивното синхронизиране от версията, за да отразите бета промоцията в v3.3.0 (#27608) (@choejwoo)</li>
+<li>aadabc634d20861f24280f61325ebc114548691b: документи: коригирайте препратка към ключ tokenref.strict.mode в документ за ограничения на TokenRef (#28110) (@nmirasch)</li>
+<li>44f087f63883f623bdfe8115821a39d0fbb59378: документи: поправете някои правописни и граматически грешки в раздела за известия на ръководството за оператора (#28169) (#28187) (@vivshaw)</li>
+<li>490f02116caad09e4b60f91391eddf12f3181c42: документи: коригиране на submit-your-pr rebase target към upstream/master (#27144) (@seitarof)</li>
+<li>3570031fa83dc5d49b76e29295d82210eef80dc6: документи: поправка на печатна грешка в показателите (#26951) (@dancer1325)</li>
+<li>4220eddbf3d3567c68c47c274880148809c76018: документи: корекция на правописни грешки (#27254) (@EoinTrial)</li>
+<li>8eafcc6ecb39e1343a3482c1864952bafa67f655: документи: форматиране на маркдаун, така че генерираният HTML да е по-четим (#27938) (@arthurzenika)</li>
+<li>a0a81be2f1b079ea69dfd83c42cc9b106e72ec37: документи: връзка React 19 UI разширения Ръководство за надграждане от 3.4-3.5 бележки (@jwinters01)</li>
+<li>482fec8751391c171e398032c2a337d855aafa50: документи: преместете документите за часовата зона на известията на страница с функции (#14670) (#27662) (@ystkfujii)</li>
+<li>13cd51747012961ded63bc7e06d0baf9a52668ae: документи: преместете изданията във вторник (#26859) (@reggie-k)</li>
+<li>8f9f03632e14fca74944ab3645945b675f6d9820: документи: корекция на номерирането (#28231) (@crenshaw-dev)</li>
+<li>9ad336dcaa388a5afe29c8c5ba7b356b7c29fdaf: документи: пренасочване на банера на предишната версия към стабилна страница вместо към начална страница (#26857) (#27428) (@firasmosbehi)</li>
+<li>e00345bff724723f32f6ac15f4a5a23ce83e6473: документи: заменете връзките <code>resource_hooks</code> с <code>sync-waves</code> (#26187) (@choejwoo)</li>
+<li>b39f613372f1868e35e2f3e22e2e24b91eaf68c2: документи: посочете ApplicationSet може да се инсталира във всяко пространство от имена (#27579) (@dancer1325)</li>
+<li>1afb15418e45dfd79e897c6b238a3619e83b44fc: документи: актуализация <code>MAINTAINERS.md</code> (#28093) (@choejwoo)</li>
+<li>94d8ba92a8b464a33bb2f6ee8b5667d4b46ce4c6: документи: актуализирайте cosign инсталация и връзки към документи (#27042) (@cjcocokrisp)</li>
+<li>94942ad51d3343994fcbef7b9e7b3dca1952475b: документи: шаблон за издаване на актуализация със секция за изравняване на инструменти (#27776) (@reggie-k)</li>
+</ul>
+<h3>Актуализации на зависимости</h3>
+<ul>
+<li>6b267cb0bc8a01b7eb7f251ef6aa48534d40ed74: скучна работа (отхвърлено): изтриване на dockerфайл за gitops-двигател не се използва (#27647) (@manute)</li>
+<li>559da44135450255516489d61de04bc110f5c04d: скучна работа (deps): бум Хелм към 3.20.1 (#26896) (@crenshaw-dev)</li>
+<li>7933370e8749c4f79fc31c985af1cd3183986952: скучна работа (deps): бум Хелм към 4.2.1 (#28273) (@crenshaw-dev)</li>
+<li>5fa00453114ab0ae9b6c1b6ee6bae3c351b7ebc0: chore(deps): бум SonarSource/sonarqube-scan-action от 7.0.0 до 7.1.0 (#27116) (@dependabot[bot])</li>
+<li>bc3b04a830ba6ecbd1c2fed7ffe2d5fd51cd6c3b: chore(deps): бум SonarSource/sonarqube-scan-action от 7.1.0 към 7.2.0 (#27584) (@dependabot[bot])</li>
+<li>22bf69cecbb68fcb326148ced3fbb141fed803c7: chore(deps): бум SonarSource/sonarqube-scan-action от 7.2.0 към 8.0.0 (#27602) (@dependabot[bot])</li>
+<li>f2fbb04f7f90e3bd68751732c0c16f7e664930a1: chore(deps): бум SonarSource/sonarqube-scan-action от 8.0.0 към 8.1.0 (#27922) (@dependabot[bot])</li>
+<li>7e7972fd0465b5b33e5dede8c2eb17229322c6e9: chore(deps): бум SonarSource/sonarqube-scan-action от 8.1.0 към 8.2.0 (#28209) (@dependabot[bot])</li>
+<li>928161242640b97263afdf182e6d1657fe915783: скучна работа (deps): преместете основата на Ubuntu до 26.04 (#26630) (#28181) (@crenshaw-dev)</li>
+<li>148c86ad4289dab811ef938e05bc57f07540341a: chore(deps): бум действия/кеш от 5.0.3 към 5.0.4 (#26901) (@dependabot[bot])</li>
+<li>dd8ba4f2d2b67b3b4964a14afa768e00a92b4992: chore(deps): бум действия/плащане от 6.0.2 до 6.0.3 (#28118) (@dependabot[bot])</li>
+<li>71da5f64baf01695542be703939d71d1a333350e: chore(deps): bump actions/create-github-app-token от 1.12.0 до 2.1.1 (#24360) (@dependabot[bot])</li>
+<li>c4f3e389a268ade4f362e5ffd224f2df6297e417: chore(deps): bump actions/create-github-app-token от 3.0.0 до 3.1.1 (#27313) (@dependabot[bot])</li>
+<li>9fd0ab1571ca0e234a62fa66a99c35600b3d0425: chore(deps): bump actions/create-github-app-token от 3.1.1 до 3.2.0 (#27825) (@dependabot[bot])</li>
+<li>da7a61b75c5bf135680f5e5b3102c96e94fc9719: скучна работа (deps): бум действия/настройка-преминаване от 6.3.0 към 6.4.0 (#27066) (@dependabot[bot])</li>
+<li>b2a8bc99e4bbf6df369c7d5155a7217ddee535d8: chore(deps): бум действия/възел-настройка от 4.4.0 до 6.3.0 (#27244) (@dependabot[bot])</li>
+<li>26f71b315978d0a759885d4a4de690e735c81457: chore(deps): бум действия/възел-настройка от 6.3.0 до 6.4.0 (#27452) (@dependabot[bot])</li>
+<li>f7ea5bc6586f7ba1a4dcda4aeb6e842c38a6a94e: скучна работа (deps): бум действия/застояли от 10.2.0 до 10.3.0 (#27952) (@dependabot[bot])</li>
+<li>d65af147d22d79d4897cf14a4bae06c5aa07b36b: chore(deps): бум действия/качване-артефакт от 7.0.0 до 7.0.1 (#27310) (@dependabot[bot])</li>
+<li>14854f580756b4f2cfd6da0b3a0921f8aabea6c3: chore(deps): bump code.gitea.io/sdk/gitea от 0.23.2 до 0.25.1 (#27824) (@dependabot[bot])</li>
+<li>30db3551971f9c8fc53af194d99848449be633a1: chore(deps): бум codecov/codecov-action от 5.5.2 до 5.5.3 (#26900) (@dependabot[bot])</li>
+<li>303e001b8bd99e7ccfb6da29265061bc127df93e: chore(deps): бум codecov/codecov-action от 5.5.4 до 6.0.0 (#27030) (@dependabot[bot])</li>
+<li>5331d668d41dceefa358d01696f8e1e8ae23a703: chore(deps): бум codecov/codecov-action от 6.0.0 до 6.0.1 (#27921) (@dependabot[bot])</li>
+<li>1ef964598945cdba41b202ab2bf96f3cf8f0aa82: chore(deps): бум дълбоко сливане от 3.3.0 към 4.3.1 в /ui (#27410) (@dependabot[bot])</li>
+<li>579fbab1952c246de362281d48c4696eb9f3fc32: chore(deps): бум docker/build-push-action от 7.0.0 до 7.1.0 (#27312) (@dependabot[bot])</li>
+<li>795549adc87baa1a092e2c6d41282b6f782e6a24: chore(deps): бум docker/build-push-action от 7.1.0 до 7.2.0 (#27969) (@dependabot[bot])</li>
+<li>719ac073d825ac4555b8490105e17d605bf15907: скучна работа(deps): бум docker/действие за влизане от 4.0.0 до 4.1.0 (#27138) (@dependabot[bot])</li>
+<li>efdb2e78389fa388e4c7059108dce2732d80cb8b: скучна работа(deps): бум docker/действие за влизане от 4.1.0 до 4.2.0 (#27986) (@dependabot[bot])</li>
+<li>16085322563b8cbdfc790693f0b409309b52af87: chore(deps): бум docker/setup-buildx-action от 4.0.0 до 4.1.0 (#27985) (@dependabot[bot])</li>
+<li>87315e01e611328331e194694b55a20e9e63726d: chore(deps): бум docker/setup-qemu-action от 4.0.0 към 4.1.0 (#28035) (@dependabot[bot])</li>
+<li>04e4e080df8124664e7030f6356358f5308a3908: chore(deps): изравняване от 3.3.1 до 3.4.2 в /ui (#26928) (@dependabot[bot])</li>
+<li>35bd575eb06162a0ee004fce4aa5149c8bf6c394: chore(deps): бум github.com/Azure/azure-sdk-for-go/sdk/azcore от 1.21.0 до 1.21.1 (#27413) (@dependabot[bot])</li>
+<li>3c6645f6f2aabb84a8e33240d8800946bfa5ef59: chore(deps): бум github.com/Azure/azure-sdk-for-go/sdk/azcore от 1.21.1 до 1.22.0 (#28144) (@dependabot[бот])</li>
+<li>877cdf6b9d14f0dedd3b84c2d58e93e97b217b5f: chore(deps): бум github.com/Azure/azure-sdk-for-go/sdk/azidentity от 1.13.1 до 1.14.0 (#28295) (@dependabot[bot])</li>
+<li>38a3826df8395a82257080a15cfef235fe8b7c54: скучна работа (deps): преместете github.com/Azure/kubelogin от 0.2.16 на 0.2.17 (#27269) (@dependabot[bot])</li>
+<li>e2d13883250b28e5c5b1ca7fb948dc917d63661b: скучна работа (deps): бум github.com/Azure/kubelogin от 0.2.17 към 0.2.18 (#28079) (@dependabot[bot])</li>
+<li>682de3eacfc723a9fdf1b3d25535c9cb7cd3d3d3: chore(deps): бум github.com/alicebob/miniredis/v2 от 2.37.0 на 2.38.0 (#27801) (@dependabot[bot])</li>
+<li>0191c1684dd53acc0b43c673572c2fc2b4022529: chore(deps): бум github.com/aws/aws-sdk-go-v2/config от 1.32.11 към 1.32.12 (#26844) (@dependabot[бот])</li>
+<li>f3b803f284414ec56dbd9127e8188235222e8aeb: chore(deps): бум github.com/aws/aws-sdk-go-v2/config от 1.32.14 към 1.32.15 в група aws-sdk-v2 (#27412) (@dependabot[bot])</li>
+<li>59aea0476a1e18b34cee3aeb4b4dcf5d90745ab2: chore(deps): бум github.com/aws/aws-sdk-go-v2/идентификационни данни от 1.19.11 до 1.19.12 (#26840) (@dependabot[бот])</li>
+<li>a892317c67d6d5af2f438eb0f2a60dc971f1b391: chore(deps): бум github.com/aws/aws-sdk-go-v2/идентификационни данни от 1.19.12 до 1.19.13 (#27032) (@dependabot[бот])</li>
+<li>6a22728fd55fa77f60e2e261e65ab0fb0c9a1b12: chore(deps): бум github.com/aws/aws-sdk-go-v2/service/codecommit от 1.33.11 към 1.33.12 (#27035) (@dependabot[бот])</li>
+<li>648e9d2750696abc869b1ff55998cd75556abfca: chore(deps): бум github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi от 1.31.12 до 1.32.0 в групата aws-sdk-v2 (#28019) (@dependabot[bot])</li>
+<li>0c02de795e1cd299c1da7fbd23429f67c00bcf4d: chore(deps): бум github.com/aws/aws-sdk-go-v2/service/sts от 1.41.9 до 1.41.10 (#27037) (@dependabot[бот])</li>
+<li>5c03a8b37d6c2416002d9a0c24c9a1d3fd6ba859: chore(deps): бум github.com/aws/smithy-go from 1.24.2 to 1.24.3 (#27141) (@dependabot[bot])</li>
+<li>a216fdb8f44655ebc42cd72bdbffae2f17ccac3d: chore(deps): бум github.com/aws/smithy-go от 1.24.3 към 1.25.0 (#27369) (@dependabot[bot])</li>
+<li>d6545155a6c233f9cbb2d2218a924d2a54eac024: chore(deps): бум github.com/aws/smithy-go от 1.25.0 към 1.25.1 (#27531) (@dependabot[bot])</li>
+<li>cbce5bf52f6eb39f6639f3daf43b711af096ef95: chore(deps): бум github.com/aws/smithy-go от 1.25.1 към 1.26.0 (#28036) (@dependabot[bot])</li>
+<li>83d812f2de4f13301de4bd8168acad3bd3f53aed: chore(deps): бум github.com/aws/smithy-go от 1.26.0 до 1.27.0 (#28120) (@dependabot[bot])</li>
+<li>02607a683b46717c91b210ac54659285808d3bbc: chore(deps): бум github.com/aws/smithy-go from 1.27.0 to 1.27.1 (#28146) (@dependabot[bot])</li>
+<li>df2b0b25d458b5f2bc20d195577fbbe1ededb88f: chore(deps): бум github.com/aws/smithy-go от 1.27.1 към 1.27.2 (#28170) (@dependabot[bot])</li>
+<li>028f5e181defa4df8f55db8376edeb01a0aa543d: chore(deps): бум github.com/bradleyfalzon/ghinstallation/v2 от 2.18.0 на 2.19.0 (#28261) (@dependabot[bot])</li>
+<li>f86cd078fca5af3ccfcf0d6bb4fcec34c7c564a3: chore(deps): преместете github.com/coreos/go-oidc/v3 от 3.17.0 на 3.18.0 (#27247) (@dependabot[bot])</li>
+<li>9c8ae9a294615d5a19833bb8d6f2ae25455524f3: скучна работа (deps): преместване на github.com/dlclark/regexp2 от 1.11.5 на 1.12.0 (#27456) (@dependabot[bot])</li>
+<li>38095fc8bc6742d48cf43bdd34f653c7043fa388: скучна работа (deps): преместете github.com/felixge/httpsnoop от 1.0.4 на 1.1.0 (#28263) (@dependabot[bot])</li>
+<li>4fc98c0031832e4ec95f9fcec345bda44d3371b4: скучна работа (deps): преместване на github.com/fsnotify/fsnotify от 1.10.0 на 1.10.1 (#27688) (@dependabot[bot])</li>
+<li>03cbfbf59eac5afb0813a927be631b1b079acc4f: chore(deps): преместете github.com/fsnotify/fsnotify от 1.9.0 на 1.10.0 (#27605) (@dependabot[bot])</li>
+<li>b004246b6f387c9297e07ecbdf10c9b716e6b029: chore(deps): бум github.com/go-git/go-billy/v5 от 5.6.2 на 5.9.0 (#27847) (@dependabot[bot])</li>
+<li>88663928f65880b36602abc2d356bd4a4991303a: chore(deps): бум github.com/go-jose/go-jose/v3 от 3.0.1 на 3.0.5 (#27142) (@dependabot[bot])</li>
+<li>a5073f1eccfa93b38d8bd1ed28541b0dfc2dd292: chore(deps): бум github.com/go-jose/go-jose/v4 от 4.1.3 на 4.1.4 (#27101) (@dependabot[bot])</li>
+<li>8c673b9ce3a9d7602e215d795da8a225bc1e2182: скучна работа (deps): бум github.com/go-openapi/зарежда от 0.23.3 до 0.23.4 (#28121) (@dependabot[bot])</li>
+<li>7b7e3a721ab4d93ea120c10cf4af3bd9902b67a6: скучна работа (deps): бум github.com/go-openapi/зарежда от 0.23.4 до 0.24.0 (#28171) (@dependabot[bot])</li>
+<li>f54cc0bc61bae75a54c8a84c5510c3cf10c1f858: chore(deps): бум github.com/go-openapi/време на изпълнение от 0.29.3 до 0.29.4 (#27457) (@dependabot[bot])</li>
+<li>6c79944aed5c604994603c1aef3212f9ef6375c5: chore(deps): бум github.com/go-openapi/време на изпълнение от 0.29.4 до 0.29.5 (#27689) (@dependabot[bot])</li>
+<li>d91cef6652d436b5f7390d74a54c29700549bc94: chore(deps): бум github.com/go-openapi/време на изпълнение от 0.29.5 до 0.32.2 (#28037) (@dependabot[bot])</li>
+<li>ebfe9c6bbfefdfec544c0ea72a3842f4fa8e4338: chore(deps): бум github.com/go-openapi/runtime/server-middleware от 0.30.0 до 0.32.2 (#28059) (@dependabot[бот])</li>
+<li>a53d82e98529c6bd5ffcffd6389c951f8177dd3a: chore(deps): бум github.com/go-openapi/runtime/server-middleware от 0.32.2 до 0.32.3 (#28122) (@dependabot[бот])</li>
+<li>bb66ffe0fab9fc4c5f8abf2c94c86992dafdd9dd: chore(deps): преместете github.com/google/go-jsonnet от 0.21.0 на 0.22.0 (#26992) (@dependabot[bot])</li>
+<li>0e4f7c857d5734f2792bf7b1a34b7f07f741f468: скучна работа (deps): преместете github.com/itchyny/gojq от 0.12.18 на 0.12.19 (#27118) (@dependabot[bot])</li>
+<li>c201994e93f3d7395528a857cc287ae4ab826e15: chore(deps): бум github.com/ktrysmt/go-bitbucket от 0.9.100 на 0.10.0 (#27989) (@dependabot[bot])</li>
+<li>721a7e722ea0c6dd22a9b02cce944c6a121dd63a: chore(deps): бум github.com/ktrysmt/go-bitbucket от 0.9.94 на 0.9.95 (#27175) (@dependabot[bot])</li>
+<li>77d559c3b0fcdbf27f03b2f093ee18d91bc0a266: chore(deps): бум github.com/ktrysmt/go-bitbucket от 0.9.95 на 0.9.96 (#27547) (@dependabot[bot])</li>
+<li>7cf79553d3d1cc52e5ba2f972a14c89c60e760e5: chore(deps): бум github.com/ktrysmt/go-bitbucket от 0.9.96 на 0.9.98 (#27604) (@dependabot[bot])</li>
+<li>cc13e46b82fcd0022e3d4201407d8b0b6958ead6: chore(deps): бум github.com/ktrysmt/go-bitbucket от 0.9.98 на 0.9.100 (#27630) (@dependabot[bot])</li>
+<li>9cfbeb72f04a5a7ff4525ddac0d0f37ffd671484: chore(deps): преместете github.com/mattn/go-isatty от 0.0.20 на 0.0.21 (#27245) (@dependabot[bot])</li>
+<li>4a51ec4972495cedcb5b3a6ce49343747cdb7a59: chore(deps): преместете github.com/mattn/go-isatty от 0.0.21 на 0.0.22 (#27566) (@dependabot[bot])</li>
+<li>d017512baa432dfcca4fdb9d20db50497c99279d: chore(deps): преместете github.com/moby/spdystream от 0.5.0 на 0.5.1 (#27401) (@dependabot[bot])</li>
+<li>1b2f78485a2fa42129d9025f611f2ebbddca9746: chore(deps): бум github.com/redis/go-redis/v9 от 9.18.0 на 9.19.0 (#27582) (@dependabot[bot])</li>
+<li>3185b3974f32d4d887329d846c094555a7316220: chore(deps): бум github.com/redis/go-redis/v9 от 9.19.0 на 9.20.0 (#28060) (@dependabot[бот])</li>
+<li>3336cf6b9fdd272b4b47f5f6e6c0c3b62d2bac84: chore(deps): бум github.com/redis/go-redis/v9 от 9.20.0 на 9.20.1 (#28262) (@dependabot[бот])</li>
+<li>4090619a18f1f3390a6cffa7f97e7e49dae9f926: скучна работа (deps): преместете github.com/skeema/knownhosts от 1.3.1 на 1.3.2 (#27988) (@dependabot[bot])</li>
+<li>bd1cccfb9aa46454572af99dbe90c1ef8a51d791: скучна работа(deps): преместете github.com/yuin/gopher-lua от 1.1.1 на 1.1.2 (#27100) (@dependabot[bot])</li>
+<li>7af68d277f3b1ab1dd1fd7f49feceed78e06b389: chore(deps): преместете github/codeql-action bundle до v4.35.1 (#27068) (@Kevinjoeharris)</li>
+<li>576002fb72fbbb39622d51ba4e06262660337eba: chore(deps): бум github/codeql-action от 4.35.1 към 4.35.2 (#27372) (@dependabot[bot])</li>
+<li>e5a2a0092a4f938f5d60682c0c94d0aad01acf0b: скучна работа (deps): бум github/codeql-действие от 4.35.2 към 4.35.3 (#27651) (@dependabot[bot])</li>
+<li>f7a4c0919469ffe3d18985072f0fb2892d1489bc: chore(deps): бум github/codeql-action от 4.35.3 към 4.35.4 (#27745) (@dependabot[bot])</li>
+<li>daf567f116ee8c20fceda53ee8d8b600be957706: скучна работа(deps): удар github/codeql-действие от 4.35.4 към 4.35.5 (#27897) (@dependabot[bot])</li>
+<li>967e6d870d771e4ca45851ef090dd71795ca8c8a: скучна работа(deps): удар github/codeql-действие от 4.35.5 към 4.36.0 (#27984) (@dependabot[bot])</li>
+<li>f35fe849b40b64d92d3ea97fbb71f66691742539: chore(deps): бум github/codeql-action от 4.36.0 към 4.36.1 (#28115) (@dependabot[bot])</li>
+<li>0e2e47610f46de53dfd7ca3bf4900bc1e88d125b: chore(deps): бум github/codeql-action от 4.36.1 към 4.36.2 (#28145) (@dependabot[bot])</li>
+<li>2f58395f7405cc9e8086ee5e5ff9588a500e108e: chore(deps): bump go-client към v0.36.1, време за изпълнение на контролера към v0.24.1 (#27804) (#27955) (@dudinea)</li>
+<li>c90b92252268b9f338b2c68b36a0d93ac840bac0: chore(deps): bump golang.org/x/crypto от 0.49.0 до 0.50.0 (#27268) (@dependabot[bot])</li>
+<li>f40bc68440a57610488ae7a3bf0b99ec037e8548: chore(deps): bump golang.org/x/crypto от 0.50.0 до 0.51.0 (#27783) (@dependabot[bot])</li>
+<li>0a7e0ef8615a4709d293cb3ef76a759214526ffb: chore(deps): bump golang.org/x/crypto от 0.51.0 до 0.52.0 (#27967) (@dependabot[bot])</li>
+<li>47059fa7b6e38574b4aaa5691c97ef9ed3af0563: chore(deps): bump golang.org/x/crypto от 0.52.0 до 0.53.0 (#28190) (@dependabot[bot])</li>
+<li>25e0c38363eee3c60ac54249a8ecbab084047948: chore(deps): bump golang.org/x/net от 0.52.0 до 0.53.0 (#27272) (@dependabot[bot])</li>
+<li>a9d087e0267dd80c344f09201fdffe22070f82d4: chore(deps): bump golang.org/x/net от 0.53.0 до 0.54.0 (#27782) (@dependabot[bot])</li>
+<li>087f4e68fdc293beccc07b5a278dfae89ca929ce: chore(deps): bump golang.org/x/net от 0.54.0 до 0.55.0 (#27966) (@dependabot[bot])</li>
+<li>b535b526f4b640f5600ca02fb7922bea2efbaf3d: chore(deps): bump golang.org/x/net от 0.55.0 до 0.56.0 (#28237) (@dependabot[bot])</li>
+<li>99306c7a97c85702f8c7c3b17f87c73b4ad31230: chore(deps): bump golang.org/x/term от 0.43.0 до 0.44.0 (#28192) (@dependabot[bot])</li>
+<li>5dc959904bc36d1a74bac5abd87d3a8177ae7bdf: chore(deps): ударно golangci/golangci-lint-action от 9.2.0 до 9.2.1 (#27970) (@dependabot[bot])</li>
+<li>20439902ebd6e32a7f21b1c7b200c61c504c3439: скучна работа (deps): преместете google.golang.org/grpc от 1.79.2 на 1.79.3 (#26886) (@dependabot[bot])</li>
+<li>ba4d2a2104971ead2d0803ab333d41439a511fe5: скучна работа(deps): преместете google.golang.org/grpc от 1.79.3 на 1.80.0 (#27119) (@dependabot[bot])</li>
+<li>14b9d68079eec5e484f9f38a7cc9ed227efa442f: скучна работа(deps): преместете google.golang.org/grpc от 1.80.0 на 1.81.0 (#27687) (@dependabot[bot])</li>
+<li>438ba7ced3b8b27889b724a1b9a6bd1d4dbd432a: chore(deps): преместете google.golang.org/grpc от 1.81.0 на 1.81.1 (#27869) (@dependabot[bot])</li>
+<li>68505a81edf51b2894317f25262c27c55fe7dac7: chore(deps): бум goreleaser/goreleaser-action от 7.0.0 до 7.1.0 (#27454) (@dependabot[bot])</li>
+<li>6755bf1da7d56c2413149ad5d08ef30933c49f44: chore(deps): бум goreleaser/goreleaser-action от 7.1.0 до 7.2.1 (#27548) (@dependabot[bot])</li>
+<li>af6997b7c6741b9be5bc79064f1b0a819db53d6d: chore(deps): бум goreleaser/goreleaser-action от 7.2.1 до 7.2.2 (#27920) (@dependabot[bot])</li>
+<li>191b4e3cafcfa9573d0e9447dd46a6fc59c4b0b2: скучна работа (deps): бум кормило към 3.20.2 (#27774) (@reggie-k)</li>
+<li>5471c9465714367fbb10f1e079c154f5b034aebf: скучна работа (deps): бум кормило към 3.21.0 (#27855) (@nitishfy)</li>
+<li>06fad73492d9503dfeadc6110ae15caed6936984: chore(deps): бум js-yaml от 3.14.1 към 4.2.0 в /ui (#28133) (@dependabot[bot])</li>
+<li>771e096916674a955dab0552c7e44958ba6487b7: скучна работа (deps): бум js-yaml от 3.14.1 до 5.2.0 в /ui (#28509) (#28947) (@aali309)</li>
+<li>9d8abf49de4abdd6f7ab31de64dee43409a740b4: chore(deps): бум библиотека/busybox от <code>1487d0a</code> до <code>fd8d9aa</code> в /test/e2e/multiarch-container (#27981) (@dependabot[bot])</li>
+<li>4e3904a55490ec8f519bf880f25cd7da1538c98d: chore(deps): бум библиотека/busybox от <code>b3255e7</code> до <code>1487d0a</code> в /test/e2e/multiarch-container (#26990) (@dependabot[bot])</li>
+<li>9e80e058e73cf8a895102a63ba183089bb0cf827: chore(deps): бум библиотека/golang от 1.26.1 към 1.26.2 в /test/container (#27248) (@dependabot[bot])</li>
+<li>86fcb1447fb0f9e1ca85fbbab6de18357ca9e0af: chore(deps): бум библиотека/golang от 1.26.1 до 1.26.2 в /test/remote (#27216) (@dependabot[bot])</li>
+<li>a73a4cdb185b676d8e13e694af220f325e942263: chore(deps): бум библиотека/golang от 1.26.2 към 1.26.3 в /test/container (#27748) (@dependabot[bot])</li>
+<li>b7666e9590608cf66c8fe0005290a835a2d47a07: chore(deps): бум библиотека/golang от 1.26.2 към 1.26.3 в /test/remote (#27744) (@dependabot[bot])</li>
+<li>7358cb7c489a1927a14118ebd3fe9dfe3513aff8: chore(deps): бум библиотека/golang от 1.26.3 към 1.26.4 в /test/container (#28116) (@dependabot[bot])</li>
+<li>15fd01e891af34ce90df568d3407a6083221a0cb: chore(deps): бум библиотека/golang от 1.26.3 към 1.26.4 в /test/remote (#28114) (@dependabot[bot])</li>
+<li>526eeabfd8d22241badd08822df0be6b37b7bdc4: chore(deps): бум библиотека/golang от <code>11fd8f7</code> до <code>87a41d2</code> в /test/container (#28260) (@dependabot[bot])</li>
+<li>cc65c2c3d6715f0342b985b2fd4778668e45b9e2: chore(deps): бум библиотека/golang от <code>11fd8f7</code> до <code>87a41d2</code> в /test/remote (#28258) (@dependabot[bot])</li>
+<li>1c1981065f3b271caa14f2f263ee30cf1c54c530: chore(deps): бум библиотека/golang от <code>1e598ea</code> към <code>b54cbf5</code> в /test/container (#27549) (@dependabot[bot])</li>
+<li>6d29bd8b7dae276f6d1baa3f6305761dc844e6e4: chore(deps): бум библиотека/golang от <code>1e598ea</code> към <code>b54cbf5</code> в /test/remote (#27545) (@dependabot[bot])</li>
+<li>662302f99f67f6c245c3e7c368c8606536dd226f: chore(deps): бум библиотека/golang от <code>2981696</code> към <code>633d23b</code> в /test/container (#27826) (@dependabot[bot])</li>
+<li>70be03388539b6bb6eb8df4e341d64db84995f1c: chore(deps): бум библиотека/golang от <code>2981696</code> до <code>633d23b</code> в /test/remote (#27822) (@dependabot[bot])</li>
+<li>0dd5e08d6486e8908d6015c2d2cafa509c748835: chore(deps): бум библиотека/golang от <code>2a2b4b5</code> до <code>fcdb3e4</code> в /test/container (#27309) (@dependabot[bot])</li>
+<li>0737418abbd08a36a8a23adabee511a5e6d71e1c: chore(deps): бум библиотека/golang от <code>2a2b4b5</code> до <code>fcdb3e4</code> в /test/remote (#27307) (@dependabot[bot])</li>
+<li>b25ef7160b1abf362639a7b804b43c05d7053398: chore(deps): бум библиотека/golang от <code>313faae</code> към <code>8530a4f</code> в /test/container (#27940) (@dependabot[bot])</li>
+<li>7019a8ec82c6a0177131360ce7da767ef148bb25: chore(deps): бум библиотека/golang от <code>313faae</code> до <code>8530a4f</code> в /test/remote (#27939) (@dependabot[bot])</li>
+<li>adcf8c46a98230f700575ec4d0115767ba3e88c0: chore(deps): бум библиотека/golang от <code>5f3787b</code> до <code>1e598ea</code> в /test/container (#27518) (@dependabot[bot])</li>
+<li>04c64b7a15d0ad0fd9e532cc8f7878ee9c927e5d: chore(deps): бум библиотека/golang от <code>5f3787b</code> до <code>1e598ea</code> в /test/remote (#27517) (@dependabot[bot])</li>
+<li>92415464cdcd1f3d363bb2c9b733659c5e5adf66: chore(deps): бум библиотека/golang от <code>633d23b</code> към <code>313faae</code> в /test/container (#27853) (@dependabot[bot])</li>
+<li>4d17143651858a7f341a0469c3e45960acb22da3: chore(deps): бум библиотека/golang от <code>633d23b</code> към <code>313faae</code> в /test/remote (#27850) (@dependabot[bot])</li>
+<li>5b1b1fbcb822a4112eb50e12b5ee3292b519a0c7: chore(deps): бум библиотека/golang от <code>68cb6d6</code> до <code>11fd8f7</code> в /test/container (#28211) (@dependabot[bot])</li>
+<li>da21a42971b37f91b8121c704781a82492a01ee6: chore(deps): бум библиотека/golang от <code>68cb6d6</code> до <code>11fd8f7</code> в /test/remote (#28208) (@dependabot[bot])</li>
+<li>2117aa8253a59abda831dbb420c005932aa0fb85: chore(deps): бум библиотека/golang от <code>6df14f4</code> до <code>2d6c802</code> в /test/container (#27983) (@dependabot[bot])</li>
+<li>980158e03b9e38710c927ff6410fe350ef378931: chore(deps): бум библиотека/golang от <code>6df14f4</code> до <code>2d6c802</code> в /test/remote (#27982) (@dependabot[bot])</li>
+<li>b6c358436dc8657f2d976f482626cf14440a7b24: chore(deps): бум библиотека/golang от <code>8530a4f</code> към <code>6df14f4</code> в /test/container (#27951) (@dependabot[bot])</li>
+<li>412c96fcdf389eec531256a547130e9fd37b1555: chore(deps): бум библиотека/golang от <code>8530a4f</code> до <code>6df14f4</code> в /test/remote (#27950) (@dependabot[bot])</li>
+<li>b51828c3916a4fd8f8dd4766af92361be4d2edcc: chore(deps): бум библиотека/golang от <code>87a41d2</code> до <code>792443b</code> в /test/container (#28296) (@dependabot[bot])</li>
+<li>96a97b2c0a338abe1ec807c1aff09784ba8adb1a: chore(deps): бум библиотека/golang от <code>87a41d2</code> до <code>792443b</code> в /test/remote (#28293) (@dependabot[bot])</li>
+<li>6b352466052b42d3bbd1e2a970adeafe1bb9d88b: chore(deps): бум библиотека/golang от <code>c7e98cc</code> до <code>595c784</code> в /test/container (#26960) (@dependabot[bot])</li>
+<li>c86e6b6014a16d5f27eb111319660037df9da40f: chore(deps): бум библиотека/golang от <code>efaccb5</code> към <code>2981696</code> в /test/container (#27785) (@dependabot[bot])</li>
+<li>8ed29d194319a2a650a17aaceae5f503890d0c56: chore(deps): бум библиотека/golang от <code>efaccb5</code> до <code>2981696</code> в /test/remote (#27779) (@dependabot[bot])</li>
+<li>0a0cd0b68715ca5602d57bd2b96331f0bc82fc3d: chore(deps): бум библиотека/golang от <code>fcdb3e4</code> до <code>5f3787b</code> в /test/container (#27347) (@dependabot[bot])</li>
+<li>ea3dae667e04b341511e5e7af24d268552659a70: chore(deps): бум библиотека/golang от <code>fcdb3e4</code> до <code>5f3787b</code> в /test/remote (#27346) (@dependabot[bot])</li>
+<li>d4ec3282d45c85c24eb3df2c20d742b4c36d741c: chore(deps): bump библиотека/redis от 8.6.1 до 8.6.2 в /test/container (#26991) (@dependabot[bot])</li>
+<li>b3eda0f3c2aa9a47b3a118e061142eadf2eb5799: chore(deps): bump библиотека/redis от 8.6.2 до 8.6.3 в /test/container (#27704) (@dependabot[bot])</li>
+<li>de52992f3274ec25193bdd2704c9e72a8f9e03bc: chore(deps): bump библиотека/redis от 8.6.3 до 8.8.0 в /test/container (#28020) (@dependabot[bot])</li>
+<li>12b241a56eb7e0e92ea0c76d2105af8faa08f562: chore(deps): bump библиотека/redis от <code>009cc37</code> до <code>970b561</code> в /test/container (#27218) (@dependabot[bot])</li>
+<li>10b6c45af0794ccaa56ac7354f822d8f08f07b8a: chore(deps): bump библиотека/redis от <code>0c34149</code> до <code>e628485</code> в /test/container (#27941) (@dependabot[bot])</li>
+<li>8142920ab8695002eda4d09c8d41c4c54e5e11a8: chore(deps): bump библиотека/redis от <code>1c054d5</code> до <code>a019c00</code> в /test/container (#26865) (@dependabot[bot])</li>
+<li>ac3ef590776feb37e88f60020edfbc17e3bd59a1: chore(deps): bump библиотека/redis от <code>1f07381</code> до <code>83619e7</code> в /test/container (#27493) (@dependabot[bot])</li>
+<li>5bbf557b45760dc273f397327852e4d34ad01a78: chore(deps): bump библиотека/redis от <code>25dbb04</code> до <code>7ead790</code> в /test/container (#27747) (@dependabot[bot])</li>
+<li>7bde1189eab9cd4245800c0999e21ffd71c23e41: chore(deps): bump библиотека/redis от <code>25e102b</code> до <code>aa049e6</code> в /test/container (#28056) (@dependabot[bot])</li>
+<li>0fb522baf998f0684fa96bc8792049d81113d82c: chore(deps): bump библиотека/redis от <code>4c7ecf5</code> до <code>0a97239</code> в /test/container (#28282) (@dependabot[bot])</li>
+<li>5b6561efa574918f5be365e78153641b73c9baf3: chore(deps): bump библиотека/redis от <code>7ead790</code> до <code>0c34149</code> в /test/container (#27781) (@dependabot[bot])</li>
+<li>170b89fe7bbc826a566ae3f363c09441b4c336d7: chore(deps): bump библиотека/redis от <code>970b561</code> до <code>1f07381</code> в /test/container (#27273) (@dependabot[bot])</li>
+<li>aabe8524baa24301fe5528e7c9c3c8950ff810a8: chore(deps): bump библиотека/redis от <code>a019c00</code> до <code>315270d</code> в /test/container (#26902) (@dependabot[bot])</li>
+<li>fb107e448f675fbcfa92b845334591eb66d77cf1: chore(deps): bump библиотека/redis от <code>aa049e6</code> до <code>f792aaa</code> в /test/container (#28235) (@dependabot[bot])</li>
+<li>0850e97b77bd6e264635ade08fca0171001ed331: chore(deps): bump библиотека/redis от <code>d372cf7</code> до <code>832d778</code> в /test/container (#27532) (@dependabot[bot])</li>
+<li>122e6e7bbfacd8202ba41c38fa2fbd01a7dafee1: chore(deps): bump библиотека/redis от <code>e628485</code> до <code>4d25e2f</code> в /test/container (#27965) (@dependabot[bot])</li>
+<li>2aaa40ba777de6b12e7b949ad031cd2c8587d8df: chore(deps): bump библиотека/redis от <code>f792aaa</code> до <code>4c7ecf5</code> в /test/container (#28259) (@dependabot[bot])</li>
+<li>884ba71afc1254e8146b529e9c9ee4df57e5da30: chore(deps): бум библиотека/регистър от 3.0 към 3.1 в /test/container (#27201) (@dependabot[bot])</li>
+<li>3eb51047508977e3aae6cafe9d5221ae96655bd5: chore(deps): бум библиотека/регистър от <code>afcd13f</code> до <code>b0f3668</code> в /test/container (#27374) (@dependabot[bot])</li>
+<li>24c3abd8dd8cfc7579dd194af83a35b5c1223cfc: chore(deps): бум библиотека/ubuntu от <code>5798086</code> до <code>91832dc</code> в /test/container (#26930) (@dependabot[bot])</li>
+<li>b6f84290fa07ee6f6181cf407562b4d68938b4f8: chore(deps): бум библиотека/ubuntu от <code>5e27572</code> до <code>f3d2860</code> в /test/container (#27690) (@dependabot[bot])</li>
+<li>b018313aec0a9ae59c1909414ea0b2f32e8e3d76: chore(deps): бум библиотека/ubuntu от <code>730382b</code> до <code>a072b64</code> в /test/container (#27137) (@dependabot[bot])</li>
+<li>44e08631f2624a982a7cc043bf412997b7cfc1d2: chore(deps): бум библиотека/ubuntu от <code>91832dc</code> до <code>730382b</code> в /test/container (#27117) (@dependabot[bot])</li>
+<li>1a195cc04f08549b4972d27644a73fb039caf05c: chore(deps): бум библиотека/ubuntu от <code>cc925e5</code> до <code>5e27572</code> в /test/container (#27373) (@dependabot[bot])</li>
+<li>d80a122502694ae0ef0b5b986c51edd4f45e9afa: chore(deps): бум библиотека/ubuntu от <code>fed6ddb</code> до <code>5798086</code> в /test/container (#26887) (@dependabot[bot])</li>
+<li>86a245c8bc92c68eaf1c47756fa5e3d8ec0592ac: chore(deps): бум lodash от 4.17.23 към 4.18.1 в /ui (#27135) (@dependabot[bot])</li>
+<li>3c47518db42c9a34c9a36722a999bf7b1d7dc486: chore(deps): бум lodash-es от 4.17.23 до 4.18.1 в /ui (#27120) (@dependabot[bot])</li>
+<li>0c4946f12f89c4715b2911396f2c34c211f80b24: chore(deps): бум минисъответствие от 3.1.3 до 3.1.4 в /ui (#26641) (@dependabot[bot])</li>
+<li>4f8f4d2e2190135b42ce32815227d9dcf69a20e6: chore(deps): бум възел от 20 на 24 (#23466) (@dependabot[bot])</li>
+<li>1ff6a41be1f03340ab55f30b520de98895efb6ec: chore(deps): бум oras.land/oras-go/v2 от 2.6.0 на 2.6.1 (#28193) (@dependabot[bot])</li>
+<li>e21d4719654fe7c0f0ee069ad9934e0c5dc50efd: chore(deps): бум picomatch от 2.3.1 към 2.3.2 в /ui (#27017) (@dependabot[bot])</li>
+<li>a98eba200ec104b278201033c95973a1d4e050e1: chore(deps): bump pnpm/action-setup от 4.1.0 до 5.0.0 (#27246) (@dependabot[bot])</li>
+<li>460c5bc942013ec21ecd682114ed4fd8a293cfb4: chore(deps): bump pnpm/action-setup от 5.0.0 до 6.0.8 (#28002) (@dependabot[bot])</li>
+<li>82c53c0c2a3ff21d48c1eb017e18d4fa5c9a7a6d: chore(deps): bump pnpm/action-setup от 6.0.8 до 6.0.9 (#28294) (@dependabot[bot])</li>
+<li>211cbf42502373034c9f71170a3609584156db6b: chore(deps): бум pymdown-разширения от 10.17.1 до 10.21.3 в /docs (#27935) (@dependabot[bot])</li>
+<li>d6391e416869383bbfb69806dd718d71843e2cb0: chore(deps): bump redoc/dompurify до v3.4.0 в /ui за коригиране на CVE-2026-41240 (#27751) (@alkakumari016)</li>
+<li>48ed12ede72c51c9536268042e15ec823761197b: chore(deps): бум renovatebot/github-действие от 46.1.10 до 46.1.11 (#27546) (@dependabot[bot])</li>
+<li>8465672913ebc7dfd9f983a5cc31c2a94b0a02a8: скучна работа (deps): бум renovatebot/github-действие от 46.1.11 до 46.1.12 (#27583) (@dependabot[bot])</li>
+<li>9a0c75c1e7d1fae8f7b0dd705ca1fe2618f61f35: chore(deps): бум renovatebot/github-действие от 46.1.12 до 46.1.13 (#27665) (@dependabot[bot])</li>
+<li>00222823d98e7e2285c9e3343735013217b202a5: скучна работа (deps): бум renovatebot/github-действие от 46.1.13 до 46.1.14 (#27784) (@dependabot[bot])</li>
+<li>2c9f570bc0e14f0fa9926f76faa3019f9b180ff4: chore(deps): бум renovatebot/github-действие от 46.1.14 до 46.1.15 (#28188) (@dependabot[bot])</li>
+<li>bd7b16cbeb9e8e2398af8eb08374e56bc594675b: скучна работа (deps): бум renovatebot/github-действие от 46.1.5 до 46.1.6 (#26961) (@dependabot[bot])</li>
+<li>ab0070994b9eb405811ded54f7568dc67ac9b9d7: скучна работа(deps): бум renovatebot/github-действие от 46.1.6 до 46.1.7 (#27065) (@dependabot[bot])</li>
+<li>bb2cfd95532994ce3aaa4b1389e8cf5151ec07b5: chore(deps): bump renovatebot/github-action от 46.1.7 до 46.1.8 (#27176) (@dependabot[bot])</li>
+<li>0c01fc895e11a61ba100115dbcc0df200865b6d2: скучна работа(deps): бум renovatebot/github-действие от 46.1.8 до 46.1.9 (#27332) (@dependabot[bot])</li>
+<li>99b10b5e2931db94ea311369d0f60d7aa839aae2: скучна работа (deps): бум renovatebot/github-действие от 46.1.9 до 46.1.10 (#27453) (@dependabot[bot])</li>
+<li>e6aa9059dd1f9c250d62349445a2f2cb76ac386b: chore(deps): bump sigs.k8s.io/structured-merge-diff/v6 от 6.3.2 до 6.4.0 (#27371) (@dependabot[bot])</li>
+<li>d75a6b1523e5f26eb9d50ccde92a225877516693: скучна работа (deps): бум sigstore/cosign-installer от 4.1.0 до 4.1.1 (#27031) (@dependabot[bot])</li>
+<li>00d51b3527827579f65eeafa8689ca97d3625166: скучна работа(deps): бум sigstore/cosign-installer от 4.1.1 до 4.1.2 (#27728) (@dependabot[bot])</li>
+<li>f409135f17f440cef917aa33b75c6904c427c6be: chore(deps): bump softprops/action-gh-release от 2.5.0 до 2.6.1 (#26838) (@dependabot[bot])</li>
+<li>c9b2e4b35944d8a52561f80a01a9e987fab78edf: chore(deps): bump softprops/action-gh-release от 2.6.1 до 3.0.0 (#27311) (@dependabot[bot])</li>
+<li>7262e61704c857be54faf87c5544958812e29f5e: chore(deps): bump step-security/harden-runner от 2.16.0 до 2.16.1 (#27202) (@dependabot[bot])</li>
+<li>cd8a25c195bb0fb5497de2e4b1628828f1412941: chore(deps): bump step-security/harden-runner от 2.16.1 към 2.17.0 (#27271) (@dependabot[bot])</li>
+<li>9cfce1df0e5ae01118c8f5d7fbeeee05256e6ea7: chore(deps): bump step-security/harden-runner от 2.17.0 до 2.18.0 (#27370) (@dependabot[bot])</li>
+<li>a7853eb7b674a4c3aabd053188b0376137c443e8: chore(deps): bump step-security/harden-runner от 2.18.0 до 2.19.0 (#27471) (@dependabot[bot])</li>
+<li>661873404558df648f48559bb88423f9011c2863: chore(deps): bump step-security/harden-runner от 2.19.0 до 2.19.1 (#27666) (@dependabot[bot])</li>
+<li>aaecdb6e893545486a15e508987ea17707be0a18: chore(deps): bump step-security/harden-runner от 2.19.1 към 2.19.2 (#27852) (@dependabot[bot])</li>
+<li>c01aa3168ab0374b64777e42594499b47ba53bc3: chore(deps): bump step-security/harden-runner от 2.19.2 до 2.19.3 (#27870) (@dependabot[bot])</li>
+<li>e771b75cc348b94530333fa89efaf88997acd355: chore(deps): bump step-security/harden-runner от 2.19.3 до 2.19.4 (#27968) (@dependabot[bot])</li>
+<li>d4acd0b33b7dd4737f00b1b43fda45183e27a0d7: скучна работа(deps): разместете групата aws-sdk-v2 в 1 директория с 6 актуализации (#28119) (@dependabot[bot])</li>
+<li>95e0696d50d890218e72a55ec335d628054c52f5: скучна работа(deps): ударете групата aws-sdk-v2 с 2 актуализации (#27987) (@dependabot[bot])</li>
+<li>666fbf83c75e7fee205011ea9b89fcc3ea38933d: скучна работа(deps): ударете групата aws-sdk-v2 с 2 актуализации (#28236) (@dependabot[bot])</li>
+<li>54f9cf08e45938be9958c8fb6ce3cc425d9decde: скучна работа(deps): ударете групата aws-sdk-v2 с 3 актуализации (#27186) (@dependabot[bot])</li>
+<li>5a4a551478103d01f7028c9aea822d63f7bc1070: скучна работа(deps): ударете групата aws-sdk-v2 с 6 актуализации (#27455) (@dependabot[bot])</li>
+<li>42498e696225b49930614c385aa5a066d54a5772: скучна работа(deps): ударете групата aws-sdk-v2 с 6 актуализации (#27603) (@dependabot[bot])</li>
+<li>1ad5a696fda12d18551a2dfb46a66cd693ff9d68: скучна работа(deps): ударете групата aws-sdk-v2 с 6 актуализации (#28057) (@dependabot[bot])</li>
+<li>8229c2da91f4839e13d0d7b9a6efd252619f793a: chore(deps): ударете групата aws-sdk-v2 с 6 актуализации (#28078) (@dependabot[bot])</li>
+<li>c2664edfb3f66ba2faa6e54464ec809ca45d2e40: chore(deps): ударете групата aws-sdk-v2 с 6 актуализации (#28189) (@dependabot[bot])</li>
+<li>73962555bbe881f9bcbd73142019df4d4b9b89b5: скучна работа(deps): преместете групата otel в 1 директория с 2 актуализации (#27217) (@dependabot[bot])</li>
+<li>9f723393e8d4a90aabc928c0ba0675f6718f85f6: скучна работа(deps): разместете групата otel в 1 директория с 4 актуализации (#27174) (@dependabot[bot])</li>
+<li>d0cf7cabe9469c37a617da5306f128d36646c6f3: скучна работа(deps): подправете групата otel с 2 актуализации (#28058) (@dependabot[bot])</li>
+<li>b10ba77da6f04ef82915222dd5be7031fd41a916: скучна работа(deps): подправете групата otel с 4 актуализации (#28034) (@dependabot[bot])</li>
+<li>b01aa188fdbf425162ba1472fdb7f2336528cd8e: chore(deps): bump tj-actions/changed-files от 47.0.5 до 47.0.6 (#27470) (@dependabot[bot])</li>
+<li>e972bfca78658e25af21d01dbd4ed2fda10e599d: скучна работа (deps): преместване на yaml от 1.10.2 на 1.10.3 в /ui (#27015) (@dependabot[bot])</li>
+<li>5101db5225d49596ba4c411e222f95b54a7fff08: скучна работа (deps): мигрирайте към go.yaml.in/yaml/v3 (#27063) (@thevilledev)</li>
+<li>7308ed98af19cbf985a1c4626d83b3014d8ff961: скучна работа(deps): актуализиране на действия/кеширане на v5.0.5 (#27334) (@renovate[bot])</li>
+<li>9ceaf0e8ee05247cbfaf2c5f94ef09d54f65c18d: chore(deps): актуализирайте действията/create-github-app-token действие до v2.2.2 (#27034) (@renovate[bot])</li>
+<li>8e0b6e689a5888f49fde8cf3cdbaef984a7142ec: chore(deps): актуализиране на действието codecov/codecov-action до v5.5.4 (#27038) (@renovate[bot])</li>
+<li>7accd34f640570601628035c82e32e821bb35815: chore(deps): актуализиране на зависимостта eslint-config-prettier до v9.1.2 (#27323) (@renovate[bot])</li>
+<li>1fde0d075f0f9617d7c983c0e4f44b74e3cf9264: скучна работа (deps): огромна зависимост за актуализация на v2.1.3 [сигурност] (#27233) (@renovate[bot])</li>
+<li>3a2e2f62802afe84e9af74d1d61123f0208819ee: chore(deps): актуализиране на golang на зависимостта до v1.26.3 (#27737) (@argoproj-renovate[bot])</li>
+<li>8a80c5ab7d62af8a1fd43ee3187a3771db9696aa: chore(deps): актуализиране на маркдауна на зависимостта до v3.10.2 (#27559) (@renovate[bot])</li>
+<li>db8f3f7b6f456abcc9623e2b94785d126863e75d: скучна работа (deps): актуализиране на пигменти на зависимости към v2.20.0 [сигурност] (#27999) (@argoproj-renovate[bot])</li>
+<li>fccd69a3ea2df475d56b8d5fdacd0ff63951d5ae: chore(deps): актуализиране на разширенията на зависимостта pymdown до v10.21.3 [сигурност] (#27934) (@argoproj-renovate[bot])</li>
+<li>84553d3980bb482f4dd0a33dcb6337e99320d9ec: chore(deps): актуализиране на docker.io/library/golang docker таг към v1.26.3 (#27742) (@argoproj-renovate[bot])</li>
+<li>6d3e641ccaf02cb132d2ac08919f9d6b96d59a8e: chore(deps): актуализиране на docker.io/library/golang:1.26.1 docker обобщение до 42ebbf7 (#27205) (@argoproj-renovate[bot])</li>
+<li>047c0ae7347e98cf17a8be2cb76f1095cfab9be7: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.1 docker дайджест до 5e69504 (#27211) (@argoproj-renovate[bot])</li>
+<li>d3b06f113f85f32bfa78b768e2beabc82a10db23: chore(deps): актуализиране на docker.io/library/golang:1.26.1 docker обобщение до cd78d88 (#27214) (@argoproj-renovate[bot])</li>
+<li>880433f03b5235ca41b9f62a8d01edd7191d62c3: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.1 docker дайджест до cd78d88 (#27231) (@renovate[bot])</li>
+<li>ecc178f03e94298daec8a481b970e98fc1d2b724: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.2 docker дайджест до 5f3787b (#27343) (@argoproj-renovate[bot])</li>
+<li>5083a2184bca0d0c769d4aaa7065259872bc5273: chore(deps): актуализиране на docker.io/library/golang:1.26.2 docker обобщение до b54cbf5 (#27557) (@renovate[bot])</li>
+<li>538d42640ac5418b9aaeb56c429eabb82c391087: chore(deps): актуализиране на docker.io/library/golang:1.26.2 docker обобщение до f715906 (#27498) (@argoproj-renovate[bot])</li>
+<li>85913f797ee4cea94320d10a92d5a76e6d40bebf: chore(deps): актуализиране на docker.io/library/golang:1.26.2 docker обобщение до fcdb3e4 (#27296) (@argoproj-renovate[bot])</li>
+<li>9a95da51a210600633bf89f9ddec4a8faf53fc1b: chore(deps): актуализиране на docker.io/library/golang:1.26.3 docker digest до 13605db (#27763) (@argoproj-renovate[bot])</li>
+<li>9375dc10b48473becb414ed310ebbf4ce5c42b73: chore(deps): актуализиране на docker.io/library/golang:1.26.3 docker обобщение до 2981696 (#27793) (@argoproj-renovate[bot])</li>
+<li>68d7fcc6b1ce139f18fd942d475b953f6b574766: chore(deps): актуализиране на docker.io/library/golang:1.26.3 docker дайджест до 2d6c802 (#27980) (@argoproj-renovate[bot])</li>
+<li>4be6c4e70765c8234d30e9f86525c3d5ae81dd7b: chore(deps): актуализация docker.io/library/golang:1.26.3 docker дайджест до 313faae (#27842) (@argoproj-renovate[bot])</li>
+<li>55bea32e91c4e53f56df70ed9cf1f1cce0f84af7: скучна работа (deps): актуализиране на docker.io/library/golang:1.26.3 docker обобщение до 633d23b (#27821) (@argoproj-renovate[bot])</li>
+<li>0dc4f57ee9e0971daa1498379e1bc0fdfd671705: chore(deps): актуализиране на docker.io/library/golang:1.26.3 docker дайджест до 6df14f4 (#27945) (@argoproj-renovate[bot])</li>
+<li>ef2a67a094667e9638be48dfcbba21512be5a88c: chore(deps): актуализиране на docker.io/library/golang:1.26.3 docker обобщение до cc9a5d7 (#27937) (@argoproj-renovate[bot])</li>
+<li>8727851a3d20b0f14bb51e52e724a53d4ee512eb: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.4 docker дайджест до 11fd8f7 (#28206) (@argoproj-renovate[bot])</li>
+<li>6186eb74db4a49bf734b4c0e4be5079a6f5b05d4: chore(deps): актуализиране на docker.io/library/golang:1.26.4 docker обобщение до 68cb6d6 (#28111) (@argoproj-renovate[bot])</li>
+<li>67c86185d22a795832743efa117c0dccf244bc13: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.4 docker дайджест до 792443b (#28292) (@argoproj-renovate[bot])</li>
+<li>7d028d469f0e01ca146fcfc6fb4e0a48923eeec3: скучна работа(deps): актуализиране на docker.io/library/golang:1.26.4 docker дайджест до 87a41d2 (#28245) (@argoproj-renovate[bot])</li>
+<li>0af18dcaa3bb2685ddd4054d26b89f8e6b6bde10: chore(deps): актуализиране на docker.io/library/golang:1.26.4 docker обобщение до d184d9b (#28240) (@argoproj-renovate[bot])</li>
+<li>27fa900912b6f13f669be75b0705d3f017b50910: скучна работа (deps): актуализиране на docker.io/library/golang:1.26.4 docker дайджест до d47ca13 (#28238) (@argoproj-renovate[bot])</li>
+<li>04d41af921ef11789b01c9d66a5dd86d08c26ff4: скучна работа(deps): актуализиране на docker.io/library/registry:3.1 docker дайджест до 85347ed (#27685) (@renovate[bot])</li>
+<li>37e10dba75380ae8a8a55f59850f433bb61dce1b: chore(deps): актуализиране на docker.io/library/registry:3.1 docker дайджест до 8a7c1aa (#27405) (@renovate[bot])</li>
+<li>19983129f28f6abb1f60d31cbe92160746782e0e: chore(deps): актуализиране на docker.io/library/ubuntu:26.04 docker обобщение до cc925e5 (#27232) (@renovate[bot])</li>
+<li>34b38428e9f6ad2f86837d3c290d6f94833853e2: chore(deps): актуализиране на груповия golang до v1.26.2 (#27224) (@argoproj-renovate[bot])</li>
+<li>4e99f75cfea0caaae7a7e1d5f745fb4953948c4c: chore(deps): актуализиране на груповия golang до v1.26.4 (#28104) (@argoproj-renovate[bot])</li>
+<li>19219e06d2e3c4c8bb62e6d391a5763d06ab31a1: chore(deps): актуализиране на групов възел до v24 (основен) (#25096) (@argoproj-renovate[bot])</li>
+<li>e1bb50926455469c109466dcaee37ce5b4334a07: chore(deps): актуализиране на модул github.com/golangci/golangci-lint/v2 до v2.11.4 (#26957) (@argoproj-renovate[bot])</li>
+<li>d08fec4c39c83fab9cddbac8dc5d5ca2f79e51de: chore(deps): актуализиране на модул github.com/vektra/mockery/v3 до v3.7.1 (#28270) (@argoproj-renovate[bot])</li>
+<li>67c6d19820ee1e25629f7a0497f5785bb46207d4: скучна работа (deps-dev): преместете @babel/core от 7.29.0 на 7.29.6 в /ui (#28300) (@dependabot[bot])</li>
+<li>7b5b6a874495976e56b6608d77b7ce7cb6d9e889: скучна работа(deps-dev): преместване на @types/dagre от 0.7.42 на 0.7.54 в /ui (#27184) (@dependabot[bot])</li>
+<li>82f71400a473d8cfdeca121c7cb8acd126d1a856: скучна работа (deps-dev): пренасочване на postcss от 8.5.6 към 8.5.10 в /ui (#27537) (@dependabot[bot])</li>
+<li>eb752a434ec2586f0ef5fbfd1ff518557519f792: скучна работа (deps-dev): по-красиво от 3.8.3 до 3.8.4 в /ui (#28212) (@dependabot[bot])</li>
+<li>0a7f9f5e8ae816ff26bdc432e71b77b5f8a844b4: скучна работа (deps-dev): бум Sass от 1.99.0 на 1.100.0 в /ui (#28210) (@dependabot[bot])</li>
+<li>fc038691806ec8a7e1d908d9a54051df5c1aff2a: скучна работа (deps-dev): бум уебпакет от 5.94.0 към 5.105.4 в /ui (#27185) (@dependabot[bot])</li>
+<li>bbe9acf437a63fb26ca68972b0a50407f7d7f7f2: скучна работа (deps-dev): уебпакет 5 (#27404) (@blakepettersson)</li>
+</ul>
+<h3>Друга работа</h3>
+<ul>
+<li>9d5b5dfe36cdf3c3b285ab3b24929223c3e00eb7: Коригирайте цикъла на слушателя на събития в разширението на потребителския интерфейс и изложете ReactJSXRuntime глобално (@jwinters01)</li>
+<li>5151f6fa9696a85ffa136cff2833831107838f71: Коригиране на react-diff-view (@jwinters01)</li>
+<li>84442e03bc1e2c436d6255b36050f0f7752dfea1: Уважавайте stderrthreshold, когато logtostderr е активиран (@pierluigilenoci)</li>
+<li>eef7506e22c11accd02d863b788276c6e1b6130e: Интегриране на библиотека за тестване на реакция (@jwinters01)</li>
+<li>d8bd9e92752df3d4992d188f5ac38fc105ae9824: Обединяване на клон 'master' в react-19 (@jwinters01)</li>
+<li>f3fe6284285fbc54c1788d8bc2f5c33cdb2b58db: Обединяване на клон 'react-19' на ssh://github.com/jwinters01/argo-cd в react-19 (@jwinters01)</li>
+<li>dcda17a40d1f91dc5a66fe93805bc2ac6ca34668: Комит за сливане от fork (@pjiang-dev)</li>
+<li>cb1c112ce3acaa2c2c6751435f0e0bf932fdcbbb: Комит за сливане от разклонение (@blakepettersson)</li>
+<li>5b87aa8fddb94c0d906ca2cdd4740c8491884ba6: Комит за сливане от fork (@alexmt)</li>
+<li>4aeca2fbf8ccbedb3757074a501ad45a761ee6d4: Заявка за изтегляне на сливане #27001 от leoluz/fix-ssd-npe (@alexmt)</li>
+<li>8705f6965e7869efda10350b11d267159cbaebc2: Заявка за изтегляне на сливане #27029 от pierluigilenoci/fix/honor-stderrthreshold (@alexmt)</li>
+<li>ca353a7ae3f8e1c3ea5b873e4e430a582d222b57: Заявка за изтегляне на сливане #27091 от jwinters01/react-19 (@jwinters01)</li>
+<li>8546e61f4bf3b9e7cdd5bebc53e9169975bf39c5: Заявка за изтегляне на сливане #28038 от argoproj/argocd-fix-docs-for-eventlist-changes (@dudinea)</li>
+<li>19d99f5d799e5ec3ae9399487f32459af9a4e5f8: Заявка за изтегляне на сливане #28053 от crenshaw-dev/ui-drysource-repourl (@jwinters01)</li>
+<li>d24ba5b2c7e8fcddf4a5f21a1462a23b6bd2499d: Заявка за изтегляне на сливане #28159 от argoproj/fix-codecov-public-key-problem (@dudinea)</li>
+<li>17bfd97448049737ab502aaa9850041b5253e27f: Обединяване на клон за отдалечено проследяване „upstream/master“ в react-19 (@jwinters01)</li>
+<li>620c174ca46c80bbfad81de3f8256181e6dcfb35: Обединяване на клон за отдалечено проследяване „upstream/master“ в react-19 (@jwinters01)</li>
+<li>447abc8ecb71356bd05d66e01993cc0d69337f5d: Обединете клона за отдалечено проследяване „upstream/master“ в react-19 (@jwinters01)</li>
+<li>2b7a9e05aee1a6c3367bc8fe02b0911c5b5d3e53: Обединяване на клон за дистанционно проследяване „upstream/master“ в react-19 (@jwinters01)</li>
+<li>4e2bd6740af7f74640112ccc1515a15ae92b5f93: NODE_ENV=тест само за тестове за шеги (@jwinters01)</li>
+<li>099dbd7fe1cbfe7a076678bb67d3f25cea61465f: скучна работа (CODEOWNERS): разширете @argoproj/argocd-approvers-ci собственост върху ролята (#27721) (@dudinea)</li>
+<li>364bd00647eee56f8454c65627d8b91d3810e819: chore(ci): добавете Step Security Harden Runner към работни потоци в режим на проверка (#27168) (@dudinea)</li>
+<li>3a6083cb2dde4718f9dc3b02281af8fc4a2145a2: chore(ci): Активиране на режима на блокиране на твърдия бегач за работни потоци - част 1 (#27163) (#27256) (@dudinea)</li>
+<li>7f3ecfcf4222448810595664ead4366ce3b8c5b5: скучна работа(ci): добавете връщане към конфигурация за проверка на заглавия (#27424) (@ranakan19)</li>
+<li>a87aab146e2cab61b181a177099e875cb88801d3: скучна работа(ci): опит да направите теста по-малко нестабилен (#26890) (@blakepettersson)</li>
+<li>17daff381f8fa7065e7a328f0914b6489972c7ea: скучна работа(ci): преместете кодов код към 7.0.0, за да коригирате проблема с GPG (@dudinea)</li>
+<li>67e3ba57e1faeda777cd6aa505b06f77c141580e: chore(ci): поправката на gitops-engine/hack/update_static_schema.sh работи на Linux (#28126) (#28127) (@dudinea)</li>
+<li>87ccebc51aa5f7ee42a9882d3b7a2db6c0e80297: скучна работа(ci): премахнете клона за избор на череша, ако вече има (#26881) (@blakepettersson)</li>
+<li>eaa4bf691387f4b6c600723877827cf5e37b5148: chore(dev): промяна на порта за webhook на набора приложения по подразбиране в goreman (#28015) (@blakepettersson)</li>
+<li>2ccc2ea4663fa3cef0fb02e55af5e8ff6c293a52: скучна работа (документи): Коригирайте godoc в util/db/certificate.go (#27380) (@olivergondza)</li>
+<li>db493ac2cd8205aec46951b4e53d94c1692d9e51: скучна работа (gitops-engine): автоматично мащабиране/v2beta1 и v2beta2 препратки (#27887) (@mfacenet)</li>
+<li>3dcc91cb3a3819141015720b1ea184d4a357a06d: скучна работа (gitops-engine): мигриране към подигравка (#27696) (@blakepettersson)</li>
+<li>596f6c09e2660a7c1cbff24b04d2cee8f9871836: chore(makefile): деактивиране на оптимизацията на компилатора за компилация DEV_IMAGE (#28167) (#28168) (@dudinea)</li>
+<li>e75b8e091d3e7fc4c367b497923a3ba9ca2d6ca7: скучна работа (рефактор): отделно прогресивно синхронизиране в собствен пакет (#27701) (@ranakan19)</li>
+<li>789b9dde8bc9c303e1296a2c617eebb2da45df3b: chore(release): добавя Eugene като шампион по освобождаване за 3.6 (#27717) (@dudinea)</li>
+<li>47a074685164f01c01b9845877df7bfbb8f8aa24: скучна работа (реновиране): група aws-sdk-v2-актуализации (#26848) (@blakepettersson)</li>
+<li>21ea32e6d9502f63e7827fd2dee812f2e883a8f6: скучна работа (ui): добавете произход на промяната (#27947) (@blakepettersson)</li>
+<li>930a3621517df21d4715f2499c7048d742fe2f52: chore(ui): преместете argo-ui на c089d1d2d84df87f3712ae661273a5ab0d1ef3b0 (@jwinters01)</li>
+<li>2107c9cbd5fd8f74f7ef8d0d610e1f137e66d50b: скучна работа (ui): удар typescript-eslint (#28129) (@blakepettersson)</li>
+<li>ee5c132766595ae023d1fa79dcd75a0445244a7f: скучна работа(ui): закачете argo-ui към upstream React 19 merge commit (@jwinters01)</li>
+<li>7660efb23b2d56bf01b0189ba5e2c2ab12badf71: скучна работа: пренасочване на версията към 3.5.0-rc3 на клона release-3.5 (#28938) (@github-actions[bot])</li>
+<li>97e31db9035766a2ec4092b8a762519e36274b0a: скучна работа: Конфигуриране на Renovate (#27739) (@argoproj-renovate[bot])</li>
+<li>b37d389f62d22fc4cd65d718891fab9ee2fccf24: скучна работа: Промяна на мъх, предотвратяване на създаването на компоненти на клас (#27420) (@alexrecuenco)</li>
+<li>bfe5cfb5870c4a51c9ba880d8625663fe14930f6: скучна работа: Нов gif за документи (#27081) (@Kevinjoeharris)</li>
+<li>99438e5a0f1f8b545ff00db41e05351d3d691fd7: скучна работа: Рефакторинг на кеширане на манифест, за да се предотврати раздуването на аргумента на функцията (#28025) (@olivergondza)</li>
+<li>46ffedca2bc0b1402e8fed3ad252d670f099ef15: скучна работа: Актуализирайте go.mod с коментари относно управлението на версиите (#27508) (@crenshaw-dev)</li>
+<li>d34e83f60c921da44b407bcaab95918f4acc5488: скучна работа: добавете Mollie към USERS.md (#26895) (@andrea-matera)</li>
+<li>f1b922765d76671470b2326f206f28c9b9cbd945: задача: добавете Techcom Securities към USERS.md (#26889) (@hdt12a1)</li>
+<li>0c6427effc9d4ebd29ee27f0f5208a9e09c00dcd: скучна работа: добавете обхват на одобрение на потребителския интерфейс (#27946) (@crenshaw-dev)</li>
+<li>873f63aa0d8c828e4e71d67b4318e69a762f884d: скучна работа: подравнете версията на Go към 1.26.1 в хранилището (#27112) (@thev1ndu)</li>
+<li>2b6489828bb31940ed1971b0fec5cf1297d54fe1: скучна работа: разрешаване на множество редове за подписване (#26875) (@blakepettersson)</li>
+<li>1bed88faea064498723b4bef636e134f3984ec31: скучна работа: bump go-git (#26513) (@blakepettersson)</li>
+<li>e95e1be88a2da6c06bff5c2fe1791e4d233ed810: скучна работа: пренасочване на версия към 3.5.0 на клон release-3.5 (#29045) (@github-actions[bot])</li>
+<li>6743cdf9cc705c4dfa5dac3213e9970600452410: скучна работа: не четете текущите потребителски git конфигурации в тестове (#27172) (@seankhliao)</li>
+<li>dce3f6e8a5cec6cba0d52d5960792aa857f4cff0: скучна работа: активиране на правило за ненужен формат от revive (#26958) (@mmorel-35)</li>
+<li>be6cab0e5c186a7b741fde16c4e23609a453396b: скучна работа: извличане на общи компоненти на оформлението за приложения и набор от приложения (#27864) (@pjiang-dev)</li>
+<li>3f15cc6c9edfb9d9762a96495187378f13412797: скучна работа: коригиране на лош отстъп (#26989) (@emirot)</li>
+<li>43d94f2b5570a170b570329bbadf29b2bb316888: скучна работа: група aws sdk v2 prs (#27179) (@blakepettersson)</li>
+<li>f1388674cc1013a4553b5aa2a5b60ba057aeb7bb: скучна работа: мигриране към клъстерен информатор (#27206) (@blakepettersson)</li>
+<li>f5f3bf8a064956efd13eb02cc6702319ab564ed6: скучна работа: мигриране към pnpm (#23937) (@blakepettersson)</li>
+<li>f246c7390537fa43435526b36329b324ae987d6a: скучна работа: преместете mockgen в codegen-local (#27648) a (@blakepettersson)</li>
+<li>e5f1ada5034686b2ae1f69332ecb9a945ddc6575: скучна работа: премахнете остарелия apt източник на buster-backports от етапите на компилатора (#28250) (@crenshaw-dev)</li>
+<li>7c6bc9efead84ae22d9f75061093aeb3df538e00: скучна работа: премахване на ui-тест (#27635) (@blakepettersson)</li>
+<li>9b7685a1648527d5c611fc681383b68ecd070066: скучна работа: премахнете неизползвания параметър (#27510) (@crenshaw-dev)</li>
+<li>12ab91a6fa7d800c513f247c2026023c7a2a76f2: скучна работа: спрете обновяването от създаване на PR на gitops-engine (#27641) (@rumstead)</li>
+<li>972e46b44eb7ab1b5a82eea8e7150cdb79dbde3c: скучна работа: превключване на регистрационния файл на тригера за съгласуване на ниво информация за управляван ресурс (избор на череша #28456 за 3.5) (#28519) (@argo-cd-cherry-pick-bot[bot])</li>
+<li>3132b0de4fc15ca92e858d2421cae5974cad2e13: скучна работа: актуализирайте Maintainers.md и преместете Pasha Kostohrys в octopus deploy org (#27450) (@pasha-codefresh)</li>
+<li>1f7f12c3a2667d666658e2a9c448d5acc9dedb92: скучна работа: обгръщане на грешки в util/db/gpgkeys.go за подобряване на видимостта (#1… (#27849) (@IanEff)</li>
+<li>187ff1302bd6245553558148867d5319a9c2718a: скучна работа: обгръщане на грешки в util/rbac за подобряване на видимостта (#10592) (#27840) (@IanEff)</li>
+<li>79922c06d6cb34b05740a0f6d5b92d0aa3bf8b13: ci: Подобрете времето за изграждане на Go с ефективно кеширане (#26628) (@Kevinjoeharris)</li>
+<li>76c6b59db4c915a1c9a22a966242722f1f691dc2: ci: bump goreleaser (#28033) (@blakepettersson)</li>
+<li>7445f7ed735cb41a71a3c3557cd2c101ea23f207: ci: harden-runner: бял списък get.helm.sh и registry.npmjs.org за обновяване на работния процес (#27163) (#27328) (@dudinea)</li>
+<li>70e6d764c2db150803acd0b79ac0319b2128b165: ci: pin codecov версия и поправка на малки правописни грешки в коментарите (#27074) (@reggie-k)</li>
+<li>5aa83735f252824a4c364e82fabeb366039e8ae6: ci: пин изображения на setup-qemu-action, setup-buildx-action и goreleaser версия CLI (#27060) (@reggie-k)</li>
+<li>9e86e9ed36de9a888a6493bde84c854a503357d8: ci: замени goreleaser github api извиквания с git команди (#27706) (@reggie-k)</li>
+<li>9c3a0fe1a4304af79e4dcacea06b5daf1f1f615d: ci: поддръжка на K8s 1.36.0 (#27775) (@reggie-k)</li>
+<li>d678193e8d57920f8d4e12db002d3f740bd04a55: ci: втвърдяване на сигурността на действие на update-snyk (#27163) (#27658) (@dudinea)</li>
+<li>f0d061349aa142e79fdb779560224080fd89783c: ci: използвайте github release notes в goreleaser (#28048) (@reggie-k)</li>
+<li>fbf28c0dc7a9ce42f43616cc5fdb9754c809778c: docs(): коригиране на грешен коментар към командата argocd proj (#27515) (@dancer1325)</li>
+<li>da470645ac35eca216afbe58af18ccdec33e1aec: документи (ръководство на оператора): Добавяне на документи за F5 NGINX Ingress (#27225) (@josemaia)</li>
+<li>a6c12987593d5ca7fef2b1e4d3d0bb8549750740: feat(source-integrity): Внедрете проверка на целостта на източника (#25371) (@olivergondza)</li>
+<li>1245d88848bbb03f718bf21996e5ab1efef1e41b: коригиране на грешка (@jwinters01)</li>
+<li>e8d21d08840b57a9eb7f383c0a421bc2c656a15c: коригиране на импортирането (@jwinters01)</li>
+<li>48d7cf1b963d1c520a485534080821fe4bf645d0: коригиране на мъх (@jwinters01)</li>
+<li>f31a45b3255d04a3df5795c3d4e8727967f1cddb: коригиране на проблеми със съвместимостта на реакция форма (@jwinters01)</li>
+<li>3ce32a988032cd2756c84441a55004b0058e9c9d: поправка (#25983): актуализиране на темата по подразбиране на автоматично (#25985) (@eltondeboer)</li>
+<li>a7b70b5c8b13ce5bdabbe6b9ec61f8686439bc36: fix(gitops-engine): приложете HideSecretData към резултатите от разликата от страна на сървъра за Secrets (#27598) (@pjiang-dev)</li>
+<li>9d8fcd607d7f8d0c810234745544bb89e52ab9e0: fix(gitops-engine): коригиране на грешка при деименуване на нулев указател в removeWebookMutation() (#27749) (@peikk0)</li>
+<li>faaa0b66df1b4e8016cc630ef9b1d3db30b8c40e: поправка (repo-сървър): почитайте <code>ARGOCD_REPO_SERVER_OTLP_HEADERS</code> в repo-сървър (Cherry-pick - 3.5) (#28715) (@nitishfy)</li>
+<li>aeddcb938c81fb1e5872740dbb30a19aac5c16f0: поправка (интегритет на източника): Предотвратяване на маскирането на идентификатор на ключ (#28196) (@olivergondza)</li>
+<li>75bca0f4990a26f0cc1da2c8f1b62e0a7bb60104: пренасочване на формуляр (@jwinters01)</li>
+<li>ee6991d42dacd8b8c4274810c7ef8450d845db1c: включва клон за argo-ui (@jwinters01)</li>
+<li>6952d02b03d5ba412f6a86c2efff2ae8bc2dad5e: включва резервен вариант за деструктуриране на товарач на данни (@jwinters01)</li>
+<li>d21890d8ea34ed6f83f27fe786a1d7295cfd61c0: включване на тестове (@jwinters01)</li>
+<li>cc9758e3d6a75f429ca3ff4425c16bf93ff3f6d7: първоначални промени в надстройката (@jwinters01)</li>
+<li>f83161915f8d9f7b8d1cd0cd447205457bd01179: закачете argo-ui за надграждане на клон (@jwinters01)</li>
+<li>7aedb44dd742474a0b33103a9f89797e15a2c9e7: щифт към argo-ui клон (@jwinters01)</li>
+<li>e1ebfa3ea5e9ab822f6bd0c2a10259670b84dfe2: повторно въвеждане на предупредителен заглушител (@jwinters01)</li>
+<li>6a2b4cd1f6753ff3a28bc4f24bff83e6aeae42a2: рефактор (cli): извличане и консолидиране на разл. функции (#27338) (@agaudreault)</li>
+<li>0acae9a32d44eed27447c0ca910871d52322eb6e: refactor(ssd): използвайте същото приложение за ssd и ssa (#27624) (@agaudreault)</li>
+<li>495abf1e176b3d82c2c931a88d59de09203e2042: рефактор (webhook): създаване на общ интерфейс (#27796) (@blakepettersson)</li>
+<li>6bf97ec1fddca528e7ddd0502e72a5f3f033a8dc: рефакторинг: Преместете NodeUpdateAnimation във функционал от класове (#27382) (@alexrecuenco)</li>
+<li>032d9e1e8057c4f6f1c2bbcb60e9ee61ae3474a3: рефактор: опростете логиката на UpdateRevisionForPaths и добавете ранни връщания (#27190) (@agaudreault)</li>
+<li>0eeaadb6158f46603226339a92b494cabf732b65: преструктуриране: надграждане на системата за уведомяване и документи (#27682) (@KyriosGN0)</li>
+<li>82789b70712e3f4da41ae106906f045c32c55d59: преструктуриране: използвайте new(expr) за указателни литерали в Go 1.26 (#27143) (@seitarof)</li>
+<li>69074e98327fa8ab7c88883447a168ddadc1503a: премахнете промяната на конфигурацията на webpack (@jwinters01)</li>
+<li>ca4fe470b1bdd52dabe9b555d5ce9db4cb3b1e82: отделно изграждане на прежда и тест за прежда (@jwinters01)</li>
+<li>3e2c297ece5fb956bd9b99d76ee93184f68832fe: тест(e2e): Добавете тест за второ синхронизиране след първоначалното за различни ресурси/опции (#28156) (#28155) (@dudinea)</li>
+<li>fabbbbe6ee199fbf292481e0a5e020c3c379723b: тест (e2e): добавете e2e тестове за обратна поръчка за изтриване, когато прогресивната синхронизация е активирана (#26673) (@ranakan19)</li>
+<li>bd9d14be440ec19ac6f94dc09fdbca3094b2c8ce: тест (e2e): коригиране на почистването на CRD за e2e тестове (#28157) (#28158) (@dudinea)</li>
+<li>8ffead8d98ad0987686c2c5c77b7be38dc2ddefc: test(e2e): поправете грешката на github да покаже пълни резултати от теста e2e (#28727) (избор на череша #28726 за 3.5) (#28728) (@argo-cd-cherry-pick-bot[бот])</li>
+<li>0dc5b3f8e43ba8ccd2bd760c895da057acbb3143: тест (шардинг): добавете e2e тест за шардинг (#27466) (@cjcocokrisp)</li>
+<li>f7b5ef8310a872a8da00a7293c3039bd4eaa2399: актуализиране на моментни снимки (@jwinters01)</li>
+<li>67d5a359cbf8953d279767e8c533f697de46ca70: различни корекции на typescript (@jwinters01)</li>
+<li>d3d49574690eac7a940cf669fe7237650b24b306: работеща компилация (@jwinters01)</li>
+<li>3e99bdd39fa8bd3211eeafacf8c2d431375fc464: работеща интеграция с argo-ui (@jwinters01)
+<strong>Пълен Changelog</strong>: https://github.com/argoproj/argo-cd/compare/v3.4.6...v3.5.0
+&lt;a href=&quot;https://argoproj.github.io/cd/&quot;&gt;&lt;img src=&quot;https://raw.githubusercontent.com/argoproj/argo-site/master/content/pages/cd/gitops-cd.png&quot; width=&quot;25%&quot; &gt;&lt;/a&gt;</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Източник</strong> <a href="https://github.com/argoproj/argo-cd">argoproj/argo-cd</a> · <code>v3.5.0</code> · 2026-08-04 · <a href="https://github.com/argoproj/argo-cd/releases/tag/v3.5.0">версия нагоре</a>
+<em>Огледално дословно за индексиране. Всички права принадлежат на проекта нагоре по веригата.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note идват от проекта нагоре по веригата и се съхраняват изцяло по-долу. Присъдата, диаграмата и анализът на тази страница са написани от STAGS. Авторските права остават за авторите нагоре по веригата. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/argo-cd/3.3.14"> <span class="k">← Следваща</span> <span class="t">v3.3.14</span> </a> <a href="/releases/argo-cd/3.4.6"> <span class="k">Предишен →</span> <span class="t">v3.4.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/argoproj/argo-cd/releases/tag/v3.5.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/argoproj/argo-cd" target="_blank" rel="noopener"> <span>argoproj/argo-cd</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">На тази страница</summary> <nav> <a href="#" class>Акценти</a><a href="#" class>Бърз старт</a><a href="#" class="lv3">Не-HA:</a><a href="#" class="lv3">HA:</a><a href="#" class>Подписи и произход на изданието</a><a href="#" class>Release Notes Публикация в блога</a><a href="#" class>Надграждане</a><a href="#" class>Changelog</a><a href="#" class="lv3">Характеристики</a><a href="#" class="lv3">Корекции на грешки</a><a href="#" class="lv3">Документация</a><a href="#" class="lv3">Актуализации на зависимости</a><a href="#" class="lv3">Друга работа</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История на версиите</summary> <ul class="rail-list"> <li> <a href="/releases/argo-cd/3.6.3"> <span class="v">v3.6.3</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/argo-cd/3.5.9"> <span class="v">v3.5.9</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/argo-cd/3.4.15"> <span class="v">v3.4.15</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/argo-cd/3.6.2"> <span class="v">v3.6.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/argo-cd/3.5.8"> <span class="v">v3.5.8</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/argo-cd/3.4.14"> <span class="v">v3.4.14</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/argo-cd/3.6.1"> <span class="v">v3.6.1</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/argo-cd/3.6.0"> <span class="v">v3.6.0</span> <span class="d">26-11-03</span> </a> </li> </ul> <a href="/bg/releases/argo-cd" class="mono rail-all"> Вижте всички 50 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/bg/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Интелигентни данни за издаване с отворен код, публикувани ежедневно.</p> </div> <div class="footer-col"> <h3>Писта</h3> <ul> <li><a href="/bg/releases">Издания</a></li> <li><a href="/bg/projects">проекти</a></li> <li><a href="/bg/releases.xml">RSS канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">китайски архив</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Технически бележки</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy">Политика за поверителност</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note принадлежат към техните проекти нагоре по веригата.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Търсене на издания"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Търсете издания, проекти, версии..." autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
